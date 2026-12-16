@@ -95,7 +95,7 @@ claude-header{width:100%;box-sizing:border-box}
 .prow small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
 .prow .btn,.prow a.btn{padding:5px 10px;font-size:12.5px;text-decoration:none;color:inherit}
 .prow em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--accent-ink);white-space:nowrap}
-@media (max-width:759px){#permBtn .lbl{display:none}#permBtn{padding:2px 7px;font-size:14px}#permPop{position:fixed;right:8px;left:8px;top:46px;width:auto}}
+@media (max-width:759px){#permBtn .lbl{display:none}#permBtn{padding:2px 7px;font-size:14px}#permPop{position:fixed;right:8px;left:8px;top:calc(env(safe-area-inset-top) + 46px);width:auto;max-height:calc(100vh - 60px);overflow:auto}}
 #permPop{width:min(340px,calc(100vw - 16px))}
 .prow input{width:100%;margin-top:6px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);font-size:14px}
 /* 노리 대화는 아직 꺼 둔다(Claude API 키를 넣기로 하면 켠다) */

@@ -760,7 +760,7 @@ const auth = (() => {
       callback: async r => {
         asking = false;
         if (!r || r.error || !r.access_token) { const w = waiting; waiting = []; w.forEach(x => x.no({ code: "auth_denied", message: (r && r.error) || "" })); return; }
-        st.token = r.access_token; st.exp = Date.now() + (Number(r.expires_in) || 3600) * 1000; st.connected = true;
+        st.token = r.access_token; st.exp = Date.now() + (Number(r.expires_in) || 3600) * 1000; st.connected = true; st.scope = String(r.scope || "");
         if (!st.email) {
           try { const u = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + st.token } }).then(x => x.json()); if (u && u.email) st.email = u.email; } catch (e) {}
         }
@@ -788,7 +788,9 @@ const auth = (() => {
     clientId, valid, email: () => st.email || "", connected: () => !!st.connected,
     onChange: f => listeners.add(f),
     async token() { if (valid()) return st.token; throw { code: st.connected ? "auth_expired" : "auth_needed" }; },
-    connect: () => request(!st.connected),
+    connect: force => request(force || !st.connected),
+    /* 로그인 창에서 체크를 빼면 그 권한 없이 연결된다. 빠진 권한을 알려 준다. */
+    missing() { if (!st.scope) return []; const out = []; if (!/drive\.appdata/.test(st.scope)) out.push("drive"); if (!/calendar/.test(st.scope)) out.push("calendar"); return out; },
     refresh: () => request(false),
     expire() { st.token = ""; st.exp = 0; save(); emit(); },
     disconnect() {
@@ -930,7 +932,7 @@ const drive = (() => {
       if (!remote || sig(merged) !== sig(remote)) { merged.savedAt = Date.now(); fileId = await upload(fileId, merged); LS.set(FKEY, fileId); }
       store.replace(store.merge(store.get(), merged));
       lastOk = Date.now(); LS.set("nori.lastSync", lastOk);
-    } catch (e) { lastErr = e; console.warn("drive sync", e); }
+    } catch (e) { lastErr = e; LS.set("nori.lastSyncErr", { at: Date.now(), code: e && e.code, message: e && e.message }); console.warn("drive sync", e); }
     finally { busy = false; emit(); if (again) { again = false; setTimeout(run, 300); } }
   }
   store.onWrite(() => { clearTimeout(timer); timer = setTimeout(run, 1500); emit(); });
@@ -1059,6 +1061,8 @@ function paintSync() {
   if (!$("permPop").hidden) renderPerm();
 }
 drive.onChange(paintSync);
+$("sync").style.cursor = "pointer";
+$("sync").addEventListener("click", e => { e.stopPropagation(); setPermOpen(true); });
 auth.onChange(() => {
   paintSync(); gSetAvail(auth.connected());
   if (auth.valid()) { drive.run(); gcal.refreshAll(); }
@@ -2124,6 +2128,14 @@ function permRow(title, note, action) {
 }
 function permBtnEl(label, fn) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = label; b.onclick = fn; return b; }
 function permDone(label) { const e = document.createElement("em"); e.textContent = label; return e; }
+function syncWhy(e) {
+  const m = String((e && e.message) || ""), c = e && e.code;
+  if (/has not been used|is disabled|SERVICE_DISABLED|accessNotConfigured/i.test(m)) return "Google Cloud의 nori 프로젝트에서 'Google Drive API'가 꺼져 있습니다. API 라이브러리에서 Google Drive API를 '사용'으로 켜 주세요.";
+  if (/scope|insufficient|permission/i.test(m)) return "Google 드라이브 권한이 없습니다. '권한 다시 받기'를 누르고 모든 항목을 체크해 주세요.";
+  if (c === "network") return "인터넷에 연결되어 있지 않아 동기화하지 못했습니다.";
+  if (c === "auth_expired" || c === "auth_needed") return "Google 연결이 잠시 끊겼습니다. 화면을 한 번 누르면 다시 이어집니다.";
+  return "동기화에 실패했습니다. 오류: " + m.slice(0, 160);
+}
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "방금" : m < 60 ? m + "분 전" : stamp(t); };
 function renderPerm() {
   const list = $("permList"); list.textContent = "";
@@ -2141,8 +2153,10 @@ function renderPerm() {
   // 동기화
   const d = drive.state();
   list.append(permRow("기기 간 동기화", !auth.connected() ? "Google을 연결하면 켜집니다. 지금은 이 기기에만 저장합니다."
-    : d.busy ? "동기화하는 중…" : d.lastErr ? "마지막 시도가 실패했습니다" + (d.lastOk ? " (성공: " + ago(d.lastOk) + ")" : "") + "." : d.lastOk ? "Google 드라이브에 저장됨 · " + ago(d.lastOk) : "아직 동기화하지 않았습니다.",
-    auth.connected() ? permBtnEl("지금 동기화", () => auth.valid() ? drive.run() : auth.refresh().catch(() => {})) : null));
+    : auth.missing().includes("drive") ? "로그인할 때 Google 드라이브 권한이 체크되지 않았습니다. '권한 다시 받기'를 누르고 모든 항목을 체크해 주세요."
+    : d.busy ? "동기화하는 중…" : d.lastErr ? syncWhy(d.lastErr) + (d.lastOk ? " (마지막 성공: " + ago(d.lastOk) + ")" : "") : d.lastOk ? "Google 드라이브에 저장됨 · " + ago(d.lastOk) : "아직 동기화하지 않았습니다.",
+    !auth.connected() ? null : auth.missing().length || (d.lastErr && /scope|permission|insufficient/i.test(d.lastErr.message || "")) ? permBtnEl("권한 다시 받기", () => auth.connect(true).catch(() => {}))
+      : permBtnEl("지금 동기화", () => auth.valid() ? drive.run() : auth.refresh().catch(() => {}))));
   // 알림
   const N = "Notification" in window ? Notification.permission : "unsupported";
   if (N === "granted") list.append(permRow("알림", "앱이 열려 있을 때 일정 알림을 휴대폰·PC 알림으로도 띄웁니다. 앱을 닫아 두었을 때는 Google 캘린더 알림이 대신 옵니다.", permDone("켜짐")));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>노리관리</title>
-<meta name="description" content="일정, 할일, 메모를 한곳에서 관리하는 노리관리">
+<meta name="description" content="일정, 할일, 메모, 위치 기록을 한곳에서 관리하는 노리관리">
 <meta name="theme-color" content="#2a1846">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,13 +38,14 @@ h2{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
 .link{background:none;border:0;padding:0;color:var(--accent-ink);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* 메뉴별 파스텔 색: 일정 하늘, 할일 민트, 메모 레몬, 노리 라일락 */
-:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
+:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
+:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
 body[data-view="schedule"],#viewNav [data-tab="schedule"],#tabs [data-tab="schedule"]{--accent:var(--c-sch);--accent-ink:var(--c-sch-ink);--wash:var(--c-sch-wash);--on-accent:var(--on-pastel)}
 body[data-view="todos"],#viewNav [data-tab="todos"],#tabs [data-tab="todos"]{--accent:var(--c-todo);--accent-ink:var(--c-todo-ink);--wash:var(--c-todo-wash);--on-accent:var(--on-pastel)}
 body[data-view="notes"],#viewNav [data-tab="notes"],#tabs [data-tab="notes"]{--accent:var(--c-note);--accent-ink:var(--c-note-ink);--wash:var(--c-note-wash);--on-accent:var(--on-pastel)}
+body[data-view="places"],#viewNav [data-tab="places"],#tabs [data-tab="places"]{--accent:var(--c-place);--accent-ink:var(--c-place-ink);--wash:var(--c-place-wash);--on-accent:var(--on-pastel)}
 #chat,#talkBtn,#tabs [data-tab="chat"],#brainDlg,body[data-embed]{--accent:var(--c-nori);--accent-ink:var(--c-nori-ink);--wash:var(--c-nori-wash);--on-accent:var(--on-pastel)}
 #viewNav button[aria-current="true"],#tabs button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
 #tabs button[aria-current="true"]{border-top-color:var(--accent-ink)}
@@ -76,8 +77,8 @@ claude-header{display:flex;align-items:center;gap:12px;padding:10px 16px;min-hei
 #viewNav{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
 #viewNav button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
 #viewNav button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
-body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos{display:none!important}
-body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
+body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places{display:none!important}
+body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
 body[data-solo] #app{grid-template-columns:minmax(0,1fr)}
 .chead>span{flex-wrap:wrap;justify-content:flex-end}
 #talkBtn{padding:6px 14px;font-size:13.5px}
@@ -100,12 +101,12 @@ claude-header{width:100%;box-sizing:border-box}
 .prow input{width:100%;margin-top:6px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);font-size:14px}
 /* 노리 대화는 아직 꺼 둔다(Claude API 키를 넣기로 하면 켠다) */
 body[data-nochat] #talkBtn,body[data-nochat] #tabs [data-tab="chat"],body[data-nochat] #chat{display:none!important}
-@media (max-width:759px){body[data-nochat] #tabs{grid-template-columns:repeat(3,1fr)!important}}
+@media (max-width:759px){body[data-nochat] #tabs{grid-template-columns:repeat(4,1fr)!important}}
 html,body{overscroll-behavior-y:none}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 body[data-embed] claude-header,body[data-embed] #sync,body[data-embed] #notice,body[data-embed] #tabs,body[data-embed] #soloBtn,body[data-embed] #chatClose,body[data-embed] #popBtn{display:none!important}
 body[data-embed] #app{padding:0!important}
-body[data-embed] #plan,body[data-embed] #todos,body[data-embed] #notes{display:none!important}
+body[data-embed] #plan,body[data-embed] #todos,body[data-embed] #notes,body[data-embed] #places{display:none!important}
 body[data-embed] #app{grid-template-columns:minmax(0,1fr)}
 html body[data-embed] #chat{display:flex!important;position:static;width:auto;height:auto;max-width:none;max-height:none;resize:none;box-shadow:none;border-radius:0;border:0}
 body[data-embed] .chead{cursor:default}
@@ -130,7 +131,7 @@ body[data-solo] .chead{cursor:default}
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
   <div id="permWrap"><button type="button" class="btn" id="permBtn" aria-expanded="false" aria-controls="permPop" aria-label="설정" title="설정">⚙<span class="lbl"> 설정</span></button>
     <div id="permPop" role="dialog" aria-label="설정" hidden><div id="permList"></div></div></div>
-  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button></nav>
+  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button></nav>
   <button type="button" class="btn primary" id="talkBtn" aria-expanded="false">노리랑 대화하기</button>
   </div>
 </claude-header>
@@ -378,6 +379,63 @@ body[data-solo] .chead{cursor:default}
   <p class="empty" id="noteEmpty">아직 메모가 없습니다. ‘새 메모’를 누르거나 노리에게 적어 달라고 해 보세요.</p>
 </section>
 
+<style>
+#places{display:flex;flex-direction:column;gap:12px;min-height:0;padding:16px;width:100%;max-width:1180px;justify-self:center}
+#placeRec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;border-top:4px solid var(--accent-ink);background:var(--wash)}
+#placeMemo{flex:1;min-width:160px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:16px}
+#placeGo{padding:9px 16px}
+#placeGo[aria-busy="true"]{opacity:.7;cursor:progress}
+#placeAutoWrap{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);flex-basis:100%}
+#placeAutoWrap input{width:17px;height:17px;accent-color:var(--accent-ink)}
+.pday{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pday .btn{padding:6px 11px}
+#placeDate{padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:15px}
+#placeAll[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+#placeSum{margin-left:auto;font-size:13px;color:var(--muted)}
+#placeDays{margin:0}
+#placeBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px}
+#placeMapWrap{position:relative;min-height:320px}
+#placeMap{position:absolute;inset:0;border:1px solid var(--line);border-radius:12px;isolation:isolate;z-index:0;background:var(--paper)}
+#placeMapNote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;max-width:80%;padding:8px 12px;border-radius:9px;background:var(--sheet);color:var(--muted);font-size:13.5px;text-align:center;pointer-events:none}
+#placeList{min-height:0;overflow:auto;margin:0;padding:0;list-style:none}
+.pl{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 4px;border-top:1px solid var(--line)}
+.pl .n,.pnum{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c-place-ink);color:#fff;font:600 12px/1 var(--body)}
+.pl .pg{border:0;background:none;padding:0;text-align:left;cursor:pointer;min-width:0}
+.pl .pg b{display:block;font-weight:600;font-size:14px}
+.pl .pg span{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.pl .x{border:0;background:none;padding:4px 8px;color:var(--muted);font-size:15px;cursor:pointer}
+.pl .x:hover{color:var(--sun)}
+.pnum{border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pnum.first{background:#1f8a4c}.pnum.last{background:#c9342a}
+.leaflet-container{font:inherit}
+@media (max-width:899px){
+  #places{overflow:auto;padding:14px 12px}
+  #placeBody{display:flex;flex-direction:column;flex:none}
+  #placeMapWrap{height:52vh;min-height:280px;flex:none}
+  #placeList{overflow:visible}
+}
+</style>
+<section id="places" class="sheet" aria-label="위치 기록">
+  <div class="nhead" style="margin-bottom:0"><h1>위치</h1></div>
+  <form id="placeRec">
+    <input id="placeMemo" maxlength="200" autocomplete="off" placeholder="메모 (선택) 예: 회사 앞 카페" aria-label="위치 메모 (선택)">
+    <button class="btn primary" id="placeGo">📍 지금 위치 기록</button>
+    <label id="placeAutoWrap"><input type="checkbox" id="placeAuto"> 앱을 켜 둔 동안 5분마다 자동 기록 (움직였을 때만)</label>
+  </form>
+  <div class="pday">
+    <button type="button" class="btn" id="placePrev" aria-label="이전 날">◀</button>
+    <input type="date" id="placeDate" aria-label="볼 날짜">
+    <button type="button" class="btn" id="placeNext" aria-label="다음 날">▶</button>
+    <button type="button" class="btn" id="placeAll" aria-pressed="false">모든 날 이어 보기</button>
+    <span id="placeSum"></span>
+  </div>
+  <div id="placeDays" class="catbar" role="group" aria-label="기록한 날" hidden></div>
+  <div id="placeBody">
+    <div id="placeMapWrap"><div id="placeMap" aria-label="기록한 위치 지도"></div><p id="placeMapNote" hidden></p></div>
+    <ol id="placeList"></ol>
+  </div>
+</section>
+
 <aside id="chat" class="sheet" aria-label="노리에게 요청">
   <div class="chead"><h2>노리에게 요청</h2><span style="display:flex;gap:12px"><button type="button" class="link" id="soloBtn">채팅만 보기</button><button type="button" class="link" id="brainBtn">노리가 배운 것</button><button type="button" class="link" id="clearChat" hidden>대화 지우기</button><button type="button" class="link" id="chatClose" aria-label="노리 창 닫기">닫기 ✕</button></span></div>
   <div id="log" aria-live="polite"></div>
@@ -409,7 +467,7 @@ body[data-solo] .chead{cursor:default}
 }
 @media (max-width:759px){
   #app{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}
-  body:not([data-tab="chat"]) #chat,body[data-tab="chat"] #plan,body[data-tab="chat"] #notes,body[data-tab="chat"] #todos{display:none!important}
+  body:not([data-tab="chat"]) #chat,body[data-tab="chat"] #plan,body[data-tab="chat"] #notes,body[data-tab="chat"] #todos,body[data-tab="chat"] #places{display:none!important}
   #todos{gap:10px}
   #todoNew{flex-basis:100%}
   #todoCat{flex:1;width:auto;min-width:0}
@@ -417,7 +475,7 @@ body[data-solo] .chead{cursor:default}
   #viewNav{display:none}
   #notes{padding:14px 12px}
   #noteList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  #tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--sheet)}
+  #tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--sheet)}
   #month{padding:12px 8px}
   .mhead{padding:0 6px}
   .dow span{padding:0;text-align:center}
@@ -440,6 +498,7 @@ body[data-solo] .chead{cursor:default}
   <button type="button" data-tab="schedule" aria-current="true">일정</button>
   <button type="button" data-tab="todos" aria-current="false">할일</button>
   <button type="button" data-tab="notes" aria-current="false">메모</button>
+  <button type="button" data-tab="places" aria-current="false">위치</button>
   <button type="button" data-tab="chat" aria-current="false">노리</button>
 </nav>
 
@@ -829,12 +888,12 @@ async function gapi(url, opt) {
 /* 데이터 한 덩어리: { events:{id:doc}, todos:{}, notes:{}, brain:{}, tomb:{"todos/id": 지운 시각} }
    기기마다 같은 덩어리를 드라이브의 앱 전용 폴더(사용자에게는 안 보이는 곳)에 한 파일로 두고,
    항목마다 updatedAt이 늦은 쪽이 이긴다. 지운 항목은 tomb에 남겨 다른 기기에서도 지워지게 한다. */
-const COLS = ["events", "todos", "notes", "brain"];
+const COLS = ["events", "todos", "notes", "brain", "places"];
 const DATA_KEY = "nori.data.v1";
 const store = (() => {
   let data = LS.get(DATA_KEY, null);
   if (!data || typeof data !== "object") {
-    data = { events: {}, todos: {}, notes: {}, brain: {}, tomb: {} };
+    data = { events: {}, todos: {}, notes: {}, brain: {}, places: {}, tomb: {} };
     /* claude.ai 노리관리에 있던 할일을 옮겨 온다. */
     data.todos.tmxofhruwk9pmz = { title: "노리 교육시키기", due: "", cat: "", memo: "", done: false, doneAt: 0, createdAt: 1797322638920, updatedAt: 1797322644767 };
     data.todos.tmxofii2hkr0rg = { title: "보고서 내기", due: "2026-12-18", cat: "", memo: "", done: false, doneAt: 0, createdAt: 1797322672889, updatedAt: 1797322672890 };
@@ -1566,6 +1625,7 @@ function setTab(tab) {
   state.tab = tab; document.body.dataset.tab = tab; document.body.dataset.view = state.view;
   for (const b of $("tabs").children) b.setAttribute("aria-current", String(b.dataset.tab === tab));
   for (const b of $("viewNav").children) b.setAttribute("aria-current", String(b.dataset.tab === state.view));
+  if (tab === "places") renderPlaces();
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
@@ -1799,6 +1859,167 @@ dbP.then(db => {
     notes.clear();
     for (const d of snap.docs) { if (!d.exists) continue; const n = normNote(d.id, d.data()); if (n) notes.set(n.id, n); }
     renderNotes();
+  }, () => {});
+});
+
+/* ---------- 위치 기록: 기록한 곳을 시간순으로 이어 지도(OpenStreetMap)에 그린다 ---------- */
+const places = new Map();
+function normPlace(id, d) {
+  if (!d) return null;
+  const lat = Number(d.lat), lng = Number(d.lng);
+  if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { id, lat, lng, acc: Number(d.acc) || 0, at: Number(d.at) || Number(d.createdAt) || 0, memo: str(d.memo, 200), auto: !!d.auto, createdAt: Number(d.createdAt) || 0 };
+}
+const placeBody = p => ({ lat: p.lat, lng: p.lng, acc: p.acc, at: p.at, memo: p.memo, auto: p.auto, createdAt: p.createdAt });
+async function commitPlace(p) {
+  const prev = places.get(p.id);
+  places.set(p.id, p); renderPlaces();
+  const db = await dbP;
+  if (!db) return true;
+  if (await write(() => db.doc("places/" + p.id).set(placeBody(p)))) return true;
+  if (prev) places.set(p.id, prev); else places.delete(p.id);
+  renderPlaces(); return false;
+}
+async function removePlace(id) {
+  const prev = places.get(id);
+  if (!prev) return null;
+  places.delete(id); renderPlaces();
+  const db = await dbP;
+  if (db && !(await write(() => db.doc("places/" + id).delete()))) { places.set(id, prev); renderPlaces(); return null; }
+  return prev;
+}
+const placeDayOf = p => iso(new Date(p.at));
+const hhmm = t => { const d = new Date(t), h = d.getHours(); return (h < 12 ? "오전 " : "오후 ") + (h % 12 || 12) + ":" + pad(d.getMinutes()); };
+function distM(a, b) {
+  const R = 6371000, r = x => x * Math.PI / 180, dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const kmText = m => m < 1000 ? Math.round(m) + "m" : (m / 1000).toFixed(m < 10000 ? 1 : 0) + "km";
+let placeSel = today(), placeAll = false;
+const placeSorted = () => [...places.values()].sort((a, b) => a.at - b.at);
+const placeShown = () => placeSorted().filter(p => placeAll || placeDayOf(p) === placeSel);
+
+function getPos() {
+  return new Promise((res, rej) => {
+    if (!navigator.geolocation) { rej(new Error("이 브라우저는 위치 기능을 지원하지 않습니다.")); return; }
+    navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: true, timeout: 25000, maximumAge: 0 });
+  });
+}
+const geoErr = e => e && e.code === 1 ? "위치 권한이 꺼져 있습니다. 주소창 옆 자물쇠(사이트 설정)에서 위치를 '허용'으로 바꿔 주세요."
+  : e && e.code === 2 ? "지금은 위치를 알 수 없습니다. 휴대폰의 위치(GPS)가 켜져 있는지 확인해 주세요."
+  : e && e.code === 3 ? "위치를 찾는 데 시간이 너무 걸렸습니다. 창가나 밖에서 다시 해 보세요."
+  : (e && e.message) || "위치를 가져오지 못했습니다.";
+let placeBusy = false;
+async function recordPlace(auto) {
+  if (placeBusy) return;
+  placeBusy = true; const go = $("placeGo"); go.setAttribute("aria-busy", "true"); if (!auto) go.textContent = "위치 찾는 중…";
+  try {
+    const c = (await getPos()).coords;
+    const here = { lat: c.latitude, lng: c.longitude };
+    if (auto) { const s = placeSorted(), last = s[s.length - 1]; if (last && distM(last, here) < Math.max(80, c.accuracy || 0)) return; }
+    const now = Date.now();
+    const p = { id: "p" + now.toString(36) + Math.random().toString(36).slice(2, 6), lat: here.lat, lng: here.lng, acc: Math.round(c.accuracy || 0), at: now,
+      memo: auto ? "" : $("placeMemo").value.trim().slice(0, 200), auto: !!auto, createdAt: now };
+    if (!auto) { $("placeMemo").value = ""; placeSel = today(); placeAll = false; }
+    if (await commitPlace(p) && !auto) toast("지금 위치를 기록했습니다" + (p.acc ? " (오차 약 " + kmText(p.acc) + ")" : "") + ".");
+  } catch (e) { if (!auto) toast(geoErr(e)); else if (e && e.code === 1) setPlaceAuto(false); }
+  finally { placeBusy = false; go.removeAttribute("aria-busy"); go.textContent = "📍 지금 위치 기록"; }
+}
+$("placeRec").addEventListener("submit", e => { e.preventDefault(); recordPlace(false); });
+
+/* 자동 기록: 이 기기에서만 켜고 끈다. 브라우저는 앱이 화면에 떠 있을 때만 위치를 준다. */
+const AUTO_KEY = "nori.placeAuto.v1";
+let autoTimer = 0;
+function setPlaceAuto(on) {
+  LS.set(AUTO_KEY, !!on); $("placeAuto").checked = !!on;
+  clearInterval(autoTimer); autoTimer = 0;
+  if (on) { autoTimer = setInterval(() => { if (document.visibilityState === "visible") recordPlace(true); }, 5 * 60000); recordPlace(true); }
+}
+$("placeAuto").addEventListener("change", e => setPlaceAuto(e.target.checked));
+if (LS.get(AUTO_KEY, false)) setPlaceAuto(true);
+
+$("placeDate").addEventListener("change", e => { if (isDate(e.target.value)) { placeSel = e.target.value; placeAll = false; renderPlaces(); } });
+const shiftDay = n => { const d = parse(placeSel); d.setDate(d.getDate() + n); placeSel = iso(d); placeAll = false; renderPlaces(); };
+$("placePrev").addEventListener("click", () => shiftDay(-1));
+$("placeNext").addEventListener("click", () => shiftDay(1));
+$("placeAll").addEventListener("click", () => { placeAll = !placeAll; renderPlaces(); });
+
+/* 지도 라이브러리(Leaflet)는 위치 화면을 처음 열 때 불러온다. */
+let leafletP = null, lmap = null, llayer = null;
+const lmarks = new Map();
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  if (leafletP) return leafletP;
+  leafletP = new Promise((res, rej) => {
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "vendor/leaflet/leaflet.css"; document.head.append(css);
+    const sc = document.createElement("script"); sc.src = "vendor/leaflet/leaflet.js";
+    sc.onload = () => res(window.L); sc.onerror = () => { leafletP = null; rej(new Error("leaflet")); };
+    document.head.append(sc);
+  });
+  return leafletP;
+}
+async function drawPlaceMap(list) {
+  if (state.view !== "places") return;
+  const note = $("placeMapNote");
+  let L;
+  try { L = await loadLeaflet(); } catch (e) { note.textContent = "지도를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요."; note.hidden = false; return; }
+  if (state.view !== "places") return;
+  if (!lmap) {
+    lmap = L.map("placeMap");
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(lmap);
+    llayer = L.layerGroup().addTo(lmap);
+    lmap.setView([36.4, 127.9], 7);
+  }
+  lmap.invalidateSize();
+  llayer.clearLayers(); lmarks.clear();
+  note.hidden = list.length > 0;
+  note.textContent = places.size ? "이 날은 기록한 위치가 없습니다." : "아직 기록한 위치가 없습니다. ‘지금 위치 기록’을 눌러 보세요.";
+  const pts = list.map(p => [p.lat, p.lng]);
+  const ink = getComputedStyle(document.body).getPropertyValue("--c-place-ink").trim() || "#a84a1c";
+  if (pts.length > 1) L.polyline(pts, { color: ink, weight: 4, opacity: .85 }).addTo(llayer);
+  list.forEach((p, i) => {
+    const cls = "pnum" + (list.length > 1 && i === 0 ? " first" : list.length > 1 && i === list.length - 1 ? " last" : "");
+    const m = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: "", html: '<span class="' + cls + '">' + (i + 1) + "</span>", iconSize: [24, 24], iconAnchor: [12, 12] }), zIndexOffset: i });
+    const pop = el("div");
+    pop.append(el("b", null, (placeAll ? kDate(placeDayOf(p)) + " " : "") + hhmm(p.at)));
+    if (p.memo) pop.append(el("div", null, p.memo));
+    m.bindPopup(pop); m.addTo(llayer); lmarks.set(p.id, m);
+  });
+  if (pts.length === 1) lmap.setView(pts[0], 16);
+  else if (pts.length) lmap.fitBounds(pts, { padding: [30, 30], maxZoom: 17 });
+}
+function renderPlaces() {
+  const all = placeSorted(), list = placeShown();
+  $("placeDate").value = placeSel;
+  $("placeAll").setAttribute("aria-pressed", String(placeAll));
+  let dist = 0; for (let i = 1; i < list.length; i++) dist += distM(list[i - 1], list[i]);
+  $("placeSum").textContent = list.length ? list.length + "곳" + (list.length > 1 ? " · 이동 약 " + kmText(dist) : "") : "";
+  const days = [...new Set(all.map(placeDayOf))].reverse().slice(0, 10), bar = $("placeDays");
+  bar.textContent = ""; bar.hidden = !days.length;
+  for (const d of days) {
+    const b = el("button", null, d === today() ? "오늘" : kDate(d)); b.type = "button";
+    b.setAttribute("aria-pressed", String(!placeAll && d === placeSel));
+    b.addEventListener("click", () => { placeSel = d; placeAll = false; renderPlaces(); });
+    bar.append(b);
+  }
+  const ol = $("placeList"); ol.textContent = "";
+  list.forEach((p, i) => {
+    const li = el("li", "pl"), g = el("button", "pg"), x = el("button", "x", "✕");
+    g.type = "button"; x.type = "button"; x.setAttribute("aria-label", hhmm(p.at) + " 기록 지우기");
+    g.append(el("b", null, (placeAll ? kDate(placeDayOf(p)) + " " : "") + hhmm(p.at)), el("span", null, [p.memo || (p.auto ? "자동 기록" : "메모 없음"), p.acc ? "오차 약 " + kmText(p.acc) : ""].filter(Boolean).join(" · ")));
+    g.addEventListener("click", () => { const m = lmarks.get(p.id); if (m && lmap) { lmap.setView(m.getLatLng(), Math.max(lmap.getZoom(), 16)); m.openPopup(); $("placeMapWrap").scrollIntoView({ block: "nearest", behavior: "smooth" }); } });
+    x.addEventListener("click", async () => { const r = await removePlace(p.id); if (r) toast("위치 기록을 지웠습니다.", "되돌리기", () => commitPlace(r)); });
+    li.append(el("span", "n", String(i + 1)), g, x); ol.append(li);
+  });
+  drawPlaceMap(list);
+}
+dbP.then(db => {
+  if (!db) return;
+  db.collection("places").onSnapshot(snap => {
+    places.clear();
+    for (const d of snap.docs) { if (!d.exists) continue; const p = normPlace(d.id, d.data()); if (p) places.set(p.id, p); }
+    renderPlaces();
   }, () => {});
 });
 
@@ -2868,9 +3089,9 @@ function start(saved) {
     return o;
   });
   if (typeof saved.draft === "string") { input.value = saved.draft; fit(); }
-  if (["notes", "todos"].includes(saved.view)) state.view = saved.view;
+  if (["notes", "todos", "places"].includes(saved.view)) state.view = saved.view;
   if (MODES.includes(saved.mode)) state.mode = saved.mode;
-  setTab(["chat", "notes", "todos"].includes(saved.tab) ? saved.tab : state.view);
+  setTab(["chat", "notes", "todos", "places"].includes(saved.tab) ? saved.tab : state.view);
   try { if (localStorage.getItem("hub.chatopen.v1") === "1") setChatOpen(true, true); } catch (e) {}
   renderAll(); renderChat(); renderNotes(); renderTodos();
 }

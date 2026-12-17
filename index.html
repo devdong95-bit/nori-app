@@ -356,8 +356,47 @@ body[data-solo] .chead{cursor:default}
 .td .due{font-size:12.5px;color:var(--muted);white-space:nowrap;padding-top:2px}
 .td .due.late{color:var(--sun);font-weight:600}
 #todoDoneHead{margin:18px 0 4px;display:flex;justify-content:space-between;align-items:center}
+#todoSeg{flex:none;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);align-self:flex-start}
+#todoSeg button{padding:7px 16px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
+#todoSeg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#todos[data-mode="goals"] #todoAddBox,#todos[data-mode="goals"] #todoScroll,#todos:not([data-mode="goals"]) #goalBox{display:none!important}
+#goalBox{flex:1;min-height:0;overflow:auto;padding:16px}
+.ghead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ghead h1{font:800 28px/1 var(--display);margin-right:auto}
+.ghead .gyr{font-size:17px;line-height:1;padding:7px 12px}
+#goalSum{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:12px 14px;margin-bottom:14px;border-radius:12px;background:var(--wash)}
+#goalSum .lab{font-size:13.5px;font-weight:600;color:var(--accent-ink)}
+#goalSum .pct{font:800 22px/1 var(--display);color:var(--accent-ink);grid-row:span 2}
+.gbar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:inherit;background:var(--accent-ink);transition:width .25s}
+#goalForm{display:flex;gap:8px;margin-bottom:6px}
+#goalNew{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:16px}
+.goal{padding:12px 4px;border-top:1px solid var(--line)}
+.goal .top{display:flex;align-items:baseline;gap:10px}
+.goal .t{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;font-weight:600;font-size:15.5px;overflow-wrap:anywhere;cursor:pointer}
+.goal .t:hover{color:var(--accent-ink)}
+.goal .t .meta{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.goal .p{font:800 17px/1 var(--display);color:var(--accent-ink);white-space:nowrap}
+.goal.full .t{color:var(--muted)}
+.goal .ctl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.goal .ctl .btn{width:34px;height:30px;padding:0;flex:none;font-weight:700}
+.goal input[type=range]{flex:1;min-width:0;height:22px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;--v:0%}
+.goal input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:999px;background:linear-gradient(var(--accent-ink),var(--accent-ink)) 0/var(--v) 100% no-repeat,var(--line)}
+.goal input[type=range]::-moz-range-track{height:12px;border-radius:999px;background:var(--line)}
+.goal input[type=range]::-moz-range-progress{height:12px;border-radius:999px;background:var(--accent-ink)}
+.goal input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-5px;border-radius:50%;background:var(--sheet);border:3px solid var(--accent-ink)}
+.goal input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--sheet);border:3px solid var(--accent-ink)}
+@media (max-width:759px){#goalBox{padding:14px 12px}#todoSeg{align-self:stretch}#todoSeg button{flex:1}}
 </style>
 <section id="todos" aria-label="할일">
+  <div id="todoSeg" role="tablist" aria-label="할일 / 신년목표"><button type="button" role="tab" data-mode="todos" aria-selected="true">할일</button><button type="button" role="tab" data-mode="goals" aria-selected="false">신년목표</button></div>
+  <div class="sheet" id="goalBox">
+    <div class="ghead"><h1 id="goalYear"></h1><button type="button" class="btn gyr" id="goalPrev" aria-label="이전 해">‹</button><button type="button" class="btn gyr" id="goalNext" aria-label="다음 해">›</button></div>
+    <div id="goalSum" hidden><span class="lab" id="goalSumText"></span><span class="pct" id="goalSumPct"></span><div class="gbar"><i id="goalSumBar"></i></div></div>
+    <form id="goalForm"><input id="goalNew" maxlength="200" autocomplete="off" placeholder="새 목표를 적고 Enter" aria-label="새 목표"><button class="btn primary">추가</button></form>
+    <ul id="goalList"></ul>
+    <p class="empty" id="goalEmpty"></p>
+  </div>
   <div class="sheet" id="todoAddBox">
     <h2>새 할일</h2>
     <form id="todoForm"><input id="todoNew" maxlength="200" autocomplete="off" placeholder="할일을 적고 Enter" aria-label="새 할일"><input id="todoCat" maxlength="30" list="todoCatOpts" autocomplete="off" placeholder="카테고리 (선택)" aria-label="카테고리 (선택)"><datalist id="todoCatOpts"></datalist><label id="todoDueWrap">마감일<input id="todoDue" type="date" aria-label="마감일 (선택)"></label><button class="btn primary">추가</button></form>
@@ -605,6 +644,23 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <div class="actions">
       <button type="button" class="btn" id="todoDel" style="margin-right:auto;color:var(--sun)">삭제</button>
       <button type="button" class="btn" id="todoCancel">취소</button>
+      <button class="btn primary">저장</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="goalDlg" aria-labelledby="goalHead">
+  <form id="goalEdit" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
+    <h2 id="goalHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">목표 수정</h2>
+    <div class="f"><label for="goalTitle">목표</label><input id="goalTitle" maxlength="200" autocomplete="off"></div>
+    <div class="row">
+      <div class="f"><label for="goalPct">진행률 (%)</label><input id="goalPct" type="number" min="0" max="100" step="1" inputmode="numeric"></div>
+      <div class="f"><label for="goalYr">연도</label><input id="goalYr" type="number" min="2000" max="2100" step="1" inputmode="numeric"></div>
+    </div>
+    <div class="f"><label for="goalMemo">메모</label><textarea id="goalMemo" rows="3" maxlength="2000"></textarea></div>
+    <p id="goalErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
+    <div class="actions">
+      <button type="button" class="btn" id="goalDel" style="margin-right:auto;color:var(--sun)">삭제</button>
+      <button type="button" class="btn" id="goalCancel">취소</button>
       <button class="btn primary">저장</button>
     </div>
   </form>
@@ -888,12 +944,12 @@ async function gapi(url, opt) {
 /* 데이터 한 덩어리: { events:{id:doc}, todos:{}, notes:{}, brain:{}, tomb:{"todos/id": 지운 시각} }
    기기마다 같은 덩어리를 드라이브의 앱 전용 폴더(사용자에게는 안 보이는 곳)에 한 파일로 두고,
    항목마다 updatedAt이 늦은 쪽이 이긴다. 지운 항목은 tomb에 남겨 다른 기기에서도 지워지게 한다. */
-const COLS = ["events", "todos", "notes", "brain", "places"];
+const COLS = ["events", "todos", "notes", "brain", "places", "goals"];
 const DATA_KEY = "nori.data.v1";
 const store = (() => {
   let data = LS.get(DATA_KEY, null);
   if (!data || typeof data !== "object") {
-    data = { events: {}, todos: {}, notes: {}, brain: {}, places: {}, tomb: {} };
+    data = { events: {}, todos: {}, notes: {}, brain: {}, places: {}, goals: {}, tomb: {} };
     /* claude.ai 노리관리에 있던 할일을 옮겨 온다. */
     data.todos.tmxofhruwk9pmz = { title: "노리 교육시키기", due: "", cat: "", memo: "", done: false, doneAt: 0, createdAt: 1797322638920, updatedAt: 1797322644767 };
     data.todos.tmxofii2hkr0rg = { title: "보고서 내기", due: "2026-12-18", cat: "", memo: "", done: false, doneAt: 0, createdAt: 1797322672889, updatedAt: 1797322672890 };
@@ -926,7 +982,9 @@ const store = (() => {
       const m = Math.max(Number((a.tomb || {})[k]) || 0, Number((b.tomb || {})[k]) || 0, Number(t) || 0);
       if (m > cutoff) out.tomb[k] = m;
     }
-    for (const c of COLS) {
+    /* 이 버전이 모르는 컬렉션(나중 버전이 만든 것)도 버리지 않고 함께 넘긴다. */
+    const extra = [a, b].flatMap(o => Object.keys(o || {}).filter(k => k !== "tomb" && !COLS.includes(k) && o[k] && typeof o[k] === "object" && !Array.isArray(o[k])));
+    for (const c of [...COLS, ...new Set(extra)]) {
       out[c] = {};
       const A = a[c] || {}, B = b[c] || {};
       for (const id of new Set([...Object.keys(A), ...Object.keys(B)])) {
@@ -1748,6 +1806,116 @@ dbP.then(db => {
     todos.clear();
     for (const d of snap.docs) { if (!d.exists) continue; const t = normTodo(d.id, d.data()); if (t) todos.set(t.id, t); }
     renderTodos();
+  }, () => {});
+});
+
+/* ---------- 신년목표: 해마다 목표 여러 개, 목표마다 진행률(0~100%) ---------- */
+const goals = new Map();
+function normGoal(id, d) {
+  if (!d || typeof d.title !== "string" || !d.title.trim()) return null;
+  const year = Math.round(Number(d.year)), progress = Math.round(Number(d.progress));
+  if (!(year >= 2000 && year <= 2100)) return null;
+  return { id, year, title: d.title.slice(0, 200), progress: Math.min(100, Math.max(0, progress || 0)), memo: str(d.memo, 2000), order: Number(d.order) || 0, createdAt: Number(d.createdAt) || 0 };
+}
+const goalBody = g => ({ year: g.year, title: g.title, progress: g.progress, memo: g.memo, order: g.order, createdAt: g.createdAt });
+async function commitGoal(g) {
+  const prev = goals.get(g.id);
+  goals.set(g.id, g); renderGoals();
+  const db = await dbP;
+  if (!db) return true;
+  if (await write(() => db.doc("goals/" + g.id).set(goalBody(g)))) return true;
+  if (prev) goals.set(g.id, prev); else goals.delete(g.id);
+  renderGoals(); return false;
+}
+async function removeGoal(id) {
+  const prev = goals.get(id);
+  if (!prev) return null;
+  goals.delete(id); renderGoals();
+  const db = await dbP;
+  if (db && !(await write(() => db.doc("goals/" + id).delete()))) { goals.set(id, prev); renderGoals(); return null; }
+  return prev;
+}
+/* 12월에는 다가오는 새해 목표를 먼저 보여 준다. */
+let goalYear = LS.get("nori.goalYear.v1", 0) || (new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear());
+const goalsOf = y => [...goals.values()].filter(g => g.year === y).sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
+function setGoalYear(y) { goalYear = y; LS.set("nori.goalYear.v1", y); renderGoals(); }
+function goalRow(g) {
+  const li = el("li", "goal" + (g.progress >= 100 ? " full" : "")), top = el("div", "top"), b = el("button", "t", (g.progress >= 100 ? "✓ " : "") + g.title), p = el("span", "p", g.progress + "%");
+  b.type = "button"; b.addEventListener("click", () => openGoal(g));
+  if (g.memo) b.append(el("span", "meta", g.memo));
+  top.append(b, p);
+  const ctl = el("div", "ctl"), minus = el("button", "btn", "−"), plus = el("button", "btn", "+"), r = el("input");
+  r.type = "range"; r.min = 0; r.max = 100; r.step = 5; r.value = g.progress; r.style.setProperty("--v", g.progress + "%");
+  r.setAttribute("aria-label", g.title + " 진행률");
+  r.addEventListener("input", () => { p.textContent = r.value + "%"; r.style.setProperty("--v", r.value + "%"); });
+  r.addEventListener("change", () => commitGoal(Object.assign({}, g, { progress: Number(r.value) })));
+  const bump = n => commitGoal(Object.assign({}, g, { progress: Math.min(100, Math.max(0, Math.round((g.progress + n) / 10) * 10)) }));
+  minus.type = plus.type = "button"; minus.setAttribute("aria-label", "10% 줄이기"); plus.setAttribute("aria-label", "10% 늘리기");
+  minus.addEventListener("click", () => bump(-10)); plus.addEventListener("click", () => bump(10));
+  ctl.append(minus, r, plus);
+  li.append(top, ctl);
+  return li;
+}
+function renderGoals() {
+  const list = goalsOf(goalYear);
+  $("goalYear").textContent = goalYear + "년 목표";
+  $("goalList").textContent = "";
+  for (const g of list) $("goalList").append(goalRow(g));
+  const avg = list.length ? Math.round(list.reduce((s, g) => s + g.progress, 0) / list.length) : 0, full = list.filter(g => g.progress >= 100).length;
+  $("goalSum").hidden = !list.length;
+  $("goalSumText").textContent = "목표 " + list.length + "개 · 달성 " + full + "개";
+  $("goalSumPct").textContent = avg + "%";
+  $("goalSumBar").style.width = avg + "%";
+  const other = [...new Set([...goals.values()].map(g => g.year))].filter(y => y !== goalYear).sort((a, b) => b - a);
+  $("goalEmpty").hidden = list.length > 0;
+  $("goalEmpty").textContent = goalYear + "년 목표가 아직 없습니다." + (other.length ? " 목표가 있는 해: " + other.map(y => y + "년").join(", ") : "");
+}
+$("goalPrev").addEventListener("click", () => setGoalYear(goalYear - 1));
+$("goalNext").addEventListener("click", () => setGoalYear(goalYear + 1));
+$("goalForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const title = $("goalNew").value.trim().slice(0, 200);
+  if (!title) { $("goalNew").focus(); return; }
+  const list = goalsOf(goalYear);
+  $("goalNew").value = "";
+  await commitGoal({ id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), year: goalYear, title, progress: 0, memo: "", order: list.length ? Math.max(...list.map(g => g.order)) + 1 : 1, createdAt: Date.now() });
+  $("goalNew").focus();
+});
+function setTodoMode(m) {
+  $("todos").dataset.mode = m; LS.set("nori.todoMode.v1", m);
+  for (const b of $("todoSeg").children) b.setAttribute("aria-selected", String(b.dataset.mode === m));
+  if (m === "goals") renderGoals();
+}
+$("todoSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTodoMode(b.dataset.mode); });
+setTodoMode(LS.get("nori.todoMode.v1", "todos") === "goals" ? "goals" : "todos");
+const gdlg = $("goalDlg");
+let goalEditing = null;
+function openGoal(g) {
+  goalEditing = g;
+  $("goalTitle").value = g.title; $("goalPct").value = g.progress; $("goalYr").value = g.year; $("goalMemo").value = g.memo; $("goalErr").hidden = true;
+  if (gdlg.showModal) gdlg.showModal(); else gdlg.setAttribute("open", "");
+}
+const closeGoal = () => { if (gdlg.close) gdlg.close(); else gdlg.removeAttribute("open"); };
+$("goalCancel").addEventListener("click", closeGoal);
+$("goalEdit").addEventListener("submit", async e => {
+  e.preventDefault();
+  const title = $("goalTitle").value.trim().slice(0, 200), pct = Number($("goalPct").value), yr = Number($("goalYr").value);
+  const err = !title ? "목표를 적어 주세요." : !(pct >= 0 && pct <= 100) ? "진행률은 0에서 100 사이 숫자로 적어 주세요." : !(Number.isInteger(yr) && yr >= 2000 && yr <= 2100) ? "연도를 확인해 주세요." : "";
+  if (err) { $("goalErr").textContent = err; $("goalErr").hidden = false; return; }
+  closeGoal();
+  await commitGoal(Object.assign({}, goalEditing, { title, progress: Math.round(pct), year: yr, memo: $("goalMemo").value.trim().slice(0, 2000) }));
+});
+$("goalDel").addEventListener("click", async () => {
+  closeGoal();
+  const r = await removeGoal(goalEditing.id);
+  if (r) toast("목표를 삭제했습니다.", "되돌리기", () => commitGoal(r));
+});
+dbP.then(db => {
+  if (!db) return;
+  db.collection("goals").onSnapshot(snap => {
+    goals.clear();
+    for (const d of snap.docs) { if (!d.exists) continue; const g = normGoal(d.id, d.data()); if (g) goals.set(g.id, g); }
+    renderGoals();
   }, () => {});
 });
 

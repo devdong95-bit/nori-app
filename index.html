@@ -328,6 +328,14 @@ body[data-solo] .chead{cursor:default}
 .note .nb{flex:1;color:var(--muted);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .note small{font-size:12px;color:var(--muted)}
 #noteDlg textarea{min-height:240px}
+#noteLock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 12px;text-align:center}
+#noteLock[hidden]{display:none}
+#noteLock .lk-ico{font-size:44px;line-height:1}
+#noteLock h2{font:700 20px/1.2 var(--display)}
+#lkForm{display:flex;gap:8px}
+#lkPin{width:150px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:20px;letter-spacing:.3em;text-align:center}
+#lkErr{color:var(--sun);font-size:13.5px}
+body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLockBtn,body[data-nlock] #noteCats,body[data-nlock] #noteList,body[data-nlock] #noteEmpty{display:none!important}
 .catbar{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
 .catbar button{padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:none;font-size:13px;font-weight:500;cursor:pointer}
 .catbar button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
@@ -412,7 +420,16 @@ body[data-solo] .chead{cursor:default}
 </section>
 
 <section id="notes" class="sheet" aria-label="메모">
-  <div class="nhead"><h1>메모</h1><input id="noteSearch" type="search" placeholder="메모 검색" aria-label="메모 검색"><button type="button" class="btn primary" id="noteAdd">새 메모</button></div>
+  <div class="nhead"><h1>메모</h1><input id="noteSearch" type="search" placeholder="메모 검색" aria-label="메모 검색"><button type="button" class="btn" id="noteLockBtn" aria-label="메모 잠금 설정" title="메모 잠금">🔒</button><button type="button" class="btn primary" id="noteAdd">새 메모</button></div>
+  <div id="noteLock" hidden>
+    <div class="lk-ico" aria-hidden="true">🔒</div>
+    <h2>메모가 잠겨 있습니다</h2>
+    <p class="empty" id="lkHint">PIN을 넣으면 열립니다.</p>
+    <form id="lkForm" novalidate><input id="lkPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" placeholder="PIN" aria-label="PIN"><button class="btn primary" id="lkGo">열기</button></form>
+    <button type="button" class="btn" id="lkBio" hidden>👆 지문으로 열기</button>
+    <p id="lkErr" role="alert" hidden></p>
+    <button type="button" class="link" id="lkForgot">PIN을 잊었나요?</button>
+  </div>
   <div id="noteCats" class="catbar" role="group" aria-label="카테고리로 거르기" hidden></div>
   <ul id="noteList"></ul>
   <p class="empty" id="noteEmpty">아직 메모가 없습니다. ‘새 메모’를 누르거나 노리에게 적어 달라고 해 보세요.</p>
@@ -677,6 +694,23 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
       <button type="button" class="btn" id="noteDel" style="margin-right:auto;color:var(--sun)">삭제</button>
       <button type="button" class="btn" id="noteCancel">취소</button>
       <button class="btn primary">저장</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="lockDlg" aria-labelledby="lockHead">
+  <form id="lockForm" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
+    <h2 id="lockHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">메모 잠금</h2>
+    <p class="empty" id="lockAbout"></p>
+    <div class="f" id="lockCurF"><label for="lockCur">지금 PIN</label><input id="lockCur" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8"></div>
+    <div class="f" id="lockNewF"><label for="lockNew" id="lockNewL">새 PIN (숫자 4~8자리)</label><input id="lockNew" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8"></div>
+    <div class="f" id="lockNew2F"><label for="lockNew2">새 PIN 한 번 더</label><input id="lockNew2" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8"></div>
+    <label class="check" for="lockBioChk" id="lockBioRow"><input id="lockBioChk" type="checkbox">지문(생체 인증)으로도 열기</label>
+    <p id="lockErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
+    <div class="actions" style="flex-wrap:wrap">
+      <button type="button" class="btn" id="lockOff" style="margin-right:auto;color:var(--sun)">잠금 끄기</button>
+      <button type="button" class="btn" id="lockNow">지금 잠그기</button>
+      <button type="button" class="btn" id="lockCancel">닫기</button>
+      <button class="btn primary" id="lockSave">저장</button>
     </div>
   </form>
 </dialog>
@@ -1679,11 +1713,14 @@ setInterval(() => { if (today() !== shownToday) { shownToday = today(); renderAl
 
 /* ---------- 화면 전환 ---------- */
 function setTab(tab) {
+  const wasNotes = state.tab === "notes";
+  if (tab !== "notes" && wasNotes) lockNotes();
   if (tab !== "chat") state.view = tab;
   state.tab = tab; document.body.dataset.tab = tab; document.body.dataset.view = state.view;
   for (const b of $("tabs").children) b.setAttribute("aria-current", String(b.dataset.tab === tab));
   for (const b of $("viewNav").children) b.setAttribute("aria-current", String(b.dataset.tab === state.view));
   if (tab === "places") renderPlaces();
+  if (tab === "notes" && !wasNotes && noteLocked()) { if (lock.bio) tryBio(true); else setTimeout(() => $("lkPin").focus(), 0); }
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
@@ -1919,6 +1956,158 @@ dbP.then(db => {
   }, () => {});
 });
 
+/* ---------- 메모 잠금 (PIN + 지문) ----------
+   이 기기에서만 쓰는 화면 잠금이다. PIN은 PBKDF2 해시로만 두고, 지문은 WebAuthn 기기 인증(사용자 확인 필수)으로 확인한다.
+   메모 화면을 떠나거나 앱이 뒤로 가면 다시 잠긴다. */
+const LOCK_K = "nori.noteLock.v1";
+let lock = LS.get(LOCK_K, null);              // { hash, salt, bio, email, fails, until }
+let noteOpen = false, lockBusy = false, noteDraft = null, bioAbort = null;
+const lockOn = () => !!(lock && lock.hash && lock.salt);
+const noteLocked = () => lockOn() && !noteOpen;
+const saveLock = () => { if (lock) LS.set(LOCK_K, lock); else LS.del(LOCK_K); };
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = t => Uint8Array.from(atob(String(t).replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+async function pinHash(pin, salt) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveBits"]);
+  return b64u(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unb64u(salt), iterations: 150000 }, key, 256));
+}
+const pinOk = p => /^[0-9]{4,8}$/.test(p);
+async function pinMatches(pin) {
+  if (!lockOn() || !pin) return false;
+  const h = await pinHash(pin, lock.salt);
+  let d = h.length ^ lock.hash.length; for (let i = 0; i < h.length; i++) d |= h.charCodeAt(i) ^ lock.hash.charCodeAt(i % lock.hash.length);
+  return d === 0;
+}
+async function bioAvailable() {
+  try { return !!(window.PublicKeyCredential && window.isSecureContext && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { return false; }
+}
+async function bioRegister() {
+  lockBusy = true;
+  try {
+    const c = await navigator.credentials.create({ publicKey: {
+      challenge: rnd(32), rp: { name: "노리관리", id: location.hostname },
+      user: { id: rnd(16), name: "nori-notes", displayName: "노리 메모 잠금" },
+      pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "discouraged" },
+      timeout: 60000, attestation: "none" } });
+    return c ? b64u(c.rawId) : "";
+  } finally { lockBusy = false; }
+}
+async function bioCheck() {
+  if (!lockOn() || !lock.bio) return false;
+  lockBusy = true; bioAbort = new AbortController();
+  try {
+    const a = await navigator.credentials.get({ signal: bioAbort.signal, publicKey: {
+      challenge: rnd(32), rpId: location.hostname, timeout: 60000, userVerification: "required",
+      allowCredentials: [{ type: "public-key", id: unb64u(lock.bio), transports: ["internal"] }] } });
+    const ad = a && a.response && new Uint8Array(a.response.authenticatorData);
+    return !!(ad && ad.length > 32 && (ad[32] & 4));      // UV 플래그: 지문·얼굴 등으로 본인 확인을 마쳤다
+  } catch (e) { return false; } finally { lockBusy = false; bioAbort = null; }
+}
+function applyLock() {
+  const locked = noteLocked();
+  if (locked) document.body.dataset.nlock = "1"; else delete document.body.dataset.nlock;
+  $("noteLock").hidden = !locked;
+  $("lkBio").hidden = !(locked && lock.bio);
+  $("lkHint").textContent = lock && lock.bio ? "지문이나 PIN으로 열 수 있습니다." : "PIN을 넣으면 열립니다.";
+  $("noteLockBtn").textContent = lockOn() ? "🔒" : "🔓";
+  $("noteLockBtn").title = lockOn() ? "메모 잠금 설정 · 지금 잠그기" : "메모 잠금 켜기";
+  renderNotes();
+}
+function lockNotes() {
+  if (!lockOn() || !noteOpen) return;
+  if (ndlg.open) { noteDraft = { editing: noteEditing, title: $("noteTitle").value, body: $("noteBody").value, pin: $("notePin").checked, cat: $("noteCat").value }; closeNote(); }
+  if ($("lockDlg").open) $("lockDlg").close();
+  noteOpen = false; $("lkPin").value = ""; $("lkErr").hidden = true; applyLock();
+}
+function unlockNotes() {
+  if (bioAbort) bioAbort.abort();
+  noteOpen = true; lock.fails = 0; lock.until = 0; saveLock(); applyLock();
+  if (noteDraft) {
+    const d = noteDraft; noteDraft = null;
+    openNote(d.editing && notes.get(d.editing.id) || d.editing);
+    $("noteTitle").value = d.title; $("noteBody").value = d.body; $("notePin").checked = d.pin; $("noteCat").value = d.cat;
+  }
+}
+const lkErr = t => { $("lkErr").textContent = t; $("lkErr").hidden = !t; };
+async function tryBio(auto) {
+  if (!noteLocked() || !lock.bio || lockBusy) return;
+  lkErr("");
+  if (await bioCheck()) unlockNotes(); else if (noteLocked()) { if (auto !== true) lkErr("지문으로 열지 못했습니다. PIN을 넣어 주세요."); $("lkPin").focus(); }
+}
+$("lkBio").addEventListener("click", () => tryBio());
+$("lkForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const wait = Math.ceil(((lock.until || 0) - Date.now()) / 1000);
+  if (wait > 0) { lkErr(wait + "초 뒤에 다시 해 주세요."); return; }
+  const pin = $("lkPin").value.trim();
+  if (await pinMatches(pin)) { unlockNotes(); return; }
+  lock.fails = (lock.fails || 0) + 1;
+  if (lock.fails % 5 === 0) lock.until = Date.now() + 30000 * Math.pow(2, lock.fails / 5 - 1);
+  saveLock(); $("lkPin").value = "";
+  lkErr(lock.fails % 5 === 0 ? "PIN이 " + lock.fails + "번 틀렸습니다. " + Math.round((lock.until - Date.now()) / 1000) + "초 뒤에 다시 해 주세요." : "PIN이 맞지 않습니다.");
+  $("lkPin").focus();
+});
+$("lkPin").addEventListener("input", () => { if (lock && lock.len && $("lkPin").value.length === lock.len) $("lkForm").requestSubmit(); });
+$("lkForgot").addEventListener("click", async () => {
+  const who = lock.email ? lock.email + " 계정" : "Google 계정";
+  if (!confirm(who + "으로 다시 로그인하면 이 기기의 메모 잠금이 꺼집니다. 메모는 지워지지 않습니다. 계속할까요?")) return;
+  lockBusy = true;
+  try {
+    const t = await auth.connect(true);
+    const u = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + t } }).then(x => x.json());
+    if (lock.email && (!u || u.email !== lock.email)) { lkErr("잠금을 켤 때 쓰던 Google 계정(" + lock.email + ")으로 로그인해야 합니다."); return; }
+    lock = null; saveLock(); noteOpen = false; applyLock();
+    toast("메모 잠금을 껐습니다. 🔒 버튼에서 새 PIN을 정할 수 있습니다.");
+  } catch (e) {
+    lkErr(e && e.code === "no_client_id" ? "Google 연결이 설정되지 않아 이 방법을 쓸 수 없습니다." : "Google 로그인을 마치지 못했습니다.");
+  } finally { lockBusy = false; }
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && !lockBusy) lockNotes(); });
+/* 잠금 설정 창 */
+const ldlg = $("lockDlg");
+const lockErrMsg = t => { $("lockErr").textContent = t; $("lockErr").hidden = !t; };
+async function openLockDlg() {
+  const on = lockOn(), bio = await bioAvailable();
+  for (const id of ["lockCur", "lockNew", "lockNew2"]) $(id).value = "";
+  lockErrMsg("");
+  $("lockAbout").textContent = on
+    ? "잠금이 켜져 있습니다. 메모 화면을 떠나거나 앱을 내리면 다시 잠깁니다. PIN을 바꾸거나 잠금을 끄려면 지금 PIN을 넣어 주세요."
+    : "메모 화면에 들어갈 때 PIN" + (bio ? "이나 지문" : "") + "을 묻습니다. 이 기기에만 적용되며, 다른 기기는 따로 켜야 합니다.";
+  $("lockCurF").hidden = !on; $("lockOff").hidden = !on; $("lockNow").hidden = !on;
+  $("lockNewL").textContent = on ? "새 PIN (바꿀 때만, 숫자 4~8자리)" : "PIN (숫자 4~8자리)";
+  $("lockNew2F").querySelector("label").textContent = on ? "새 PIN 한 번 더" : "PIN 한 번 더";
+  $("lockBioRow").hidden = !bio; $("lockBioChk").checked = on ? !!lock.bio : bio;
+  $("lockSave").textContent = on ? "저장" : "잠금 켜기";
+  ldlg.showModal();
+  (on ? $("lockCur") : $("lockNew")).focus();
+}
+$("noteLockBtn").addEventListener("click", openLockDlg);
+$("lockCancel").addEventListener("click", () => ldlg.close());
+$("lockNow").addEventListener("click", () => { ldlg.close(); lockNotes(); });
+$("lockOff").addEventListener("click", async () => {
+  if (!(await pinMatches($("lockCur").value.trim()))) { lockErrMsg("지금 PIN이 맞지 않습니다."); return; }
+  lock = null; saveLock(); ldlg.close(); applyLock(); toast("메모 잠금을 껐습니다.");
+});
+$("lockForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const on = lockOn(), cur = $("lockCur").value.trim(), p1 = $("lockNew").value.trim(), p2 = $("lockNew2").value.trim(), wantBio = !$("lockBioRow").hidden && $("lockBioChk").checked;
+  if (on && !(await pinMatches(cur))) { lockErrMsg("지금 PIN이 맞지 않습니다."); return; }
+  if (!on || p1 || p2) {
+    if (!pinOk(p1)) { lockErrMsg("PIN은 숫자 4~8자리로 정해 주세요."); return; }
+    if (p1 !== p2) { lockErrMsg("두 PIN이 서로 다릅니다."); return; }
+  }
+  const next = Object.assign({ bio: "", email: auth.email() || "", fails: 0, until: 0 }, lock || {});
+  if (p1) { next.salt = b64u(rnd(16)); next.hash = await pinHash(p1, next.salt); next.len = p1.length; }
+  if (wantBio && !next.bio) {
+    try { next.bio = await bioRegister(); } catch (x) { lockErrMsg("지문 등록을 마치지 못했습니다. 지문 없이 저장하려면 체크를 빼 주세요."); return; }
+  }
+  if (!wantBio) next.bio = "";
+  lock = next; saveLock(); noteOpen = true; ldlg.close(); applyLock();
+  toast(on ? "메모 잠금 설정을 바꿨습니다." : "메모 잠금을 켰습니다. 메모 화면을 떠나면 잠깁니다.");
+});
+
 /* ---------- 메모 ---------- */
 const notes = new Map();
 function normNote(id, d) {
@@ -1967,6 +2156,7 @@ function noteHits(q) {
 let noteFilter = null;
 const noteCatList = () => [...new Set([...notes.values()].map(n => n.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
 function renderNotes() {
+  if (noteLocked()) { $("noteList").textContent = ""; $("noteCats").textContent = ""; $("noteCatOpts").textContent = ""; return; }
   const cats = noteCatList(), bar = $("noteCats"), opts = $("noteCatOpts");
   if (noteFilter && !cats.includes(noteFilter)) noteFilter = null;
   const hasNone = [...notes.values()].some(n => !n.cat);
@@ -1998,6 +2188,7 @@ $("noteSearch").addEventListener("input", renderNotes);
 const ndlg = $("noteDlg");
 let noteEditing = null;
 function openNote(n) {
+  if (noteLocked()) { setTab("notes"); return; }
   noteEditing = n || null;
   $("noteHead").textContent = n ? "메모 수정" : "새 메모";
   $("noteTitle").value = n ? n.title : ""; $("noteBody").value = n ? n.body : ""; $("notePin").checked = n ? n.pinned : false; $("noteCat").value = n ? n.cat : noteFilter || "";
@@ -2021,6 +2212,7 @@ $("noteDel").addEventListener("click", async () => {
   const r = await removeNote(noteEditing.id);
   if (r) toast("메모를 삭제했습니다.", "되돌리기", () => commitNote(r));
 });
+applyLock();
 dbP.then(db => {
   if (!db) return;
   db.collection("notes").onSnapshot(snap => {
@@ -3022,7 +3214,7 @@ function buildPrompt(text) {
     "할일 카테고리(사용자가 만든 분류): " + (todoCatList().join(", ") || "아직 없음") + ". 새 할일은 사용자가 카테고리를 말하면 그대로, 말하지 않았어도 기존 카테고리에 분명히 맞으면 그 이름을 그대로 써서 넣는다. 맞는 것이 없으면 비워 둔다.",
     "할일(남은 것, JSON): " + JSON.stringify(openTodos().slice(0, 60).map(slimTodo)),
     "메모 카테고리: " + (noteCatList().join(", ") || "아직 없음") + ". 할일 카테고리와 같은 방식으로 넣는다.",
-    "메모(최근 30개, 본문 앞부분만, JSON): " + JSON.stringify([...notes.values()].sort(noteCmp).slice(0, 30).map(n => slimNote(n, 160))),
+    "메모(최근 30개, 본문 앞부분만, JSON): " + JSON.stringify((noteLocked() ? [] : [...notes.values()]).sort(noteCmp).slice(0, 30).map(n => slimNote(n, 160))),
     hist ? "이전 대화:\n" + hist : "",
     "사용자 요청: " + text
   ].filter(Boolean).join("\n");
@@ -3188,7 +3380,7 @@ function makeTools(msg) {
       } },
     { name: "search_notes", description: "메모를 검색한다. query를 비우면 최근 메모를 돌려준다. 본문 전체가 필요할 때도 쓴다.",
       inputSchema: { type: "object", properties: { query: { type: "string", description: "찾을 낱말. 공백으로 나누면 모두 포함한 메모만" } } },
-      execute: async i => ({ notes: noteHits((i || {}).query).slice(0, 20).map(n => slimNote(n, 3000)) }) },
+      execute: async i => noteLocked() ? { error: "메모가 잠겨 있습니다. 메모 화면에서 잠금을 먼저 풀어 달라고 안내한다." } : ({ notes: noteHits((i || {}).query).slice(0, 20).map(n => slimNote(n, 3000)) }) },
     { name: "list_events", description: "기간 안의 일정을 조회한다. 양 끝 날짜를 포함한다. 반복 일정은 회차별로 펼쳐서 돌려준다.",
       inputSchema: { type: "object", properties: { from: { type: "string", description: "YYYY-MM-DD" }, to: { type: "string", description: "YYYY-MM-DD" } }, required: ["from", "to"] },
       execute: async i => {

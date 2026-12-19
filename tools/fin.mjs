@@ -1,0 +1,56 @@
+/* DART 주요 재무계정(fnlttMultiAcnt: 한 번에 100개 회사)을 분기별로 모은다. 하루 한 번만 새로 받는다.
+   dart/fin/<종목코드>.json = [[연도, 분기(1~4), 연결/별도("CFS"|"OFS"), {계정명: [당기금액, 누적금액]}], ...]
+   분기 1·2·3은 그 분기 3개월 값(손익)·분기말 잔액(재무상태), 4는 사업보고서(1년 전체) 값이다.
+   사용법: node fin.mjs <출력폴더> <지난자료폴더> */
+import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, copyFileSync } from "node:fs";
+import { join } from "node:path";
+const KEY = process.env.DART_API_KEY;
+const OUT = join(process.argv[2] || "out", "dart", "fin"), PREV = join(process.argv[3] || "prev", "dart", "fin");
+mkdirSync(OUT, { recursive: true });
+if (existsSync(PREV)) for (const f of readdirSync(PREV)) copyFileSync(join(PREV, f), join(OUT, f));
+if (!KEY) { console.log("DART_API_KEY 없음: 재무는 건너뜀"); process.exit(0); }
+let meta = {}; try { meta = JSON.parse(readFileSync(join(OUT, "meta.json"), "utf8")); } catch (e) {}
+if (Date.now() - (meta.at || 0) < 20 * 3600e3) { console.log("재무: 오늘 이미 받음"); process.exit(0); }
+const corpsPath = join(process.argv[2] || "out", "dart", "corps.json");
+const corps = JSON.parse(readFileSync(corpsPath, "utf8")).list.filter(c => c[3] === "Y" || c[3] === "K");
+const byCorp = new Map(corps.map(c => [c[2], c[0]]));
+const KEEP = ["매출액", "영업이익", "당기순이익", "자산총계", "부채총계", "자본총계"];
+const REP = [["11013", 1], ["11012", 2], ["11014", 3], ["11011", 4]];
+const now = new Date(Date.now() + 9 * 3600e3), Y = now.getUTCFullYear();
+/* 처음에는 3년치, 그 뒤로는 올해와 작년만 다시 받는다(정정공시 반영). */
+const years = meta.at ? [Y - 1, Y] : [Y - 2, Y - 1, Y];
+const per = new Map();
+for (const f of readdirSync(OUT)) if (/^[0-9A-Z]{6}\.json$/.test(f)) try { per.set(f.slice(0, 6), JSON.parse(readFileSync(join(OUT, f), "utf8"))); } catch (e) {}
+let calls = 0, rows = 0;
+async function getJson(url) {
+  for (let i = 0; i < 3; i++) {
+    try { const r = await fetch(url, { signal: AbortSignal.timeout(30000) }); if (r.ok) return await r.json(); } catch (e) {}
+    await new Promise(s => setTimeout(s, 2000 * (i + 1)));
+  }
+  throw new Error("재무 요청 실패");
+}
+const codes = corps.map(c => c[2]);
+for (const y of years) for (const [rc, q] of REP) {
+  /* 아직 나올 수 없는 보고서는 건너뛴다(분기 끝나고 한 달쯤 뒤부터). */
+  const due = new Date(Date.UTC(y + (q === 4 ? 1 : 0), q === 4 ? 2 : q * 3 + 1, 1));
+  if (due > now) continue;
+  for (let i = 0; i < codes.length; i += 100) {
+    const j = await getJson(`https://opendart.fss.or.kr/api/fnlttMultiAcnt.json?crtfc_key=${KEY}&corp_code=${codes.slice(i, i + 100).join(",")}&bsns_year=${y}&reprt_code=${rc}`); calls++;
+    if (j.status === "013") continue;
+    if (j.status !== "000") throw new Error("fnlttMultiAcnt " + j.status + " " + j.message);
+    const got = new Map(); // code -> {CFS:{}, OFS:{}}
+    for (const x of j.list) {
+      if (!KEEP.includes(x.account_nm)) continue;
+      const code = (x.stock_code || "").trim() || byCorp.get(x.corp_code); if (!code) continue;
+      const n = s => s && s !== "-" ? Number(String(s).replace(/,/g, "")) : null;
+      const g = got.get(code) || {}; (g[x.fs_div] = g[x.fs_div] || {})[x.account_nm] = [n(x.thstrm_amount), n(x.thstrm_add_amount)]; got.set(code, g);
+    }
+    for (const [code, g] of got) {
+      const fs = g.CFS ? "CFS" : "OFS", arr = (per.get(code) || []).filter(r => !(r[0] === y && r[1] === q));
+      arr.push([y, q, fs, g[fs]]); arr.sort((a, b) => a[0] - b[0] || a[1] - b[1]); per.set(code, arr.slice(-16)); rows++;
+    }
+  }
+}
+for (const [code, arr] of per) writeFileSync(join(OUT, code + ".json"), JSON.stringify(arr));
+meta.at = Date.now(); writeFileSync(join(OUT, "meta.json"), JSON.stringify(meta));
+console.log(`재무: ${calls} calls, ${rows} 회사·분기, ${per.size} 회사 파일`);

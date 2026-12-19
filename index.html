@@ -52,6 +52,8 @@ body[data-view="ledger"],#viewNav [data-tab="ledger"],#tabs [data-tab="ledger"]{
 #tabs button[aria-current="true"]{border-top-color:var(--accent-ink)}
 
 #themeBtn{padding:5px 9px;font-size:15px;line-height:1.2}
+/* PC 머리줄: 전체화면·다크모드·설정 버튼 높이를 같게 */
+@media (min-width:760px){#fsBtn,#themeBtn,#permBtn{height:34px;display:inline-flex;align-items:center;justify-content:center;padding-top:0;padding-bottom:0}}
 @media (max-width:759px){#hright{gap:8px}#themeBtn{order:2;padding:3px 8px;font-size:14px}#sync{position:static!important;order:1;margin:0;padding:0}}
 @media (max-width:400px){#modeNav button{padding:4px 8px}#modeNav{margin-right:0}.mnav{gap:4px}.mnav .btn{padding:6px 9px}#mTitle{font-size:18px}}
 /* 펼친 폴드·태블릿처럼 넓은 터치 화면: 떠 있는 노리 창은 화면을 덮는 시트로 연다. */
@@ -252,9 +254,17 @@ body[data-solo] .chead{cursor:default}
 .chip i{margin-right:4px;font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted)}
 .chip.allday{border-left-color:var(--accent-ink);background:var(--accent);color:var(--on-accent)}
 .more{padding-left:6px;font-size:11.5px;color:var(--muted)}
-.chip.todo{border-left:3px dashed var(--sat);background:color-mix(in srgb,var(--sat) 12%,transparent)}
+/* 할일은 할일 메뉴 색(초록)과 점선 테두리 + ☐로, 일정(파랑, 꽉 찬 색)과 구분한다 */
+.chip.todo{border:1px dashed var(--c-todo-ink);border-left-width:1px;background:var(--c-todo-wash);color:var(--c-todo-ink);font-weight:600}
 .chip.todo.done{opacity:.55;text-decoration:line-through}
+.ev.todo .ti{color:var(--c-todo-ink);font-weight:600}
+.ev.todo .t{color:var(--c-todo-ink)}
 .ev.tododone .ti{text-decoration:line-through;color:var(--muted)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);margin-bottom:4px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.legend i.g{background:var(--ext)}
+.legend i.t{border-radius:2px;background:var(--c-todo-ink)}
 .chip.g{border-left-color:var(--ext);background:color-mix(in srgb,var(--ext) 14%,transparent)}
 .chip.g.allday{background:var(--ext);color:var(--sheet)}
 /* Google 캘린더 상태·새로고침 기준: 일정 화면 맨 아래 따로 */
@@ -293,7 +303,7 @@ body[data-solo] .chead{cursor:default}
 .we{display:block;width:100%;padding:4px 6px;border:0;border-left:3px solid var(--accent-ink);border-radius:5px;background:color-mix(in srgb,var(--accent) 55%,transparent);text-align:left;font-size:12.5px;line-height:1.35;cursor:pointer;overflow-wrap:anywhere}
 .we i{display:block;font-style:normal;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .we.g{border-left-color:var(--ext);background:color-mix(in srgb,var(--ext) 14%,transparent)}
-.we.todo{border-left:3px dashed var(--sat);background:color-mix(in srgb,var(--sat) 12%,transparent)}
+.we.todo{border:1px dashed var(--c-todo-ink);background:var(--c-todo-wash);color:var(--c-todo-ink);font-weight:600}
 .we.done{opacity:.55;text-decoration:line-through}
 .dv .allrow{display:flex;flex-direction:column;gap:4px;padding:0 0 10px 62px}
 .hr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;min-height:44px;border-top:1px solid var(--line)}
@@ -318,6 +328,7 @@ body[data-solo] .chead{cursor:default}
     <div id="alt"></div>
   </section>
   <footer id="gfoot">
+    <div class="legend" aria-hidden="true"><span><i></i>일정</span><span><i class="g"></i>Google 캘린더</span><span><i class="t"></i>할일</span></div>
     <div id="gbar" data-s="loading" role="status"><span id="gText">Google 캘린더 확인 중</span><button type="button" class="link" id="gBtn" hidden></button></div>
   </footer>
 </div>
@@ -486,7 +497,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
       <p class="empty" id="lkHint">PIN 6자리를 넣어 주세요.</p>
       <form id="lkForm" novalidate><input id="lkPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="PIN 6자리"><div id="lkDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></form>
       <p id="lkErr" role="alert" hidden></p>
-      <div id="lkPad" role="group" aria-label="숫자 패드"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><span class="lk-fn" aria-hidden="true"></span><span class="lk-gap" aria-hidden="true"></span><button type="button">0</button><button type="button" class="lk-fn" data-del aria-label="한 자리 지우기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/><path d="m11.5 9.5 5 5m0-5-5 5"/></svg></button></div>
+      <div id="lkPad" role="group" aria-label="숫자 패드"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><span class="lk-fn" aria-hidden="true"></span><button type="button">0</button><button type="button" class="lk-fn" data-del aria-label="한 자리 지우기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/><path d="m11.5 9.5 5 5m0-5-5 5"/></svg></button></div>
       <button type="button" class="link" id="lkForgot">PIN을 잊었나요?</button>
     </div>
   </div>
@@ -500,16 +511,17 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #places .nhead{margin-bottom:0}
 .psum{display:flex;flex-wrap:wrap;gap:6px}
 .psum span{padding:5px 11px;border-radius:999px;background:var(--wash);color:var(--accent-ink);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.pauto{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid transparent;border-radius:14px;background:var(--wash);cursor:pointer}
-.pai{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-size:20px}
+/* 자동 기록은 설정이라 맨 아래 작은 한 줄로 */
+.pauto{position:relative;flex:none;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:none;cursor:pointer}
+.pai{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:8px;background:var(--wash);color:var(--accent-ink);font-size:14px}
 .pat{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.pat b{font-size:15px;font-weight:700}
-.pat small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.pat b{font-size:13px;font-weight:600}
+.pat small{font-size:11.5px;color:var(--muted);line-height:1.3}
 #placeAuto{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.psw{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:var(--line);transition:background .2s}
-.psw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.psw{position:relative;flex:none;width:38px;height:22px;border-radius:999px;background:var(--line);transition:background .2s}
+.psw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
 #placeAuto:checked~.psw{background:var(--c-place-ink)}
-#placeAuto:checked~.psw::after{transform:translateX(20px)}
+#placeAuto:checked~.psw::after{transform:translateX(16px)}
 #placeAuto:focus-visible~.psw{outline:2px solid var(--accent-ink);outline-offset:2px}
 .pauto[data-busy] .pai{animation:ppulse 1.2s ease-in-out infinite}
 @keyframes ppulse{50%{transform:scale(.88);opacity:.7}}
@@ -569,7 +581,6 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 </style>
 <section id="places" class="sheet" aria-label="위치 기록">
   <div class="nhead"><h1>위치</h1><div id="placeSum" class="psum" aria-live="polite"></div></div>
-  <label class="pauto" id="placeAutoCard"><span class="pai" aria-hidden="true">📍</span><span class="pat"><b id="placeAutoTitle">자동 기록</b><small id="placeAutoSub"></small></span><input type="checkbox" id="placeAuto" role="switch" aria-label="자동 기록"><span class="psw" aria-hidden="true"></span></label>
   <div class="pday">
     <div class="pnav"><button type="button" class="btn" id="placePrev" aria-label="이전 날">‹</button><input type="date" id="placeDate" aria-label="볼 날짜"><button type="button" class="btn" id="placeNext" aria-label="다음 날">›</button></div>
     <button type="button" class="btn" id="placeAll" aria-pressed="false">모든 날 이어 보기</button>
@@ -579,6 +590,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
     <div id="placeMapWrap"><div id="placeMap" aria-label="기록한 위치 지도"></div><select id="mapStyle" aria-label="지도 모양"><option value="osm">기본 지도</option><option value="voyager">산뜻하게</option><option value="light">밝게</option><option value="dark">어둡게</option><option value="sat">위성 사진</option></select><p id="placeMapNote" hidden></p></div>
     <ol id="placeList" aria-label="기록한 곳"></ol>
   </div>
+  <label class="pauto" id="placeAutoCard"><span class="pai" aria-hidden="true">📍</span><span class="pat"><b id="placeAutoTitle">자동 기록</b><small id="placeAutoSub"></small></span><input type="checkbox" id="placeAuto" role="switch" aria-label="자동 기록"><span class="psw" aria-hidden="true"></span></label>
 </section>
 
 <style>
@@ -755,7 +767,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   .chips{flex-direction:row;justify-content:center;gap:3px}
   .chip,.chip.allday{flex:none;width:6px;height:6px;padding:0;border:0;border-radius:50%;background:var(--accent);font-size:0}
   .chip.g,.chip.g.allday{background:var(--ext)}
-  .chip.todo{background:var(--sat);border:0}
+  .chip.todo{width:7px;height:7px;border:0;border-radius:2px;background:var(--c-todo-ink)}
   .chip i,.more{display:none}
   .wk{display:block}
   .wd{display:block;position:relative;min-height:54px;padding:6px 4px 2px 62px;border-left:0;border-top:1px solid var(--line)}
@@ -974,7 +986,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
   .brand{font-size:16px}
   /* 휴대폰: 동기화 점이 설정 버튼을 겸한다(누르면 설정). 톱니 버튼은 숨긴다. */
   #permBtn{display:none}
-  #sync{font-size:0!important;gap:0;display:grid!important;place-items:center;width:32px;height:32px;padding:0!important;border-radius:50%;cursor:pointer}
+  #sync{font-size:0!important;gap:0;display:flex!important;align-items:center;justify-content:center;line-height:0;width:32px;height:32px;padding:0!important;border-radius:50%;cursor:pointer}
   #sync::before{width:11px;height:11px}
   #sync[data-attn]::before{box-shadow:0 0 0 2.5px var(--sheet),0 0 0 4.5px var(--sun)}
   #themeBtn{padding:2px 6px;font-size:13px}
@@ -1923,7 +1935,7 @@ function evRow(ev, lead, onClick) {
   if (lead.sub) t.append(el("small", null, lead.sub));
   const main = el("span");
   main.append(el("span", "ti", ev.title));
-  if (ev.todo) { b.classList.toggle("tododone", ev.done); main.firstChild.textContent = (ev.done ? "☑ " : "☐ ") + ev.title; }
+  if (ev.todo) { b.classList.add("todo"); b.classList.toggle("tododone", ev.done); main.firstChild.textContent = (ev.done ? "☑ " : "☐ ") + ev.title; }
   const meta = [lead.meta, ev.todo ? (ev.done ? "할일 · 완료" : "할일") : "", ev.google ? "Google 캘린더" + (ev.rid ? " 반복" : "") : ev.gcalId ? "Google 연동" : "", repeatLabel(ev), ev.remind !== null && ev.remind !== undefined ? "알림 " + remindText(ev.remind, !ev.start) : "", ev.location, ev.memo].filter(Boolean).join(" · ");
   if (meta) main.append(el("span", "meta", meta));
   main.style.display = "flex"; main.style.flexDirection = "column"; main.style.minWidth = "0";
@@ -2725,7 +2737,7 @@ async function drawPlaceMap(list) {
   lmap.invalidateSize();
   llayer.clearLayers(); lmarks.clear();
   note.hidden = list.length > 0;
-  note.textContent = places.size ? "이 날은 기록한 위치가 없습니다." : "아직 기록한 위치가 없습니다. 위의 자동 기록을 켜 보세요.";
+  note.textContent = places.size ? "이 날은 기록한 위치가 없습니다." : "아직 기록한 위치가 없습니다. 맨 아래 자동 기록을 켜 보세요.";
   const pts = list.map(p => [p.lat, p.lng]);
   const ink = getComputedStyle(document.body).getPropertyValue("--c-place-ink").trim() || "#a84a1c";
   if (pts.length > 1) L.polyline(pts, { color: ink, weight: 4, opacity: .85 }).addTo(llayer);

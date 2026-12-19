@@ -821,7 +821,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .ecplot .grid{stroke:var(--line);stroke-width:1}
 .ecplot .base{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4;opacity:.7}
 .ecplot .ma{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4;opacity:.45}
-.ecplot .vline{stroke:var(--muted);stroke-width:1}#wlPx .ecplot .comp{stroke:var(--ink)}.ecplot.pinned .vline{stroke:var(--ink);stroke-width:1.5}
+.ecplot .vline{stroke:var(--muted);stroke-width:1}#wlPx .ecplot .comp{stroke:var(--ink);opacity:.55}#wlPx .wlcomb .stk,#wlPx .wlcomb .idx,#wlPx .wlcomb .ovl{opacity:.38}.ecplot.pinned .vline{stroke:var(--ink);stroke-width:1.5}
 .ecplot .ylab{position:absolute;right:calc(100% + 8px);transform:translateY(-50%);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ecdot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--sheet);border:2.5px solid var(--ink);pointer-events:none}
 .ectip{position:absolute;top:-6px;transform:translate(-50%,-100%);display:flex;flex-direction:column;gap:1px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:12px;color:var(--muted);white-space:nowrap;pointer-events:none;z-index:2}
@@ -883,7 +883,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wllg i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .wllg .rev{background:var(--c-sch)}.wllg .op{background:#e0353b;opacity:.8}
 .wllg .stk{background:var(--stk);height:4px;vertical-align:3px}.wllg .idx{background:var(--idx);height:4px;vertical-align:3px}
-.wllg .hu,.wllg .hd{width:14px;height:12px;border-radius:2px;vertical-align:-1px}.wllg .cmp{background:var(--ink);height:4px;vertical-align:3px}.wllg .hu{background:rgba(224,53,59,.35)}.wllg .hd{background:rgba(31,111,224,.35)}
+.wllg .hu,.wllg .hd{width:14px;height:12px;border-radius:2px;vertical-align:-1px}.wllg .cmp{background:var(--ink);height:4px;vertical-align:3px}.wllg .hu{background:rgba(224,53,59,.45)}.wllg .hd{background:rgba(31,111,224,.45)}
 .wlscroll{overflow-x:auto}
 .wlft{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:100%}
 .wlft th,.wlft td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -3266,7 +3266,7 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
     for (let i = 0; i < n - 1; i++) {
       if (top[i] == null || top[i + 1] == null) continue;
       const t = compTrend(i + 1);
-      band.append(mk("polygon", { points: `${X(i)},${top[i]} ${X(i + 1)},${top[i + 1]} ${X(i + 1)},${bot[i + 1]} ${X(i)},${bot[i]}`, fill: t >= 0 ? "#e0353b" : "#1f6fe0", stroke: "none", "shape-rendering": "crispEdges", class: "hzf", style: "opacity:" + Math.min(.42, .14 + Math.abs(t) * 6).toFixed(2) }));
+      band.append(mk("polygon", { points: `${X(i)},${top[i]} ${X(i + 1)},${top[i + 1]} ${X(i + 1)},${bot[i + 1]} ${X(i)},${bot[i]}`, fill: t >= 0 ? "#e0353b" : "#1f6fe0", stroke: "none", "shape-rendering": "crispEdges", class: "hzf", style: "opacity:" + Math.min(.62, .24 + Math.abs(t) * 7).toFixed(2) }));
     }
   }
   if (vis.length >= 2 && wlOn("comp")) {

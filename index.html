@@ -902,6 +902,21 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 #wlPx .ecplot .stk{stroke:var(--accent-ink);stroke-width:2.2}#wlPx .ecplot .idx{stroke:var(--muted);stroke-width:1.6}
 #wlPx .ectip span{color:var(--ink)}
 @media (max-width:759px){#wlSub{width:auto}#wlSub button{flex:1}.wlkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.wllist a,#wlList a{grid-template-columns:minmax(0,1fr)}.wllist .d,#wlList .d{grid-row:auto}.wlpxseg{display:flex}.wlpxseg button{flex:1}}
+#wlList{display:flex;flex-direction:column;gap:10px}
+.wldlist{display:flex;flex-direction:column;gap:10px}
+.wldc{padding:12px 14px 10px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+.wldc .h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wldc .h i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--accent);color:var(--on-accent)}
+.wldc .h .c{font-weight:700;color:var(--accent-ink)}
+.wldc h4{margin:4px 0 0;font-size:15px;font-weight:700;line-height:1.4}
+.wldc ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.wldc li{font-size:14px;line-height:1.45;padding-left:12px;position:relative}
+.wldc li::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--accent-ink)}
+.wldc li b{font-weight:600;color:var(--muted);margin-right:2px}
+.wldc .pend{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.wldc .f{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.wldc .f a{font-weight:600;color:var(--accent-ink);text-decoration:none}
+.wldc .f a::after{content:" ›"}
 #ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
 @media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:11.5px}#ecSeg{flex:1}#ecSeg button{flex:1}}
 </style>
@@ -2773,13 +2788,19 @@ async function wlJson(path, ttl) {
 }
 const wlSorted = () => [...watch.values()].sort((a, b) => (a.order || 0) - (b.order || 0));
 let wlRenderSeq = 0;
-function wlDiscRow(x, showName) {
-  const a = document.createElement("a"); a.href = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + encodeURIComponent(x[2]); a.target = "_blank"; a.rel = "noopener";
-  const t = el("span", "t"); if (x[0] === iso(new Date())) t.append(el("i", "", "오늘"));
-  t.append(x[1]);
-  const w = watch.get(x[5]);
-  a.append(el("span", "d", x[0]), t, el("span", "s", (showName && w ? w.name + " · " : "") + WL_CAT_NAME[wlCat(x)] + " · 제출 " + x[3]));
-  return a;
+/* 공시 한 건 = 요약 카드: 무엇(제목)·언제·핵심 줄, 원문 링크는 맨 아래 */
+function wlDiscRow(x, showName, sum) {
+  const card = el("article", "wldc"), w = watch.get(x[5]);
+  const top = el("div", "h"); if (x[0] === iso(new Date())) top.append(el("i", "", "오늘"));
+  top.append(el("span", "c", WL_CAT_NAME[wlCat(x)]), el("span", "", x[0] + (showName && w ? " · " + w.name : "")));
+  const t = el("h4", "", x[1].replace(/\s*\(종속회사의주요경영사항\)/, " (종속회사)"));
+  card.append(top, t);
+  if (sum && sum.length) { const ul = el("ul"); for (const line of sum) { const i = line.indexOf(": "), li = el("li"); if (i > 0) li.append(el("b", "", line.slice(0, i)), " " + line.slice(i + 2)); else li.append(line); ul.append(li); } card.append(ul); }
+  else if (sum === undefined) card.append(el("p", "pend", "요약 준비 중"));
+  const f = el("div", "f"); f.append(el("span", "", "제출 " + x[3]));
+  const a = document.createElement("a"); a.href = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + encodeURIComponent(x[2]); a.target = "_blank"; a.rel = "noopener"; a.textContent = "원문 보기";
+  f.append(a); card.append(f);
+  return card;
 }
 async function renderWatch() {
   const chips = $("wlChips"); chips.textContent = "";
@@ -2804,7 +2825,8 @@ async function renderWatch() {
   if (sub === "px") return renderWlPx(watch.get(wlSel), seq);
   const codes = one ? [wlSel] : ws.map(w => w.code);
   $("wlMsg").textContent = "공시를 불러오는 중…";
-  const res = await Promise.allSettled(codes.map(wlRows));
+  const [res, sums] = await Promise.all([Promise.allSettled(codes.map(wlRows)), Promise.all(codes.map(c => wlJson("docs/" + c + ".json").catch(() => null)))]);
+  const sumOf = {}; codes.forEach((c, i) => Object.assign(sumOf, sums[i] || {}));
   if (seq !== wlRenderSeq) return;
   const rows = [], bad = [];
   res.forEach((r, i) => { if (r.status === "fulfilled") for (const x of r.value) rows.push([...x, codes[i]]); else bad.push(watch.get(codes[i]).name); });
@@ -2819,7 +2841,9 @@ async function renderWatch() {
   }
   const shown = wlCatSel === "all" ? rows : rows.filter(r => wlCat(r) === wlCatSel);
   $("wlMsg").textContent = (rows.length ? "최근 90일 공시 " + rows.length + "건" + (wlCatSel !== "all" ? " 중 " + WL_CAT_NAME[wlCatSel] + " " + shown.length + "건" : "") : "최근 90일 동안 올라온 공시가 없습니다.") + (bad.length ? " · 받지 못함: " + bad.join(", ") : "");
-  for (const x of shown.slice(0, wlShow)) $("wlList").append(wlDiscRow(x, !one));
+  /* 요약은 최근 2주치부터 만들고, 더 오래된 것은 제목만 */
+  const recent = iso(new Date(Date.now() - 13 * 86400e3));
+  for (const x of shown.slice(0, wlShow)) $("wlList").append(wlDiscRow(x, !one, x[2] in sumOf ? sumOf[x[2]] : x[0] >= recent ? undefined : null));
   if (shown.length > wlShow) { $("wlMore").hidden = false; $("wlMore").textContent = "더 보기 (" + (shown.length - wlShow) + "건 남음)"; }
 }
 /* ---- 재무 ---- */
@@ -2896,7 +2920,7 @@ async function renderWlFin(w, seq) {
   const sec2 = el("div", "wlsec"); sec2.append(el("h3", "", "가이던스 · 잠정실적 공시"));
   const g = (disc || []).filter(r => wlCat(r) === "perf").map(r => [...r, w.code]);
   if (!g.length) sec2.append(el("p", "empty", "최근 90일 동안 잠정실적·경영계획(전망) 공시가 없습니다."));
-  else { const l = el("div", "wllist"); for (const r of g) l.append(wlDiscRow(r, false)); sec2.append(l); }
+  else { const sm = await wlJson("docs/" + w.code + ".json").catch(() => null) || {}; const l = el("div", "wldlist"); for (const r of g) l.append(wlDiscRow(r, false, sm[r[2]] || null)); sec2.append(l); }
   /* 컨센서스: 뉴스에서 발췌 */
   const sec3 = el("div", "wlsec"); sec3.append(el("h3", "", "컨센서스 · 전망 (뉴스 발췌)"));
   const nm = w.name.replace(/\s/g, ""), items = news && news.items ? news.items.filter(r => r[1].replace(/\s/g, "").includes(nm)) : [];

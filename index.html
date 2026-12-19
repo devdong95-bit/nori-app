@@ -950,6 +950,9 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wlcmp{margin-top:10px}.wlcmp tbody tr{cursor:pointer}.wlcmp tbody tr:hover{background:var(--wash)}
 .wlcmp tbody th i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
 .wlcmp thead th:first-child,.wlcmp tbody th{position:sticky;left:0;background:var(--sheet);text-align:left}
+.wlwt{margin:-2px 0 8px}.wlwtbtn{border:0;background:none;padding:2px 0;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}.wlwtbtn small{color:var(--accent-ink)}
+.wlwtrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-end;margin:6px 0 2px}.wlwtrow label{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--muted)}
+.wlwtrow input{width:64px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
 @media (max-width:759px){.ecplot.wlcomb{height:250px}.ecplot.wlmulti{height:220px}}
 #ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
 @media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:11.5px}#ecSeg{flex:1}#ecSeg button{flex:1}}
@@ -2995,6 +2998,28 @@ const wlShares = v => { const a = Math.abs(v), s = v < 0 ? "−" : v > 0 ? "+" :
 const wlJo = v => v >= 10000 ? (v / 10000).toFixed(1) + "조" : Math.round(v).toLocaleString("ko-KR") + "억";
 /* 작은 변화가 크게 보이지 않도록 높이 폭을 평균의 일정 비율 이상으로 */
 function wlSpan(v, frac) { const lo = Math.min(...v), hi = Math.max(...v), m = (lo + hi) / 2, need = Math.abs(m) * frac; if (hi - lo >= need) return [lo, hi]; return [m - need / 2, m + need / 2]; }
+/* 지표별 가중치(종목마다, 기본 1): 색 밴드의 종합 추세를 낼 때 쓴다. watch 문서의 wt에 저장해 기기 간 동기화 */
+const wlWt = (wt, id) => { const v = wt && wt[id]; return v == null || isNaN(v) ? 1 : Math.max(0, Number(v)); };
+let wlWtOpen = false;
+function wlWtBox(w, iname) {
+  const box = el("div", "wlwt"); const tg = el("button", "wlwtbtn", (wlWtOpen ? "▾" : "▸") + " 지표별 가중치"); tg.type = "button"; tg.dataset.wtToggle = "1";
+  const changed = WL_OVL.concat([["stk"], ["idx"]]).some(([id]) => wlWt(w.wt, id) !== 1);
+  if (changed && !wlWtOpen) tg.append(el("small", "", " (바꿈)"));
+  box.append(tg); if (!wlWtOpen) return box;
+  const row = el("div", "wlwtrow");
+  for (const [id, name] of [["stk", w.name], ["idx", iname], ...WL_OVL.map(o => [o[0], o[1]])]) {
+    const lb = el("label"); const inp = document.createElement("input"); inp.type = "number"; inp.min = "0"; inp.max = "10"; inp.step = "0.5"; inp.inputMode = "decimal"; inp.value = String(wlWt(w.wt, id)); inp.dataset.wt = id; inp.dataset.code = w.code;
+    lb.append(el("span", "", name), inp); row.append(lb);
+  }
+  const rs = el("button", "btn", "모두 1로"); rs.type = "button"; rs.dataset.wtReset = w.code; row.append(rs);
+  box.append(row, el("p", "wlnote", "색 밴드의 오름/내림은 켜진 선들의 최근 추세를 이 가중치로 평균해 정합니다. 0이면 추세 계산에서 뺍니다. 종목마다 따로 저장되고 다른 기기에도 맞춰집니다."));
+  return box;
+}
+async function wlSaveWt(code, wt) {
+  const prev = watch.get(code); if (!prev) return;
+  const w = Object.assign({}, prev, { wt, updatedAt: Date.now() }); watch.set(code, w); renderWatch();
+  const db = await dbP; if (db) write(() => db.doc("watch/" + code).set(w));
+}
 function wlOvlBar(sname, iname) {
   const bar = el("div", "wlftg"); bar.append(el("span", "lb", "겹쳐 보기"));
   for (const [id, name, col] of [["stk", sname || "주가", "#6a3fd6"], ["idx", iname || "지수", "#f08a24"], ...WL_OVL]) { const b = el("button", "", name); b.type = "button"; b.dataset.flow = id; b.style.setProperty("--fc", col); b.setAttribute("aria-pressed", String(wlOn(id))); bar.append(b); }
@@ -3174,7 +3199,8 @@ async function renderWlPx(w, seq) {
   const [fl, dp, sh] = await Promise.allSettled([wlJson("flows/" + w.code + ".json"), wlJson("deposit.json", 30 * 60e3), wlJson("shorts/" + w.code + ".json")]);
   if (seq !== wlRenderSeq) return;
   const ov = wlOvlData(sN.map(p => p[0]), fl.value, dp.value, sh.value);
-  box.append(wlOvlBar(w.name, iname), wlCompareChart(sN, iN, w.name, iname, ov));
+  ov.wt = w.wt || {};
+  box.append(wlOvlBar(w.name, iname), wlWtBox(w, iname), wlCompareChart(sN, iN, w.name, iname, ov));
   const miss = [[ov.inv, "frgn", "투자자별 순매수"], [ov.dep, "dep", "예탁금"], [ov.short, "short", "공매도"]].filter(([d, id]) => !d && (id !== "frgn" || WL_FLOWS.some(f => wlOn(f[0]))) && (id === "frgn" || wlOn(id))).map(x => x[2]);
   if (miss.length) box.append(el("p", "wlnote", miss.join(", ") + " 자료를 아직 받지 못했습니다. 상장사 전체를 돌아가며 받는 중이라 몇 시간 안에 채워집니다."));
   const sig = wlSignalBox(ov); if (sig) box.append(sig);
@@ -3203,28 +3229,28 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
   svg.append(defs);
   const band = mk("g", {}); svg.append(band);
   const vis = []; /* [y 값 배열(그림 좌표), 방향(+1 / −1)] */
-  if (iN && wlOn("idx")) { vis.push([iN.map(p => p ? Y(p[1]) : null), 1]); }
-  if (wlOn("stk")) vis.push([sN.map(p => Y(p[1])), 1]);
+  if (iN && wlOn("idx")) { vis.push([iN.map(p => p ? Y(p[1]) : null), 1, "idx"]); }
+  if (wlOn("stk")) vis.push([sN.map(p => Y(p[1])), 1, "stk"]);
   if (iN && wlOn("idx")) svg.append(mk("path", { d: path(iN), class: "idx", fill: "none", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
   if (wlOn("stk")) svg.append(mk("path", { d: path(sN), class: "stk", fill: "none", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
   /* 겹쳐 보는 선: 선마다(투자자 셋은 함께) 높이를 맞춘다 */
   const YO = (v, lo, hi) => H * .06 + (1 - (v - lo) / ((hi - lo) || 1)) * H * .88;
-  const oline = (vals, lo, hi, col, dash, dir = 1) => { vis.push([vals.map(v => v == null ? null : YO(v, lo, hi)), dir]); const d = vals.map((v, i) => v == null ? null : [i, v]).filter(Boolean).map(([i, v], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + YO(v, lo, hi).toFixed(1)).join(""); if (d) svg.append(mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.8, "stroke-dasharray": dash || "", opacity: .9, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round", class: "ovl" })); };
+  const oline = (vals, lo, hi, col, dash, dir = 1, id = "") => { vis.push([vals.map(v => v == null ? null : YO(v, lo, hi)), dir, id]); const d = vals.map((v, i) => v == null ? null : [i, v]).filter(Boolean).map(([i, v], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + YO(v, lo, hi).toFixed(1)).join(""); if (d) svg.append(mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.8, "stroke-dasharray": dash || "", opacity: .9, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round", class: "ovl" })); };
   const onInv = ov && ov.inv ? WL_FLOWS.map((f, k) => [f, k]).filter(([f]) => wlOn(f[0])) : [];
   if (ov && ov.short && wlOn("short")) {
     const vv = ov.short.vol.filter(v => v != null), vmax = Math.max(1, ...vv), bw = Math.max(1, W / sN.length * .7);
     ov.short.vol.forEach((v, i) => { if (v) svg.append(mk("rect", { x: (X(i) - bw / 2).toFixed(1), y: (H - v / vmax * H * .16).toFixed(1), width: bw.toFixed(1), height: (v / vmax * H * .16).toFixed(1), fill: "#475569", opacity: .28 })); });
-    const bl = ov.short.bal.line.filter(v => v != null); if (bl.length > 1) oline(ov.short.bal.line, ...wlSpan(bl, .2), "#475569", "6 4", -1);
+    const bl = ov.short.bal.line.filter(v => v != null); if (bl.length > 1) oline(ov.short.bal.line, ...wlSpan(bl, .2), "#475569", "6 4", -1, "short");
   }
-  if (ov && ov.dep && wlOn("dep")) { const v = ov.dep.line.filter(x => x != null); oline(ov.dep.line, ...wlSpan(v, .1), "#2563eb", "2 3"); }
-  if (onInv.length) { const all = onInv.flatMap(([, k]) => ov.inv.cum[k]), lo = Math.min(0, ...all), hi = Math.max(0, ...all); for (const [f, k] of onInv) oline(ov.inv.cum[k], lo, hi, f[3]); }
+  if (ov && ov.dep && wlOn("dep")) { const v = ov.dep.line.filter(x => x != null); oline(ov.dep.line, ...wlSpan(v, .1), "#2563eb", "2 3", 1, "dep"); }
+  if (onInv.length) { const all = onInv.flatMap(([, k]) => ov.inv.cum[k]), lo = Math.min(0, ...all), hi = Math.max(0, ...all); for (const [f, k] of onInv) oline(ov.inv.cum[k], lo, hi, f[3], "", 1, f[0]); }
   const n = sN.length, K = 5;
   if (vis.length >= 2) {
     const top = [], bot = [], trend = [];
     for (let i = 0; i < n; i++) {
       const ys = vis.map(v => v[0][i]).filter(y => y != null); top.push(ys.length > 1 ? Math.min(...ys) : null); bot.push(ys.length > 1 ? Math.max(...ys) : null);
       let sum = 0, c = 0; const j = Math.max(0, i - K);
-      for (const [ya, dir] of vis) if (ya[i] != null && ya[j] != null && i > j) { sum += dir * (ya[j] - ya[i]) / H; c++; }
+      for (const [ya, dir, id] of vis) { const wt = wlWt(ov && ov.wt, id); if (wt > 0 && ya[i] != null && ya[j] != null && i > j) { sum += wt * dir * (ya[j] - ya[i]) / H; c += wt; } }
       trend.push(c ? sum / c : 0);
     }
     for (let i = 0; i < n - 1; i++) {
@@ -3264,6 +3290,8 @@ $("wlChips").addEventListener("click", e => {
 });
 $("wlSub").addEventListener("click", e => { const b = e.target.closest("button[data-sub]"); if (!b) return; wlSub = b.dataset.sub; LS.set("nori.wlSub.v2", wlSub); renderWatch(); });
 $("wlCats").addEventListener("click", e => { const b = e.target.closest("button[data-cat]"); if (!b) return; wlCatSel = b.dataset.cat; wlShow = 40; renderWatch(); });
+$("wlPx").addEventListener("click", e => { if (e.target.closest("[data-wt-toggle]")) { wlWtOpen = !wlWtOpen; renderWatch(); return; } const r = e.target.closest("[data-wt-reset]"); if (r) { wlSaveWt(r.dataset.wtReset, {}); return; } });
+$("wlPx").addEventListener("change", e => { const i = e.target.closest("input[data-wt]"); if (!i) return; const w = watch.get(i.dataset.code); if (!w) return; const v = Math.max(0, Math.min(10, Number(i.value))); const wt = Object.assign({}, w.wt || {}); if (isNaN(v) || v === 1) delete wt[i.dataset.wt]; else wt[i.dataset.wt] = v; wlSaveWt(w.code, wt); });
 $("wlPx").addEventListener("click", e => { const f = e.target.closest(".wlftg button[data-flow]"); if (f) { wlFlowOn[f.dataset.flow] = !wlOn(f.dataset.flow); LS.set("nori.wlFlow.v1", wlFlowOn); renderWatch(); return; } });
 $("wlPx").addEventListener("click", e => { const b = e.target.closest(".wlpxseg button[data-r]"); if (!b) return; wlPxRange = b.dataset.r; LS.set("nori.wlPx.v1", wlPxRange); renderWatch(); });
 for (const id of ["wlPx", "wlFin"]) { const go = e => { const tr = e.target.closest("tr[data-go]"); if (!tr || (e.type === "keydown" && e.key !== "Enter")) return; wlSel = tr.dataset.go; LS.set("nori.wlSel.v1", wlSel); renderWatch(); $("wlBox").scrollIntoView({ block: "start", behavior: "smooth" }); }; $(id).addEventListener("click", go); $(id).addEventListener("keydown", go); }
@@ -3272,7 +3300,7 @@ dbP.then(db => {
   if (!db) return;
   db.collection("watch").onSnapshot(snap => {
     watch.clear();
-    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (v && v.code && v.name) watch.set(d.id, { code: String(v.code), name: String(v.name), corp: String(v.corp || ""), mkt: String(v.mkt || ""), order: Number(v.order) || 0, createdAt: Number(v.createdAt) || 0 }); }
+    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (v && v.code && v.name) watch.set(d.id, { code: String(v.code), name: String(v.name), corp: String(v.corp || ""), mkt: String(v.mkt || ""), order: Number(v.order) || 0, createdAt: Number(v.createdAt) || 0, wt: v.wt && typeof v.wt === "object" ? v.wt : {} }); }
     if (state.view === "econ" && econMode === "watch") renderWatch();
   }, () => {});
 });

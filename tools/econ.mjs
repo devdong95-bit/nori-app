@@ -40,12 +40,22 @@ async function getJson(url) {
 const ymd = t => new Date(t * 1000 + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
 const rnd = (v, d) => Math.round(v * 10 ** d) / 10 ** d;
 
-async function yahoo(c) {
-  let j;
+async function chart(sym, q) {
   for (const host of ["query1", "query2"]) {
-    try { j = await getJson(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(c.sym)}?range=1y&interval=1d`); break; }
+    try { return await getJson(`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?${q}`); }
     catch (e) { if (host === "query2") throw e; }
   }
+}
+/* 5년 추이는 주 단위 종가 */
+async function weekly(c) {
+  try {
+    const j = await chart(c.sym, "range=5y&interval=1wk"), r = j.chart.result[0], q = r.indicators.quote[0], k = c.scale || 1;
+    const m = new Map(); r.timestamp.forEach((t, i) => { const v = q.close[i]; if (v != null) m.set(ymd(t), rnd(v * k, c.d + 1)); });
+    return [...m.entries()];
+  } catch (e) { return null; }
+}
+async function yahoo(c) {
+  const j = await chart(c.sym, "range=1y&interval=1d");
   const r = j.chart.result[0], q = r.indicators.quote[0], k = c.scale || 1, hist = [];
   r.timestamp.forEach((t, i) => { const v = q.close[i]; if (v != null) hist.push([ymd(t), rnd(v * k, c.d + 1)]); });
   /* 같은 날짜가 두 번 오면 뒤엣것 */
@@ -53,7 +63,7 @@ async function yahoo(c) {
   const price = r.meta.regularMarketPrice != null ? rnd(r.meta.regularMarketPrice * k, c.d + 1) : h.at(-1)[1];
   if (h.length) h[h.length - 1][1] = price;
   const prev = h.length > 1 ? h.at(-2)[1] : null;
-  return { price, prev, at: r.meta.regularMarketTime ? new Date(r.meta.regularMarketTime * 1000).toISOString() : null, hist: h };
+  return { price, prev, at: r.meta.regularMarketTime ? new Date(r.meta.regularMarketTime * 1000).toISOString() : null, hist: h, histW: await weekly(c) };
 }
 
 
@@ -70,7 +80,9 @@ for (const c of YAHOO) {
       const bm = new Map(base.hist), h = [];
       for (const [d, x] of v.hist) if (bm.has(d) && x) h.push([d, rnd(bm.get(d) / x, c.d + 1)]);
       if (h.length) h[h.length - 1][1] = rnd(base.price / v.price, c.d + 1);
-      v = { price: h.length ? h.at(-1)[1] : rnd(base.price / v.price, c.d + 1), prev: h.length > 1 ? h.at(-2)[1] : null, at: v.at, hist: h };
+      let hw = null;
+      if (base.histW && v.histW) { const wm = new Map(base.histW); hw = v.histW.filter(([d, x]) => wm.has(d) && x).map(([d, x]) => [d, rnd(wm.get(d) / x, c.d + 1)]); }
+      v = { price: h.length ? h.at(-1)[1] : rnd(base.price / v.price, c.d + 1), prev: h.length > 1 ? h.at(-2)[1] : null, at: v.at, hist: h, histW: hw };
     }
     items.push({ ...meta, ...v });
   } catch (e) {

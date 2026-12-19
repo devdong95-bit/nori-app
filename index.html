@@ -800,15 +800,30 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .ecard .en em{font-style:normal;font-weight:500;font-size:11.5px}
 .ecard .ev{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:4px;font:700 21px/1.2 var(--display);letter-spacing:0;font-variant-numeric:tabular-nums}
 .ecard .ev small{font:600 12.5px/1 var(--body);letter-spacing:0;color:var(--muted)}
-.ecard .ec{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-.ecard .ec span{font-weight:500;color:var(--muted);margin-left:6px}
+.ecard .ec{font-size:12.5px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.ecard .ec span{font-weight:600;margin-left:3px}
 .up{color:#e0353b}.dn{color:#1f6fe0}.flat{color:var(--muted)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .up{color:#ff6b70}:root:not([data-theme="light"]) .dn{color:#6aa5ff}}
 :root[data-theme="dark"] .up{color:#ff6b70}:root[data-theme="dark"] .dn{color:#6aa5ff}
-.ecard svg{display:block;width:100%;height:38px;margin-top:4px;overflow:visible}
-.ecard[aria-expanded="true"] svg{height:170px}
-.ecard .eminmax{display:none;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:4px}
-.ecard[aria-expanded="true"] .eminmax{display:flex}
+.ecard>svg{display:block;width:100%;height:40px;margin-top:4px;overflow:visible}
+.ecard .etr{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.ecard .etr small{font-size:12px;font-weight:600}
+.echart{margin-top:8px;cursor:default}
+.ecplot{position:relative;height:240px;margin-left:58px;touch-action:pan-y}
+.ecplot svg{display:block;width:100%;height:100%;overflow:visible}
+.ecplot .grid{stroke:var(--line);stroke-width:1}
+.ecplot .base{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4;opacity:.7}
+.ecplot .ma{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4;opacity:.45}
+.ecplot .vline{stroke:var(--muted);stroke-width:1}
+.ecplot .ylab{position:absolute;right:calc(100% + 8px);transform:translateY(-50%);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ecdot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--sheet);border:2.5px solid var(--ink);pointer-events:none}
+.ectip{position:absolute;top:-6px;transform:translate(-50%,-100%);display:flex;flex-direction:column;gap:1px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:12px;color:var(--muted);white-space:nowrap;pointer-events:none;z-index:2}
+.ectip b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.xlab{display:flex;justify-content:space-between;margin:6px 0 0 58px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.eclg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.eclg b{color:var(--ink);font-weight:600}
+.eclg .malg{margin-left:auto}
+@media (max-width:759px){.ecplot{height:200px;margin-left:46px}.xlab{margin-left:46px}.xlab span:nth-child(2),.xlab span:nth-child(4){display:none}.ecplot .ylab{font-size:10.5px}.eclg .malg{margin-left:0}.ecard .etr{font-size:13.5px}}
 #ecSeg2{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);align-self:flex-start;width:max-content;margin-bottom:12px}
 #ecSeg2 button{padding:7px 18px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
 #ecSeg2 button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
@@ -838,7 +853,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 #wlMore{margin-top:10px}
 @media (max-width:759px){#ecSeg2{width:auto;align-self:stretch;display:flex}#ecSeg2 button{flex:1}#wlFind{max-width:none}#wlList a{grid-template-columns:minmax(0,1fr)}#wlList .d{grid-row:auto}}
 #ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
-@media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:12px}.ecard .ec span{display:block;margin-left:0}#ecSeg{flex:1}#ecSeg button{flex:1}}
+@media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:11.5px}#ecSeg{flex:1}#ecSeg button{flex:1}}
 </style>
 <section id="econ" class="sheet" aria-label="경제" data-mode="market">
   <div class="nhead"><h1>경제</h1><span id="ecWhen"></span><button type="button" class="btn" id="ecReload">새로고침</button></div>
@@ -851,9 +866,9 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
     <button type="button" class="btn" id="wlMore" hidden>더 보기</button>
     <p id="ecSrc2" style="margin-top:10px;font-size:12px;color:var(--muted)">공시는 금융감독원 전자공시(DART)에서 최근 90일치를 받아 옵니다. 제목을 누르면 DART 원문이 열립니다.</p>
   </div>
-  <div id="ecBar"><div id="ecSeg" role="tablist" aria-label="그래프 기간"><button type="button" role="tab" data-r="1m" aria-selected="true">1개월</button><button type="button" role="tab" data-r="3m" aria-selected="false">3개월</button><button type="button" role="tab" data-r="1y" aria-selected="false">1년</button></div><span id="ecMsg" role="status"></span></div>
+  <div id="ecBar"><div id="ecSeg" role="tablist" aria-label="그래프 기간"><button type="button" role="tab" data-r="1m" aria-selected="true">1개월</button><button type="button" role="tab" data-r="3m" aria-selected="false">3개월</button><button type="button" role="tab" data-r="1y" aria-selected="false">1년</button><button type="button" role="tab" data-r="5y" aria-selected="false">5년</button></div><span id="ecMsg" role="status"></span></div>
   <div id="ecBody"></div>
-  <p id="ecSrc">카드를 누르면 그래프가 크게 펼쳐집니다. 등락은 전 거래일 종가와 비교한 값이고, 상승은 빨강, 하락은 파랑입니다.<br>자료: Yahoo Finance. 시세는 15~20분 이상 늦을 수 있어 투자 판단용으로는 맞지 않습니다.</p>
+  <p id="ecSrc">카드의 큰 글씨는 고른 기간 동안의 변화(추이)이고, 작은 글씨는 전 거래일 대비입니다. 상승은 빨강, 하락은 파랑입니다. 카드를 누르면 눈금과 이동평균이 있는 큰 그래프가 펼쳐지고, 그래프를 짚으면 그날 값이 나옵니다.<br>자료: Yahoo Finance. 시세는 15~20분 이상 늦을 수 있어 투자 판단용으로는 맞지 않습니다.</p>
 </section>
 
 <aside id="chat" class="sheet" aria-label="노리와 대화하기">
@@ -2322,13 +2337,78 @@ function ecSpark(hist, big) {
   svg.classList.add(up ? "up" : "dn"); svg.append(area, line);
   return svg;
 }
+const EC_RANGES = { "1m": ["1개월", 31], "3m": ["3개월", 92], "1y": ["1년", 366], "5y": ["5년", 1830] };
 function ecHist(x) {
-  const h = x.hist || []; if (!h.length) return h;
-  const days = { "1m": 31, "3m": 92, "1y": 366 }[econRange] || 31;
+  const days = (EC_RANGES[econRange] || EC_RANGES["1m"])[1];
+  /* 5년은 주 단위 자료(histW), 나머지는 날마다 자료(hist, 1년치) */
+  const h = (econRange === "5y" && x.histW && x.histW.length > 1 ? x.histW : x.hist) || []; if (!h.length) return h;
   const cut = iso(new Date(Date.now() - days * 86400e3));
-  const f = h.filter(p => p[0] >= cut);
-  /* 월 단위 자료는 짧은 기간에 점이 모자라니 최근 1년을 그린다. */
-  return f.length < 3 && x.month ? h.slice(-13) : f;
+  return h.filter(p => p[0] >= cut);
+}
+/* 이동평균: 1·3개월은 5개(일주일), 1년은 20개(한 달), 5년(주 단위)은 13개(석 달) */
+function ecMA(hs) {
+  const n = econRange === "1y" ? 20 : econRange === "5y" ? 13 : 5;
+  if (hs.length < n * 2) return null;
+  const out = []; let sum = 0;
+  hs.forEach((p, i) => { sum += p[1]; if (i >= n) sum -= hs[i - n][1]; if (i >= n - 1) out.push([i, sum / n]); });
+  return { n, pts: out };
+}
+function ecNice(lo, hi, k) {
+  const raw = (hi - lo) / k || Math.abs(hi) / 10 || 1, mag = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw) || raw;
+  const ticks = []; for (let v = Math.ceil(lo / st) * st; v <= hi + st * 1e-9; v += st) ticks.push(v);
+  return { ticks, step: st };
+}
+/* 펼친 카드의 큰 그래프: 눈금, 이동평균(점선), 짚으면 그날 값 */
+function ecBigChart(x, hs) {
+  const ns = "http://www.w3.org/2000/svg", W = 1000, H = 260;
+  const box = document.createElement("div"); box.className = "echart";
+  if (hs.length < 2) { box.textContent = "그래프를 그릴 자료가 모자랍니다."; return box; }
+  const vs = hs.map(p => p[1]), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = (hi0 - lo0) * .08 || Math.abs(hi0) * .01 || 1;
+  const lo = lo0 - pad, hi = hi0 + pad, X = i => i / (hs.length - 1) * W, Y = v => (1 - (v - lo) / (hi - lo)) * H;
+  const plot = document.createElement("div"); plot.className = "ecplot";
+  const svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+  const up = vs.at(-1) >= vs[0]; svg.classList.add(up ? "up" : "dn");
+  const mk = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const { step, ticks } = ecNice(lo, hi, 4), dd = step >= 1 ? 0 : Math.min(x.d, Math.ceil(-Math.log10(step)));
+  for (const t of ticks) {
+    svg.append(mk("line", { x1: 0, x2: W, y1: Y(t), y2: Y(t), class: "grid", "vector-effect": "non-scaling-stroke" }));
+    const l = document.createElement("span"); l.className = "ylab"; l.style.top = (Y(t) / H * 100) + "%"; l.textContent = ecFmt(t, dd); plot.append(l);
+  }
+  /* 기간 첫 값 기준선 */
+  svg.append(mk("line", { x1: 0, x2: W, y1: Y(vs[0]), y2: Y(vs[0]), class: "base", "vector-effect": "non-scaling-stroke" }));
+  const d = hs.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+  svg.append(mk("path", { d: d + `L${W} ${H}L0 ${H}Z`, fill: "currentColor", opacity: ".10" }));
+  const ma = ecMA(hs);
+  if (ma) svg.append(mk("path", { d: ma.pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(""), class: "ma", fill: "none", "vector-effect": "non-scaling-stroke" }));
+  svg.append(mk("path", { d, fill: "none", stroke: "currentColor", "stroke-width": "2", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+  const vline = mk("line", { y1: 0, y2: H, class: "vline", "vector-effect": "non-scaling-stroke", visibility: "hidden" }); svg.append(vline);
+  const dot = document.createElement("i"); dot.className = "ecdot"; dot.hidden = true;
+  const tip = document.createElement("span"); tip.className = "ectip"; tip.hidden = true;
+  plot.prepend(svg); plot.append(dot, tip);
+  const xl = document.createElement("div"); xl.className = "xlab";
+  const nx = 5; for (let k = 0; k < nx; k++) { const i = Math.round(k / (nx - 1) * (hs.length - 1)), s = document.createElement("span"); s.textContent = econRange === "1m" || econRange === "3m" ? hs[i][0].slice(5) : hs[i][0].slice(0, 7); xl.append(s); }
+  function show(clientX) {
+    const r = plot.getBoundingClientRect(), i = Math.max(0, Math.min(hs.length - 1, Math.round((clientX - r.left) / r.width * (hs.length - 1))));
+    const px = X(i) / W * 100, py = Y(hs[i][1]) / H * 100, ch = (hs[i][1] - vs[0]) / (vs[0] || 1) * 100;
+    vline.setAttribute("x1", X(i)); vline.setAttribute("x2", X(i)); vline.setAttribute("visibility", "visible");
+    dot.hidden = false; dot.style.left = px + "%"; dot.style.top = py + "%";
+    tip.hidden = false; tip.textContent = "";
+    const b1 = document.createElement("b"); b1.textContent = ecFmt(hs[i][1], x.d) + (x.u ? " " + x.u : "");
+    const s1 = document.createElement("span"); s1.textContent = hs[i][0] + (econRange === "5y" ? " 주" : "") + " · 기간 첫날 대비 " + (ch > 0 ? "+" : ch < 0 ? "−" : "") + Math.abs(ch).toFixed(2) + "%";
+    tip.append(b1, s1); tip.style.left = Math.min(Math.max(px, 18), 82) + "%";
+  }
+  function hide() { vline.setAttribute("visibility", "hidden"); dot.hidden = true; tip.hidden = true; }
+  plot.addEventListener("pointermove", e => show(e.clientX));
+  plot.addEventListener("pointerdown", e => show(e.clientX));
+  plot.addEventListener("pointerleave", hide);
+  box.addEventListener("click", e => e.stopPropagation());
+  const lg = document.createElement("div"); lg.className = "eclg";
+  const i0 = vs.indexOf(lo0), i1 = vs.indexOf(hi0);
+  const parts = [["기간", hs[0][0] + " ~ " + hs.at(-1)[0]], ["최저", ecFmt(lo0, x.d) + " (" + hs[i0][0] + ")"], ["최고", ecFmt(hi0, x.d) + " (" + hs[i1][0] + ")"]];
+  for (const [k, v] of parts) { const s = document.createElement("span"); const b = document.createElement("b"); b.textContent = k; s.append(b, " " + v); lg.append(s); }
+  if (ma) { const s = document.createElement("span"); s.className = "malg"; s.textContent = "점선: " + ma.n + (econRange === "5y" ? "주" : "일") + " 이동평균"; lg.append(s); }
+  box.append(plot, xl, lg);
+  return box;
 }
 function renderEcon() {
   for (const b of $("ecSeg").children) b.setAttribute("aria-selected", String(b.dataset.r === econRange));
@@ -2336,7 +2416,7 @@ function renderEcon() {
   if (!econ) { $("ecWhen").textContent = ""; const p = document.createElement("p"); p.className = "empty"; p.textContent = econBusy ? "시세를 불러오는 중입니다." : "아직 받은 시세가 없습니다. 새로고침을 눌러 보세요."; body.append(p); return; }
   const t = new Date(econ.updated);
   $("ecWhen").textContent = isNaN(t) ? "" : iso(t) + " " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") + " 기준";
-  const rlabel = { "1m": "1개월", "3m": "3개월", "1y": "1년" }[econRange];
+  const rlabel = (EC_RANGES[econRange] || EC_RANGES["1m"])[0];
   for (const [g, gname] of ECON_GROUPS) {
     const its = econ.items.filter(x => x.g === g); if (!its.length) continue;
     const sec = document.createElement("div"); sec.className = "ecgrp";
@@ -2344,33 +2424,35 @@ function renderEcon() {
     const grid = document.createElement("div"); grid.className = "ecgrid";
     for (const x of its) {
       const big = econOpen === x.id, hs = ecHist(x), dl = ecDelta(x);
-      const c = document.createElement("button"); c.type = "button"; c.className = "ecard"; c.dataset.id = x.id; c.setAttribute("aria-expanded", String(big));
+      const c = document.createElement("div"); c.className = "ecard"; c.dataset.id = x.id; c.tabIndex = 0; c.setAttribute("role", "button"); c.setAttribute("aria-expanded", String(big));
       const n = document.createElement("span"); n.className = "en"; n.textContent = x.name;
       if (x.stale) { const em = document.createElement("em"); em.textContent = "· 지난 값"; n.append(em); }
       const v = document.createElement("span"); v.className = "ev"; v.textContent = ecFmt(x.price, x.d);
       if (x.u) { const sm = document.createElement("small"); sm.textContent = x.u; v.append(sm); }
-      const ch = document.createElement("span"); ch.className = "ec " + (dl ? ecCls(dl.c) : "flat");
-      if (dl) {
-        ch.textContent = (x.month ? "전월 대비 " : "") + ecArrow(dl.c) + " " + ecFmt(Math.abs(dl.c), x.d) + (x.u === "%" ? "%p" : "") + " (" + (dl.p > 0 ? "+" : dl.p < 0 ? "−" : "") + Math.abs(dl.p).toFixed(2) + "%)";
-      } else ch.textContent = "전일 비교 없음";
+      /* 추이가 먼저: 고른 기간 동안의 변화를 크게, 전일 대비는 작게 */
+      const tr = document.createElement("span");
       if (hs.length > 1) {
-        const pc = (hs.at(-1)[1] - hs[0][1]) / (hs[0][1] || 1) * 100, s = document.createElement("span");
-        s.textContent = (x.month && hs.length > 3 && econRange !== "1y" ? "1년" : rlabel) + " " + (pc > 0 ? "+" : pc < 0 ? "−" : "") + Math.abs(pc).toFixed(1) + "%"; ch.append(s);
-      }
-      c.append(n, v, ch, ecSpark(hs, big));
-      if (big && hs.length) {
-        const vs = hs.map(p => p[1]), mm = document.createElement("span"); mm.className = "eminmax";
-        const a = document.createElement("span"); a.textContent = hs[0][0] + " ~ " + hs.at(-1)[0];
-        const b = document.createElement("span"); b.textContent = "최저 " + ecFmt(Math.min(...vs), x.d) + " · 최고 " + ecFmt(Math.max(...vs), x.d);
-        mm.append(a, b); c.append(mm);
-      }
+        const a0 = hs[0][1], a1 = hs.at(-1)[1], pc = (a1 - a0) / (a0 || 1) * 100, df = a1 - a0;
+        tr.className = "etr " + ecCls(df);
+        tr.textContent = rlabel + " " + ecArrow(df) + " " + Math.abs(pc).toFixed(Math.abs(pc) < 10 ? 2 : 1) + "%";
+        if (x.u === "%") { const s = document.createElement("small"); s.textContent = (df > 0 ? "+" : df < 0 ? "−" : "") + ecFmt(Math.abs(df), 2) + "%p"; tr.append(" ", s); }
+      } else { tr.className = "etr flat"; tr.textContent = rlabel + " 추이 자료 없음"; }
+      const ch = document.createElement("span"); ch.className = "ec";
+      if (dl) {
+        const s = document.createElement("span"); s.className = ecCls(dl.c);
+        s.textContent = ecArrow(dl.c) + " " + ecFmt(Math.abs(dl.c), x.d) + (x.u === "%" ? "%p" : "") + " (" + (dl.p > 0 ? "+" : dl.p < 0 ? "−" : "") + Math.abs(dl.p).toFixed(2) + "%)";
+        ch.append("전일 ", s);
+      } else ch.textContent = "전일 비교 없음";
+      c.append(n, v, tr, ch, big ? ecBigChart(x, hs) : ecSpark(hs, false));
       c.title = x.name + (x.at ? " · " + String(x.at).slice(0, 10) : "");
       grid.append(c);
     }
     sec.append(h, grid); body.append(sec);
   }
 }
-$("ecBody").addEventListener("click", e => { const c = e.target.closest(".ecard"); if (!c) return; econOpen = econOpen === c.dataset.id ? null : c.dataset.id; renderEcon(); const n = $("ecBody").querySelector('.ecard[data-id="' + c.dataset.id + '"]'); if (n) n.focus({ preventScroll: true }); });
+function ecToggle(c) { econOpen = econOpen === c.dataset.id ? null : c.dataset.id; renderEcon(); const n = $("ecBody").querySelector('.ecard[data-id="' + c.dataset.id + '"]'); if (n) { n.focus({ preventScroll: true }); if (econOpen) n.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
+$("ecBody").addEventListener("click", e => { const c = e.target.closest(".ecard"); if (c) ecToggle(c); });
+$("ecBody").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("ecard")) { e.preventDefault(); ecToggle(e.target); } });
 $("ecSeg").addEventListener("click", e => { const b = e.target.closest("button[data-r]"); if (!b) return; econRange = b.dataset.r; LS.set("nori.econRange.v1", econRange); renderEcon(); });
 $("ecReload").addEventListener("click", () => loadEcon(true));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (state.view === "econ" || document.body.hasAttribute("data-home"))) loadEcon(); });

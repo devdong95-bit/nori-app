@@ -821,7 +821,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .ecplot .grid{stroke:var(--line);stroke-width:1}
 .ecplot .base{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4;opacity:.7}
 .ecplot .ma{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4;opacity:.45}
-.ecplot .vline{stroke:var(--muted);stroke-width:1}.ecplot.pinned .vline{stroke:var(--ink);stroke-width:1.5}
+.ecplot .vline{stroke:var(--muted);stroke-width:1}#wlPx .ecplot .comp{stroke:var(--ink)}.ecplot.pinned .vline{stroke:var(--ink);stroke-width:1.5}
 .ecplot .ylab{position:absolute;right:calc(100% + 8px);transform:translateY(-50%);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ecdot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--sheet);border:2.5px solid var(--ink);pointer-events:none}
 .ectip{position:absolute;top:-6px;transform:translate(-50%,-100%);display:flex;flex-direction:column;gap:1px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:12px;color:var(--muted);white-space:nowrap;pointer-events:none;z-index:2}
@@ -883,7 +883,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wllg i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .wllg .rev{background:var(--c-sch)}.wllg .op{background:#e0353b;opacity:.8}
 .wllg .stk{background:var(--stk);height:4px;vertical-align:3px}.wllg .idx{background:var(--idx);height:4px;vertical-align:3px}
-.wllg .hu,.wllg .hd{width:14px;height:12px;border-radius:2px;vertical-align:-1px}.wllg .hu{background:rgba(224,53,59,.35)}.wllg .hd{background:rgba(31,111,224,.35)}
+.wllg .hu,.wllg .hd{width:14px;height:12px;border-radius:2px;vertical-align:-1px}.wllg .cmp{background:var(--ink);height:4px;vertical-align:3px}.wllg .hu{background:rgba(224,53,59,.35)}.wllg .hd{background:rgba(31,111,224,.35)}
 .wlscroll{overflow-x:auto}
 .wlft{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:100%}
 .wlft th,.wlft td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -3021,7 +3021,7 @@ function wlWtBox(w, iname) {
     lb.append(el("span", "", name), inp); row.append(lb);
   }
   const rs = el("button", "btn", "모두 1로"); rs.type = "button"; rs.dataset.wtReset = w.code; row.append(rs);
-  box.append(row, el("p", "wlnote", "색 밴드의 오름/내림은 켜진 선들의 최근 추세를 이 가중치로 평균해 정합니다. 0이면 추세 계산에서 뺍니다. 종목마다 따로 저장되고 다른 기기에도 맞춰집니다."));
+  box.append(row, el("p", "wlnote", "굵은 검은 \'종합\' 선은 켜진 선들의 높이를 이 가중치로 평균한 선이고(공매도 잔고는 뒤집어 셈), 색 밴드는 종합 선의 최근 5거래일 추세(오르면 빨강, 내리면 파랑)를 따릅니다. 0이면 종합에서 뺍니다. 종목마다 따로 저장되고 다른 기기에도 맞춰집니다."));
   return box;
 }
 async function wlSaveWt(code, wt) {
@@ -3031,7 +3031,7 @@ async function wlSaveWt(code, wt) {
 }
 function wlOvlBar(sname, iname) {
   const bar = el("div", "wlftg"); bar.append(el("span", "lb", "겹쳐 보기"));
-  for (const [id, name, col] of [["stk", sname || "주가", "#6a3fd6"], ["idx", iname || "지수", "#f08a24"], ...WL_OVL]) { const b = el("button", "", name); b.type = "button"; b.dataset.flow = id; b.style.setProperty("--fc", col); b.setAttribute("aria-pressed", String(wlOn(id))); bar.append(b); }
+  for (const [id, name, col] of [["comp", "종합", "#111827"], ["stk", sname || "주가", "#6a3fd6"], ["idx", iname || "지수", "#f08a24"], ...WL_OVL]) { const b = el("button", "", name); b.type = "button"; b.dataset.flow = id; b.style.setProperty("--fc", col); b.setAttribute("aria-pressed", String(wlOn(id))); bar.append(b); }
   return bar;
 }
 /* 날짜(주가 거래일)에 맞춘 수급 자료 만들기 */
@@ -3252,20 +3252,26 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
   }
   if (ov && ov.dep && wlOn("dep")) { const v = ov.dep.line.filter(x => x != null); oline(ov.dep.line, ...wlSpan(v, .1), "#2563eb", "2 3", 1, "dep"); }
   if (onInv.length) { const all = onInv.flatMap(([, k]) => ov.inv.cum[k]), lo = Math.min(0, ...all), hi = Math.max(0, ...all); for (const [f, k] of onInv) oline(ov.inv.cum[k], lo, hi, f[3], "", 1, f[0]); }
-  const n = sN.length, K = 5;
+  /* 종합 선: 켜진 선들의 높이를 가중치로 평균(공매도 잔고는 뒤집어서). 색 밴드는 이 종합 선의 최근 5거래일 추세를 따른다. */
+  const n = sN.length, K = 5, comp = [];
+  for (let i = 0; i < n; i++) {
+    let sum = 0, c = 0;
+    for (const [ya, dir, id] of vis) { const wt = wlWt(ov && ov.wt, id); if (wt > 0 && ya[i] != null) { sum += wt * (dir > 0 ? ya[i] : H - ya[i]); c += wt; } }
+    comp.push(c ? sum / c : null);
+  }
+  const compTrend = i => { const j = Math.max(0, i - K); return comp[i] != null && comp[j] != null && i > j ? (comp[j] - comp[i]) / H : 0; };
   if (vis.length >= 2) {
-    const top = [], bot = [], trend = [];
-    for (let i = 0; i < n; i++) {
-      const ys = vis.map(v => v[0][i]).filter(y => y != null); top.push(ys.length > 1 ? Math.min(...ys) : null); bot.push(ys.length > 1 ? Math.max(...ys) : null);
-      let sum = 0, c = 0; const j = Math.max(0, i - K);
-      for (const [ya, dir, id] of vis) { const wt = wlWt(ov && ov.wt, id); if (wt > 0 && ya[i] != null && ya[j] != null && i > j) { sum += wt * dir * (ya[j] - ya[i]) / H; c += wt; } }
-      trend.push(c ? sum / c : 0);
-    }
+    const top = [], bot = [];
+    for (let i = 0; i < n; i++) { const ys = vis.map(v => v[0][i]).filter(y => y != null); top.push(ys.length > 1 ? Math.min(...ys) : null); bot.push(ys.length > 1 ? Math.max(...ys) : null); }
     for (let i = 0; i < n - 1; i++) {
       if (top[i] == null || top[i + 1] == null) continue;
-      const t = trend[i + 1];
+      const t = compTrend(i + 1);
       band.append(mk("polygon", { points: `${X(i)},${top[i]} ${X(i + 1)},${top[i + 1]} ${X(i + 1)},${bot[i + 1]} ${X(i)},${bot[i]}`, fill: t >= 0 ? "#e0353b" : "#1f6fe0", stroke: "none", "shape-rendering": "crispEdges", class: "hzf", style: "opacity:" + Math.min(.42, .14 + Math.abs(t) * 6).toFixed(2) }));
     }
+  }
+  if (vis.length >= 2 && wlOn("comp")) {
+    const d = comp.map((y, i) => y == null ? null : [i, y]).filter(Boolean).map(([i, y], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + y.toFixed(1)).join("");
+    if (d) svg.append(mk("path", { d, fill: "none", class: "comp", "stroke-width": 3.4, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
   }
   const vline = mk("line", { y1: 0, y2: H, class: "vline", "vector-effect": "non-scaling-stroke", visibility: "hidden" }); svg.append(vline);
   const tip = el("span", "ectip"); tip.hidden = true; plot.prepend(svg); plot.append(tip);
@@ -3280,11 +3286,12 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
     const row = (col, t) => { const sp = el("span", "ov"); const dot = el("i"); dot.style.background = col; sp.append(dot, t); tip.append(sp); };
     for (const [fl, k] of onInv) { const d = ov.inv.daily[i]; row(fl[3], fl[1] + " " + (d ? wlShares(d[fl[2]]) : "-") + " · 누적 " + wlShares(ov.inv.cum[k][i])); }
     if (ov && ov.dep && wlOn("dep")) row("#2563eb", "예탁금 " + (ov.dep.raw[i] != null ? wlJo(ov.dep.raw[i]) + "원" : "-") + (ov.dep.credit[i] != null ? " · 신용 " + wlJo(ov.dep.credit[i]) : ""));
+    if (vis.length >= 2 && wlOn("comp")) { const t = compTrend(i); row("var(--ink)", "종합 추세 " + (t > 0 ? "▲ 오름" : t < 0 ? "▼ 내림" : "– 보합")); }
     if (ov && ov.short && wlOn("short")) row("#475569", "공매도 " + (ov.short.vol[i] != null ? wlShares(ov.short.vol[i]).replace("+", "") : "-") + " · 잔고 " + (ov.short.bal.raw[i] != null ? wlShares(ov.short.bal.raw[i]).replace("+", "") : "-"));
     tip.style.left = Math.min(Math.max(X(i) / W * 100, 18), 82) + "%";
   }
   const xl = el("div", "xlab"); for (let k = 0; k < 5; k++) { const i = Math.round(k / 4 * (sN.length - 1)); xl.append(el("span", "", sN[i][0].slice(5))); }
-  const lg = el("div", "wllg"); lg.innerHTML = '<span><i class="stk"></i></span><span><i class="idx"></i></span><span><i class="hu"></i>켜진 선들 종합 오름세</span><span><i class="hd"></i>종합 내림세</span>';
+  const lg = el("div", "wllg"); lg.innerHTML = '<span><i class="stk"></i></span><span><i class="idx"></i></span><span><i class="cmp"></i>종합</span><span><i class="hu"></i>종합 오름세</span><span><i class="hd"></i>종합 내림세</span>';
   lg.children[0].append(sname); lg.children[1].append(iname);
   box.append(plot, xl, lg);
   return box;

@@ -23,17 +23,17 @@ const YAHOO = [
   { id: "wti", name: "WTI 유가", sym: "CL=F", g: "cmd", u: "달러", d: 2 },
   { id: "btc", name: "비트코인", sym: "BTC-KRW", g: "cmd", u: "원", d: 0 },
 ];
-/* 한국은행 ECOS 공개 sample 키(한 번에 10줄까지) */
-const ECOS = [
-  { id: "krbase", name: "한국 기준금리", g: "rate", u: "%", d: 2, tbl: "722Y001", item: "0101000" },
-  { id: "kr3y", name: "국고채 3년", g: "rate", u: "%", d: 3, tbl: "817Y002", item: "010200000" },
+/* 미국 연준 FRED(키 없이 받는 CSV). 한국은행 ECOS는 GitHub 서버(해외)에서 접속이 막혀 쓰지 못한다. */
+const FRED = [
+  { id: "usfed", name: "미국 기준금리(상단)", g: "rate", u: "%", d: 2, fred: "DFEDTARU" },
+  { id: "kr10y", name: "한국 국채 10년 (월평균)", g: "rate", u: "%", d: 2, fred: "IRLTLT01KRM156N", monthly: true },
 ];
 
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; nori-econ/1.0)", Accept: "application/json" };
 async function getJson(url) {
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(url, { headers: UA });
+      const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
       if (r.ok) return await r.json();
       if (r.status !== 429 && r.status < 500) throw new Error("HTTP " + r.status);
     } catch (e) { if (i === 2) throw e; }
@@ -60,39 +60,32 @@ async function yahoo(c) {
   return { price, prev, at: r.meta.regularMarketTime ? new Date(r.meta.regularMarketTime * 1000).toISOString() : null, hist: h };
 }
 
-async function ecos(c) {
-  const end = new Date(Date.now() + 9 * 3600e3), start = new Date(end - 13 * 86400e3);
-  const f = d => d.toISOString().slice(0, 10).replace(/-/g, "");
-  const path = `ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/${c.tbl}/D/${f(start)}/${f(end)}/${c.item}`;
-  let j;
-  try { j = await getJson("https://" + path); }
-  catch (e) { console.log("ECOS https 실패:", e.cause ? e.cause.code || e.cause.message : e.message); j = await getJson("http://" + path); }
-  const rows = (j.StatisticSearch && j.StatisticSearch.row) || [];
-  if (!rows.length) throw new Error(j.RESULT ? j.RESULT.MESSAGE : "자료 없음");
-  const h = rows.map(x => [x.TIME.slice(0, 4) + "-" + x.TIME.slice(4, 6) + "-" + x.TIME.slice(6, 8), Number(x.DATA_VALUE)]);
-  return { price: h.at(-1)[1], prev: h.length > 1 ? h.at(-2)[1] : null, at: h.at(-1)[0], hist: h };
+async function fred(c) {
+  const since = new Date(Date.now() - (c.monthly ? 800 : 400) * 86400e3).toISOString().slice(0, 10);
+  const r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${c.fred}&cosd=${since}`, { headers: UA, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const h = (await r.text()).trim().split("\n").slice(1).map(l => l.split(",")).filter(x => x[1] && x[1] !== "." && !isNaN(+x[1])).map(x => [x[0], +x[1]]);
+  if (!h.length) throw new Error("자료 없음");
+  /* 그래프는 바뀐 날만 점으로 찍어도 모양이 같다. 날마다 같은 값이면 줄인다. */
+  const hh = h.filter((p, i) => i === 0 || i === h.length - 1 || p[1] !== h[i - 1][1] || i % 5 === 0);
+  let prev = null; for (let i = h.length - 2; i >= 0; i--) if (h[i][1] !== h.at(-1)[1] || c.monthly) { prev = h[i][1]; break; }
+  return { price: h.at(-1)[1], prev: c.monthly ? (h.length > 1 ? h.at(-2)[1] : null) : prev, at: h.at(-1)[0], hist: hh, month: !!c.monthly };
 }
 
 let old = {};
 try { if (PREV && existsSync(PREV)) for (const x of JSON.parse(readFileSync(PREV, "utf8")).items) old[x.id] = x; } catch (e) {}
 
 const items = [], errs = [];
-for (const c of [...YAHOO, ...ECOS]) {
+for (const c of [...YAHOO, ...FRED]) {
   const meta = { id: c.id, name: c.name, g: c.g, u: c.u || "", d: c.d };
   try {
-    let v = await (c.sym ? yahoo(c) : ecos(c));
+    let v = await (c.sym ? yahoo(c) : fred(c));
     if (c.per) {
       const base = items.find(x => x.id === c.per); if (!base) throw new Error(c.per + " 없음");
       const bm = new Map(base.hist), h = [];
       for (const [d, x] of v.hist) if (bm.has(d) && x) h.push([d, rnd(bm.get(d) / x, c.d + 1)]);
       if (h.length) h[h.length - 1][1] = rnd(base.price / v.price, c.d + 1);
       v = { price: h.length ? h.at(-1)[1] : rnd(base.price / v.price, c.d + 1), prev: h.length > 1 ? h.at(-2)[1] : null, at: v.at, hist: h };
-    }
-    /* ECOS는 열흘치만 오니, 지난 파일의 기록과 합쳐 1년치를 쌓는다. */
-    if (!c.sym && old[c.id] && old[c.id].hist) {
-      const m = new Map(old[c.id].hist); for (const [d, x] of v.hist) m.set(d, x);
-      const cut = new Date(Date.now() - 370 * 86400e3).toISOString().slice(0, 10);
-      v.hist = [...m.entries()].filter(([d]) => d >= cut).sort((a, b) => a[0] < b[0] ? -1 : 1);
     }
     items.push({ ...meta, ...v });
   } catch (e) {
@@ -101,5 +94,5 @@ for (const c of [...YAHOO, ...ECOS]) {
   }
 }
 writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), items, errs }));
-console.log(`ok ${items.length - errs.length}/${YAHOO.length + ECOS.length}`, errs.join(" | "));
+console.log(`ok ${YAHOO.length + FRED.length - errs.length}/${YAHOO.length + FRED.length}`, errs.join(" | "));
 if (items.length === 0) process.exit(1);

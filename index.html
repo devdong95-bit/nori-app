@@ -781,6 +781,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 </section>
 <style>
 /* ---------- 경제 ---------- */
+#econ{min-height:0;overflow:auto;padding:16px;width:100%;max-width:1180px;justify-self:center}
 #econ .nhead{margin-bottom:6px}
 #ecWhen{font-size:12.5px;color:var(--muted)}
 #ecBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -797,8 +798,8 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .ecard[aria-expanded="true"]{grid-column:1/-1;background:var(--wash);border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
 .ecard .en{font-size:13px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:baseline}
 .ecard .en em{font-style:normal;font-weight:500;font-size:11.5px}
-.ecard .ev{font:700 21px/1.15 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ecard .ev small{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:3px}
+.ecard .ev{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:4px;font:700 21px/1.2 var(--display);letter-spacing:0;font-variant-numeric:tabular-nums}
+.ecard .ev small{font:600 12.5px/1 var(--body);letter-spacing:0;color:var(--muted)}
 .ecard .ec{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .ecard .ec span{font-weight:500;color:var(--muted);margin-left:6px}
 .up{color:#e0353b}.dn{color:#1f6fe0}.flat{color:var(--muted)}
@@ -809,13 +810,13 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .ecard .eminmax{display:none;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:4px}
 .ecard[aria-expanded="true"] .eminmax{display:flex}
 #ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
-@media (max-width:759px){.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:18px}.ecard .ec{font-size:12px}.ecard .ec span{display:block;margin-left:0}#ecSeg{flex:1}#ecSeg button{flex:1}}
+@media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:12px}.ecard .ec span{display:block;margin-left:0}#ecSeg{flex:1}#ecSeg button{flex:1}}
 </style>
 <section id="econ" class="sheet" aria-label="경제">
   <div class="nhead"><h1>경제</h1><span id="ecWhen"></span><button type="button" class="btn" id="ecReload">새로고침</button></div>
   <div id="ecBar"><div id="ecSeg" role="tablist" aria-label="그래프 기간"><button type="button" role="tab" data-r="1m" aria-selected="true">1개월</button><button type="button" role="tab" data-r="3m" aria-selected="false">3개월</button><button type="button" role="tab" data-r="1y" aria-selected="false">1년</button></div><span id="ecMsg" role="status"></span></div>
   <div id="ecBody"></div>
-  <p id="ecSrc">카드를 누르면 그래프가 크게 펼쳐집니다. 등락은 전 거래일 종가와 비교한 값이고, 상승은 빨강, 하락은 파랑입니다.<br>자료: Yahoo Finance, 한국은행 경제통계시스템(ECOS). 시세는 15~20분 이상 늦을 수 있어 투자 판단용으로는 맞지 않습니다.</p>
+  <p id="ecSrc">카드를 누르면 그래프가 크게 펼쳐집니다. 등락은 전 거래일 종가와 비교한 값이고, 상승은 빨강, 하락은 파랑입니다.<br>자료: Yahoo Finance, 미국 연방준비제도 FRED. 한국 국채 10년은 한 달에 한 번 나오는 월평균 값입니다. 시세는 15~20분 이상 늦을 수 있어 투자 판단용으로는 맞지 않습니다.</p>
 </section>
 
 <aside id="chat" class="sheet" aria-label="노리와 대화하기">
@@ -2288,7 +2289,9 @@ function ecHist(x) {
   const h = x.hist || []; if (!h.length) return h;
   const days = { "1m": 31, "3m": 92, "1y": 366 }[econRange] || 31;
   const cut = iso(new Date(Date.now() - days * 86400e3));
-  return h.filter(p => p[0] >= cut);
+  const f = h.filter(p => p[0] >= cut);
+  /* 월 단위 자료는 짧은 기간에 점이 모자라니 최근 1년을 그린다. */
+  return f.length < 3 && x.month ? h.slice(-13) : f;
 }
 function renderEcon() {
   for (const b of $("ecSeg").children) b.setAttribute("aria-selected", String(b.dataset.r === econRange));
@@ -2311,11 +2314,11 @@ function renderEcon() {
       if (x.u) { const sm = document.createElement("small"); sm.textContent = x.u; v.append(sm); }
       const ch = document.createElement("span"); ch.className = "ec " + (dl ? ecCls(dl.c) : "flat");
       if (dl) {
-        ch.textContent = ecArrow(dl.c) + " " + ecFmt(Math.abs(dl.c), x.d) + (x.u === "%" ? "%p" : "") + " (" + (dl.p > 0 ? "+" : dl.p < 0 ? "−" : "") + Math.abs(dl.p).toFixed(2) + "%)";
+        ch.textContent = (x.month ? "전월 대비 " : "") + ecArrow(dl.c) + " " + ecFmt(Math.abs(dl.c), x.d) + (x.u === "%" ? "%p" : "") + " (" + (dl.p > 0 ? "+" : dl.p < 0 ? "−" : "") + Math.abs(dl.p).toFixed(2) + "%)";
       } else ch.textContent = "전일 비교 없음";
       if (hs.length > 1) {
         const pc = (hs.at(-1)[1] - hs[0][1]) / (hs[0][1] || 1) * 100, s = document.createElement("span");
-        s.textContent = rlabel + " " + (pc > 0 ? "+" : pc < 0 ? "−" : "") + Math.abs(pc).toFixed(1) + "%"; ch.append(s);
+        s.textContent = (x.month && hs.length > 3 && econRange !== "1y" ? "1년" : rlabel) + " " + (pc > 0 ? "+" : pc < 0 ? "−" : "") + Math.abs(pc).toFixed(1) + "%"; ch.append(s);
       }
       c.append(n, v, ch, ecSpark(hs, big));
       if (big && hs.length) {

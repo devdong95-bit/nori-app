@@ -2789,6 +2789,42 @@ $("wlQ").addEventListener("keydown", e => {
 $("wlHits").addEventListener("mousedown", e => e.preventDefault());
 $("wlHits").addEventListener("click", e => { const b = e.target.closest("button[data-code]"); if (b) addWatch(b.dataset.code); });
 document.addEventListener("click", e => { if (!e.target.closest("#wlFind")) $("wlHits").hidden = true; });
+/* 지표 가중치 자동 계산: 지난 1년 동안 각 지표의 5거래일 변화가 그다음 5거래일 주가 변화와 얼마나 같은 쪽으로 움직였는지(상관계수)를 보고,
+   가장 잘 맞는 지표를 3으로 두고 비례해 0~3(0.5 단위)로 정한다. 반대로 움직인 지표는 0. 공매도 잔고는 뒤집어(줄면 +) 센다. */
+async function wlAutoWt(w) {
+  const get = p => wlJson(p).catch(() => null);
+  const [px, fl, dep, sh] = await Promise.all([get("prices/" + w.code + ".json"), get("flows/" + w.code + ".json"), wlJson("deposit.json", 30 * 60e3).catch(() => null), get("shorts/" + w.code + ".json"), loadEcon().catch(() => null)]);
+  if (!px || px.length < 60) return null;
+  const dates = px.map(p => p[0]), P = px.map(p => p[1]), n = dates.length, K = 5;
+  const carry = rows => { if (!rows || !rows.length) return null; const m = new Map(rows); let last = null; const out = dates.map(d => { if (m.has(d) && m.get(d) != null) last = m.get(d); return last; }); return out.some(v => v != null) ? out : null; };
+  const idx = ecItem(w.mkt === "K" ? "kosdaq" : "kospi");
+  const S = { stk: P, idx: carry(idx && idx.hist), dep: carry(dep && dep.rows ? dep.rows.map(r => [r[0], r[1]]) : null) };
+  const shb = carry(sh ? sh.map(r => [r[0], r[2]]) : null); if (shb) S.short = shb.map(v => v == null ? null : -v);
+  if (fl && fl.length) { const m = new Map(fl.map(r => [r[0], r])); WL_FLOWS.forEach(f => { let c = 0, any = false; const a = dates.map(d => { const r = m.get(d); if (r) { c += r[f[2]]; any = true; } return any ? c : null; }); if (any) S[f[0]] = a; }); }
+  const ret = i => i + K < n ? P[i + K] / P[i] - 1 : null;
+  const corr = v => {
+    const xs = [], ys = [];
+    for (let i = K; i < n - K; i++) { if (v[i] == null || v[i - K] == null) continue; const x = v[i] - v[i - K], y = ret(i); if (y == null) continue; xs.push(x); ys.push(y); }
+    if (xs.length < 30) return null;
+    const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
+    let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, k) => { sxy += (x - mx) * (ys[k] - my); sxx += (x - mx) ** 2; syy += (ys[k] - my) ** 2; });
+    return sxx && syy ? sxy / Math.sqrt(sxx * syy) : null;
+  };
+  const rho = {}; for (const id in S) { if (!S[id]) continue; const r = corr(S[id]); if (r != null) rho[id] = r; }
+  const best = Math.max(0, ...Object.values(rho)); if (!(best > 0)) return null;
+  const wt = {}; for (const id in rho) { const v = Math.round(Math.max(0, rho[id]) / best * 3 * 2) / 2; if (v !== 1) wt[id] = v; }
+  return { wt, rho, at: Date.now() };
+}
+async function wlApplyAutoWt(code, quiet) {
+  const w = watch.get(code); if (!w) return;
+  const r = await wlAutoWt(w);
+  if (!r) { if (!quiet) toast(w.name + ": 자료가 부족해 가중치를 계산하지 못했습니다."); return; }
+  const cur = watch.get(code); if (!cur) return;
+  const nw = Object.assign({}, cur, { wt: r.wt, wtAuto: { at: r.at, rho: Object.fromEntries(Object.entries(r.rho).map(([k, v]) => [k, Math.round(v * 100) / 100])) }, updatedAt: Date.now() });
+  watch.set(code, nw); renderWatch();
+  const db = await dbP; if (db) write(() => db.doc("watch/" + code).set(nw));
+  if (!quiet) toast(w.name + " 가중치를 자동으로 계산했습니다.");
+}
 async function addWatch(code) {
   const c = (wlCorps || []).find(x => x.code === code); if (!c) return;
   $("wlQ").value = ""; $("wlHits").hidden = true;
@@ -2797,7 +2833,8 @@ async function addWatch(code) {
   const w = { code, name: c.name, corp: c.corp, mkt: c.mkt, order, createdAt: Date.now() };
   if (!watch.size) wlEdit = true;
   watch.set(code, w); wlSel = code; LS.set("nori.wlSel.v1", wlSel); renderWatch();
-  const db = await dbP; if (db && !(await write(() => db.doc("watch/" + code).set(w)))) { watch.delete(code); renderWatch(); }
+  const db = await dbP; if (db && !(await write(() => db.doc("watch/" + code).set(w)))) { watch.delete(code); renderWatch(); return; }
+  wlApplyAutoWt(code, true); /* 새 종목은 지표 가중치를 자동으로 채운다 */
 }
 async function removeWatch(code) {
   const prev = watch.get(code); if (!prev) return;
@@ -3020,8 +3057,12 @@ function wlWtBox(w, iname) {
     const lb = el("label"); const inp = document.createElement("input"); inp.type = "number"; inp.min = "0"; inp.max = "10"; inp.step = "0.5"; inp.inputMode = "decimal"; inp.value = String(wlWt(w.wt, id)); inp.dataset.wt = id; inp.dataset.code = w.code;
     lb.append(el("span", "", name), inp); row.append(lb);
   }
+  let autoNote = null;
   const rs = el("button", "btn", "모두 1로"); rs.type = "button"; rs.dataset.wtReset = w.code; row.append(rs);
+  const au = el("button", "btn", "자동"); au.type = "button"; au.dataset.wtAuto = w.code; au.title = "지난 1년 자료로 지표 가중치를 계산해 넣기"; row.append(au);
+  if (w.wtAuto && w.wtAuto.rho) { const nm = { stk: w.name, idx: iname, ...Object.fromEntries(WL_OVL.map(o => [o[0], o[1]])) }; autoNote = el("p", "wlnote", "자동 계산(" + iso(new Date(w.wtAuto.at)) + "): 지난 1년, 각 지표의 5거래일 변화와 그다음 5거래일 주가 변화의 상관 — " + Object.entries(w.wtAuto.rho).map(([k, v]) => (nm[k] || k) + " " + (v > 0 ? "+" : "") + v.toFixed(2)).join(", ") + ". 가장 잘 맞는 지표를 3으로 두고 비례해 정했고, 반대로 움직인 지표는 0입니다."); }
   box.append(row, el("p", "wlnote", "굵은 검은 \'종합\' 선은 켜진 선들의 높이를 이 가중치로 평균한 선이고, 색 밴드는 종합 선의 최근 5거래일 방향(양(+) 빨강, 음(−) 파랑)을 따릅니다. 공매도는 음의 지표라 축을 뒤집어 그립니다(선이 올라가면 잔고 감소). 0이면 종합에서 뺍니다. 종목마다 따로 저장되고 다른 기기에도 맞춰집니다."));
+  if (autoNote) box.append(autoNote);
   return box;
 }
 async function wlSaveWt(code, wt) {
@@ -3304,7 +3345,7 @@ $("wlChips").addEventListener("click", e => {
 });
 $("wlSub").addEventListener("click", e => { const b = e.target.closest("button[data-sub]"); if (!b) return; wlSub = b.dataset.sub; LS.set("nori.wlSub.v2", wlSub); renderWatch(); });
 $("wlCats").addEventListener("click", e => { const b = e.target.closest("button[data-cat]"); if (!b) return; wlCatSel = b.dataset.cat; wlShow = 40; renderWatch(); });
-$("wlPx").addEventListener("click", e => { if (e.target.closest("[data-wt-toggle]")) { wlWtOpen = !wlWtOpen; renderWatch(); return; } const r = e.target.closest("[data-wt-reset]"); if (r) { wlSaveWt(r.dataset.wtReset, {}); return; } });
+$("wlPx").addEventListener("click", e => { if (e.target.closest("[data-wt-toggle]")) { wlWtOpen = !wlWtOpen; renderWatch(); return; } const r = e.target.closest("[data-wt-reset]"); if (r) { wlSaveWt(r.dataset.wtReset, {}); return; } const au = e.target.closest("[data-wt-auto]"); if (au) { au.disabled = true; au.textContent = "계산 중…"; wlApplyAutoWt(au.dataset.wtAuto); return; } });
 $("wlPx").addEventListener("change", e => { const i = e.target.closest("input[data-wt]"); if (!i) return; const w = watch.get(i.dataset.code); if (!w) return; const v = Math.max(0, Math.min(10, Number(i.value))); const wt = Object.assign({}, w.wt || {}); if (isNaN(v) || v === 1) delete wt[i.dataset.wt]; else wt[i.dataset.wt] = v; wlSaveWt(w.code, wt); });
 $("wlPx").addEventListener("click", e => { const f = e.target.closest(".wlftg button[data-flow]"); if (f) { wlFlowOn[f.dataset.flow] = !wlOn(f.dataset.flow); LS.set("nori.wlFlow.v1", wlFlowOn); renderWatch(); return; } });
 $("wlPx").addEventListener("click", e => { const b = e.target.closest(".wlpxseg button[data-r]"); if (!b) return; wlPxRange = b.dataset.r; LS.set("nori.wlPx.v1", wlPxRange); renderWatch(); });
@@ -3314,7 +3355,7 @@ dbP.then(db => {
   if (!db) return;
   db.collection("watch").onSnapshot(snap => {
     watch.clear();
-    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (v && v.code && v.name) watch.set(d.id, { code: String(v.code), name: String(v.name), corp: String(v.corp || ""), mkt: String(v.mkt || ""), order: Number(v.order) || 0, createdAt: Number(v.createdAt) || 0, wt: v.wt && typeof v.wt === "object" ? v.wt : {} }); }
+    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (v && v.code && v.name) watch.set(d.id, { code: String(v.code), name: String(v.name), corp: String(v.corp || ""), mkt: String(v.mkt || ""), order: Number(v.order) || 0, createdAt: Number(v.createdAt) || 0, wt: v.wt && typeof v.wt === "object" ? v.wt : {}, wtAuto: v.wtAuto && typeof v.wtAuto === "object" ? v.wtAuto : null }); }
     if (state.view === "econ" && econMode === "watch") renderWatch();
   }, () => {});
 });

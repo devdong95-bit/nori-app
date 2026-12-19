@@ -883,7 +883,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wllg i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .wllg .rev{background:var(--c-sch)}.wllg .op{background:#e0353b;opacity:.8}
 .wllg .stk{background:var(--stk);height:4px;vertical-align:3px}.wllg .idx{background:var(--idx);height:4px;vertical-align:3px}
-.wllg .hu,.wllg .hd{width:14px;height:12px;border-radius:2px;vertical-align:-1px}.wllg .hu{background:repeating-linear-gradient(45deg,#e0353b 0 1.5px,transparent 1.5px 5px)}.wllg .hd{background:repeating-linear-gradient(45deg,#1f6fe0 0 1.5px,transparent 1.5px 5px)}
+.wllg .hu,.wllg .hd{width:14px;height:12px;border-radius:2px;vertical-align:-1px}.wllg .hu{background:rgba(224,53,59,.35)}.wllg .hd{background:rgba(31,111,224,.35)}
 .wlscroll{overflow-x:auto}
 .wlft{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:100%}
 .wlft th,.wlft td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -3192,7 +3192,7 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
   for (const t of ticks) { svg.append(mk("line", { x1: 0, x2: W, y1: Y(t), y2: Y(t), class: "grid", "vector-effect": "non-scaling-stroke" })); const l = el("span", "ylab", ecFmt(t, 0)); l.style.top = (Y(t) / H * 100) + "%"; plot.append(l); }
   svg.append(mk("line", { x1: 0, x2: W, y1: Y(100), y2: Y(100), class: "base", "vector-effect": "non-scaling-stroke" }));
   const path = arr => arr.map((p, i) => p ? [i, p] : null).filter(Boolean).map(([i, p], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
-  /* 빗금 밴드: 켜 있는 선들의 위·아래 끝 사이를 칠하고, 그 선들의 최근 추세를 종합해
+  /* 색 밴드: 켜 있는 선들의 위·아래 끝 사이를 칠하고, 그 선들의 최근 추세를 종합해
      오르는 쪽이면 빨강, 내리는 쪽이면 파랑으로 칠한다(공매도 잔고는 늘면 내림 쪽으로 센다). */
   const defs = mk("defs", {});
   for (const [id, cls] of [["wlHatchUp", "up"], ["wlHatchDn", "dn"]]) {
@@ -3230,7 +3230,7 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
     for (let i = 0; i < n - 1; i++) {
       if (top[i] == null || top[i + 1] == null) continue;
       const t = trend[i + 1];
-      band.append(mk("polygon", { points: `${X(i)},${top[i]} ${X(i + 1)},${top[i + 1]} ${X(i + 1)},${bot[i + 1]} ${X(i)},${bot[i]}`, fill: `url(#${t >= 0 ? "wlHatchUp" : "wlHatchDn"})`, class: "hz", style: "opacity:" + Math.min(.85, .3 + Math.abs(t) * 10).toFixed(2) }));
+      band.append(mk("polygon", { points: `${X(i)},${top[i]} ${X(i + 1)},${top[i + 1]} ${X(i + 1)},${bot[i + 1]} ${X(i)},${bot[i]}`, fill: t >= 0 ? "#e0353b" : "#1f6fe0", stroke: "none", "shape-rendering": "crispEdges", class: "hzf", style: "opacity:" + Math.min(.42, .14 + Math.abs(t) * 6).toFixed(2) }));
     }
   }
   const vline = mk("line", { y1: 0, y2: H, class: "vline", "vector-effect": "non-scaling-stroke", visibility: "hidden" }); svg.append(vline);

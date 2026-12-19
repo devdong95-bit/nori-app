@@ -2995,9 +2995,9 @@ const wlShares = v => { const a = Math.abs(v), s = v < 0 ? "−" : v > 0 ? "+" :
 const wlJo = v => v >= 10000 ? (v / 10000).toFixed(1) + "조" : Math.round(v).toLocaleString("ko-KR") + "억";
 /* 작은 변화가 크게 보이지 않도록 높이 폭을 평균의 일정 비율 이상으로 */
 function wlSpan(v, frac) { const lo = Math.min(...v), hi = Math.max(...v), m = (lo + hi) / 2, need = Math.abs(m) * frac; if (hi - lo >= need) return [lo, hi]; return [m - need / 2, m + need / 2]; }
-function wlOvlBar() {
+function wlOvlBar(sname, iname) {
   const bar = el("div", "wlftg"); bar.append(el("span", "lb", "겹쳐 보기"));
-  for (const [id, name, col] of WL_OVL) { const b = el("button", "", name); b.type = "button"; b.dataset.flow = id; b.style.setProperty("--fc", col); b.setAttribute("aria-pressed", String(wlOn(id))); bar.append(b); }
+  for (const [id, name, col] of [["stk", sname || "주가", "#6a3fd6"], ["idx", iname || "지수", "#f08a24"], ...WL_OVL]) { const b = el("button", "", name); b.type = "button"; b.dataset.flow = id; b.style.setProperty("--fc", col); b.setAttribute("aria-pressed", String(wlOn(id))); bar.append(b); }
   return bar;
 }
 /* 날짜(주가 거래일)에 맞춘 수급 자료 만들기 */
@@ -3174,7 +3174,7 @@ async function renderWlPx(w, seq) {
   const [fl, dp, sh] = await Promise.allSettled([wlJson("flows/" + w.code + ".json"), wlJson("deposit.json", 30 * 60e3), wlJson("shorts/" + w.code + ".json")]);
   if (seq !== wlRenderSeq) return;
   const ov = wlOvlData(sN.map(p => p[0]), fl.value, dp.value, sh.value);
-  box.append(wlOvlBar(), wlCompareChart(sN, iN, w.name, iname, ov));
+  box.append(wlOvlBar(w.name, iname), wlCompareChart(sN, iN, w.name, iname, ov));
   const miss = [[ov.inv, "frgn", "투자자별 순매수"], [ov.dep, "dep", "예탁금"], [ov.short, "short", "공매도"]].filter(([d, id]) => !d && (id !== "frgn" || WL_FLOWS.some(f => wlOn(f[0]))) && (id === "frgn" || wlOn(id))).map(x => x[2]);
   if (miss.length) box.append(el("p", "wlnote", miss.join(", ") + " 자료를 아직 받지 못했습니다. 상장사 전체를 돌아가며 받는 중이라 몇 시간 안에 채워집니다."));
   const sig = wlSignalBox(ov); if (sig) box.append(sig);
@@ -3193,7 +3193,7 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
   svg.append(mk("line", { x1: 0, x2: W, y1: Y(100), y2: Y(100), class: "base", "vector-effect": "non-scaling-stroke" }));
   const path = arr => arr.map((p, i) => p ? [i, p] : null).filter(Boolean).map(([i, p], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
   /* 두 선 사이를 빗금으로: 종목이 지수보다 위면 빨강, 아래면 파랑. 선이 엇갈리는 곳에서 나눈다. */
-  if (iN) {
+  if (iN && wlOn("idx")) {
     const defs = mk("defs", {});
     for (const [id, cls] of [["wlHatchUp", "up"], ["wlHatchDn", "dn"]]) {
       const pt = mk("pattern", { id, patternUnits: "userSpaceOnUse", width: 9, height: 9, patternTransform: "rotate(45)" });
@@ -3201,7 +3201,7 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
       defs.append(pt);
     }
     svg.append(defs);
-    for (let i = 0; i < sN.length - 1; i++) {
+    if (wlOn("stk")) for (let i = 0; i < sN.length - 1; i++) {
       const a = iN[i], b = iN[i + 1]; if (!a || !b) continue;
       const d0 = sN[i][1] - a[1], d1 = sN[i + 1][1] - b[1], x0 = X(i), x1 = X(i + 1);
       const quad = (xa, sa, ia, xb, sb, ib, up) => svg.append(mk("polygon", { points: `${xa},${Y(sa)} ${xb},${Y(sb)} ${xb},${Y(ib)} ${xa},${Y(ia)}`, fill: `url(#${up ? "wlHatchUp" : "wlHatchDn"})`, class: "hz" }));
@@ -3212,7 +3212,7 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
     }
     svg.append(mk("path", { d: path(iN), class: "idx", fill: "none", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
   }
-  svg.append(mk("path", { d: path(sN), class: "stk", fill: "none", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+  if (wlOn("stk")) svg.append(mk("path", { d: path(sN), class: "stk", fill: "none", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
   /* 겹쳐 보는 선: 선마다(투자자 셋은 함께) 높이를 맞춘다 */
   const YO = (v, lo, hi) => H * .06 + (1 - (v - lo) / ((hi - lo) || 1)) * H * .88;
   const oline = (vals, lo, hi, col, dash) => { const d = vals.map((v, i) => v == null ? null : [i, v]).filter(Boolean).map(([i, v], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + YO(v, lo, hi).toFixed(1)).join(""); if (d) svg.append(mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.8, "stroke-dasharray": dash || "", opacity: .9, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round", class: "ovl" })); };
@@ -3233,8 +3233,8 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
     vline.setAttribute("x1", X(i)); vline.setAttribute("x2", X(i)); vline.setAttribute("visibility", "visible");
     tip.hidden = false; tip.textContent = "";
     const a = sN[i], b = iN && iN[i], f = v => (v - 100 > 0 ? "+" : v - 100 < 0 ? "−" : "") + Math.abs(v - 100).toFixed(2) + "%";
-    tip.append(el("b", "", a[0]), el("span", "", sname + " " + ecFmt(a[2], 0) + "원 (" + f(a[1]) + ")"));
-    if (b) tip.append(el("span", "", iname + " " + ecFmt(b[2], 2) + " (" + f(b[1]) + ")"));
+    tip.append(el("b", "", a[0])); if (wlOn("stk")) tip.append(el("span", "", sname + " " + ecFmt(a[2], 0) + "원 (" + f(a[1]) + ")"));
+    if (b && wlOn("idx")) tip.append(el("span", "", iname + " " + ecFmt(b[2], 2) + " (" + f(b[1]) + ")"));
     const row = (col, t) => { const sp = el("span", "ov"); const dot = el("i"); dot.style.background = col; sp.append(dot, t); tip.append(sp); };
     for (const [fl, k] of onInv) { const d = ov.inv.daily[i]; row(fl[3], fl[1] + " " + (d ? wlShares(d[fl[2]]) : "-") + " · 누적 " + wlShares(ov.inv.cum[k][i])); }
     if (ov && ov.dep && wlOn("dep")) row("#2563eb", "예탁금 " + (ov.dep.raw[i] != null ? wlJo(ov.dep.raw[i]) + "원" : "-") + (ov.dep.credit[i] != null ? " · 신용 " + wlJo(ov.dep.credit[i]) : ""));
@@ -3255,7 +3255,7 @@ $("wlChips").addEventListener("click", e => {
 });
 $("wlSub").addEventListener("click", e => { const b = e.target.closest("button[data-sub]"); if (!b) return; wlSub = b.dataset.sub; LS.set("nori.wlSub.v2", wlSub); renderWatch(); });
 $("wlCats").addEventListener("click", e => { const b = e.target.closest("button[data-cat]"); if (!b) return; wlCatSel = b.dataset.cat; wlShow = 40; renderWatch(); });
-$("wlPx").addEventListener("click", e => { const f = e.target.closest(".wlftg button[data-flow]"); if (f) { wlFlowOn[f.dataset.flow] = f.dataset.flow === "dep" ? wlFlowOn.dep === false : !wlFlowOn[f.dataset.flow]; LS.set("nori.wlFlow.v1", wlFlowOn); renderWatch(); return; } });
+$("wlPx").addEventListener("click", e => { const f = e.target.closest(".wlftg button[data-flow]"); if (f) { wlFlowOn[f.dataset.flow] = !wlOn(f.dataset.flow); LS.set("nori.wlFlow.v1", wlFlowOn); renderWatch(); return; } });
 $("wlPx").addEventListener("click", e => { const b = e.target.closest(".wlpxseg button[data-r]"); if (!b) return; wlPxRange = b.dataset.r; LS.set("nori.wlPx.v1", wlPxRange); renderWatch(); });
 for (const id of ["wlPx", "wlFin"]) { const go = e => { const tr = e.target.closest("tr[data-go]"); if (!tr || (e.type === "keydown" && e.key !== "Enter")) return; wlSel = tr.dataset.go; LS.set("nori.wlSel.v1", wlSel); renderWatch(); $("wlBox").scrollIntoView({ block: "start", behavior: "smooth" }); }; $(id).addEventListener("click", go); $(id).addEventListener("keydown", go); }
 $("wlMore").addEventListener("click", () => { wlShow += 60; renderWatch(); });

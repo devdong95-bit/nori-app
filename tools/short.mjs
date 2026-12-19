@@ -35,7 +35,7 @@ async function one(code) {
 }
 const todo = codes.sort((a, b) => (meta[a] || 0) - (meta[b] || 0)).filter(c => Date.now() - (meta[c] || 0) > 6 * 3600e3);
 const t0 = Date.now(); let ok = 0, fail = 0, empty = 0;
-await Promise.all(Array.from({ length: 3 }, async () => {
+await Promise.all(Array.from({ length: 6 }, async () => {
   while (todo.length && Date.now() - t0 < BUDGET && fail < 30) { const c = todo.shift(); try { if (!(await one(c))) empty++; ok++; } catch (e) { fail++; if (fail < 4) console.log("실패", c, e.message); meta[c] = Date.now() - 5 * 3600e3; } }
 }));
 writeFileSync(join(OUT, "meta.json"), JSON.stringify(meta));

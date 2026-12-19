@@ -38,16 +38,17 @@ h2{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
 .link{background:none;border:0;padding:0;color:var(--accent-ink);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* 메뉴별 파스텔 색: 일정 하늘, 할일 민트, 메모 레몬, 노리 라일락 */
-:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-econ:#a6e3dc;--c-econ-ink:#1c756c;--c-econ-wash:#e5f6f3;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
+:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-econ:#a6e3dc;--c-econ-ink:#1c756c;--c-econ-wash:#e5f6f3;--c-car:#bcc6f7;--c-car-ink:#3d4fb0;--c-car-wash:#eceffd;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-car-ink:#bcc6f7;--c-car-wash:#232a47;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
+:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-car-ink:#bcc6f7;--c-car-wash:#232a47;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
 body[data-view="schedule"],#viewNav [data-tab="schedule"],#tabs [data-tab="schedule"]{--accent:var(--c-sch);--accent-ink:var(--c-sch-ink);--wash:var(--c-sch-wash);--on-accent:var(--on-pastel)}
 body[data-view="todos"],#viewNav [data-tab="todos"],#tabs [data-tab="todos"]{--accent:var(--c-todo);--accent-ink:var(--c-todo-ink);--wash:var(--c-todo-wash);--on-accent:var(--on-pastel)}
 body[data-view="notes"],#viewNav [data-tab="notes"],#tabs [data-tab="notes"]{--accent:var(--c-note);--accent-ink:var(--c-note-ink);--wash:var(--c-note-wash);--on-accent:var(--on-pastel)}
 body[data-view="places"],#viewNav [data-tab="places"],#tabs [data-tab="places"]{--accent:var(--c-place);--accent-ink:var(--c-place-ink);--wash:var(--c-place-wash);--on-accent:var(--on-pastel)}
 body[data-view="ledger"],#viewNav [data-tab="ledger"],#tabs [data-tab="ledger"]{--accent:var(--c-led);--accent-ink:var(--c-led-ink);--wash:var(--c-led-wash);--on-accent:var(--on-pastel)}
 body[data-view="econ"],#viewNav [data-tab="econ"],#tabs [data-tab="econ"]{--accent:var(--c-econ);--accent-ink:var(--c-econ-ink);--wash:var(--c-econ-wash);--on-accent:var(--on-pastel)}
+body[data-view="car"],#viewNav [data-tab="car"],#tabs [data-tab="car"]{--accent:var(--c-car);--accent-ink:var(--c-car-ink);--wash:var(--c-car-wash);--on-accent:var(--on-pastel)}
 #chat,#talkBtn,#tabs [data-tab="chat"],#viewNav [data-tab="chat"],#brainDlg,body[data-embed]{--accent:var(--c-nori);--accent-ink:var(--c-nori-ink);--wash:var(--c-nori-wash);--on-accent:var(--on-pastel)}
 #viewNav button[aria-current="true"],#tabs button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
 #tabs button[aria-current="true"]{border-top-color:var(--accent-ink)}
@@ -81,8 +82,8 @@ claude-header{display:flex;align-items:center;gap:12px;padding:10px 16px;min-hei
 #viewNav{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
 #viewNav button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
 #viewNav button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
-body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger,body:not([data-view="econ"]) #econ{display:none!important}
-body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #ledger,body[data-solo] #econ,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
+body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger,body:not([data-view="econ"]) #econ,body:not([data-view="car"]) #car{display:none!important}
+body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #ledger,body[data-solo] #econ,body[data-solo] #car,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
 body[data-solo] #app{grid-template-columns:minmax(0,1fr)}
 .chead>span{flex-wrap:wrap;justify-content:flex-end}
 #talkBtn{display:none!important}
@@ -135,7 +136,7 @@ body[data-solo] .chead{cursor:default}
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
   <div id="permWrap"><button type="button" class="btn" id="permBtn" aria-expanded="false" aria-controls="permPop" aria-label="설정" title="설정">⚙<span class="lbl"> 설정</span></button>
     <div id="permPop" role="dialog" aria-label="설정" hidden><div id="permList"></div></div></div>
-  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="econ" aria-current="false">경제</button><button type="button" data-tab="chat" aria-current="false">대화하기</button></nav>
+  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="econ" aria-current="false">경제</button><button type="button" data-tab="car" aria-current="false">차량</button><button type="button" data-tab="chat" aria-current="false">대화하기</button></nav>
   <button type="button" class="btn primary" id="talkBtn" aria-expanded="false">노리랑 대화하기</button>
   </div>
 </claude-header>
@@ -924,6 +925,85 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <p id="ecSrc">카드의 큰 글씨는 고른 기간 동안의 변화(추이)이고, 작은 글씨는 전 거래일 대비입니다. 상승은 빨강, 하락은 파랑입니다. 카드를 누르면 눈금과 이동평균이 있는 큰 그래프가 펼쳐지고, 그래프를 짚으면 그날 값이 나옵니다.<br>자료: Yahoo Finance. 시세는 15~20분 이상 늦을 수 있어 투자 판단용으로는 맞지 않습니다.</p>
 </section>
 
+<style>
+/* ---------- 차량: 남색 파스텔 ---------- */
+#car{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:16px;width:100%;max-width:1180px;justify-self:center}
+#car .nhead{margin-bottom:0}
+#carBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#carChips{display:flex;gap:6px;flex-wrap:wrap}
+#carChips button{display:flex;flex-direction:column;align-items:flex-start;padding:7px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);font-weight:700;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.25}
+#carChips button small{font-size:11.5px;font-weight:500;color:var(--muted)}
+#carChips button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+#carChips button[aria-selected="true"] small{color:var(--on-accent);opacity:.75}
+#carInfo{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+#carInfo b{color:var(--ink);font-size:15px}
+#carInfo .link{border:0;background:none;padding:2px 4px;color:var(--accent-ink);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer}
+#carMain{display:flex;flex-direction:column;gap:12px}
+#car[data-none] #carMain,#car[data-none] #carInfo,#car[data-none] #carAdd,#car[data-none] #carBar{display:none}
+#carKpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#carKpi div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+#carKpi span{display:block;font-size:12.5px;color:var(--muted)}
+#carKpi b{display:block;margin-top:2px;font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink)}
+#carKpi small{display:block;font-size:12px;color:var(--muted)}
+.cbox{padding:12px 14px;border-radius:12px;border-top:4px solid var(--accent-ink);background:var(--wash)}
+.cbox h3{font:700 15px/1.3 var(--display);color:var(--ink)}
+.cbhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cbhead h3{margin-right:auto}
+.cbhead .btn{padding:5px 11px;font-size:13px}
+#cpList{display:flex;flex-direction:column;gap:6px}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.cp:hover{border-color:var(--accent-ink)}
+.cp b{font-size:15px}
+.cp small{grid-column:1/2;font-size:12.5px;color:var(--muted)}
+.cp .st{grid-row:1/3;grid-column:2/3;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.cp .tag{padding:3px 9px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--wash);color:var(--accent-ink)}
+.cp[data-s="over"] .tag{background:color-mix(in srgb,var(--sun) 18%,var(--sheet));color:var(--sun)}
+.cp[data-s="soon"] .tag{background:var(--c-note-wash);color:var(--c-note-ink)}
+.cp[data-s="none"] .tag{background:var(--paper);color:var(--muted)}
+.cp .done{padding:3px 9px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);font-size:12px;font-weight:600;color:var(--accent-ink);cursor:pointer}
+#cpEmpty{font-size:14px;color:var(--muted)}
+#cpEmpty .btn{margin-left:6px}
+#carFilter{display:flex;gap:6px;flex-wrap:wrap}
+#carFilter button{padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--sheet);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+#carFilter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+#carList{display:flex;flex-direction:column}
+.cr{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:2px 10px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
+.cr:hover{background:var(--sheet)}
+.cr .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cr .t{min-width:0}
+.cr .t i{font-style:normal;display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;background:var(--sheet);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--accent-ink)}
+.cr .t small{display:block;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.cr .a{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cr .a small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+#carMore{align-self:center;margin-top:6px}
+#carDlg form[data-k="fuel"] .cdf-item,#carDlg form:not([data-k="fuel"]) .cdf-fuel{display:none}
+#carDlg .ck{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+#carDlg .ck input{width:auto}
+#carDlg .hint{font-size:12.5px;color:var(--muted)}
+#carDlg .ldw input.ldate,#cpDlg .ldw input.ldate{width:100%}
+@media (max-width:759px){#car{padding:14px 12px}.cp{grid-template-columns:minmax(0,1fr)}.cp small{grid-column:1/-1}.cp .st{grid-row:auto;grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;margin-top:6px}#carKpi{grid-template-columns:repeat(2,minmax(0,1fr))}#carKpi b{font-size:18px}.cr{grid-template-columns:minmax(0,1fr) auto}.cr .d{grid-column:1/-1}}
+</style>
+<section id="car" class="sheet" aria-label="차량">
+  <div class="nhead"><h1>차량</h1><span style="margin-left:auto"></span><button type="button" class="btn primary" id="carAdd">+ 기록</button></div>
+  <div id="carBar"><div id="carChips" role="tablist" aria-label="차량 고르기"></div><button type="button" class="btn" id="carNew">+ 차량 등록</button></div>
+  <div id="carInfo"></div>
+  <div id="carNone" class="cbox" hidden><h3>등록된 차량이 없습니다</h3><p class="empty" style="margin:6px 0 10px">차량을 등록하면 차량마다 주유·정비 기록과 다음 정비 시기를 따로 관리합니다.</p><button type="button" class="btn primary" id="carNew2">+ 차량 등록</button></div>
+  <div id="carMain">
+  <div id="carKpi"></div>
+  <div class="cbox">
+    <div class="cbhead"><h3>다음 정비</h3><button type="button" class="btn" id="cpAdd">+ 항목</button></div>
+    <div id="cpList"></div>
+    <p id="cpEmpty" hidden>정비 주기 항목이 없습니다.<button type="button" class="btn" id="cpSeed">기본 항목 넣기</button></p>
+  </div>
+  <div class="cbox">
+    <div class="cbhead"><h3>기록</h3><div id="carFilter"></div></div>
+    <div id="carList"></div>
+    <p class="empty" id="carEmpty" hidden>아직 기록이 없습니다. 주유나 정비를 하면 "+ 기록"으로 적어 두세요.</p>
+    <button type="button" class="btn" id="carMore" hidden>더 보기</button>
+  </div>
+</div>
+</section>
+
 <aside id="chat" class="sheet" aria-label="노리와 대화하기">
   <div class="chead"><h2>노리와 대화하기</h2><span style="display:flex;gap:12px"><button type="button" class="link" id="soloBtn">채팅만 보기</button><button type="button" class="link" id="brainBtn">노리가 배운 것</button><button type="button" class="link" id="clearChat" hidden>대화 지우기</button><button type="button" class="link" id="chatClose" aria-label="노리 창 닫기">닫기 ✕</button></span></div>
   <div id="log" aria-live="polite"></div>
@@ -998,6 +1078,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <button type="button" data-tab="places" aria-current="false">위치</button>
   <button type="button" data-tab="ledger" aria-current="false">가계부</button>
   <button type="button" data-tab="econ" aria-current="false">경제</button>
+  <button type="button" data-tab="car" aria-current="false">차량</button>
   <button type="button" data-tab="chat" aria-current="false">대화하기</button>
 </nav>
 
@@ -1121,6 +1202,79 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <div class="actions">
       <button type="button" class="btn" id="goalDel" style="margin-right:auto;color:var(--sun)">삭제</button>
       <button type="button" class="btn" id="goalCancel">취소</button>
+      <button class="btn primary">저장</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="vehDlg" aria-labelledby="vehHead">
+  <form id="vehEdit" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
+    <h2 id="vehHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">차량 등록</h2>
+    <div class="row">
+      <div class="f"><label for="vehName" class="req">이름</label><input id="vehName" maxlength="30" autocomplete="off" placeholder="예: 우리 차"></div>
+      <div class="f"><label for="vehPlate">차량번호</label><input id="vehPlate" maxlength="20" autocomplete="off" placeholder="예: 12가 3456"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="vehModel">차종</label><input id="vehModel" maxlength="40" autocomplete="off" placeholder="예: 쏘렌토"></div>
+      <div class="f"><label for="vehYear">연식</label><input id="vehYear" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="vehFuel">연료</label><select id="vehFuel"><option value="">-</option><option>휘발유</option><option>경유</option><option>LPG</option><option>하이브리드</option><option>전기</option><option>수소</option></select></div>
+      <div class="f"><label for="vehOdo">등록 때 주행거리 (km)</label><input id="vehOdo" inputmode="numeric" maxlength="9" autocomplete="off"></div>
+    </div>
+    <div class="f"><label for="vehMemo">메모</label><textarea id="vehMemo" rows="2" maxlength="1000" placeholder="보험사, 구입일 등"></textarea></div>
+    <label class="ck" id="vehSeedL" style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink)"><input type="checkbox" id="vehSeed" checked style="width:auto"> 기본 정비 항목 넣기 (엔진오일, 에어컨 필터 등)</label>
+    <p id="vehErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
+    <div class="actions">
+      <button type="button" class="btn" id="vehDel" style="margin-right:auto;color:var(--sun)">삭제</button>
+      <button type="button" class="btn" id="vehCancel">취소</button>
+      <button class="btn primary">저장</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="carDlg" aria-labelledby="carHead">
+  <form id="carEdit" novalidate data-k="fuel" style="display:flex;flex-direction:column;gap:12px;padding:18px">
+    <h2 id="carHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">차량 기록</h2>
+    <div class="row">
+      <div class="f"><label for="carDate" class="req">일자</label><input id="carDate" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate"></div>
+      <div class="f"><label for="carKind" class="req">종류</label><select id="carKind"></select></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="carOdo">주행거리 (km)</label><input id="carOdo" inputmode="numeric" autocomplete="off" maxlength="9"></div>
+      <div class="f"><label for="carAmt">금액 (원)</label><input id="carAmt" inputmode="numeric" autocomplete="off" maxlength="13"></div>
+    </div>
+    <div class="row cdf-fuel">
+      <div class="f"><label for="carLit">주유량 (L)</label><input id="carLit" inputmode="decimal" autocomplete="off" maxlength="7"></div>
+      <div class="f"><label>&nbsp;</label><label class="ck"><input type="checkbox" id="carFull" checked> 가득 채움</label></div>
+    </div>
+    <div class="f cdf-item"><label for="carItem">정비 항목</label><input id="carItem" maxlength="200" list="carItemOpts" autocomplete="off"><datalist id="carItemOpts"></datalist><span class="hint">여러 개면 쉼표로 나눠 적어 주세요. 다음 정비 항목과 이름이 같으면 주기가 여기서 다시 시작합니다.</span></div>
+    <div class="f"><label for="carPlace">장소</label><input id="carPlace" maxlength="80" autocomplete="off"></div>
+    <div class="f"><label for="carMemo">메모</label><textarea id="carMemo" rows="2" maxlength="1000"></textarea></div>
+    <p id="carErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
+    <div class="actions">
+      <button type="button" class="btn" id="carDel" style="margin-right:auto;color:var(--sun)">삭제</button>
+      <button type="button" class="btn" id="carCancel">취소</button>
+      <button class="btn primary">저장</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="cpDlg" aria-labelledby="cpHead">
+  <form id="cpEdit" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
+    <h2 id="cpHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">정비 항목</h2>
+    <div class="f"><label for="cpName" class="req">항목</label><input id="cpName" maxlength="40" autocomplete="off" placeholder="예: 엔진오일"></div>
+    <div class="row">
+      <div class="f"><label for="cpKm">주기 (km)</label><input id="cpKm" inputmode="numeric" autocomplete="off" maxlength="7"></div>
+      <div class="f"><label for="cpMon">주기 (개월)</label><input id="cpMon" inputmode="numeric" autocomplete="off" maxlength="3"></div>
+    </div>
+    <p class="hint" style="font-size:12.5px;color:var(--muted)">둘 중 먼저 오는 쪽으로 알려 드립니다. 하나만 적어도 됩니다.</p>
+    <div class="row">
+      <div class="f"><label for="cpLastD">마지막 교체일</label><input id="cpLastD" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate"></div>
+      <div class="f"><label for="cpLastO">마지막 교체 때 주행거리</label><input id="cpLastO" inputmode="numeric" autocomplete="off" maxlength="9"></div>
+    </div>
+    <p class="hint" style="font-size:12.5px;color:var(--muted)">기록에 이 항목이 있으면 기록이 더 최근인 쪽을 씁니다. 처음 쓸 때 지난번 교체 시점을 여기에 적어 두세요.</p>
+    <p id="cpErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
+    <div class="actions">
+      <button type="button" class="btn" id="cpDel" style="margin-right:auto;color:var(--sun)">삭제</button>
+      <button type="button" class="btn" id="cpCancel">취소</button>
       <button class="btn primary">저장</button>
     </div>
   </form>
@@ -1424,7 +1578,7 @@ async function gapi(url, opt) {
 /* 데이터 한 덩어리: { events:{id:doc}, todos:{}, notes:{}, brain:{}, tomb:{"todos/id": 지운 시각} }
    기기마다 같은 덩어리를 드라이브의 앱 전용 폴더(사용자에게는 안 보이는 곳)에 한 파일로 두고,
    항목마다 updatedAt이 늦은 쪽이 이긴다. 지운 항목은 tomb에 남겨 다른 기기에서도 지워지게 한다. */
-const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger", "watch"];
+const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger", "watch", "cars", "carLog", "carPlan"];
 const DATA_KEY = "nori.data.v1";
 const store = (() => {
   let data = LS.get(DATA_KEY, null);
@@ -1547,7 +1701,7 @@ const drive = (() => {
    inbox 한 줄: [요청id, 시각(ms), put|del, 컬렉션, 항목id, 항목 JSON] */
 const bridge = (() => {
   const TITLE = "노비서 노리 연결", FKEY = "nori.bridgeSheet.v1", SIG = "nori.bridgeSig.v1", SHEETS = "https://sheets.googleapis.com/v4/spreadsheets";
-  const COLS_B = ["todos", "notes", "brain", "goals", "ledger", "events", "places", "watch"];
+  const COLS_B = ["todos", "notes", "brain", "goals", "ledger", "events", "places", "watch", "cars", "carLog", "carPlan"];
   let id = LS.get(FKEY, ""), busy = false, lastOk = LS.get("nori.bridgeOk", 0), lastErr = null;
   const val = r => SHEETS + "/" + id + "/values/" + encodeURIComponent(r);
   async function find() {
@@ -2323,6 +2477,7 @@ function setTab(tab) {
   if (tab === "notes" && !wasNotes && noteLocked()) setTimeout(lkFocus, 0);
   if (tab === "ledger") renderLedger();
   if (tab === "econ") econEnter();
+  if (tab === "car") renderCar();
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.tab === "chat") { openNori(); return; } setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => {
@@ -2849,7 +3004,7 @@ setEconMode(econMode);
 
 /* ---------- 휴대폰 첫 화면(메뉴 카드) ---------- */
 const phoneMq = matchMedia("(max-width:759px)");
-const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈" };
+const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗" };
 let homePushed = false;
 function homeSub(tab) {
   try {
@@ -2858,6 +3013,7 @@ function homeSub(tab) {
     if (tab === "notes") return "메모 " + notes.size + "개";
     if (tab === "places") { const t = today(), n = [...places.values()].filter(p => p.at && iso(new Date(p.at)) === t).length; return n ? "오늘 기록 " + n + "곳" : "오늘 기록 없음"; }
     if (tab === "econ") return econSub();
+    if (tab === "car") return carSub();
     if (tab === "chat") return "Claude 앱에서 열기";
   } catch (e) {}
   return "";
@@ -4744,6 +4900,310 @@ try { if (localStorage.getItem("hub.solo.v1") === "1") setSolo(true, true); } ca
   if (typeof em.onInput === "function") em.onInput(apply);
 })();
 
+/* ---------- 차량 ----------
+   store 컬렉션 3개(드라이브 동기화):
+   - cars    {name, plate, model, year, fuel, odo(등록 때 주행거리), memo, order}
+   - carLog  {carId, date, kind, odo, amt, lit, full, item, place, memo}  주유·정비 등 기록
+   - carPlan {carId, name, km, mon, lastD, lastO}  정비 주기 항목. 마지막 교체는 lastD/lastO와 기록 중 최근 것을 쓴다.
+   모든 화면은 고른 차량(LS nori.carSel.v1) 하나만 보여 준다. */
+const cars = new Map(), carLog = new Map(), carPlan = new Map();
+const CAR_KINDS = [["fuel", "주유·충전"], ["maint", "정비"], ["part", "소모품"], ["wash", "세차"], ["toll", "주차·통행"], ["tax", "보험·세금"], ["etc", "기타"]];
+const CAR_KIND = Object.fromEntries(CAR_KINDS);
+const CAR_SEED = [["엔진오일", 10000, 12], ["에어컨 필터", 15000, 12], ["와이퍼", 0, 12], ["타이어 위치 교환", 10000, 0], ["브레이크 패드", 40000, 0], ["배터리", 0, 48], ["냉각수", 40000, 24]];
+let carSel = LS.get("nori.carSel.v1", ""), carFilt = "all", carShow = 30;
+const carN = n => Math.round(Number(n) || 0).toLocaleString("ko-KR");
+const carNum = v => { const d = String(v == null ? "" : v).replace(/[^\d.]/g, ""); return d ? Number(d) : 0; };
+const carId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const carsSorted = () => [...cars.values()].sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
+function carCur() { if (!cars.has(carSel)) { const f = carsSorted()[0]; carSel = f ? f.id : ""; } return cars.get(carSel) || null; }
+const logsOf = id => [...carLog.values()].filter(r => r.carId === id).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (b.odo || 0) - (a.odo || 0) || b.createdAt - a.createdAt);
+const plansOf = id => [...carPlan.values()].filter(p => p.carId === id).sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
+const itemsOf = r => String(r.item || "").split(/[,，、]/).map(x => x.trim()).filter(Boolean);
+function carOdo(c) { let m = Number(c.odo) || 0; for (const r of carLog.values()) if (r.carId === c.id && r.odo > m) m = r.odo; for (const p of carPlan.values()) if (p.carId === c.id && p.lastO > m) m = p.lastO; return m; }
+/* 하루 평균 주행거리: 주행거리가 적힌 기록의 처음과 끝으로 어림한다(30일 이상 쌓였을 때만). */
+function carPace(c) {
+  const rs = logsOf(c.id).filter(r => r.odo > 0); if (rs.length < 2) return 0;
+  const a = rs[rs.length - 1], b = rs[0], days = (parse(b.date) - parse(a.date)) / 864e5;
+  return days >= 30 && b.odo > a.odo ? (b.odo - a.odo) / days : 0;
+}
+/* 연비: 가득 채운 주유와 다음 가득 채운 주유 사이 거리 ÷ 그 사이 넣은 양. */
+function carEff(c) {
+  const fs = logsOf(c.id).filter(r => r.kind === "fuel" && r.odo > 0).reverse();
+  let km = 0, lit = 0, prev = null, acc = 0;
+  for (const r of fs) {
+    if (prev !== null) acc += r.lit || 0;
+    if (r.full) { if (prev !== null && r.odo > prev && acc > 0) { km += r.odo - prev; lit += acc; } prev = r.odo; acc = 0; }
+  }
+  return lit > 0 ? km / lit : 0;
+}
+function planState(p, c) {
+  let lastD = p.lastD || "", lastO = p.lastO || 0;
+  for (const r of logsOf(c.id)) if ((r.kind === "maint" || r.kind === "part") && itemsOf(r).includes(p.name)) {
+    if (!lastD || r.date >= lastD) { lastD = r.date; lastO = r.odo || (r.date === p.lastD ? lastO : 0); }
+    break;
+  }
+  if (!lastD && !lastO) return { s: "none", lastD, lastO, label: "기록 없음", sort: 1e9 };
+  const odo = carOdo(c), pace = carPace(c), t = today();
+  let dueD = "", dueO = 0, left = Infinity, bits = [];
+  /* 남은 날: 개월 주기의 날짜와, 주행 속도로 어림한 km 주기 도달일 중 이른 쪽 */
+  if (p.mon && lastD) { const d = parse(lastD); d.setMonth(d.getMonth() + p.mon); dueD = iso(d); left = Math.round((d - parse(t)) / 864e5); }
+  if (p.km && lastO) { dueO = lastO + p.km; const kmLeft = dueO - odo; const byKm = pace ? Math.round(kmLeft / pace) : kmLeft <= 0 ? 0 : Infinity; left = Math.min(left, byKm); bits.push(kmLeft > 0 ? carN(kmLeft) + "km 남음" : carN(-kmLeft) + "km 지남"); }
+  if (left !== Infinity) bits.unshift(left > 0 ? "D-" + left : left === 0 ? "오늘" : -left + "일 지남");
+  const over = (dueO && odo >= dueO) || (dueD && dueD <= t), soon = !over && (left <= 30 || (dueO && dueO - odo <= 1000));
+  return { s: over ? "over" : soon ? "soon" : "ok", lastD, lastO, dueD, dueO, label: bits.join(" · ") || "-", sort: over ? -1e6 + (left === Infinity ? 0 : left) : left };
+}
+function carSub() {
+  const c = carCur(); if (!c) return "차량 등록하기";
+  const ps = plansOf(c.id).map(p => [p, planState(p, c)]).filter(x => x[1].s !== "none").sort((a, b) => a[1].sort - b[1].sort);
+  const n = ps.filter(x => x[1].s === "over").length;
+  if (n) return c.name + " · 정비 지남 " + n + "개";
+  if (ps.length && ps[0][1].s === "soon") return c.name + " · " + ps[0][0].name + " 곧";
+  return c.name + (carOdo(c) ? " · " + carN(carOdo(c)) + "km" : "");
+}
+function renderCar() {
+  const root = $("car"); if (!root) return;
+  const c = carCur();
+  root.toggleAttribute("data-none", !c); $("carNone").hidden = !!c;
+  const chips = $("carChips"); chips.textContent = "";
+  for (const v of carsSorted()) {
+    const b = el("button"); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.id = v.id; b.setAttribute("aria-selected", String(c && v.id === c.id));
+    b.append(v.name); if (v.plate || v.model) b.append(el("small", null, v.plate || v.model));
+    chips.append(b);
+  }
+  if (!c) return;
+  const info = $("carInfo"); info.textContent = "";
+  info.append(el("b", null, c.name));
+  const meta = [c.plate, c.model, c.year ? c.year + "년식" : "", c.fuel].filter(Boolean).join(" · "); if (meta) info.append(el("span", null, meta));
+  const eb = el("button", "link", "차량 정보 수정"); eb.type = "button"; eb.addEventListener("click", () => openVeh(c)); info.append(eb);
+  /* 요약 */
+  const logs = logsOf(c.id), ym = today().slice(0, 7), y = today().slice(0, 4);
+  const sum = f => logs.filter(f).reduce((s, r) => s + (r.amt || 0), 0);
+  const eff = carEff(c), odo = carOdo(c);
+  const k = $("carKpi"); k.textContent = "";
+  const tile = (a, b, sm) => { const d = el("div"); d.append(el("span", null, a), el("b", null, b)); if (sm) d.append(el("small", null, sm)); k.append(d); };
+  tile("현재 주행거리", odo ? carN(odo) + " km" : "-", carPace(c) ? "하루 약 " + carN(carPace(c)) + "km" : "");
+  tile("이번 달 지출", carN(sum(r => r.date.slice(0, 7) === ym)) + "원", "주유 " + carN(sum(r => r.date.slice(0, 7) === ym && r.kind === "fuel")) + "원");
+  tile("올해 지출", carN(sum(r => r.date.slice(0, 4) === y)) + "원", logs.filter(r => r.date.slice(0, 4) === y).length + "건");
+  tile(c.fuel === "전기" ? "전비" : "평균 연비", eff ? eff.toFixed(1) + (c.fuel === "전기" ? " km/kWh" : " km/L") : "-", eff ? "가득 채운 주유 기준" : "가득 주유 2번 이상 필요");
+  /* 다음 정비 */
+  const pl = $("cpList"); pl.textContent = "";
+  const ps = plansOf(c.id).map(p => [p, planState(p, c)]).sort((a, b) => a[1].sort - b[1].sort);
+  $("cpEmpty").hidden = ps.length > 0;
+  for (const [p, st] of ps) {
+    const r = el("div", "cp"); r.setAttribute("role", "button"); r.tabIndex = 0; r.dataset.id = p.id; r.dataset.s = st.s;
+    const cyc = [p.km ? carN(p.km) + "km" : "", p.mon ? p.mon + "개월" : ""].filter(Boolean).join(" / ");
+    const last = st.lastD || st.lastO ? "마지막 " + [st.lastD, st.lastO ? carN(st.lastO) + "km" : ""].filter(Boolean).join(" · ") : "마지막 교체 기록 없음";
+    const next = st.dueD || st.dueO ? " → 다음 " + [st.dueO ? carN(st.dueO) + "km" : "", st.dueD].filter(Boolean).join(" 또는 ") : "";
+    const stt = el("span", "st"); stt.append(el("span", "tag", st.s === "over" ? "교체 시기 지남" + (st.label !== "-" ? " · " + st.label : "") : st.label));
+    const dn = el("button", "done", "교체 기록"); dn.type = "button"; dn.dataset.done = p.id; stt.append(dn);
+    r.append(el("b", null, p.name + (cyc ? "  " : "")), stt, el("small", null, (cyc ? "주기 " + cyc + " · " : "") + last + next));
+    pl.append(r);
+  }
+  /* 기록 */
+  const fl = $("carFilter"); fl.textContent = "";
+  for (const [kk, nm] of [["all", "전체"], ...CAR_KINDS]) { if (kk !== "all" && !logs.some(r => r.kind === kk)) continue; const b = el("button", null, nm); b.type = "button"; b.dataset.k = kk; b.setAttribute("aria-pressed", String(carFilt === kk)); fl.append(b); }
+  const list = $("carList"); list.textContent = "";
+  const shown = logs.filter(r => carFilt === "all" || r.kind === carFilt);
+  for (const r of shown.slice(0, carShow)) {
+    const row = el("div", "cr"); row.setAttribute("role", "button"); row.tabIndex = 0; row.dataset.id = r.id;
+    const t = el("div", "t"); t.append(el("i", null, CAR_KIND[r.kind] || "기타"), r.kind === "fuel" ? (r.lit ? r.lit + (c.fuel === "전기" ? "kWh" : "L") : "주유") + (r.full ? " 가득" : "") : (r.item || CAR_KIND[r.kind] || ""));
+    const sub = [r.odo ? carN(r.odo) + "km" : "", r.place, r.memo].filter(Boolean).join(" · "); if (sub) t.append(el("small", null, sub));
+    const a = el("div", "a", r.amt ? carN(r.amt) + "원" : "");
+    if (r.kind === "fuel" && r.amt && r.lit) a.append(el("small", null, carN(r.amt / r.lit) + "원/" + (c.fuel === "전기" ? "kWh" : "L")));
+    row.append(el("div", "d", r.date), t, a); list.append(row);
+  }
+  $("carEmpty").hidden = shown.length > 0;
+  $("carMore").hidden = shown.length <= carShow; $("carMore").textContent = "더 보기 (" + (shown.length - carShow) + "건 남음)";
+}
+async function carPut(col, map, o, body) {
+  const prev = map.get(o.id); map.set(o.id, o); renderCar();
+  const db = await dbP; if (!db) return true;
+  if (await write(() => db.doc(col + "/" + o.id).set(body))) return true;
+  if (prev) map.set(o.id, prev); else map.delete(o.id); renderCar(); return false;
+}
+async function carDrop(col, map, id) {
+  const prev = map.get(id); if (!prev) return null;
+  map.delete(id); renderCar();
+  const db = await dbP;
+  if (db && !(await write(() => db.doc(col + "/" + id).delete()))) { map.set(id, prev); renderCar(); return null; }
+  return prev;
+}
+const carStrip = o => { const b = Object.assign({}, o); delete b.id; return b; };
+const putVeh = v => carPut("cars", cars, v, carStrip(v));
+const putLog = r => carPut("carLog", carLog, r, carStrip(r));
+const putPlan = p => carPut("carPlan", carPlan, p, carStrip(p));
+const showDlg = d => { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); };
+const hideDlg = d => { if (d.close) d.close(); else d.removeAttribute("open"); };
+const dErr = (id, m) => { $(id).textContent = m; $(id).hidden = !m; };
+
+/* 차량 등록·수정 */
+let vehEditing = null;
+function openVeh(v) {
+  vehEditing = v || null;
+  $("vehHead").textContent = v ? "차량 정보 수정" : "차량 등록";
+  $("vehName").value = v ? v.name : ""; $("vehPlate").value = v ? v.plate : ""; $("vehModel").value = v ? v.model : ""; $("vehYear").value = v && v.year ? v.year : "";
+  $("vehFuel").value = v ? v.fuel : ""; $("vehOdo").value = v && v.odo ? carN(v.odo) : ""; $("vehMemo").value = v ? v.memo : "";
+  $("vehSeedL").hidden = !!v; $("vehDel").hidden = !v; dErr("vehErr", "");
+  showDlg($("vehDlg")); setTimeout(() => $("vehName").focus(), 30);
+}
+$("carNew").addEventListener("click", () => openVeh(null));
+$("carNew2").addEventListener("click", () => openVeh(null));
+$("vehCancel").addEventListener("click", () => hideDlg($("vehDlg")));
+$("vehEdit").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("vehName").value.trim().slice(0, 30), yr = carNum($("vehYear").value);
+  if (!name) { dErr("vehErr", "차량 이름을 적어 주세요."); $("vehName").focus(); return; }
+  if (yr && (yr < 1950 || yr > 2100)) { dErr("vehErr", "연식을 확인해 주세요."); return; }
+  hideDlg($("vehDlg"));
+  const all = carsSorted();
+  const v = Object.assign(vehEditing ? Object.assign({}, vehEditing) : { id: carId("v"), createdAt: Date.now(), order: all.length ? Math.max(...all.map(x => x.order)) + 1 : 1 },
+    { name, plate: $("vehPlate").value.trim().slice(0, 20), model: $("vehModel").value.trim().slice(0, 40), year: yr || 0, fuel: $("vehFuel").value, odo: carNum($("vehOdo").value), memo: $("vehMemo").value.trim().slice(0, 1000) });
+  const isNew = !vehEditing;
+  carSel = v.id; LS.set("nori.carSel.v1", carSel);
+  await putVeh(v);
+  if (isNew && $("vehSeed").checked) seedPlans(v.id);
+});
+$("vehDel").addEventListener("click", async () => {
+  const v = vehEditing; if (!v) return;
+  const nl = logsOf(v.id).length, np = plansOf(v.id).length;
+  if (!confirm(v.name + "을(를) 지울까요?" + (nl + np ? " 이 차량의 기록 " + nl + "건과 정비 항목 " + np + "개도 함께 지워집니다." : ""))) return;
+  hideDlg($("vehDlg"));
+  for (const r of logsOf(v.id)) await carDrop("carLog", carLog, r.id);
+  for (const p of plansOf(v.id)) await carDrop("carPlan", carPlan, p.id);
+  await carDrop("cars", cars, v.id);
+  toast(v.name + " 차량을 삭제했습니다.");
+});
+async function seedPlans(cid) {
+  let o = 1;
+  for (const [name, km, mon] of CAR_SEED) await putPlan({ id: "cp" + cid + "-" + o, carId: cid, name, km, mon, lastD: "", lastO: 0, order: o++, createdAt: Date.now() });
+}
+$("cpSeed").addEventListener("click", () => { const c = carCur(); if (c) seedPlans(c.id); });
+$("carChips").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (!b) return; carSel = b.dataset.id; LS.set("nori.carSel.v1", carSel); carFilt = "all"; carShow = 30; renderCar(); });
+
+/* 기록 */
+const cdlg = $("carDlg");
+let logEditing = null;
+for (const [k, n] of CAR_KINDS) { const o = el("option", null, n); o.value = k; $("carKind").append(o); }
+$("carKind").addEventListener("change", () => { $("carEdit").dataset.k = $("carKind").value; });
+function openLog(r, pre) {
+  const c = carCur(); if (!c) { openVeh(null); return; }
+  logEditing = r || null;
+  const v = r || Object.assign({ date: today(), kind: "fuel", odo: 0, amt: 0, lit: 0, full: true, item: "", place: "", memo: "" }, pre || {});
+  $("carHead").textContent = (r ? "기록 수정" : "기록 추가") + " · " + c.name;
+  $("carDate").value = v.date; $("carKind").value = v.kind; $("carEdit").dataset.k = v.kind;
+  $("carOdo").value = v.odo ? carN(v.odo) : ""; $("carOdo").placeholder = !r && carOdo(c) ? "지난 기록 " + carN(carOdo(c)) : "";
+  $("carAmt").value = v.amt ? carN(v.amt) : ""; $("carLit").value = v.lit || ""; $("carFull").checked = v.full !== false;
+  $("carLit").previousElementSibling.textContent = c.fuel === "전기" ? "충전량 (kWh)" : "주유량 (L)";
+  $("carItem").value = v.item; $("carPlace").value = v.place; $("carMemo").value = v.memo;
+  const dl = $("carItemOpts"); dl.textContent = ""; for (const p of plansOf(c.id)) { const o = el("option"); o.value = p.name; dl.append(o); }
+  $("carDel").hidden = !r; dErr("carErr", "");
+  showDlg(cdlg);
+}
+$("carAdd").addEventListener("click", () => openLog(null));
+$("carCancel").addEventListener("click", () => hideDlg(cdlg));
+for (const id of ["carOdo", "carAmt", "vehOdo", "cpKm", "cpLastO"]) $(id).addEventListener("input", e => { const i = e.target, d = i.value.replace(/\D/g, ""); i.value = d ? Number(d).toLocaleString("ko-KR") : ""; });
+$("carEdit").addEventListener("submit", async e => {
+  e.preventDefault();
+  const c = carCur(); if (!c) return;
+  const date = ledTodayParse($("carDate").value), kind = $("carKind").value;
+  if (!isDate(date)) { dErr("carErr", "일자를 yyyy-mm-dd로 적어 주세요."); $("carDate").focus(); return; }
+  const odo = carNum($("carOdo").value), amt = carNum($("carAmt").value), lit = kind === "fuel" ? Math.round(carNum($("carLit").value) * 100) / 100 : 0;
+  const item = kind === "fuel" ? "" : $("carItem").value.trim().slice(0, 200);
+  if (!odo && !amt && !lit && !item && !$("carMemo").value.trim()) { dErr("carErr", "주행거리, 금액, 항목 중 하나는 적어 주세요."); return; }
+  hideDlg(cdlg);
+  const r = Object.assign(logEditing ? Object.assign({}, logEditing) : { id: carId("cl"), carId: c.id, createdAt: Date.now() },
+    { date, kind, odo, amt, lit, full: kind === "fuel" ? $("carFull").checked : false, item, place: $("carPlace").value.trim().slice(0, 80), memo: $("carMemo").value.trim().slice(0, 1000) });
+  await putLog(r);
+});
+$("carDel").addEventListener("click", async () => {
+  hideDlg(cdlg);
+  const r = await carDrop("carLog", carLog, logEditing.id);
+  if (r) toast("기록을 삭제했습니다.", "되돌리기", () => putLog(r));
+});
+$("carList").addEventListener("click", e => { const row = e.target.closest(".cr"); if (row && carLog.has(row.dataset.id)) openLog(carLog.get(row.dataset.id)); });
+$("carList").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const row = e.target.closest(".cr"); if (row) { e.preventDefault(); row.click(); } } });
+$("carFilter").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (!b) return; carFilt = b.dataset.k; carShow = 30; renderCar(); });
+$("carMore").addEventListener("click", () => { carShow += 50; renderCar(); });
+
+/* 정비 주기 항목 */
+const pdlg = $("cpDlg");
+let planEditing = null;
+function openPlan(p) {
+  planEditing = p || null;
+  $("cpHead").textContent = p ? "정비 항목 수정" : "정비 항목 추가";
+  $("cpName").value = p ? p.name : ""; $("cpKm").value = p && p.km ? carN(p.km) : ""; $("cpMon").value = p && p.mon ? p.mon : "";
+  $("cpLastD").value = p ? p.lastD : ""; $("cpLastO").value = p && p.lastO ? carN(p.lastO) : "";
+  $("cpDel").hidden = !p; dErr("cpErr", "");
+  showDlg(pdlg);
+}
+$("cpAdd").addEventListener("click", () => openPlan(null));
+$("cpCancel").addEventListener("click", () => hideDlg(pdlg));
+$("cpEdit").addEventListener("submit", async e => {
+  e.preventDefault();
+  const c = carCur(); if (!c) return;
+  const name = $("cpName").value.replace(/[,，、]/g, " ").trim().slice(0, 40), km = carNum($("cpKm").value), mon = Math.round(carNum($("cpMon").value));
+  const rawD = $("cpLastD").value.trim(), lastD = rawD ? ledTodayParse(rawD) : "";
+  if (!name) { dErr("cpErr", "항목 이름을 적어 주세요."); return; }
+  if (!km && !mon) { dErr("cpErr", "주기를 km나 개월 중 하나는 적어 주세요."); return; }
+  if (rawD && !isDate(lastD)) { dErr("cpErr", "마지막 교체일을 yyyy-mm-dd로 적어 주세요."); return; }
+  hideDlg(pdlg);
+  const ps = plansOf(c.id);
+  await putPlan(Object.assign(planEditing ? Object.assign({}, planEditing) : { id: carId("cp"), carId: c.id, createdAt: Date.now(), order: ps.length ? Math.max(...ps.map(x => x.order)) + 1 : 1 },
+    { name, km, mon, lastD: lastD || "", lastO: carNum($("cpLastO").value) }));
+});
+$("cpDel").addEventListener("click", async () => {
+  hideDlg(pdlg);
+  const p = await carDrop("carPlan", carPlan, planEditing.id);
+  if (p) toast("정비 항목을 삭제했습니다.", "되돌리기", () => putPlan(p));
+});
+$("cpList").addEventListener("click", e => {
+  const d = e.target.closest("[data-done]");
+  if (d) { const p = carPlan.get(d.dataset.done); if (p) openLog(null, { kind: "part", item: p.name, full: false }); return; }
+  const r = e.target.closest(".cp"); if (r && carPlan.has(r.dataset.id)) openPlan(carPlan.get(r.dataset.id));
+});
+$("cpList").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("cp")) { e.preventDefault(); e.target.click(); } });
+ledAttachPicker($("carDate")); ledAttachPicker($("cpLastD"));
+
+/* 정비 시기가 지나거나 다가오면 하루에 한 번 알린다(앱이 열려 있을 때, 알림 허용 시). */
+function carNotify() {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const t = today(), seen = LS.get("nori.carNoti.v1", {});
+  for (const c of cars.values()) for (const p of plansOf(c.id)) {
+    const st = planState(p, c); if (st.s !== "over" && st.s !== "soon") continue;
+    const key = p.id + "@" + t; if (seen[key]) continue; seen[key] = 1;
+    const opt = { body: "차량 정비: " + c.name + " " + p.name + (st.s === "over" ? " 교체 시기가 지났습니다" : " 교체 시기가 다가옵니다") + " (" + st.label + ")", icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: key };
+    (navigator.serviceWorker ? navigator.serviceWorker.getRegistration() : Promise.resolve(null))
+      .then(reg => { if (reg && reg.showNotification) return reg.showNotification("노비서", opt); new Notification("노비서", opt); })
+      .catch(() => { try { new Notification("노비서", opt); } catch (e) {} });
+  }
+  for (const k in seen) if (k.slice(-10) < addDays(t, -3)) delete seen[k];
+  LS.set("nori.carNoti.v1", seen);
+}
+let carNotiT = 0;
+const carChanged = () => { if (state.view === "car") renderCar(); if (document.body.hasAttribute("data-home") && typeof renderHome === "function") renderHome(); clearTimeout(carNotiT); carNotiT = setTimeout(carNotify, 4000); };
+dbP.then(db => {
+  if (!db) return;
+  const num = x => Number(x) || 0, str = (x, n) => String(x == null ? "" : x).slice(0, n);
+  db.collection("cars").onSnapshot(snap => {
+    cars.clear();
+    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (!v || !v.name) continue;
+      cars.set(d.id, { id: d.id, name: str(v.name, 30), plate: str(v.plate, 20), model: str(v.model, 40), year: num(v.year), fuel: str(v.fuel, 10), odo: num(v.odo), memo: str(v.memo, 1000), order: num(v.order), createdAt: num(v.createdAt) }); }
+    carChanged();
+  }, () => {});
+  db.collection("carLog").onSnapshot(snap => {
+    carLog.clear();
+    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (!v || !v.carId || !isDate(v.date)) continue;
+      carLog.set(d.id, { id: d.id, carId: str(v.carId, 60), date: v.date, kind: CAR_KIND[v.kind] ? v.kind : "etc", odo: num(v.odo), amt: num(v.amt), lit: num(v.lit), full: !!v.full, item: str(v.item, 200), place: str(v.place, 80), memo: str(v.memo, 1000), createdAt: num(v.createdAt) }); }
+    carChanged();
+  }, () => {});
+  db.collection("carPlan").onSnapshot(snap => {
+    carPlan.clear();
+    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (!v || !v.carId || !v.name) continue;
+      carPlan.set(d.id, { id: d.id, carId: str(v.carId, 60), name: str(v.name, 40), km: num(v.km), mon: num(v.mon), lastD: isDate(v.lastD) ? v.lastD : "", lastO: num(v.lastO), order: num(v.order), createdAt: num(v.createdAt) }); }
+    carChanged();
+  }, () => {});
+});
+
 /* ---------- 알림 (앱이 열려 있을 때) ---------- */
 const FIRED_KEY = "hub.fired.v1";
 let fired = {};
@@ -5454,9 +5914,9 @@ function start(saved) {
     return o;
   });
   if (typeof saved.draft === "string") { input.value = saved.draft; fit(); }
-  if (["notes", "todos", "places", "ledger", "econ"].includes(saved.view)) state.view = saved.view;
+  if (["notes", "todos", "places", "ledger", "econ", "car"].includes(saved.view)) state.view = saved.view;
   if (MODES.includes(saved.mode)) state.mode = saved.mode;
-  setTab(["chat", "notes", "todos", "places", "ledger", "econ"].includes(saved.tab) ? saved.tab : state.view);
+  setTab(["chat", "notes", "todos", "places", "ledger", "econ", "car"].includes(saved.tab) ? saved.tab : state.view);
   try { if (localStorage.getItem("hub.chatopen.v1") === "1") setChatOpen(true, true); } catch (e) {}
   renderAll(); renderChat(); renderNotes(); renderTodos();
   /* 휴대폰은 늘 메뉴 카드에서 시작한다. */

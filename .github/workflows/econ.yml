@@ -42,6 +42,9 @@ jobs:
       - name: 상장사 주가 모으기 (돌아가며)
         run: |
           node tools/prices.mjs /tmp/out /tmp/prev || { echo "주가 실패 - 지난 자료 유지"; rm -rf /tmp/out/prices; cp -r /tmp/prev/prices /tmp/out/ 2>/dev/null || true; }
+      - name: 투자자별 순매수 모으기 (돌아가며)
+        run: |
+          node tools/flows.mjs /tmp/out /tmp/prev || { echo "수급 실패 - 지난 자료 유지"; rm -rf /tmp/out/flows; cp -r /tmp/prev/flows /tmp/out/ 2>/dev/null || true; }
       - name: econ-data 가지에 올리기
         # 평소에는 지난 기록 위에 바뀐 파일만 올리고, 하루 한 번(한국 새벽 5시) 기록을 한 개로 줄인다.
         run: |

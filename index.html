@@ -929,8 +929,11 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
   claude-header{min-height:40px;padding:4px 10px;gap:8px}
   #brandImg{width:24px;height:24px;border-radius:6px}
   .brand{font-size:16px}
-  #sync{font-size:0!important;gap:0}
-  #sync::before{width:7px;height:7px}
+  /* 휴대폰: 동기화 점이 설정 버튼을 겸한다(누르면 설정). 톱니 버튼은 숨긴다. */
+  #permBtn{display:none}
+  #sync{font-size:0!important;gap:0;display:grid!important;place-items:center;width:32px;height:32px;padding:0!important;border-radius:50%;cursor:pointer}
+  #sync::before{width:11px;height:11px}
+  #sync[data-attn]::before{box-shadow:0 0 0 2.5px var(--sheet),0 0 0 4.5px var(--sun)}
   #themeBtn{padding:2px 6px;font-size:13px}
   #tabs button{padding:9px}
 }
@@ -1385,7 +1388,9 @@ function paintSync() {
 }
 drive.onChange(paintSync);
 $("sync").style.cursor = "pointer";
-$("sync").addEventListener("click", e => { e.stopPropagation(); setPermOpen(true); });
+$("sync").addEventListener("click", e => { e.stopPropagation(); setPermOpen($("permPop").hidden); });
+$("sync").tabIndex = 0; $("sync").setAttribute("aria-label", "동기화 상태 · 설정 열기");
+$("sync").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setPermOpen($("permPop").hidden); } });
 auth.onChange(() => {
   paintSync(); gSetAvail(auth.connected());
   if (auth.valid()) { drive.run(); gcal.refreshAll(); }
@@ -1916,7 +1921,7 @@ function homeSub(tab) {
 function renderHome() {
   const grid = $("homeGrid"); if (!grid) return;
   const d = new Date();
-  $("homeDate").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + DOW[d.getDay()] + "요일";
+  $("homeDate").textContent = kDate(iso(d));
   grid.textContent = "";
   /* 아래 화면 전환 단추(#tabs)를 그대로 카드로 옮긴다. 메뉴가 늘면 카드도 저절로 는다. */
   for (const tb of $("tabs").querySelectorAll("button[data-tab]")) {
@@ -3435,7 +3440,7 @@ function renderPerm() {
   });
   const box = document.createElement("span"); box.style.display = "flex"; box.style.gap = "6px"; box.append(ex, im);
   list.append(permRow("백업", "모든 일정·할일·메모를 파일로 내려받거나, 받아 둔 파일을 합쳐 넣습니다.", box));
-  if (auth.connected() && !auth.valid() || (N === "default")) $("permBtn").dataset.dot = "1"; else delete $("permBtn").dataset.dot;
+  if (auth.connected() && !auth.valid() || (N === "default")) { $("permBtn").dataset.dot = "1"; $("sync").dataset.attn = "1"; } else { delete $("permBtn").dataset.dot; delete $("sync").dataset.attn; }
 }
 function setPermOpen(on) {
   $("permPop").hidden = !on; $("permBtn").setAttribute("aria-expanded", String(on));

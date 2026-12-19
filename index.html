@@ -922,6 +922,19 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wldc .f{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
 .wldc .f a{display:inline;padding:0;border:0;font-weight:600;color:var(--accent-ink);text-decoration:none;white-space:nowrap}
 .wldc .f a::after{content:" ›"}
+.wlflow{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.wlftg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.wlftg .lb{font-size:13px;font-weight:700;margin-right:4px}
+.wlftg button{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.wlftg button::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--fc,var(--muted))}
+.wlftg button[aria-pressed="true"]{color:var(--ink);border-color:var(--fc)}
+.wlftg button[aria-pressed="true"]::before{background:var(--fc)}
+.wlftg button:disabled{opacity:.45;cursor:not-allowed}
+.wlfplot{height:150px!important}
+.wlfsum{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0 58px;font-size:12.5px;color:var(--muted)}
+.wlfsum i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.wlfsum b{margin-left:3px;font-variant-numeric:tabular-nums}
+@media (max-width:759px){.wlfsum{margin-left:46px}.wlfplot{height:130px!important}}
 #ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
 @media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:11.5px}#ecSeg{flex:1}#ecSeg button{flex:1}}
 </style>
@@ -2952,6 +2965,46 @@ function wlNewsFacts(items) {
   }
   return out;
 }
+/* 투자자별 순매수: 켜고 끄는 단추 + 기간 동안의 누적 순매수 선(주 단위) */
+const WL_FLOWS = [["frgn", "외국인", 1, "#14a37f"], ["inst", "기관", 2, "#c2410c"], ["indiv", "개인", 3, "#d6409f"]];
+let wlFlowOn = LS.get("nori.wlFlow.v1", { frgn: true, inst: true, indiv: true });
+function wlFlowBox(code, dates) {
+  const box = el("div", "wlflow");
+  const bar = el("div", "wlftg"); bar.append(el("span", "lb", "수급"));
+  for (const [id, name, , col] of WL_FLOWS) { const b = el("button", "", name); b.type = "button"; b.dataset.flow = id; b.style.setProperty("--fc", col); b.setAttribute("aria-pressed", String(!!wlFlowOn[id])); bar.append(b); }
+  const dep = el("button", "", "예탁금"); dep.type = "button"; dep.disabled = true; dep.title = "무료로 받을 수 있는 자료를 아직 찾지 못했습니다"; bar.append(dep);
+  box.append(bar);
+  const area = el("div", "wlfarea"); box.append(area);
+  wlJson("flows/" + code + ".json").then(rows => {
+    if (!rows || !rows.length) { area.append(el("p", "wlnote", "이 종목의 수급 자료를 아직 받지 못했습니다. 상장사 전체를 돌아가며 받는 중이라 몇 시간 안에 채워집니다.")); return; }
+    const m = new Map(rows.map(r => [r[0], r])), on = WL_FLOWS.filter(f => wlFlowOn[f[0]]);
+    if (!on.length) { area.append(el("p", "wlnote", "위 단추로 볼 투자자를 켜 주세요.")); return; }
+    const cum = on.map(() => 0), series = on.map(() => []), daily = [];
+    dates.forEach((d, i) => { const r = m.get(d); daily.push(r || null); on.forEach((f, k) => { if (r) cum[k] += r[f[2]]; series[k].push(r ? cum[k] : (series[k].at(-1) ?? 0)); }); });
+    const ns = "http://www.w3.org/2000/svg", W = 1000, H = 150, all = series.flat(), lo0 = Math.min(0, ...all), hi0 = Math.max(0, ...all), pad = (hi0 - lo0) * .08 || 1, lo = lo0 - pad, hi = hi0 + pad;
+    const X = i => i / (dates.length - 1 || 1) * W, Y = v => (1 - (v - lo) / (hi - lo)) * H;
+    const plot = el("div", "ecplot wlfplot"), svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none");
+    const mk = (t, at) => { const e = document.createElementNS(ns, t); for (const k in at) e.setAttribute(k, at[k]); return e; };
+    const fmt = v => { const a = Math.abs(v), s = v < 0 ? "−" : v > 0 ? "+" : ""; return s + (a >= 1e8 ? (a / 1e8).toFixed(1) + "억" : a >= 1e4 ? Math.round(a / 1e4).toLocaleString("ko-KR") + "만" : a.toLocaleString("ko-KR")) + "주"; };
+    for (const t of ecNice(lo, hi, 3).ticks) { svg.append(mk("line", { x1: 0, x2: W, y1: Y(t), y2: Y(t), class: t === 0 ? "base" : "grid", "vector-effect": "non-scaling-stroke" })); const l = el("span", "ylab", fmt(t).replace("주", "")); l.style.top = (Y(t) / H * 100) + "%"; plot.append(l); }
+    on.forEach((f, k) => svg.append(mk("path", { d: series[k].map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(""), fill: "none", stroke: f[3], "stroke-width": 2, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" })));
+    const vline = mk("line", { y1: 0, y2: H, class: "vline", "vector-effect": "non-scaling-stroke", visibility: "hidden" }); svg.append(vline);
+    const tip = el("span", "ectip"); tip.hidden = true; plot.prepend(svg); plot.append(tip);
+    const show = cx => {
+      const r = plot.getBoundingClientRect(), i = Math.max(0, Math.min(dates.length - 1, Math.round((cx - r.left) / r.width * (dates.length - 1))));
+      vline.setAttribute("x1", X(i)); vline.setAttribute("x2", X(i)); vline.setAttribute("visibility", "visible");
+      tip.hidden = false; tip.textContent = ""; tip.append(el("b", "", dates[i]));
+      on.forEach((f, k) => { const d = daily[i]; tip.append(el("span", "", f[1] + " 당일 " + (d ? fmt(d[f[2]]) : "-") + " · 누적 " + fmt(series[k][i]))); });
+      tip.style.left = Math.min(Math.max(X(i) / W * 100, 22), 78) + "%";
+    };
+    plot.addEventListener("pointermove", e => show(e.clientX)); plot.addEventListener("pointerdown", e => show(e.clientX));
+    plot.addEventListener("pointerleave", () => { vline.setAttribute("visibility", "hidden"); tip.hidden = true; });
+    const sum = el("div", "wlfsum");
+    on.forEach((f, k) => { const s = el("span"); const i = el("i"); i.style.background = f[3]; s.append(i, f[1] + " 기간 누적 ", el("b", series[k].at(-1) > 0 ? "up" : series[k].at(-1) < 0 ? "dn" : "", fmt(series[k].at(-1)))); sum.append(s); });
+    area.append(plot, sum, el("p", "wlnote", "기간 첫날부터 더한 누적 순매수(주식 수)입니다. 자료: 네이버 증권."));
+  }).catch(e => area.append(el("p", "wlnote", "수급 자료를 받지 못했습니다 (" + e.message + ")")));
+  return box;
+}
 /* ---- 주가: 같은 출발점(100)에서 종목과 거래소 지수를 겹친다 ---- */
 async function renderWlPx(w, seq) {
   const box = $("wlPx"); $("wlMsg").textContent = "주가를 불러오는 중…";
@@ -2977,6 +3030,7 @@ async function renderWlPx(w, seq) {
   const all = px.map(p => p[1]), k4 = el("div", "kp"); k4.append(el("small", "", "1년 최고 · 최저"), el("b", "", ecFmt(Math.max(...all), 0)), el("span", "flat", "최저 " + ecFmt(Math.min(...all), 0)));
   kpi.append(k1, k2, k3, k4); box.append(kpi);
   box.append(wlCompareChart(sN, iN, w.name, iname));
+  box.append(wlFlowBox(w.code, sN.map(p => p[0])));
   box.append(el("p", "wlnote", "두 선 모두 기간 첫날을 100으로 맞춘 값입니다. 실시간 호가(매수·매도 잔량)는 유료 시세가 필요해 하루 종가로 보여 줍니다."));
 }
 function wlCompareChart(sN, iN, sname, iname) {
@@ -3038,6 +3092,7 @@ $("wlChips").addEventListener("click", e => {
 });
 $("wlSub").addEventListener("click", e => { const b = e.target.closest("button[data-sub]"); if (!b) return; wlSub = b.dataset.sub; LS.set("nori.wlSub.v1", wlSub); renderWatch(); });
 $("wlCats").addEventListener("click", e => { const b = e.target.closest("button[data-cat]"); if (!b) return; wlCatSel = b.dataset.cat; wlShow = 40; renderWatch(); });
+$("wlPx").addEventListener("click", e => { const f = e.target.closest(".wlftg button[data-flow]"); if (f) { wlFlowOn[f.dataset.flow] = !wlFlowOn[f.dataset.flow]; LS.set("nori.wlFlow.v1", wlFlowOn); renderWatch(); return; } });
 $("wlPx").addEventListener("click", e => { const b = e.target.closest(".wlpxseg button[data-r]"); if (!b) return; wlPxRange = b.dataset.r; LS.set("nori.wlPx.v1", wlPxRange); renderWatch(); });
 $("wlMore").addEventListener("click", () => { wlShow += 60; renderWatch(); });
 dbP.then(db => {

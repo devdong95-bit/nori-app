@@ -5,7 +5,7 @@
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 const OUT = join(process.argv[2] || "out", "prices"), PREV = join(process.argv[3] || "prev", "prices");
-const PER_RUN = Number(process.env.PRICES_PER_RUN) || 350;
+const PER_RUN = Number(process.env.PRICES_PER_RUN) || 3000;
 mkdirSync(OUT, { recursive: true });
 const corpsPath = [join(process.argv[2] || "out", "dart", "corps.json"), join(process.argv[3] || "prev", "dart", "corps.json")].find(existsSync);
 if (!corpsPath) { console.log("종목 목록 없음: 주가는 건너뜀"); process.exit(0); }

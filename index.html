@@ -858,6 +858,49 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 #wlMsg{font-size:13px;color:var(--muted);margin-bottom:8px}
 #wlMore{margin-top:10px}
 @media (max-width:759px){#ecSeg2{width:auto;align-self:stretch;display:flex}#ecSeg2 button{flex:1}#wlFind{max-width:none}#wlList a{grid-template-columns:minmax(0,1fr)}#wlList .d{grid-row:auto}}
+#wlSub{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);width:max-content;margin-bottom:12px}
+#wlSub button{padding:7px 20px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
+#wlSub button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#wlCats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#wlCats:empty,#wlFin:empty,#wlPx:empty{display:none}
+.wlcat{display:inline-flex;align-items:baseline;gap:5px;padding:5px 11px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.wlcat small{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wlcat[aria-pressed="true"]{background:var(--wash);border-color:var(--accent-ink);color:var(--accent-ink)}
+#wlBox:not([data-sub="disc"]) #wlCats,#wlBox:not([data-sub="disc"]) #wlList,#wlBox:not([data-sub="disc"]) #wlMore{display:none!important}
+.wlsec{margin-bottom:22px}
+.wlsec h3{font-size:15px;font-weight:700;margin:0 0 10px}
+.wlsec .empty,.wlsec .note,#wlPx .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.wlkpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.wlkpi .kp{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--sheet);min-width:0}
+.wlkpi small{font-size:12px;color:var(--muted)}
+.wlkpi b{font:700 19px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.wlkpi span{font-size:12.5px;font-weight:600}
+.wlbars{display:block;width:100%;height:auto;max-height:220px}
+.wlbars .rev{fill:var(--c-sch)}.wlbars .op{fill:#e0353b;opacity:.8}.wlbars .opn{fill:#1f6fe0;opacity:.8}
+.wlbars .zero{stroke:var(--line)}.wlbars text{font-size:13px;fill:var(--muted)}
+.wllg{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.wllg i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.wllg .rev{background:var(--c-sch)}.wllg .op{background:#e0353b;opacity:.8}
+.wllg .stk{background:var(--accent-ink);height:3px;vertical-align:3px}.wllg .idx{background:var(--muted);height:3px;vertical-align:3px}
+.wlscroll{overflow-x:auto}
+.wlft{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:100%}
+.wlft th,.wlft td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.wlft thead th{color:var(--muted);font-weight:600}.wlft tbody th{text-align:left;font-weight:600}
+.wllist{display:flex;flex-direction:column}
+.wllist a,#wlList a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 12px;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.wllist a:hover{background:var(--wash)}
+.wllist .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;grid-row:1/3}
+.wllist .t{font-weight:600;line-height:1.4}.wllist .s{font-size:12.5px;color:var(--muted)}
+.wllist .t i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--accent);color:var(--on-accent);margin-right:6px;vertical-align:1px}
+.wlfacts{padding:10px 12px;border-radius:11px;background:var(--wash);margin-bottom:8px}
+.wlfacts b{font-size:13px}.wlfacts ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.wlfacts .k{display:inline-block;min-width:56px;font-weight:700;color:var(--accent-ink)}.wlfacts small{color:var(--muted);font-size:11.5px}
+.wlpxseg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.wlpxseg button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
+.wlpxseg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#wlPx .ecplot .stk{stroke:var(--accent-ink);stroke-width:2.2}#wlPx .ecplot .idx{stroke:var(--muted);stroke-width:1.6}
+#wlPx .ectip span{color:var(--ink)}
+@media (max-width:759px){#wlSub{width:auto}#wlSub button{flex:1}.wlkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.wllist a{grid-template-columns:minmax(0,1fr)}.wllist .d{grid-row:auto}.wlpxseg{display:flex}.wlpxseg button{flex:1}}
 #ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
 @media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:11.5px}#ecSeg{flex:1}#ecSeg button{flex:1}}
 </style>
@@ -867,10 +910,14 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <div id="wlBox">
     <div id="wlFind"><input id="wlQ" type="search" autocomplete="off" placeholder="종목 추가: 회사명 또는 종목코드" aria-label="관심종목 추가 검색" aria-controls="wlHits"><ul id="wlHits" role="listbox" hidden></ul></div>
     <div id="wlChips"></div>
+    <div id="wlSub" role="tablist" aria-label="공시 / 재무 / 주가" hidden><button type="button" role="tab" data-sub="disc" aria-selected="true">공시</button><button type="button" role="tab" data-sub="fin" aria-selected="false">재무</button><button type="button" role="tab" data-sub="px" aria-selected="false">주가</button></div>
+    <div id="wlCats"></div>
     <p id="wlMsg" role="status"></p>
     <div id="wlList"></div>
     <button type="button" class="btn" id="wlMore" hidden>더 보기</button>
-    <p id="ecSrc2" style="margin-top:10px;font-size:12px;color:var(--muted)">공시는 금융감독원 전자공시(DART)에서 최근 90일치를 받아 옵니다. 제목을 누르면 DART 원문이 열립니다.</p>
+    <div id="wlFin"></div>
+    <div id="wlPx"></div>
+    <p id="ecSrc2" style="margin-top:14px;font-size:12px;color:var(--muted)">공시·재무는 금융감독원 전자공시(DART), 주가는 Yahoo Finance, 컨센서스는 Google 뉴스 기사에서 가져옵니다. 제목을 누르면 원문이 열립니다.</p>
   </div>
   <div id="ecBar"><div id="ecSeg" role="tablist" aria-label="그래프 기간"><button type="button" role="tab" data-r="1m" aria-selected="true">1개월</button><button type="button" role="tab" data-r="3m" aria-selected="false">3개월</button><button type="button" role="tab" data-r="1y" aria-selected="false">1년</button><button type="button" role="tab" data-r="5y" aria-selected="false">5년</button></div><span id="ecMsg" role="status"></span></div>
   <div id="ecBody"></div>
@@ -2548,51 +2595,248 @@ async function wlRows(code) {
   if (r.status === 404) rows = []; else if (!r.ok) throw new Error("HTTP " + r.status); else rows = await r.json();
   wlCache.set(code, { at: Date.now(), rows }); return rows;
 }
+/* 공시 분류: 제목(보고서명)과 비고(rm: 유=유가증권시장, 코=코스닥 공시)로 나눈다. 위에서부터 먼저 맞는 것. */
+const WL_CATS = [
+  ["perf", "실적·가이던스", /잠정\)?\s*실적|영업\(잠정\)|실적\s*(전망|예측)|장래사업|경영계획|매출액또는손익구조/],
+  ["reg", "정기", /^(\[[^\]]+\])?\s*(사업|반기|분기)보고서/],
+  ["own", "지분", /대량보유|소유상황|최대주주|주식등의|임원ㆍ주요주주|주요주주|특수관계인/],
+  ["issue", "발행", /증권신고서|투자설명서|증권발행|발행조건|일괄신고|발행실적|사채/],
+  ["major", "주요사항", /주요사항보고서|합병|분할|자기주식|자사주|영업양수|영업양도|유상증자|무상증자|감자|타법인주식/],
+  ["exch", "거래소", /조회공시|공정공시|단일판매|공급계약|기업설명회|풍문|배당|주주총회|주주명부|기준일|투자판단|소송|상장/],
+];
+function wlCat(r) {
+  for (const [id, , re] of WL_CATS) if (re.test(r[1])) return id;
+  return /[유코]/.test(r[4] || "") ? "exch" : "etc";
+}
+const WL_CAT_NAME = Object.fromEntries([...WL_CATS.map(c => [c[0], c[1]]), ["etc", "기타"]]);
+let wlCatSel = "all", wlSub = LS.get("nori.wlSub.v1", "disc"), wlPxRange = LS.get("nori.wlPx.v1", "3m");
+async function wlJson(path, ttl) {
+  const k = "j:" + path, c = wlCache.get(k); if (c && Date.now() - c.at < (ttl || 5 * 60e3)) return c.rows;
+  const r = await fetch(DART_BASE.replace(/dart\/$/, "") + path + "?t=" + Math.floor(Date.now() / 60e3), { cache: "no-store" });
+  let rows; if (r.status === 404) rows = null; else if (!r.ok) throw new Error("HTTP " + r.status); else rows = await r.json();
+  wlCache.set(k, { at: Date.now(), rows }); return rows;
+}
 const wlSorted = () => [...watch.values()].sort((a, b) => (a.order || 0) - (b.order || 0));
 let wlRenderSeq = 0;
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function wlDiscRow(x, showName) {
+  const a = document.createElement("a"); a.href = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + encodeURIComponent(x[2]); a.target = "_blank"; a.rel = "noopener";
+  const t = el("span", "t"); if (x[0] === iso(new Date())) t.append(el("i", "", "오늘"));
+  t.append(x[1]);
+  const w = watch.get(x[5]);
+  a.append(el("span", "d", x[0]), t, el("span", "s", (showName && w ? w.name + " · " : "") + WL_CAT_NAME[wlCat(x)] + " · 제출 " + x[3]));
+  return a;
+}
 async function renderWatch() {
   const chips = $("wlChips"); chips.textContent = "";
   const ws = wlSorted();
   if (wlSel !== "all" && !watch.has(wlSel)) wlSel = "all";
-  if (ws.length) {
-    const all = document.createElement("button"); all.type = "button"; all.className = "wlchip all"; all.dataset.code = "all"; all.textContent = "전체"; all.setAttribute("aria-pressed", String(wlSel === "all")); chips.append(all);
-  }
+  if (ws.length) { const all = el("button", "wlchip all", "전체"); all.type = "button"; all.dataset.code = "all"; all.setAttribute("aria-pressed", String(wlSel === "all")); chips.append(all); }
   for (const w of ws) {
-    const b = document.createElement("button"); b.type = "button"; b.className = "wlchip"; b.dataset.code = w.code; b.setAttribute("aria-pressed", String(wlSel === w.code));
-    const n = document.createElement("span"); n.textContent = w.name;
-    const sm = document.createElement("small"); sm.textContent = w.code;
-    const x = document.createElement("span"); x.className = "x"; x.dataset.del = w.code; x.setAttribute("role", "button"); x.setAttribute("aria-label", w.name + " 빼기"); x.textContent = "✕";
-    b.append(n, sm, x); chips.append(b);
+    const b = el("button", "wlchip"); b.type = "button"; b.dataset.code = w.code; b.setAttribute("aria-pressed", String(wlSel === w.code));
+    const x = el("span", "x", "✕"); x.dataset.del = w.code; x.setAttribute("role", "button"); x.setAttribute("aria-label", w.name + " 빼기");
+    b.append(el("span", "", w.name), el("small", "", w.code), x); chips.append(b);
   }
-  const list = $("wlList"), msg = $("wlMsg"), more = $("wlMore");
-  list.textContent = ""; more.hidden = true;
-  if (!ws.length) { msg.textContent = "위 칸에서 회사명이나 종목코드로 관심종목을 추가하면, 그 회사의 공시가 여기에 모입니다."; return; }
-  const codes = wlSel === "all" ? ws.map(w => w.code) : [wlSel];
-  const seq = ++wlRenderSeq; msg.textContent = "공시를 불러오는 중…";
+  /* 하위 메뉴: 공시 / 재무 / 주가. '전체'에서는 공시만 모아 본다. */
+  const one = wlSel !== "all", sub = one ? wlSub : "disc";
+  $("wlSub").hidden = !one || !ws.length;
+  for (const b of $("wlSub").children) b.setAttribute("aria-selected", String(b.dataset.sub === sub));
+  $("wlBox").dataset.sub = sub;
+  const seq = ++wlRenderSeq;
+  for (const id of ["wlCats", "wlList", "wlFin", "wlPx"]) $(id).textContent = "";
+  $("wlMore").hidden = true; $("wlMsg").textContent = "";
+  if (!ws.length) { $("wlMsg").textContent = "위 칸에서 회사명이나 종목코드로 관심종목을 추가하면, 그 회사의 공시·재무·주가를 볼 수 있습니다."; return; }
+  if (sub === "fin") return renderWlFin(watch.get(wlSel), seq);
+  if (sub === "px") return renderWlPx(watch.get(wlSel), seq);
+  const codes = one ? [wlSel] : ws.map(w => w.code);
+  $("wlMsg").textContent = "공시를 불러오는 중…";
   const res = await Promise.allSettled(codes.map(wlRows));
   if (seq !== wlRenderSeq) return;
   const rows = [], bad = [];
   res.forEach((r, i) => { if (r.status === "fulfilled") for (const x of r.value) rows.push([...x, codes[i]]); else bad.push(watch.get(codes[i]).name); });
   rows.sort((a, b) => a[2] < b[2] ? 1 : -1);
-  const today = iso(new Date());
-  msg.textContent = (rows.length ? "최근 90일 공시 " + rows.length + "건" : "최근 90일 동안 올라온 공시가 없습니다.") + (bad.length ? " · 받지 못함: " + bad.join(", ") : "");
-  for (const x of rows.slice(0, wlShow)) {
-    const a = document.createElement("a"); a.href = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + encodeURIComponent(x[2]); a.target = "_blank"; a.rel = "noopener";
-    const d = document.createElement("span"); d.className = "d"; d.textContent = x[0];
-    const t = document.createElement("span"); t.className = "t";
-    if (x[0] === today) { const i = document.createElement("i"); i.textContent = "오늘"; t.append(i); }
-    t.append(x[1]);
-    const s2 = document.createElement("span"); s2.className = "s";
-    const w = watch.get(x[5]); s2.textContent = (wlSel === "all" && w ? w.name + " · " : "") + "제출 " + x[3];
-    a.append(d, t, s2); list.append(a);
+  const cnt = {}; for (const r of rows) { const c = wlCat(r); cnt[c] = (cnt[c] || 0) + 1; }
+  if (wlCatSel !== "all" && !cnt[wlCatSel]) wlCatSel = "all";
+  const cats = $("wlCats");
+  for (const [id, name] of [["all", "전체"], ...WL_CATS.map(c => [c[0], c[1]]), ["etc", "기타"]]) {
+    const n = id === "all" ? rows.length : cnt[id] || 0; if (id !== "all" && !n) continue;
+    const b = el("button", "wlcat"); b.type = "button"; b.dataset.cat = id; b.setAttribute("aria-pressed", String(wlCatSel === id));
+    b.append(name, el("small", "", String(n))); cats.append(b);
   }
-  if (rows.length > wlShow) { more.hidden = false; more.textContent = "더 보기 (" + (rows.length - wlShow) + "건 남음)"; }
+  const shown = wlCatSel === "all" ? rows : rows.filter(r => wlCat(r) === wlCatSel);
+  $("wlMsg").textContent = (rows.length ? "최근 90일 공시 " + rows.length + "건" + (wlCatSel !== "all" ? " 중 " + WL_CAT_NAME[wlCatSel] + " " + shown.length + "건" : "") : "최근 90일 동안 올라온 공시가 없습니다.") + (bad.length ? " · 받지 못함: " + bad.join(", ") : "");
+  for (const x of shown.slice(0, wlShow)) $("wlList").append(wlDiscRow(x, !one));
+  if (shown.length > wlShow) { $("wlMore").hidden = false; $("wlMore").textContent = "더 보기 (" + (shown.length - wlShow) + "건 남음)"; }
+}
+/* ---- 재무 ---- */
+const WL_IS = ["매출액", "영업이익", "당기순이익"];
+const eok = v => v == null ? null : v / 1e8;
+function eokFmt(v) { if (v == null || isNaN(v)) return "-"; const a = Math.abs(v); return (v < 0 ? "−" : "") + (a >= 10000 ? (a / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "조" : Math.round(a).toLocaleString("ko-KR") + "억"); }
+/* 분기별 손익: 1~3분기는 그 분기 값, 4분기는 1년 값 − 3분기 누적 */
+function wlQuarters(fin) {
+  const by = new Map(fin.map(r => [r[0] + "-" + r[1], r])), out = [];
+  for (const r of fin) {
+    const [y, q, fs, a] = r, o = { y, q, fs, label: String(y).slice(2) + "." + q + "Q" };
+    for (const k of WL_IS) {
+      const v = a[k]; if (!v) { o[k] = null; continue; }
+      if (q < 4) o[k] = v[0];
+      else { const q3 = by.get(y + "-3"), c = q3 && q3[3][k] ? (q3[3][k][1] != null ? q3[3][k][1] : null) : null; o[k] = v[0] != null && c != null ? v[0] - c : null; }
+    }
+    for (const k of ["자산총계", "부채총계", "자본총계"]) o[k] = a[k] ? a[k][0] : null;
+    o.annual = q === 4 ? Object.fromEntries(WL_IS.map(k => [k, a[k] ? a[k][0] : null])) : null;
+    out.push(o);
+  }
+  return out;
+}
+function wlBars(qs) {
+  const ns = "http://www.w3.org/2000/svg", W = 640, H = 200, pb = 22, pt = 10;
+  const svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.classList.add("wlbars");
+  const vals = qs.flatMap(q => [q.매출액, q.영업이익]).filter(v => v != null);
+  if (!vals.length) return svg;
+  const hi = Math.max(0, ...vals), lo = Math.min(0, ...vals), Y = v => pt + (1 - (v - lo) / (hi - lo || 1)) * (H - pt - pb), bw = W / qs.length;
+  const mk = (t, at, txt) => { const e = document.createElementNS(ns, t); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
+  svg.append(mk("line", { x1: 0, x2: W, y1: Y(0), y2: Y(0), class: "zero" }));
+  qs.forEach((q, i) => {
+    const x = i * bw;
+    if (q.매출액 != null) svg.append(mk("rect", { x: x + bw * .14, width: bw * .34, y: Math.min(Y(0), Y(q.매출액)), height: Math.abs(Y(q.매출액) - Y(0)), class: "rev" }));
+    if (q.영업이익 != null) svg.append(mk("rect", { x: x + bw * .52, width: bw * .34, y: Math.min(Y(0), Y(q.영업이익)), height: Math.max(1, Math.abs(Y(q.영업이익) - Y(0))), class: q.영업이익 < 0 ? "opn" : "op" }));
+    svg.append(mk("text", { x: x + bw / 2, y: H - 5, "text-anchor": "middle" }, q.label));
+  });
+  return svg;
+}
+function wlGrowth(cur, prev) { if (cur == null || prev == null || !prev) return null; return (cur - prev) / Math.abs(prev) * 100; }
+async function renderWlFin(w, seq) {
+  const box = $("wlFin"); $("wlMsg").textContent = "재무를 불러오는 중…";
+  let fin, disc, news;
+  try { [fin, disc, news] = await Promise.all([wlJson("dart/fin/" + w.code + ".json"), wlRows(w.code).catch(() => []), wlJson("news/consensus.json", 30 * 60e3).catch(() => null)]); }
+  catch (e) { if (seq === wlRenderSeq) $("wlMsg").textContent = "재무를 받지 못했습니다 (" + e.message + ")"; return; }
+  if (seq !== wlRenderSeq) return;
+  $("wlMsg").textContent = "";
+  /* 실적 추이 */
+  const sec1 = el("div", "wlsec"); sec1.append(el("h3", "", "분기 실적 추이"));
+  if (!fin || !fin.length) sec1.append(el("p", "empty", "DART 재무 자료가 아직 없습니다. (매일 한 번 상장사 전체를 받아 옵니다.)"));
+  else {
+    const qs = wlQuarters(fin).slice(-8), last = qs.at(-1);
+    const yoy = k => { const p = qs.find(q => q.y === last.y - 1 && q.q === last.q); return wlGrowth(last[k], p && p[k]); };
+    const kpi = el("div", "wlkpi");
+    for (const k of WL_IS) {
+      const g = yoy(k), t = el("div", "kp"); t.append(el("small", "", last.label + " " + k), el("b", "", eokFmt(eok(last[k])) + "원"));
+      t.append(el("span", g == null ? "flat" : ecCls(g), g == null ? "전년 같은 분기 비교 없음" : "전년比 " + ecArrow(g) + " " + Math.abs(g).toFixed(1) + "%"));
+      kpi.append(t);
+    }
+    const mg = last.매출액 ? last.영업이익 / last.매출액 * 100 : null;
+    const t4 = el("div", "kp"); t4.append(el("small", "", last.label + " 영업이익률"), el("b", "", mg == null ? "-" : mg.toFixed(1) + "%"), el("span", "flat", "부채비율 " + (last.자본총계 ? Math.round(last.부채총계 / last.자본총계 * 100) + "%" : "-")));
+    kpi.append(t4); sec1.append(kpi);
+    const lg = el("div", "wllg"); lg.innerHTML = '<span><i class="rev"></i>매출액</span><span><i class="op"></i>영업이익</span>'; sec1.append(wlBars(qs.map(q => ({ label: q.label, 매출액: eok(q.매출액), 영업이익: eok(q.영업이익) }))), lg);
+    const tb = el("table", "wlft"), hr = el("tr"); hr.append(el("th", "", "")); for (const q of qs) hr.append(el("th", "", q.label));
+    const thead = el("thead"); thead.append(hr); tb.append(thead); const tbody = el("tbody");
+    for (const k of [...WL_IS, "영업이익률"]) {
+      const tr = el("tr"); tr.append(el("th", "", k));
+      for (const q of qs) tr.append(el("td", "", k === "영업이익률" ? (q.매출액 ? (q.영업이익 / q.매출액 * 100).toFixed(1) + "%" : "-") : eokFmt(eok(q[k]))));
+      tbody.append(tr);
+    }
+    tb.append(tbody); const sc = el("div", "wlscroll"); sc.append(tb); sec1.append(sc);
+    sec1.append(el("p", "note", (fin.at(-1)[2] === "CFS" ? "연결" : "별도") + " 재무제표 기준, 단위 원. 4분기는 사업보고서 1년 값에서 3분기 누적을 뺀 값입니다."));
+  }
+  /* 가이던스: 회사가 직접 낸 잠정실적·경영계획 공시 */
+  const sec2 = el("div", "wlsec"); sec2.append(el("h3", "", "가이던스 · 잠정실적 공시"));
+  const g = (disc || []).filter(r => wlCat(r) === "perf").map(r => [...r, w.code]);
+  if (!g.length) sec2.append(el("p", "empty", "최근 90일 동안 잠정실적·경영계획(전망) 공시가 없습니다."));
+  else { const l = el("div", "wllist"); for (const r of g) l.append(wlDiscRow(r, false)); sec2.append(l); }
+  /* 컨센서스: 뉴스에서 발췌 */
+  const sec3 = el("div", "wlsec"); sec3.append(el("h3", "", "컨센서스 · 전망 (뉴스 발췌)"));
+  const nm = w.name.replace(/\s/g, ""), items = news && news.items ? news.items.filter(r => r[1].replace(/\s/g, "").includes(nm)) : [];
+  if (!news) sec3.append(el("p", "empty", "뉴스 자료가 아직 준비되지 않았습니다."));
+  else if (!items.length) sec3.append(el("p", "empty", "최근 120일 동안 " + w.name + "의 컨센서스·실적 전망 기사를 찾지 못했습니다."));
+  else {
+    const facts = wlNewsFacts(items);
+    if (facts.length) { const fl = el("div", "wlfacts"); fl.append(el("b", "", "기사에서 뽑은 숫자")); const ul = el("ul"); for (const f of facts.slice(0, 8)) { const li = el("li"); li.append(el("span", "k", f.k), " " + f.v + " ", el("small", "", f.d + " · " + f.src)); ul.append(li); } fl.append(ul); sec3.append(fl); }
+    const l = el("div", "wllist");
+    for (const r of items.slice(0, 20)) { const a = document.createElement("a"); a.href = r[2]; a.target = "_blank"; a.rel = "noopener"; a.append(el("span", "d", r[0]), el("span", "t", r[1]), el("span", "s", r[3])); l.append(a); }
+    sec3.append(l);
+    sec3.append(el("p", "note", "증권사 컨센서스 원자료는 유료라서, 기사 제목에 나온 전망치·목표주가를 모아 보여 줍니다. 기사마다 기준(연결/별도, 분기/연간)이 다를 수 있습니다."));
+  }
+  box.append(sec1, sec2, sec3);
+}
+/* 기사 제목에서 '영업이익 … 조/억원', '목표주가 … 원' 같은 숫자를 뽑는다. */
+function wlNewsFacts(items) {
+  const out = [], seen = new Set();
+  const re = [["목표주가", /목표\s*주가[^0-9]{0,12}([0-9][0-9,.]*\s*만?\s*원)/], ["영업이익", /영업\s*(?:이익|익)[^0-9]{0,14}([0-9][0-9,.]*\s*(?:조\s*[0-9,]*\s*억?|억)\s*원?)/], ["매출", /매출(?:액)?[^0-9]{0,14}([0-9][0-9,.]*\s*(?:조\s*[0-9,]*\s*억?|억)\s*원?)/], ["순이익", /순이익[^0-9]{0,14}([0-9][0-9,.]*\s*(?:조\s*[0-9,]*\s*억?|억)\s*원?)/]];
+  for (const r of items) for (const [k, x] of re) {
+    const m = r[1].match(x); if (!m) continue;
+    const v = m[1].replace(/\s+/g, ""), key = k + v; if (seen.has(key)) continue; seen.add(key);
+    out.push({ k, v, d: r[0], src: r[3] });
+  }
+  return out;
+}
+/* ---- 주가: 같은 출발점(100)에서 종목과 거래소 지수를 겹친다 ---- */
+async function renderWlPx(w, seq) {
+  const box = $("wlPx"); $("wlMsg").textContent = "주가를 불러오는 중…";
+  let px; try { px = await wlJson("prices/" + w.code + ".json"); await loadEcon(); } catch (e) { if (seq === wlRenderSeq) $("wlMsg").textContent = "주가를 받지 못했습니다 (" + e.message + ")"; return; }
+  if (seq !== wlRenderSeq) return;
+  $("wlMsg").textContent = "";
+  const segs = el("div", "wlpxseg"); segs.setAttribute("role", "tablist");
+  for (const [r, n] of [["1m", "1개월"], ["3m", "3개월"], ["6m", "6개월"], ["1y", "1년"]]) { const b = el("button", "", n); b.type = "button"; b.dataset.r = r; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(wlPxRange === r)); segs.append(b); }
+  box.append(segs);
+  if (!px || px.length < 2) { box.append(el("p", "empty", "이 종목의 주가를 아직 받지 못했습니다. 상장사 전체를 돌아가며 받는 중이라 몇 시간 안에 채워집니다.")); return; }
+  const mkt = w.mkt === "K" ? "kosdaq" : "kospi", idx = ecItem(mkt), iname = mkt === "kosdaq" ? "코스닥" : "코스피";
+  const days = { "1m": 31, "3m": 92, "6m": 183, "1y": 366 }[wlPxRange], cut = iso(new Date(Date.now() - days * 86400e3));
+  const s = px.filter(p => p[0] >= cut), im = new Map((idx && idx.hist || []).filter(p => p[0] >= cut));
+  const both = s.filter(p => im.has(p[0])); const base = both.length > 1 ? both : s;
+  const s0 = base[0][1], i0 = im.get(base[0][0]);
+  const sN = base.map(p => [p[0], p[1] / s0 * 100, p[1]]), iN = i0 ? base.map(p => im.has(p[0]) ? [p[0], im.get(p[0]) / i0 * 100, im.get(p[0])] : null) : null;
+  const last = sN.at(-1), ilast = iN && iN.filter(Boolean).at(-1), sc = last[1] - 100, ic = ilast ? ilast[1] - 100 : null;
+  const kpi = el("div", "wlkpi");
+  const k1 = el("div", "kp"); k1.append(el("small", "", w.name + " 종가 (" + last[0] + ")"), el("b", "", ecFmt(last[2], 0) + "원"), el("span", ecCls(sc), "기간 " + ecArrow(sc) + " " + Math.abs(sc).toFixed(2) + "%"));
+  const k2 = el("div", "kp"); k2.append(el("small", "", iname + " 지수"), el("b", "", ilast ? ecFmt(ilast[2], 2) : "-"), el("span", ic == null ? "flat" : ecCls(ic), ic == null ? "지수 자료 없음" : "기간 " + ecArrow(ic) + " " + Math.abs(ic).toFixed(2) + "%"));
+  const ex = ic == null ? null : sc - ic;
+  const k3 = el("div", "kp"); k3.append(el("small", "", iname + " 대비"), el("b", ex == null ? "" : ecCls(ex), ex == null ? "-" : (ex > 0 ? "+" : ex < 0 ? "−" : "") + Math.abs(ex).toFixed(2) + "%p"), el("span", "flat", ex == null ? "" : ex >= 0 ? "지수보다 잘 오름" : "지수보다 못함"));
+  const all = px.map(p => p[1]), k4 = el("div", "kp"); k4.append(el("small", "", "1년 최고 · 최저"), el("b", "", ecFmt(Math.max(...all), 0)), el("span", "flat", "최저 " + ecFmt(Math.min(...all), 0)));
+  kpi.append(k1, k2, k3, k4); box.append(kpi);
+  box.append(wlCompareChart(sN, iN, w.name, iname));
+  box.append(el("p", "note", "두 선 모두 기간 첫날을 100으로 맞춘 값입니다. 실시간 호가(매수·매도 잔량)는 유료 시세가 필요해 하루 종가로 보여 줍니다."));
+}
+function wlCompareChart(sN, iN, sname, iname) {
+  const ns = "http://www.w3.org/2000/svg", W = 1000, H = 260, box = el("div", "echart");
+  const vals = [...sN.map(p => p[1]), ...(iN || []).filter(Boolean).map(p => p[1])];
+  const lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * .08 || 1, lo = lo0 - pad, hi = hi0 + pad;
+  const X = i => i / (sN.length - 1 || 1) * W, Y = v => (1 - (v - lo) / (hi - lo)) * H;
+  const plot = el("div", "ecplot"), svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none");
+  const mk = (t, at) => { const e = document.createElementNS(ns, t); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const { ticks } = ecNice(lo, hi, 4);
+  for (const t of ticks) { svg.append(mk("line", { x1: 0, x2: W, y1: Y(t), y2: Y(t), class: "grid", "vector-effect": "non-scaling-stroke" })); const l = el("span", "ylab", ecFmt(t, 0)); l.style.top = (Y(t) / H * 100) + "%"; plot.append(l); }
+  svg.append(mk("line", { x1: 0, x2: W, y1: Y(100), y2: Y(100), class: "base", "vector-effect": "non-scaling-stroke" }));
+  const path = arr => arr.map((p, i) => p ? [i, p] : null).filter(Boolean).map(([i, p], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+  if (iN) svg.append(mk("path", { d: path(iN), class: "idx", fill: "none", "vector-effect": "non-scaling-stroke" }));
+  svg.append(mk("path", { d: path(sN), class: "stk", fill: "none", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+  const vline = mk("line", { y1: 0, y2: H, class: "vline", "vector-effect": "non-scaling-stroke", visibility: "hidden" }); svg.append(vline);
+  const tip = el("span", "ectip"); tip.hidden = true; plot.prepend(svg); plot.append(tip);
+  plot.addEventListener("pointermove", e => show(e.clientX)); plot.addEventListener("pointerdown", e => show(e.clientX));
+  plot.addEventListener("pointerleave", () => { vline.setAttribute("visibility", "hidden"); tip.hidden = true; });
+  function show(cx) {
+    const r = plot.getBoundingClientRect(), i = Math.max(0, Math.min(sN.length - 1, Math.round((cx - r.left) / r.width * (sN.length - 1))));
+    vline.setAttribute("x1", X(i)); vline.setAttribute("x2", X(i)); vline.setAttribute("visibility", "visible");
+    tip.hidden = false; tip.textContent = "";
+    const a = sN[i], b = iN && iN[i], f = v => (v - 100 > 0 ? "+" : v - 100 < 0 ? "−" : "") + Math.abs(v - 100).toFixed(2) + "%";
+    tip.append(el("b", "", a[0]), el("span", "", sname + " " + ecFmt(a[2], 0) + "원 (" + f(a[1]) + ")"));
+    if (b) tip.append(el("span", "", iname + " " + ecFmt(b[2], 2) + " (" + f(b[1]) + ")"));
+    tip.style.left = Math.min(Math.max(X(i) / W * 100, 18), 82) + "%";
+  }
+  const xl = el("div", "xlab"); for (let k = 0; k < 5; k++) { const i = Math.round(k / 4 * (sN.length - 1)); xl.append(el("span", "", sN[i][0].slice(5))); }
+  const lg = el("div", "wllg"); lg.innerHTML = '<span><i class="stk"></i></span><span><i class="idx"></i></span>';
+  lg.children[0].append(sname); lg.children[1].append(iname);
+  box.append(plot, xl, lg);
+  return box;
 }
 $("wlChips").addEventListener("click", e => {
   const x = e.target.closest("[data-del]"); if (x) { e.stopPropagation(); removeWatch(x.dataset.del); return; }
   const b = e.target.closest(".wlchip"); if (!b) return;
-  wlSel = b.dataset.code; wlShow = 40; LS.set("nori.wlSel.v1", wlSel); renderWatch();
+  wlSel = b.dataset.code; wlShow = 40; wlCatSel = "all"; LS.set("nori.wlSel.v1", wlSel); renderWatch();
 });
+$("wlSub").addEventListener("click", e => { const b = e.target.closest("button[data-sub]"); if (!b) return; wlSub = b.dataset.sub; LS.set("nori.wlSub.v1", wlSub); renderWatch(); });
+$("wlCats").addEventListener("click", e => { const b = e.target.closest("button[data-cat]"); if (!b) return; wlCatSel = b.dataset.cat; wlShow = 40; renderWatch(); });
+$("wlPx").addEventListener("click", e => { const b = e.target.closest(".wlpxseg button[data-r]"); if (!b) return; wlPxRange = b.dataset.r; LS.set("nori.wlPx.v1", wlPxRange); renderWatch(); });
 $("wlMore").addEventListener("click", () => { wlShow += 60; renderWatch(); });
 dbP.then(db => {
   if (!db) return;

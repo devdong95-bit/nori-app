@@ -24,18 +24,19 @@ for (const f of readdirSync(OUT)) if (/^[0-9A-Z]{6}\.json$/.test(f)) try { per.s
 let calls = 0, rows = 0;
 async function getJson(url) {
   for (let i = 0; i < 3; i++) {
-    try { const r = await fetch(url, { signal: AbortSignal.timeout(30000) }); if (r.ok) return await r.json(); } catch (e) {}
+    try { const r = await fetch(url, { signal: AbortSignal.timeout(60000) }); if (r.ok) return await r.json(); console.log("재무 HTTP", r.status, (await r.text()).slice(0, 200)); }
+    catch (e) { console.log("재무 요청 오류:", e.name, e.cause ? e.cause.code || e.cause.message : e.message); }
     await new Promise(s => setTimeout(s, 2000 * (i + 1)));
   }
   throw new Error("재무 요청 실패");
 }
-const codes = corps.map(c => c[2]);
+const codes = corps.map(c => c[2]), BATCH = Number(process.env.FIN_BATCH) || 50;
 for (const y of years) for (const [rc, q] of REP) {
   /* 아직 나올 수 없는 보고서는 건너뛴다(분기 끝나고 한 달쯤 뒤부터). */
   const due = new Date(Date.UTC(y + (q === 4 ? 1 : 0), q === 4 ? 2 : q * 3 + 1, 1));
   if (due > now) continue;
-  for (let i = 0; i < codes.length; i += 100) {
-    const j = await getJson(`https://opendart.fss.or.kr/api/fnlttMultiAcnt.json?crtfc_key=${KEY}&corp_code=${codes.slice(i, i + 100).join(",")}&bsns_year=${y}&reprt_code=${rc}`); calls++;
+  for (let i = 0; i < codes.length; i += BATCH) {
+    const j = await getJson(`https://opendart.fss.or.kr/api/fnlttMultiAcnt.json?crtfc_key=${KEY}&corp_code=${codes.slice(i, i + BATCH).join(",")}&bsns_year=${y}&reprt_code=${rc}`); calls++;
     if (j.status === "013") continue;
     if (j.status !== "000") throw new Error("fnlttMultiAcnt " + j.status + " " + j.message);
     const got = new Map(); // code -> {CFS:{}, OFS:{}}

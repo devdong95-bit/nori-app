@@ -369,6 +369,7 @@ body[data-nokey] #ask,body[data-nokey] #examples{display:none!important}
 #noteLinks::before{content:"링크 (누르면 새 창)";font-size:12px;color:var(--muted)}
 #noteLinks .nlink{color:var(--sat)}
 #noteDlg textarea{min-height:240px}
+#noteHead:focus{outline:none}
 /* 메모 잠금 화면: 휴대폰 잠금 화면처럼 점 6개 + 숫자 패드. PC에서는 키보드로 바로 쳐도 된다. */
 #noteLock{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 12px;overflow:auto}
 #noteLock[hidden]{display:none}
@@ -2515,7 +2516,8 @@ function openNote(n) {
   $("noteTitle").value = n ? n.title : ""; $("noteBody").value = n ? n.body : ""; $("notePin").checked = n ? n.pinned : false; $("noteCat").value = n ? n.cat : noteFilter || "";
   $("noteErr").hidden = true; $("noteDel").hidden = !n; renderNoteLinks();
   if (ndlg.showModal) ndlg.showModal(); else ndlg.setAttribute("open", "");
-  (n ? $("noteBody") : $("noteTitle")).focus();
+  /* 수정으로 열 때는 어느 칸에도 커서를 두지 않는다(휴대폰 키보드가 바로 뜨지 않게). 창 제목에만 포커스를 둔다. */
+  if (n) { $("noteHead").tabIndex = -1; $("noteHead").focus({ preventScroll: true }); } else $("noteTitle").focus();
 }
 const closeNote = () => { if (ndlg.close) ndlg.close(); else ndlg.removeAttribute("open"); };
 $("noteAdd").addEventListener("click", () => openNote(null));

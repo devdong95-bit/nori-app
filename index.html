@@ -1122,7 +1122,7 @@ const LS = {
 };
 
 /* ---------- Google 로그인 (Google Identity Services, 토큰 방식) ---------- */
-const SCOPES = "openid email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/drive.appdata";
+const SCOPES = "openid email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/drive.file";
 const auth = (() => {
   const K = "nori.gauth.v1";
   let st = LS.get(K, null) || {};            // { connected, email, token, exp }
@@ -1171,7 +1171,7 @@ const auth = (() => {
     async token() { if (valid()) return st.token; throw { code: st.connected ? "auth_expired" : "auth_needed" }; },
     connect: force => request(force || !st.connected),
     /* 로그인 창에서 체크를 빼면 그 권한 없이 연결된다. 빠진 권한을 알려 준다. */
-    missing() { if (!st.scope) return []; const out = []; if (!/drive\.appdata/.test(st.scope)) out.push("drive"); if (!/calendar/.test(st.scope)) out.push("calendar"); return out; },
+    missing() { if (!st.scope) return []; const out = []; if (!/drive\.appdata/.test(st.scope)) out.push("drive"); if (!/calendar/.test(st.scope)) out.push("calendar"); if (!/drive\.file/.test(st.scope)) out.push("bridge"); return out; },
     refresh: () => request(false),
     expire() { st.token = ""; st.exp = 0; save(); emit(); },
     disconnect() {
@@ -1315,6 +1315,7 @@ const drive = (() => {
       if (!remote || sig(merged) !== sig(remote)) { merged.savedAt = Date.now(); fileId = await upload(fileId, merged); LS.set(FKEY, fileId); }
       store.replace(store.merge(store.get(), merged));
       lastOk = Date.now(); LS.set("nori.lastSync", lastOk);
+      bridge.run().then(n => { if (n) setTimeout(run, 300); }, () => {});
     } catch (e) { lastErr = e; LS.set("nori.lastSyncErr", { at: Date.now(), code: e && e.code, message: e && e.message }); console.warn("drive sync", e); }
     finally { busy = false; emit(); if (again) { again = false; setTimeout(run, 300); } }
   }
@@ -1323,6 +1324,84 @@ const drive = (() => {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") run(); });
   addEventListener("online", run);
   return { run, onChange: f => listeners.add(f), state: () => ({ busy, lastOk, lastErr }) };
+})();
+
+/* ---------- Claude 앱의 노리(claude.ai 아티팩트)와 잇는 다리 ----------
+   드라이브의 앱 전용 폴더는 다른 프로그램이 못 읽는다. 그래서 내 드라이브에 스프레드시트 하나를 두고
+   - data 탭: 이 앱이 동기화할 때마다 할일·메모·가계부 등을 한 줄에 하나씩 적어 둔다(Claude 앱의 노리가 읽는다).
+   - inbox 탭: Claude 앱의 노리가 바꾼 내용을 한 줄씩 덧붙인다. 이 앱이 읽어 합치고 그 줄을 비운다.
+   inbox 한 줄: [요청id, 시각(ms), put|del, 컬렉션, 항목id, 항목 JSON] */
+const bridge = (() => {
+  const TITLE = "노비서 노리 연결", FKEY = "nori.bridgeSheet.v1", SIG = "nori.bridgeSig.v1", SHEETS = "https://sheets.googleapis.com/v4/spreadsheets";
+  const COLS_B = ["todos", "notes", "brain", "goals", "ledger", "events", "places"];
+  let id = LS.get(FKEY, ""), busy = false, lastOk = LS.get("nori.bridgeOk", 0), lastErr = null;
+  const val = r => SHEETS + "/" + id + "/values/" + encodeURIComponent(r);
+  async function find() {
+    const q = encodeURIComponent("name='" + TITLE + "' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false");
+    const r = await gapi("https://www.googleapis.com/drive/v3/files?fields=files(id)&orderBy=createdTime&q=" + q);
+    return (r && r.files && r.files[0] && r.files[0].id) || "";
+  }
+  async function create() {
+    const r = await gapi(SHEETS, { method: "POST", json: { properties: { title: TITLE }, sheets: [{ properties: { title: "안내" } }, { properties: { title: "data" } }, { properties: { title: "inbox" } }] } });
+    await gapi(SHEETS + "/" + r.spreadsheetId + "/values:batchUpdate", { method: "POST", json: { valueInputOption: "RAW", data: [
+      { range: "안내!A1", values: [["노비서 앱과 Claude 앱의 노리가 데이터를 주고받는 시트입니다. 지우거나 고치지 마세요."], ["data: 노비서 앱이 적는 현재 데이터 / inbox: 노리가 보낸 변경(노비서 앱이 읽어 합치고 비움)"]] },
+      { range: "inbox!A1", values: [["req", "at", "op", "col", "id", "json"]] }] } });
+    return r.spreadsheetId;
+  }
+  async function locate() { id = await find() || await create(); LS.set(FKEY, id); LS.del(SIG); }
+  /* inbox를 읽어 이 기기 데이터에 합친다. 합친 줄 수를 돌려준다. */
+  async function pull() {
+    const r = await gapi(val("inbox!A2:F") + "?valueRenderOption=UNFORMATTED_VALUE");
+    const rows = (r && r.values) || [];
+    if (!rows.length) return 0;
+    const patch = { tomb: {} };
+    let n = 0;
+    for (const row of rows) {
+      const [, at, op, col, itemId, json] = row || [];
+      const t = Number(at) || Date.now();
+      if (!COLS_B.includes(col) || !itemId) continue;
+      if (op === "del") { patch.tomb[col + "/" + itemId] = t; n++; continue; }
+      if (op !== "put") continue;
+      let v; try { v = JSON.parse(json); } catch (e) { continue; }
+      if (!v || typeof v !== "object" || Array.isArray(v)) continue;
+      delete v.id;
+      v.updatedAt = Math.max(Number(v.updatedAt) || 0, t);
+      (patch[col] = patch[col] || {})[String(itemId)] = v; n++;
+    }
+    if (n) store.replace(store.merge(store.get(), patch));
+    await gapi(val("inbox!A2:F" + (rows.length + 1)) + ":clear", { method: "POST", json: {} });
+    return n;
+  }
+  /* 지금 데이터를 data 탭에 적는다(바뀌었을 때만). 위치 기록은 최근 31일만. */
+  async function push() {
+    const d = store.get(), since = Date.now() - 31 * 864e5, rows = [["col", "id", "updatedAt", "json"]];
+    rows.push(["_meta", "ledger_cfg", 0, JSON.stringify({ categories: LEDGER_CFG.categories })]);
+    for (const c of COLS_B) for (const [k, v] of Object.entries(d[c] || {})) {
+      if (c === "places" && !((Number(v.at) || 0) >= since)) continue;
+      rows.push([c, k, Number(v.updatedAt) || 0, JSON.stringify(v).slice(0, 49000)]);
+    }
+    let h = 7; for (const r of rows) { const t = r[0] + r[1] + r[2]; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 2147483647; }
+    const sig = id + ":" + rows.length + ":" + h + ":" + rows[1][3].length;
+    if (sig === LS.get(SIG, "")) return;
+    await gapi(val("data!A:D") + ":clear", { method: "POST", json: {} });
+    await gapi(val("data!A1") + "?valueInputOption=RAW", { method: "PUT", json: { values: rows } });
+    LS.set(SIG, sig);
+  }
+  async function run() {
+    if (busy || !auth.valid() || auth.missing().includes("bridge")) return 0;
+    busy = true; lastErr = null;
+    try {
+      if (!id) await locate();
+      let n;
+      try { n = await pull(); }
+      catch (e) { if (e.code !== "not_found" && e.code !== "forbidden") throw e; await locate(); n = await pull(); }
+      await push();
+      lastOk = Date.now(); LS.set("nori.bridgeOk", lastOk);
+      return n;
+    } catch (e) { lastErr = e; console.warn("bridge", e); return 0; }
+    finally { busy = false; }
+  }
+  return { run, state: () => ({ id, lastOk, lastErr }) };
 })();
 
 /* ---------- Google 캘린더: 예전 커넥터와 같은 모양으로 감싼다 ---------- */
@@ -3571,6 +3650,18 @@ function renderPerm() {
     : d.busy ? "동기화하는 중…" : d.lastErr ? syncWhy(d.lastErr) + (d.lastOk ? " (마지막 성공: " + ago(d.lastOk) + ")" : "") : d.lastOk ? "Google 드라이브에 저장됨 · " + ago(d.lastOk) : "아직 동기화하지 않았습니다.",
     !auth.connected() ? null : auth.missing().length || (d.lastErr && /scope|permission|insufficient/i.test(d.lastErr.message || "")) ? permBtnEl("권한 다시 받기", () => auth.connect(true).catch(() => {}))
       : permBtnEl("지금 동기화", () => auth.valid() ? drive.run() : auth.refresh().catch(() => {}))));
+  // Claude 앱의 노리 연결
+  if (auth.connected()) {
+    const bs = bridge.state(), em = bs.lastErr ? String(bs.lastErr.message || bs.lastErr.code || "") : "";
+    const note = auth.missing().includes("bridge") ? "Claude 앱에서 노리와 대화한 내용을 여기에 반영하려면 '권한 다시 받기'를 누르고 모든 항목을 체크해 주세요."
+      : /has not been used|is disabled|SERVICE_DISABLED|accessNotConfigured/i.test(em) ? "Google Cloud의 nori 프로젝트에서 'Google Sheets API'를 '사용'으로 켜 주세요."
+      : em ? "연결 시트에 쓰지 못했습니다. 오류: " + em.slice(0, 140)
+      : bs.lastOk ? "Claude 앱의 노리와 연결됨 · " + ago(bs.lastOk) + " · 내 드라이브의 '노비서 노리 연결' 시트로 주고받습니다."
+      : "다음 동기화 때 내 드라이브에 '노비서 노리 연결' 시트를 만들어 Claude 앱의 노리와 잇습니다.";
+    const act = auth.missing().includes("bridge") ? permBtnEl("권한 다시 받기", () => auth.connect(true).catch(() => {}))
+      : (() => { const l = document.createElement("a"); l.className = "btn"; l.href = "https://claude.ai/artifact/65Gyp6UuLjH7DF6REikQJY"; l.target = "_blank"; l.rel = "noopener"; l.textContent = "노리 열기"; return l; })();
+    list.append(permRow("Claude 앱의 노리", note, act));
+  }
   // 알림
   const N = "Notification" in window ? Notification.permission : "unsupported";
   if (N === "granted") list.append(permRow("알림", "앱이 열려 있을 때 일정 알림을 휴대폰·PC 알림으로도 띄웁니다. 앱을 닫아 두었을 때는 Google 캘린더 알림이 대신 옵니다.", permDone("켜짐")));

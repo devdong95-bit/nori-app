@@ -44,6 +44,8 @@ if (!corps) {
     const sc = g("stock_code"); if (!/^[0-9A-Z]{6}$/.test(sc)) continue;
     list.push([sc, g("corp_name"), g("corp_code"), ""]);
   }
+  /* 시장 구분(Y/K)은 목록에 없어서, 지난 목록에서 이어 받는다. */
+  try { const pm = new Map(JSON.parse(readFileSync(prevCorps, "utf8")).list.map(c => [c[2], c[3]])); for (const c of list) c[3] = pm.get(c[2]) || ""; } catch (e) {}
   corps = { at: Date.now(), list };
 }
 const byCorp = new Map(corps.list.map(c => [c[2], c]));

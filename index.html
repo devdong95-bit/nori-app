@@ -2484,14 +2484,14 @@ function loadCorps() {
 const wlMkt = m => m === "Y" ? "코스피" : m === "K" ? "코스닥" : "";
 function wlHits(q) {
   q = q.trim().toLowerCase().replace(/\s/g, ""); if (!q || !wlCorps) return [];
-  const a = [], b = [];
+  /* 정확히 같은 것 → 앞부분이 같은 것 → 들어 있는 것. 같은 단계에서는 코스피·코스닥 상장사, 짧은 이름 먼저. */
+  const hit = [];
   for (const c of wlCorps) {
-    if (c.code === q || c.key === q) a.unshift(c);
-    else if (c.key.startsWith(q) || c.code.startsWith(q)) a.push(c);
-    else if (c.key.includes(q)) b.push(c);
-    if (a.length > 30) break;
+    const r = c.code === q || c.key === q ? 0 : c.key.startsWith(q) || c.code.startsWith(q) ? 1 : c.key.includes(q) ? 2 : -1;
+    if (r >= 0) hit.push([r, c.mkt ? 0 : 1, c.key.length, c]);
   }
-  return [...a, ...b].slice(0, 12);
+  hit.sort((x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2]);
+  return hit.slice(0, 12).map(h => h[3]);
 }
 async function showHits() {
   const ul = $("wlHits"), q = $("wlQ").value;

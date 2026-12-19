@@ -478,7 +478,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
   </div>
   <div class="sheet" id="todoAddBox">
     <h2>새 할일</h2>
-    <form id="todoForm"><input id="todoNew" maxlength="200" autocomplete="off" placeholder="할일을 적고 Enter" aria-label="새 할일"><input id="todoCat" maxlength="30" list="todoCatOpts" autocomplete="off" placeholder="카테고리 (선택)" aria-label="카테고리 (선택)"><datalist id="todoCatOpts"></datalist><label id="todoDueWrap">마감일<input id="todoDue" type="date" aria-label="마감일 (선택)"></label><button class="btn primary">추가</button></form>
+    <form id="todoForm"><input id="todoNew" maxlength="200" autocomplete="off" placeholder="할일을 적고 Enter" aria-label="새 할일"><input id="todoCat" maxlength="30" list="todoCatOpts" autocomplete="off" placeholder="카테고리" aria-label="카테고리"><datalist id="todoCatOpts"></datalist><label id="todoDueWrap">마감일<input id="todoDue" type="date" aria-label="마감일"></label><button class="btn primary">추가</button></form>
   </div>
   <div class="sheet" id="todoScroll">
     <div class="nhead"><h1>할일</h1><span class="empty" id="todoCount"></span></div>
@@ -830,7 +830,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <label class="check" for="evAllDay"><input id="evAllDay" type="checkbox">종일</label>
     <div class="row" id="evTimes">
       <div class="f"><label for="evStart">시작 시각</label><input id="evStart" type="time"></div>
-      <div class="f"><label for="evEnd">종료 시각 (선택)</label><input id="evEnd" type="time"></div>
+      <div class="f"><label for="evEnd">종료 시각</label><input id="evEnd" type="time"></div>
     </div>
     <div class="row">
       <div class="f"><label for="evRepeat">반복</label><select id="evRepeat"><option value="">반복 안 함</option><option value="daily">매일</option><option value="weekly">매주</option><option value="monthly">매월</option><option value="yearly">매년</option></select></div>
@@ -882,8 +882,8 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <h2 id="todoHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">할일 수정</h2>
     <div class="f"><label for="todoTitle" class="req">할일</label><input id="todoTitle" required maxlength="200" autocomplete="off"></div>
     <div class="row">
-      <div class="f"><label for="todoCatEdit">카테고리 (선택)</label><input id="todoCatEdit" maxlength="30" list="todoCatOpts" autocomplete="off"></div>
-      <div class="f"><label for="todoDate">마감일 (선택)</label><input id="todoDate" type="date"></div>
+      <div class="f"><label for="todoCatEdit">카테고리</label><input id="todoCatEdit" maxlength="30" list="todoCatOpts" autocomplete="off"></div>
+      <div class="f"><label for="todoDate">마감일</label><input id="todoDate" type="date"></div>
     </div>
     <div class="f"><label for="todoMemo">메모</label><textarea id="todoMemo" rows="3" maxlength="2000"></textarea></div>
     <p id="todoErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
@@ -2926,7 +2926,7 @@ function ledAttachPicker(inp) {
 /* 다른 화면의 날짜 칸도 가계부와 같은 yyyy-mm-dd 글자 칸 + 📅 고르기로 바꾼다. */
 for (const id of ["evDate", "evEndDate", "evUntil", "todoDate", "todoDue", "placeDate"]) {
   const i = $(id); if (!i) continue;
-  i.type = "text"; i.classList.add("ldate"); i.inputMode = "numeric"; i.maxLength = 10; i.placeholder = "yyyy-mm-dd"; i.autocomplete = "off";
+  i.type = "text"; i.classList.add("ldate"); i.inputMode = "numeric"; i.maxLength = 10; i.autocomplete = "off";
   ledAttachPicker(i);
 }
 /* 칸을 벗어나기 전(변경 이벤트·Enter 저장)에도 형식을 맞춰 둔다. */

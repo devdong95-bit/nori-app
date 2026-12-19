@@ -2857,22 +2857,28 @@ function loadLeaflet() {
   });
   return leafletP;
 }
-/* 지도 모양: 이 기기에 저장. 모두 무료 공개 지도 타일이라 열쇠(API 키)가 필요 없다. */
-const MAP_KEY = "nori.mapStyle.v1", OSM_A = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', CARTO_A = OSM_A + ' &copy; <a href="https://carto.com/attributions">CARTO</a>';
+/* 지도 모양: 이 기기에 저장. 모두 열쇠(API 키) 없이 쓰는 공개 지도 타일이다.
+   CARTO 지도는 이제 API 키를 요구해 'API KEY REQUIRED' 그림만 나오므로 Esri 지도로 바꿨다(이름은 그대로 두어 저장된 선택이 이어진다). */
+const MAP_KEY = "nori.mapStyle.v1", OSM_A = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', ESRI_A = "Tiles &copy; Esri";
+const ESRI = n => "https://server.arcgisonline.com/ArcGIS/rest/services/" + n + "/MapServer/tile/{z}/{y}/{x}";
 const MAP_STYLES = {
   osm: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: OSM_A }],
-  voyager: ["https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: CARTO_A }],
-  light: ["https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: CARTO_A }],
-  dark: ["https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: CARTO_A }],
-  sat: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Tiles &copy; Esri" }]
+  voyager: [ESRI("World_Street_Map"), { maxZoom: 19, attribution: ESRI_A }],
+  light: [ESRI("Canvas/World_Light_Gray_Base"), { maxZoom: 19, maxNativeZoom: 16, attribution: ESRI_A }],
+  dark: [ESRI("Canvas/World_Dark_Gray_Base"), { maxZoom: 19, maxNativeZoom: 16, attribution: ESRI_A }],
+  sat: [ESRI("World_Imagery"), { maxZoom: 19, attribution: ESRI_A }]
 };
-let ltiles = null;
+let ltiles = null, mapFellBack = false;
 function setMapStyle(k) {
   if (!MAP_STYLES[k]) k = "osm";
   LS.set(MAP_KEY, k); $("mapStyle").value = k;
   if (!lmap || !window.L) return;
   if (ltiles) ltiles.remove();
   ltiles = window.L.tileLayer(...MAP_STYLES[k]).addTo(lmap); ltiles.bringToBack();
+  /* 타일이 계속 안 오면(막힘·장애) 다른 지도로 한 번 바꿔 준다. */
+  let bad = 0, good = 0; const me = ltiles;
+  me.on("tileload", () => { good++; });
+  me.on("tileerror", () => { if (++bad >= 6 && good === 0 && ltiles === me && !mapFellBack && navigator.onLine !== false) { mapFellBack = true; const nx = k === "voyager" ? "osm" : "voyager"; toast("지도를 불러오지 못해 다른 지도로 바꿨습니다."); setMapStyle(nx); } });
 }
 $("mapStyle").value = LS.get(MAP_KEY, "osm");
 $("mapStyle").addEventListener("change", e => setMapStyle(e.target.value));

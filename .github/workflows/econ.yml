@@ -42,6 +42,9 @@ jobs:
       - name: 상장사 주가 모으기 (돌아가며)
         run: |
           node tools/prices.mjs /tmp/out /tmp/prev || { echo "주가 실패 - 지난 자료 유지"; rm -rf /tmp/out/prices; cp -r /tmp/prev/prices /tmp/out/ 2>/dev/null || true; }
+      - name: 공매도 모으기 (돌아가며)
+        run: |
+          node tools/short.mjs /tmp/out /tmp/prev || { echo "공매도 실패 - 지난 자료 유지"; rm -rf /tmp/out/shorts; cp -r /tmp/prev/shorts /tmp/out/ 2>/dev/null || true; }
       - name: 고객예탁금 모으기
         run: node tools/deposit.mjs /tmp/out /tmp/prev || cp /tmp/prev/deposit.json /tmp/out/ 2>/dev/null || true
       - name: 투자자별 순매수 모으기 (돌아가며)

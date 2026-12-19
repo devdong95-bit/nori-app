@@ -495,61 +495,88 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 </section>
 
 <style>
-#places{display:flex;flex-direction:column;gap:12px;min-height:0;padding:16px;width:100%;max-width:1180px;justify-self:center}
-#placeRec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;border-top:4px solid var(--accent-ink);background:var(--wash)}
-#placeMemo{flex:1;min-width:160px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:16px}
-#placeGo{padding:9px 16px}
-#placeGo[aria-busy="true"]{opacity:.7;cursor:progress}
-#placeAutoWrap{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);flex-basis:100%}
-#placeAutoWrap input{width:17px;height:17px;accent-color:var(--accent-ink)}
+#places{display:flex;flex-direction:column;gap:14px;min-height:0;padding:18px 20px;width:100%;max-width:1180px;justify-self:center}
+#places .nhead{margin-bottom:0}
+.psum{display:flex;flex-wrap:wrap;gap:6px}
+.psum span{padding:5px 11px;border-radius:999px;background:var(--wash);color:var(--accent-ink);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.pauto{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid transparent;border-radius:14px;background:var(--wash);cursor:pointer}
+.pai{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-size:20px}
+.pat{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pat b{font-size:15px;font-weight:700}
+.pat small{font-size:12.5px;color:var(--muted);line-height:1.35}
+#placeAuto{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.psw{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:var(--line);transition:background .2s}
+.psw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+#placeAuto:checked~.psw{background:var(--c-place-ink)}
+#placeAuto:checked~.psw::after{transform:translateX(20px)}
+#placeAuto:focus-visible~.psw{outline:2px solid var(--accent-ink);outline-offset:2px}
+.pauto[data-busy] .pai{animation:ppulse 1.2s ease-in-out infinite}
+@keyframes ppulse{50%{transform:scale(.88);opacity:.7}}
 .pday{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.pday .btn{padding:6px 11px}
-#placeDate{padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:15px}
+.pnav{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+.pnav .btn{border:0;background:none;padding:6px 10px;font-size:16px;line-height:1;color:var(--muted)}
+.pnav .btn:hover{color:var(--ink);background:var(--wash)}
+#placeDate{padding:6px 9px;border:0;background:none;font-size:15px;font-weight:600}
 .pday .ldw{width:150px;flex:none}#todoDueWrap .ldw{width:150px}#todoDue{width:100%}
+#placeAll{border-radius:999px;padding:7px 14px}
 #placeAll[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
-#placeSum{margin-left:auto;font-size:13px;color:var(--muted)}
-#placeDays{margin:0}
-#placeBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px}
+#placeDays{flex:none;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#placeDays::-webkit-scrollbar{display:none}
+#placeDays button{flex:none;padding:6px 13px}
+#placeDays button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+#placeBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
 #placeMapWrap{position:relative;min-height:320px}
-#mapStyle{position:absolute;top:10px;right:10px;z-index:500;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-#placeMap{position:absolute;inset:0;border:1px solid var(--line);border-radius:12px;isolation:isolate;z-index:0;background:var(--paper)}
-#placeMapNote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;max-width:80%;padding:8px 12px;border-radius:9px;background:var(--sheet);color:var(--muted);font-size:13.5px;text-align:center;pointer-events:none}
-#placeList{min-height:0;overflow:auto;margin:0;padding:0;list-style:none}
-.pl{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 4px;border-top:1px solid var(--line)}
-.pl .n,.pnum{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c-place-ink);color:#fff;font:600 12px/1 var(--body)}
-.pl .pg{border:0;background:none;padding:0;text-align:left;cursor:pointer;min-width:0}
-.pl .pg b{display:block;font-weight:600;font-size:14px}
-.pl .pg span{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
-.pl .x{border:0;background:none;padding:4px 8px;color:var(--muted);font-size:15px;cursor:pointer}
-.pl .x:hover{color:var(--sun)}
+#mapStyle{position:absolute;top:10px;right:10px;z-index:500;padding:6px 9px;border:0;border-radius:10px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+#placeMap{position:absolute;inset:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;isolation:isolate;z-index:0;background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+#placeMapNote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;max-width:80%;padding:10px 14px;border-radius:12px;background:var(--sheet);color:var(--muted);font-size:13.5px;text-align:center;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+#placeList{min-height:0;overflow:auto;margin:0;padding:2px 2px 8px;list-style:none}
+.pl{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding-bottom:10px}
+.pl::before{content:"";position:absolute;left:13px;top:30px;bottom:-2px;width:2px;border-radius:2px;background:var(--line)}
+.pl:last-child::before{display:none}
+.pl .n,.pnum{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#b5562a;color:#fff;font:600 12px/1 var(--body)}
+.pl .n{width:28px;height:28px;margin-top:6px;position:relative;z-index:1;box-shadow:0 0 0 3px var(--sheet)}
+.pl .n.first,.pnum.first{background:#1f8a4c}.pl .n.last,.pnum.last{background:#c9342a}
+.pc{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--sheet);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.pl.on .pc{border-color:var(--c-place-ink);box-shadow:0 0 0 3px var(--wash)}
+.ptop{display:flex;align-items:flex-start}
+.pg{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;border:0;background:none;padding:9px 4px 10px 12px;text-align:left;cursor:pointer;color:inherit}
+.pt{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pn{font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.pn.empty{font-weight:500;color:var(--muted)}
+.pm{font-size:13.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.pe{flex:none;display:flex;align-items:center;gap:4px;margin:8px 8px 0 0;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--accent-ink);font-size:12.5px;font-weight:600;cursor:pointer}
+.pe:hover{background:var(--wash)}
+.pedit{display:flex;flex-direction:column;gap:9px;padding:11px 12px 12px;border-top:1px dashed var(--line);background:var(--wash)}
+.pedit label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.pedit input,.pedit textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);color:var(--ink);font:inherit;font-size:16px}
+.pedit textarea{resize:vertical;min-height:64px}
+.pea{display:flex;align-items:center;gap:8px}
+.pea .del{margin-right:auto;border:0;background:none;padding:6px 2px;color:var(--sun);font-size:13px;font-weight:600;cursor:pointer}
+.pempty{padding:18px 14px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13.5px;text-align:center;line-height:1.5}
 .pnum{border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.pnum.first{background:#1f8a4c}.pnum.last{background:#c9342a}
+.pnum.sel{transform:scale(1.25);box-shadow:0 0 0 4px rgba(255,255,255,.7),0 1px 6px rgba(0,0,0,.5)}
+.ppop b{display:block;font-size:14px}.ppop small{color:#666}.ppop div{margin-top:3px;white-space:pre-wrap}
+.ppop button{margin-top:6px;padding:4px 10px;border:1px solid #ccc;border-radius:999px;background:#fff;color:#a84a1c;font:600 12px/1.2 var(--body);cursor:pointer}
 .leaflet-container{font:inherit}
 @media (max-width:899px){
   #places{overflow:auto;padding:14px 12px}
   #placeBody{display:flex;flex-direction:column;flex:none}
-  #placeMapWrap{height:52vh;min-height:280px;flex:none}
+  .pday .ldw{width:128px}#placeDate{font-size:14.5px}.pnav .btn{padding:6px 8px}#placeAll{padding:7px 11px;font-size:13.5px}
+  #placeMapWrap{height:46vh;min-height:260px;flex:none}
   #placeList{overflow:visible}
 }
 </style>
 <section id="places" class="sheet" aria-label="위치 기록">
-  <div class="nhead" style="margin-bottom:0"><h1>위치</h1></div>
-  <form id="placeRec">
-    <input id="placeMemo" maxlength="200" autocomplete="off" placeholder="메모 (선택) 예: 회사 앞 카페" aria-label="위치 메모 (선택)">
-    <button class="btn primary" id="placeGo">📍 지금 위치 기록</button>
-    <label id="placeAutoWrap"><input type="checkbox" id="placeAuto"> 앱을 켜 둔 동안 5분마다 자동 기록 (움직였을 때만)</label>
-  </form>
+  <div class="nhead"><h1>위치</h1><div id="placeSum" class="psum" aria-live="polite"></div></div>
+  <label class="pauto" id="placeAutoCard"><span class="pai" aria-hidden="true">📍</span><span class="pat"><b id="placeAutoTitle">자동 기록</b><small id="placeAutoSub"></small></span><input type="checkbox" id="placeAuto" role="switch" aria-label="자동 기록"><span class="psw" aria-hidden="true"></span></label>
   <div class="pday">
-    <button type="button" class="btn" id="placePrev" aria-label="이전 날">◀</button>
-    <input type="date" id="placeDate" aria-label="볼 날짜">
-    <button type="button" class="btn" id="placeNext" aria-label="다음 날">▶</button>
+    <div class="pnav"><button type="button" class="btn" id="placePrev" aria-label="이전 날">‹</button><input type="date" id="placeDate" aria-label="볼 날짜"><button type="button" class="btn" id="placeNext" aria-label="다음 날">›</button></div>
     <button type="button" class="btn" id="placeAll" aria-pressed="false">모든 날 이어 보기</button>
-    <span id="placeSum"></span>
   </div>
   <div id="placeDays" class="catbar" role="group" aria-label="기록한 날" hidden></div>
   <div id="placeBody">
     <div id="placeMapWrap"><div id="placeMap" aria-label="기록한 위치 지도"></div><select id="mapStyle" aria-label="지도 모양"><option value="osm">기본 지도</option><option value="voyager">산뜻하게</option><option value="light">밝게</option><option value="dark">어둡게</option><option value="sat">위성 사진</option></select><p id="placeMapNote" hidden></p></div>
-    <ol id="placeList"></ol>
+    <ol id="placeList" aria-label="기록한 곳"></ol>
   </div>
 </section>
 
@@ -2550,9 +2577,9 @@ function normPlace(id, d) {
   if (!d) return null;
   const lat = Number(d.lat), lng = Number(d.lng);
   if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
-  return { id, lat, lng, acc: Number(d.acc) || 0, at: Number(d.at) || Number(d.createdAt) || 0, memo: str(d.memo, 200), auto: !!d.auto, createdAt: Number(d.createdAt) || 0 };
+  return { id, lat, lng, acc: Number(d.acc) || 0, at: Number(d.at) || Number(d.createdAt) || 0, place: str(d.place, 80), memo: str(d.memo, 500), auto: !!d.auto, createdAt: Number(d.createdAt) || 0 };
 }
-const placeBody = p => ({ lat: p.lat, lng: p.lng, acc: p.acc, at: p.at, memo: p.memo, auto: p.auto, createdAt: p.createdAt });
+const placeBody = p => ({ lat: p.lat, lng: p.lng, acc: p.acc, at: p.at, place: p.place || "", memo: p.memo, auto: p.auto, createdAt: p.createdAt });
 async function commitPlace(p) {
   const prev = places.get(p.id);
   places.set(p.id, p); renderPlaces();
@@ -2605,34 +2632,42 @@ const geoErr = e => e && e.code === 1 ? "위치 권한이 꺼져 있습니다. �
   : e && e.code === 3 ? "위치를 찾는 데 시간이 너무 걸렸습니다. 창가나 밖에서 다시 해 보세요."
   : (e && e.message) || "위치를 가져오지 못했습니다.";
 let placeBusy = false;
-async function recordPlace(auto) {
+/* 위치는 자동으로만 기록한다. 기록된 곳마다 장소 이름과 메모를 나중에 적는다. */
+async function recordPlace() {
   if (placeBusy) return;
-  placeBusy = true; const go = $("placeGo"); go.setAttribute("aria-busy", "true"); if (!auto) go.textContent = "위치 찾는 중…";
+  placeBusy = true; $("placeAutoCard").setAttribute("data-busy", ""); placeAutoText("위치 찾는 중…");
   try {
-    const c = (await getPos(auto ? null : m => { go.textContent = "정확도 높이는 중… 오차 " + kmText(m); }, auto ? 10000 : 15000)).coords;
+    const c = (await getPos(null, 10000)).coords;
     const here = { lat: c.latitude, lng: c.longitude };
-    if (auto && c.accuracy > 150) return; /* 자동 기록은 오차가 큰 값은 버린다(지도에 튀는 점 방지) */
-    if (auto) { const s = placeSorted(), last = s[s.length - 1]; if (last && distM(last, here) < Math.max(80, c.accuracy || 0)) return; }
+    if (c.accuracy > 150) return; /* 오차가 큰 값은 버린다(지도에 튀는 점 방지) */
+    const s = placeSorted(), last = s[s.length - 1];
+    if (last && distM(last, here) < Math.max(80, c.accuracy || 0)) return;
     const now = Date.now();
     const p = { id: "p" + now.toString(36) + Math.random().toString(36).slice(2, 6), lat: here.lat, lng: here.lng, acc: Math.round(c.accuracy || 0), at: now,
-      memo: auto ? "" : $("placeMemo").value.trim().slice(0, 200), auto: !!auto, createdAt: now };
-    if (!auto) { $("placeMemo").value = ""; placeSel = today(); placeAll = false; }
-    if (await commitPlace(p) && !auto) toast("지금 위치를 기록했습니다" + (p.acc ? " (오차 약 " + kmText(p.acc) + ")" : "") + ".");
-  } catch (e) { if (!auto) toast(geoErr(e)); else if (e && e.code === 1) setPlaceAuto(false); }
-  finally { placeBusy = false; go.removeAttribute("aria-busy"); go.textContent = "📍 지금 위치 기록"; }
+      place: "", memo: "", auto: true, createdAt: now };
+    await commitPlace(p);
+  } catch (e) { if (e && e.code === 1) { setPlaceAuto(false); toast(geoErr(e)); } }
+  finally { placeBusy = false; $("placeAutoCard").removeAttribute("data-busy"); placeAutoText(); }
 }
-$("placeRec").addEventListener("submit", e => { e.preventDefault(); recordPlace(false); });
 
 /* 자동 기록: 이 기기에서만 켜고 끈다. 브라우저는 앱이 화면에 떠 있을 때만 위치를 준다. */
 const AUTO_KEY = "nori.placeAuto.v1";
 let autoTimer = 0;
+function placeAutoText(busy) {
+  const on = $("placeAuto").checked, s = placeSorted(), last = s[s.length - 1];
+  $("placeAutoTitle").textContent = on ? "자동 기록 켜짐" : "자동 기록 꺼짐";
+  $("placeAutoSub").textContent = busy || (on
+    ? "앱을 켜 둔 동안 5분마다, 움직였을 때만 기록합니다." + (last ? " 마지막 기록 " + (placeDayOf(last) === today() ? "" : kDate(placeDayOf(last)) + " ") + hhmm(last.at) : "")
+    : "켜면 앱을 켜 둔 동안 다닌 곳이 자동으로 쌓입니다. 장소·메모는 기록마다 적을 수 있어요.");
+}
 function setPlaceAuto(on) {
   LS.set(AUTO_KEY, !!on); $("placeAuto").checked = !!on;
   clearInterval(autoTimer); autoTimer = 0;
-  if (on) { autoTimer = setInterval(() => { if (document.visibilityState === "visible") recordPlace(true); }, 5 * 60000); recordPlace(true); }
+  if (on) { autoTimer = setInterval(() => { if (document.visibilityState === "visible") recordPlace(); }, 5 * 60000); recordPlace(); }
+  placeAutoText();
 }
 $("placeAuto").addEventListener("change", e => setPlaceAuto(e.target.checked));
-if (LS.get(AUTO_KEY, false)) setPlaceAuto(true);
+if (LS.get(AUTO_KEY, false)) setPlaceAuto(true); else placeAutoText();
 
 $("placeDate").addEventListener("change", e => { if (isDate(e.target.value)) { placeSel = e.target.value; placeAll = false; renderPlaces(); } });
 const shiftDay = n => { const d = parse(placeSel); d.setDate(d.getDate() + n); placeSel = iso(d); placeAll = false; renderPlaces(); };
@@ -2688,28 +2723,67 @@ async function drawPlaceMap(list) {
   lmap.invalidateSize();
   llayer.clearLayers(); lmarks.clear();
   note.hidden = list.length > 0;
-  note.textContent = places.size ? "이 날은 기록한 위치가 없습니다." : "아직 기록한 위치가 없습니다. ‘지금 위치 기록’을 눌러 보세요.";
+  note.textContent = places.size ? "이 날은 기록한 위치가 없습니다." : "아직 기록한 위치가 없습니다. 위의 자동 기록을 켜 보세요.";
   const pts = list.map(p => [p.lat, p.lng]);
   const ink = getComputedStyle(document.body).getPropertyValue("--c-place-ink").trim() || "#a84a1c";
   if (pts.length > 1) L.polyline(pts, { color: ink, weight: 4, opacity: .85 }).addTo(llayer);
   list.forEach((p, i) => {
     const cls = "pnum" + (list.length > 1 && i === 0 ? " first" : list.length > 1 && i === list.length - 1 ? " last" : "");
     const m = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: "", html: '<span class="' + cls + '">' + (i + 1) + "</span>", iconSize: [24, 24], iconAnchor: [12, 12] }), zIndexOffset: i });
-    const pop = el("div");
-    pop.append(el("b", null, (placeAll ? kDate(placeDayOf(p)) + " " : "") + hhmm(p.at)));
+    const pop = el("div", "ppop");
+    pop.append(el("b", null, p.place || "장소 미입력"), el("small", null, (placeAll ? kDate(placeDayOf(p)) + " " : "") + hhmm(p.at)));
     if (p.memo) pop.append(el("div", null, p.memo));
+    const eb = el("button", null, "✎ 장소·메모 입력"); eb.type = "button";
+    eb.addEventListener("click", () => { lmap.closePopup(); placeOpenEdit(p.id); });
+    pop.append(eb);
+    if (placeEdit === p.id) m.on("add", () => { const e = m.getElement(); if (e) e.querySelector(".pnum").classList.add("sel"); });
     m.bindPopup(pop); m.addTo(llayer); lmarks.set(p.id, m);
   });
   if (pts.length === 1) lmap.setView(pts[0], 16);
   else if (pts.length) lmap.fitBounds(pts, { padding: [30, 30], maxZoom: 17 });
 }
+/* 기록 하나를 펼쳐 장소·메모를 적는다. 동기화로 다시 그려져도 적던 글은 남긴다. */
+let placeEdit = null, placeDraft = null;
+function placeOpenEdit(id) {
+  if (placeEdit === id) { placeEdit = null; placeDraft = null; renderPlaces(); return; }
+  const p = places.get(id); if (!p) return;
+  placeEdit = id; placeDraft = { place: p.place || "", memo: p.memo || "" };
+  renderPlaces();
+  const li = $("placeList").querySelector('[data-id="' + id + '"]');
+  if (li) { li.scrollIntoView({ block: "nearest", behavior: "smooth" }); const i = li.querySelector("input"); if (i) i.focus({ preventScroll: true }); }
+}
+async function placeSave(id) {
+  const p = places.get(id); if (!p || !placeDraft) return;
+  const n = { ...p, place: placeDraft.place.trim().slice(0, 80), memo: placeDraft.memo.replace(/\s+$/, "").slice(0, 500) };
+  placeEdit = null; placeDraft = null;
+  if (await commitPlace(n)) toast("저장했습니다.");
+}
+function placeEditor(p) {
+  const f = el("form", "pedit");
+  const l1 = el("label", null, "장소"), i1 = el("input"); i1.maxLength = 80; i1.autocomplete = "off"; i1.placeholder = "예: 회사, 집, 스타벅스 강남점"; i1.value = placeDraft.place; i1.dataset.k = "place";
+  const l2 = el("label", null, "메모"), i2 = el("textarea"); i2.maxLength = 500; i2.rows = 2; i2.placeholder = "무엇을 했는지 적어 두세요"; i2.value = placeDraft.memo; i2.dataset.k = "memo";
+  l1.append(i1); l2.append(i2);
+  for (const i of [i1, i2]) i.addEventListener("input", () => { placeDraft[i.dataset.k] = i.value; });
+  i2.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); f.requestSubmit(); } });
+  const a = el("div", "pea"), del = el("button", "del", "기록 지우기"), no = el("button", "btn", "취소"), ok = el("button", "btn primary", "저장");
+  del.type = "button"; no.type = "button";
+  del.addEventListener("click", async () => { placeEdit = null; placeDraft = null; const r = await removePlace(p.id); if (r) toast("위치 기록을 지웠습니다.", "되돌리기", () => commitPlace(r)); });
+  no.addEventListener("click", () => { placeEdit = null; placeDraft = null; renderPlaces(); });
+  a.append(del, no, ok);
+  f.addEventListener("submit", e => { e.preventDefault(); placeSave(p.id); });
+  f.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); no.click(); } });
+  f.append(l1, l2, a);
+  return f;
+}
 function renderPlaces() {
   const all = placeSorted(), list = placeShown();
+  if (placeEdit && !places.has(placeEdit)) { placeEdit = null; placeDraft = null; }
   $("placeDate").value = placeSel;
   $("placeAll").setAttribute("aria-pressed", String(placeAll));
   let dist = 0; for (let i = 1; i < list.length; i++) dist += distM(list[i - 1], list[i]);
-  $("placeSum").textContent = list.length ? list.length + "곳" + (list.length > 1 ? " · 이동 약 " + kmText(dist) : "") : "";
-  const days = [...new Set(all.map(placeDayOf))].reverse().slice(0, 10), bar = $("placeDays");
+  const sum = $("placeSum"); sum.textContent = "";
+  if (list.length) { sum.append(el("span", null, list.length + "곳")); if (list.length > 1) sum.append(el("span", null, "이동 " + kmText(dist))); }
+  const days = [...new Set(all.map(placeDayOf))].reverse().slice(0, 14), bar = $("placeDays");
   bar.textContent = ""; bar.hidden = !days.length;
   for (const d of days) {
     const b = el("button", null, d === today() ? "오늘" : kDate(d)); b.type = "button";
@@ -2717,15 +2791,29 @@ function renderPlaces() {
     b.addEventListener("click", () => { placeSel = d; placeAll = false; renderPlaces(); });
     bar.append(b);
   }
+  /* 적던 칸과 커서 위치를 기억했다가 다시 그린 뒤 되돌린다. */
+  const ae = document.activeElement, keep = ae && ae.closest && ae.closest(".pedit") && ae.dataset.k ? { k: ae.dataset.k, a: ae.selectionStart, b: ae.selectionEnd } : null;
   const ol = $("placeList"); ol.textContent = "";
+  if (!list.length) {
+    const li = el("li", "pempty", places.size ? "이 날은 기록한 곳이 없습니다." : "아직 기록한 곳이 없습니다.\n자동 기록을 켜 두면 다닌 곳이 여기에 쌓이고, 기록마다 장소와 메모를 적을 수 있어요.");
+    li.style.whiteSpace = "pre-line"; ol.append(li);
+  }
   list.forEach((p, i) => {
-    const li = el("li", "pl"), g = el("button", "pg"), x = el("button", "x", "✕");
-    g.type = "button"; x.type = "button"; x.setAttribute("aria-label", hhmm(p.at) + " 기록 지우기");
-    g.append(el("b", null, (placeAll ? kDate(placeDayOf(p)) + " " : "") + hhmm(p.at)), el("span", null, [p.memo || (p.auto ? "자동 기록" : "메모 없음"), p.acc ? "오차 약 " + kmText(p.acc) : ""].filter(Boolean).join(" · ")));
+    const on = placeEdit === p.id, li = el("li", "pl" + (on ? " on" : "")); li.dataset.id = p.id;
+    const n = el("span", "n" + (list.length > 1 && i === 0 ? " first" : list.length > 1 && i === list.length - 1 ? " last" : ""), String(i + 1));
+    const card = el("div", "pc"), top = el("div", "ptop"), g = el("button", "pg"), e = el("button", "pe", on ? "닫기" : "✎ 입력");
+    g.type = "button"; e.type = "button"; e.setAttribute("aria-expanded", String(on)); e.setAttribute("aria-label", hhmm(p.at) + " 장소·메모 " + (on ? "닫기" : "입력"));
+    g.append(el("span", "pt", (placeAll ? kDate(placeDayOf(p)) + " " : "") + hhmm(p.at) + (p.acc ? " · 오차 약 " + kmText(p.acc) : "")));
+    g.append(el("span", "pn" + (p.place ? "" : " empty"), p.place || "장소를 적어 주세요"));
+    if (p.memo) g.append(el("span", "pm", p.memo));
     g.addEventListener("click", () => { const m = lmarks.get(p.id); if (m && lmap) { lmap.setView(m.getLatLng(), Math.max(lmap.getZoom(), 16)); m.openPopup(); $("placeMapWrap").scrollIntoView({ block: "nearest", behavior: "smooth" }); } });
-    x.addEventListener("click", async () => { const r = await removePlace(p.id); if (r) toast("위치 기록을 지웠습니다.", "되돌리기", () => commitPlace(r)); });
-    li.append(el("span", "n", String(i + 1)), g, x); ol.append(li);
+    e.addEventListener("click", () => placeOpenEdit(p.id));
+    top.append(g, e); card.append(top);
+    if (on) card.append(placeEditor(p));
+    li.append(n, card); ol.append(li);
   });
+  if (keep) { const f = ol.querySelector('.pedit [data-k="' + keep.k + '"]'); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(keep.a, keep.b); } catch (e) {} } }
+  placeAutoText(placeBusy ? "위치 찾는 중…" : "");
   drawPlaceMap(list);
 }
 dbP.then(db => {
@@ -4275,12 +4363,12 @@ function makeTools(msg) {
         goalAct(msg, "삭제", r, r);
         return { ok: true, deleted: slimGoal(r) };
       } },
-    { name: "list_places", description: "위치 기록을 기간으로 조회한다(위도·경도·시각·메모). 어디에 다녀왔는지 분석할 때 쓴다.",
+    { name: "list_places", description: "위치 기록을 기간으로 조회한다(위도·경도·시각·장소·메모). 어디에 다녀왔는지 분석할 때 쓴다.",
       inputSchema: { type: "object", properties: { from: { type: "string", description: "YYYY-MM-DD" }, to: { type: "string", description: "YYYY-MM-DD" } }, required: ["from", "to"] },
       execute: async i => {
         if (!i || !isDate(i.from) || !isDate(i.to)) throw new Error("from과 to는 YYYY-MM-DD 형식이어야 합니다.");
         const list = [...places.values()].filter(p => p.at && placeDayOf(p) >= i.from && placeDayOf(p) <= i.to).sort((a, b) => a.at - b.at);
-        return { count: list.length, places: list.slice(-300).map(p => ({ date: placeDayOf(p), time: hhmm(p.at), lat: +p.lat.toFixed(5), lng: +p.lng.toFixed(5), memo: p.memo || undefined, auto: p.auto || undefined })) };
+        return { count: list.length, places: list.slice(-300).map(p => ({ date: placeDayOf(p), time: hhmm(p.at), lat: +p.lat.toFixed(5), lng: +p.lng.toFixed(5), place: p.place || undefined, memo: p.memo || undefined, auto: p.auto || undefined })) };
       } }
   ];
 }

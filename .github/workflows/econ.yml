@@ -7,7 +7,7 @@ on:
     - cron: "5 */2 * * *"
   workflow_dispatch:
   push:
-    paths: ["tools/econ.mjs", "tools/dart.mjs", ".github/workflows/econ.yml"]
+    paths: ["tools/*.mjs", ".github/workflows/econ.yml"]
 permissions:
   contents: write
 concurrency:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tools }
@@ -30,14 +30,20 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: |
-          curl -sS -m 25 -o /dev/null -w "opendart 접속: %{http_code} %{time_connect}s\n" https://opendart.fss.or.kr/ || echo "opendart 접속 안 됨"
-          node tools/dart.mjs /tmp/out /tmp/prev || { echo "공시 실패 - 지난 자료 유지"; cp -r /tmp/prev/dart /tmp/out/ 2>/dev/null || true; }
-      - name: econ-data 가지에 올리기 (기록 한 개만 남김)
+          node tools/dart.mjs /tmp/out /tmp/prev || { echo "공시 실패 - 지난 자료 유지"; rm -rf /tmp/out/dart; cp -r /tmp/prev/dart /tmp/out/ 2>/dev/null || true; }
+          node tools/fin.mjs /tmp/out /tmp/prev || echo "재무 실패 - 지난 자료 유지"
+      - name: 컨센서스 뉴스 모으기
+        run: node tools/news.mjs /tmp/out /tmp/prev || { mkdir -p /tmp/out/news; cp /tmp/prev/news/consensus.json /tmp/out/news/ 2>/dev/null || true; }
+      - name: 상장사 주가 모으기 (돌아가며)
+        run: |
+          node tools/prices.mjs /tmp/out /tmp/prev || { echo "주가 실패 - 지난 자료 유지"; rm -rf /tmp/out/prices; cp -r /tmp/prev/prices /tmp/out/ 2>/dev/null || true; }
+      - name: econ-data 가지에 올리기
+        # 평소에는 지난 기록 위에 바뀐 파일만 올리고, 하루 한 번(한국 새벽 5시) 기록을 한 개로 줄인다.
         run: |
           cd /tmp/out
-          git init -q -b econ-data
+          if [ -d /tmp/prev/.git ] && [ "$(date -u +%H)" != "20" ]; then mv /tmp/prev/.git .git; else git init -q -b econ-data; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -qm "경제 지표 $(date -u +%FT%TZ)"
+          git commit -qm "경제 지표 $(date -u +%FT%TZ)" || echo "바뀐 것 없음"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" econ-data

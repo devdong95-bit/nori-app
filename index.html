@@ -809,11 +809,48 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .ecard[aria-expanded="true"] svg{height:170px}
 .ecard .eminmax{display:none;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:4px}
 .ecard[aria-expanded="true"] .eminmax{display:flex}
+#ecSeg2{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);align-self:flex-start;width:max-content;margin-bottom:12px}
+#ecSeg2 button{padding:7px 18px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
+#ecSeg2 button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#econ:not([data-mode="watch"]) #wlBox,#econ[data-mode="watch"] #ecBar,#econ[data-mode="watch"] #ecBody,#econ[data-mode="watch"] #ecSrc,#econ[data-mode="watch"] #ecReload,#econ[data-mode="watch"] #ecWhen{display:none!important}
+#wlFind{position:relative;max-width:420px;margin-bottom:12px}
+#wlQ{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);font-size:16px;color:var(--ink)}
+#wlHits{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:320px;overflow:auto}
+#wlHits li button{display:flex;width:100%;gap:8px;align-items:baseline;padding:9px 10px;border:0;border-radius:7px;background:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+#wlHits li button:hover,#wlHits li button.on{background:var(--wash)}
+#wlHits small,.wlchip small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+#wlHits li.none{padding:9px 10px;color:var(--muted);font-size:13.5px}
+#wlChips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.wlchip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}
+.wlchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.wlchip[aria-pressed="true"] small{color:inherit;opacity:.75}
+.wlchip.all{padding-right:12px}
+.wlchip .x{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:13px;line-height:1;color:var(--muted)}
+.wlchip .x:hover{background:rgba(0,0,0,.08);color:var(--ink)}
+#wlList{display:flex;flex-direction:column}
+#wlList a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 12px;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+#wlList a:hover{background:var(--wash)}
+#wlList .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;grid-row:1/3}
+#wlList .t{font-weight:600;line-height:1.4}
+#wlList .t i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--accent);color:var(--on-accent);margin-right:6px;vertical-align:1px}
+#wlList .s{font-size:12.5px;color:var(--muted)}
+#wlMsg{font-size:13px;color:var(--muted);margin-bottom:8px}
+#wlMore{margin-top:10px}
+@media (max-width:759px){#ecSeg2{width:auto;align-self:stretch;display:flex}#ecSeg2 button{flex:1}#wlFind{max-width:none}#wlList a{grid-template-columns:minmax(0,1fr)}#wlList .d{grid-row:auto}}
 #ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
 @media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:12px}.ecard .ec span{display:block;margin-left:0}#ecSeg{flex:1}#ecSeg button{flex:1}}
 </style>
-<section id="econ" class="sheet" aria-label="경제">
+<section id="econ" class="sheet" aria-label="경제" data-mode="market">
   <div class="nhead"><h1>경제</h1><span id="ecWhen"></span><button type="button" class="btn" id="ecReload">새로고침</button></div>
+  <div id="ecSeg2" role="tablist" aria-label="시세 / 관심종목"><button type="button" role="tab" data-mode="market" aria-selected="true">시세</button><button type="button" role="tab" data-mode="watch" aria-selected="false">관심종목</button></div>
+  <div id="wlBox">
+    <div id="wlFind"><input id="wlQ" type="search" autocomplete="off" placeholder="종목 추가: 회사명 또는 종목코드" aria-label="관심종목 추가 검색" aria-controls="wlHits"><ul id="wlHits" role="listbox" hidden></ul></div>
+    <div id="wlChips"></div>
+    <p id="wlMsg" role="status"></p>
+    <div id="wlList"></div>
+    <button type="button" class="btn" id="wlMore" hidden>더 보기</button>
+    <p id="ecSrc2" style="margin-top:10px;font-size:12px;color:var(--muted)">공시는 금융감독원 전자공시(DART)에서 최근 90일치를 받아 옵니다. 제목을 누르면 DART 원문이 열립니다.</p>
+  </div>
   <div id="ecBar"><div id="ecSeg" role="tablist" aria-label="그래프 기간"><button type="button" role="tab" data-r="1m" aria-selected="true">1개월</button><button type="button" role="tab" data-r="3m" aria-selected="false">3개월</button><button type="button" role="tab" data-r="1y" aria-selected="false">1년</button></div><span id="ecMsg" role="status"></span></div>
   <div id="ecBody"></div>
   <p id="ecSrc">카드를 누르면 그래프가 크게 펼쳐집니다. 등락은 전 거래일 종가와 비교한 값이고, 상승은 빨강, 하락은 파랑입니다.<br>자료: Yahoo Finance. 시세는 15~20분 이상 늦을 수 있어 투자 판단용으로는 맞지 않습니다.</p>
@@ -1319,12 +1356,12 @@ async function gapi(url, opt) {
 /* 데이터 한 덩어리: { events:{id:doc}, todos:{}, notes:{}, brain:{}, tomb:{"todos/id": 지운 시각} }
    기기마다 같은 덩어리를 드라이브의 앱 전용 폴더(사용자에게는 안 보이는 곳)에 한 파일로 두고,
    항목마다 updatedAt이 늦은 쪽이 이긴다. 지운 항목은 tomb에 남겨 다른 기기에서도 지워지게 한다. */
-const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger"];
+const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger", "watch"];
 const DATA_KEY = "nori.data.v1";
 const store = (() => {
   let data = LS.get(DATA_KEY, null);
   if (!data || typeof data !== "object") {
-    data = { events: {}, todos: {}, notes: {}, brain: {}, places: {}, goals: {}, ledger: {}, tomb: {} };
+    data = { events: {}, todos: {}, notes: {}, brain: {}, places: {}, goals: {}, ledger: {}, watch: {}, tomb: {} };
     /* claude.ai 노리관리에 있던 할일을 옮겨 온다. */
     data.todos.tmxofhruwk9pmz = { title: "노리 교육시키기", due: "", cat: "", memo: "", done: false, doneAt: 0, createdAt: 1797322638920, updatedAt: 1797322644767 };
     data.todos.tmxofii2hkr0rg = { title: "보고서 내기", due: "2026-12-18", cat: "", memo: "", done: false, doneAt: 0, createdAt: 1797322672889, updatedAt: 1797322672890 };
@@ -1442,7 +1479,7 @@ const drive = (() => {
    inbox 한 줄: [요청id, 시각(ms), put|del, 컬렉션, 항목id, 항목 JSON] */
 const bridge = (() => {
   const TITLE = "노비서 노리 연결", FKEY = "nori.bridgeSheet.v1", SIG = "nori.bridgeSig.v1", SHEETS = "https://sheets.googleapis.com/v4/spreadsheets";
-  const COLS_B = ["todos", "notes", "brain", "goals", "ledger", "events", "places"];
+  const COLS_B = ["todos", "notes", "brain", "goals", "ledger", "events", "places", "watch"];
   let id = LS.get(FKEY, ""), busy = false, lastOk = LS.get("nori.bridgeOk", 0), lastErr = null;
   const val = r => SHEETS + "/" + id + "/values/" + encodeURIComponent(r);
   async function find() {
@@ -2267,7 +2304,7 @@ async function loadEcon(force) {
   })();
   return econBusy;
 }
-function econEnter() { renderEcon(); loadEcon(); }
+function econEnter() { renderEcon(); loadEcon(); if (econMode === "watch") renderWatch(); }
 function ecSpark(hist, big) {
   const W = 300, H = big ? 170 : 38, pad = big ? 6 : 3;
   const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
@@ -2338,6 +2375,146 @@ $("ecSeg").addEventListener("click", e => { const b = e.target.closest("button[d
 $("ecReload").addEventListener("click", () => loadEcon(true));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (state.view === "econ" || document.body.hasAttribute("data-home"))) loadEcon(); });
 setTimeout(() => loadEcon(), 1500);
+
+/* ---------- 관심종목 · 공시 ----------
+   관심종목은 store 컬렉션 "watch" {code, name, corp, mkt, order}로 기기 간 동기화된다.
+   공시는 GitHub Actions(tools/dart.mjs)가 econ-data 가지의 dart/<종목코드>.json에 회사별로 올려 둔 것을 읽는다. */
+const DART_BASE = "https://raw.githubusercontent.com/devdong95-bit/nori-app/econ-data/dart/";
+const watch = new Map();
+let wlSel = LS.get("nori.wlSel.v1", "all"), wlCorps = null, wlCorpsP = null, wlShow = 40, wlHitIx = -1;
+const wlCache = new Map(); // 종목코드 -> { at, rows|null }
+let econMode = LS.get("nori.econMode.v1", "market");
+function setEconMode(m) {
+  econMode = m === "watch" ? "watch" : "market"; LS.set("nori.econMode.v1", econMode);
+  $("econ").dataset.mode = econMode;
+  for (const b of $("ecSeg2").children) b.setAttribute("aria-selected", String(b.dataset.mode === econMode));
+  if (econMode === "watch") renderWatch();
+}
+$("ecSeg2").addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (b) setEconMode(b.dataset.mode); });
+function loadCorps() {
+  if (wlCorps) return Promise.resolve(wlCorps);
+  if (!wlCorpsP) wlCorpsP = fetch(DART_BASE + "corps.json?t=" + Math.floor(Date.now() / 36e5), { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status === 404 ? "종목 목록이 아직 준비되지 않았습니다" : "HTTP " + r.status); return r.json(); })
+    .then(j => (wlCorps = j.list.map(c => ({ code: c[0], name: c[1], corp: c[2], mkt: c[3] || "", key: c[1].toLowerCase().replace(/\s/g, "") }))))
+    .catch(e => { wlCorpsP = null; throw e; });
+  return wlCorpsP;
+}
+const wlMkt = m => m === "Y" ? "코스피" : m === "K" ? "코스닥" : "";
+function wlHits(q) {
+  q = q.trim().toLowerCase().replace(/\s/g, ""); if (!q || !wlCorps) return [];
+  const a = [], b = [];
+  for (const c of wlCorps) {
+    if (c.code === q || c.key === q) a.unshift(c);
+    else if (c.key.startsWith(q) || c.code.startsWith(q)) a.push(c);
+    else if (c.key.includes(q)) b.push(c);
+    if (a.length > 30) break;
+  }
+  return [...a, ...b].slice(0, 12);
+}
+async function showHits() {
+  const ul = $("wlHits"), q = $("wlQ").value;
+  if (!q.trim()) { ul.hidden = true; return; }
+  try { await loadCorps(); } catch (e) { ul.textContent = ""; const li = document.createElement("li"); li.className = "none"; li.textContent = "종목 목록을 받지 못했습니다 (" + e.message + ")"; ul.append(li); ul.hidden = false; return; }
+  if ($("wlQ").value !== q) return;
+  const hs = wlHits(q); ul.textContent = ""; wlHitIx = hs.length ? 0 : -1;
+  if (!hs.length) { const li = document.createElement("li"); li.className = "none"; li.textContent = "맞는 상장사가 없습니다."; ul.append(li); }
+  hs.forEach((c, i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.dataset.code = c.code; b.setAttribute("role", "option"); if (i === 0) b.className = "on";
+    const n = document.createElement("span"); n.textContent = c.name;
+    const sm = document.createElement("small"); sm.textContent = c.code + (wlMkt(c.mkt) ? " · " + wlMkt(c.mkt) : "") + (watch.has(c.code) ? " · 추가됨" : "");
+    b.append(n, sm); li.append(b); ul.append(li);
+  });
+  ul.hidden = false;
+}
+$("wlQ").addEventListener("input", showHits);
+$("wlQ").addEventListener("focus", () => { loadCorps().catch(() => {}); if ($("wlQ").value.trim()) showHits(); });
+$("wlQ").addEventListener("keydown", e => {
+  const bs = [...$("wlHits").querySelectorAll("button")];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (!bs.length) return; e.preventDefault(); wlHitIx = (wlHitIx + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length; bs.forEach((b, i) => b.classList.toggle("on", i === wlHitIx)); bs[wlHitIx].scrollIntoView({ block: "nearest" }); }
+  else if (e.key === "Enter") { e.preventDefault(); if (bs[wlHitIx]) addWatch(bs[wlHitIx].dataset.code); }
+  else if (e.key === "Escape") $("wlHits").hidden = true;
+});
+$("wlHits").addEventListener("mousedown", e => e.preventDefault());
+$("wlHits").addEventListener("click", e => { const b = e.target.closest("button[data-code]"); if (b) addWatch(b.dataset.code); });
+document.addEventListener("click", e => { if (!e.target.closest("#wlFind")) $("wlHits").hidden = true; });
+async function addWatch(code) {
+  const c = (wlCorps || []).find(x => x.code === code); if (!c) return;
+  $("wlQ").value = ""; $("wlHits").hidden = true;
+  if (watch.has(code)) { wlSel = code; LS.set("nori.wlSel.v1", wlSel); renderWatch(); return; }
+  const order = Math.max(0, ...[...watch.values()].map(w => w.order || 0)) + 1;
+  const w = { code, name: c.name, corp: c.corp, mkt: c.mkt, order, createdAt: Date.now() };
+  watch.set(code, w); wlSel = code; LS.set("nori.wlSel.v1", wlSel); renderWatch();
+  const db = await dbP; if (db && !(await write(() => db.doc("watch/" + code).set(w)))) { watch.delete(code); renderWatch(); }
+}
+async function removeWatch(code) {
+  const prev = watch.get(code); if (!prev) return;
+  watch.delete(code); if (wlSel === code) { wlSel = "all"; LS.set("nori.wlSel.v1", wlSel); } renderWatch();
+  const db = await dbP; if (db && !(await write(() => db.doc("watch/" + code).delete()))) { watch.set(code, prev); renderWatch(); return; }
+  toast(prev.name + "을(를) 관심종목에서 뺐습니다.", "되돌리기", async () => { watch.set(code, prev); renderWatch(); const d = await dbP; if (d) write(() => d.doc("watch/" + code).set(Object.assign({}, prev, { updatedAt: Date.now() }))); });
+}
+async function wlRows(code) {
+  const c = wlCache.get(code); if (c && Date.now() - c.at < 5 * 60e3) return c.rows;
+  const r = await fetch(DART_BASE + code + ".json?t=" + Math.floor(Date.now() / 60e3), { cache: "no-store" });
+  let rows;
+  if (r.status === 404) rows = []; else if (!r.ok) throw new Error("HTTP " + r.status); else rows = await r.json();
+  wlCache.set(code, { at: Date.now(), rows }); return rows;
+}
+const wlSorted = () => [...watch.values()].sort((a, b) => (a.order || 0) - (b.order || 0));
+let wlRenderSeq = 0;
+async function renderWatch() {
+  const chips = $("wlChips"); chips.textContent = "";
+  const ws = wlSorted();
+  if (wlSel !== "all" && !watch.has(wlSel)) wlSel = "all";
+  if (ws.length) {
+    const all = document.createElement("button"); all.type = "button"; all.className = "wlchip all"; all.dataset.code = "all"; all.textContent = "전체"; all.setAttribute("aria-pressed", String(wlSel === "all")); chips.append(all);
+  }
+  for (const w of ws) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "wlchip"; b.dataset.code = w.code; b.setAttribute("aria-pressed", String(wlSel === w.code));
+    const n = document.createElement("span"); n.textContent = w.name;
+    const sm = document.createElement("small"); sm.textContent = w.code;
+    const x = document.createElement("span"); x.className = "x"; x.dataset.del = w.code; x.setAttribute("role", "button"); x.setAttribute("aria-label", w.name + " 빼기"); x.textContent = "✕";
+    b.append(n, sm, x); chips.append(b);
+  }
+  const list = $("wlList"), msg = $("wlMsg"), more = $("wlMore");
+  list.textContent = ""; more.hidden = true;
+  if (!ws.length) { msg.textContent = "위 칸에서 회사명이나 종목코드로 관심종목을 추가하면, 그 회사의 공시가 여기에 모입니다."; return; }
+  const codes = wlSel === "all" ? ws.map(w => w.code) : [wlSel];
+  const seq = ++wlRenderSeq; msg.textContent = "공시를 불러오는 중…";
+  const res = await Promise.allSettled(codes.map(wlRows));
+  if (seq !== wlRenderSeq) return;
+  const rows = [], bad = [];
+  res.forEach((r, i) => { if (r.status === "fulfilled") for (const x of r.value) rows.push([...x, codes[i]]); else bad.push(watch.get(codes[i]).name); });
+  rows.sort((a, b) => a[2] < b[2] ? 1 : -1);
+  const today = iso(new Date());
+  msg.textContent = (rows.length ? "최근 90일 공시 " + rows.length + "건" : "최근 90일 동안 올라온 공시가 없습니다.") + (bad.length ? " · 받지 못함: " + bad.join(", ") : "");
+  for (const x of rows.slice(0, wlShow)) {
+    const a = document.createElement("a"); a.href = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + encodeURIComponent(x[2]); a.target = "_blank"; a.rel = "noopener";
+    const d = document.createElement("span"); d.className = "d"; d.textContent = x[0];
+    const t = document.createElement("span"); t.className = "t";
+    if (x[0] === today) { const i = document.createElement("i"); i.textContent = "오늘"; t.append(i); }
+    t.append(x[1]);
+    const s2 = document.createElement("span"); s2.className = "s";
+    const w = watch.get(x[5]); s2.textContent = (wlSel === "all" && w ? w.name + " · " : "") + "제출 " + x[3];
+    a.append(d, t, s2); list.append(a);
+  }
+  if (rows.length > wlShow) { more.hidden = false; more.textContent = "더 보기 (" + (rows.length - wlShow) + "건 남음)"; }
+}
+$("wlChips").addEventListener("click", e => {
+  const x = e.target.closest("[data-del]"); if (x) { e.stopPropagation(); removeWatch(x.dataset.del); return; }
+  const b = e.target.closest(".wlchip"); if (!b) return;
+  wlSel = b.dataset.code; wlShow = 40; LS.set("nori.wlSel.v1", wlSel); renderWatch();
+});
+$("wlMore").addEventListener("click", () => { wlShow += 60; renderWatch(); });
+dbP.then(db => {
+  if (!db) return;
+  db.collection("watch").onSnapshot(snap => {
+    watch.clear();
+    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (v && v.code && v.name) watch.set(d.id, { code: String(v.code), name: String(v.name), corp: String(v.corp || ""), mkt: String(v.mkt || ""), order: Number(v.order) || 0, createdAt: Number(v.createdAt) || 0 }); }
+    if (state.view === "econ" && econMode === "watch") renderWatch();
+  }, () => {});
+});
+setEconMode(econMode);
 
 /* ---------- 휴대폰 첫 화면(메뉴 카드) ---------- */
 const phoneMq = matchMedia("(max-width:759px)");

@@ -1,4 +1,4 @@
-/* 노리관리 서비스 워커: 앱 파일을 저장해 두어 빨리 열리고, 인터넷이 없어도 열린다.
+/* 노비서 서비스 워커: 앱 파일을 저장해 두어 빨리 열리고, 인터넷이 없어도 열린다.
    Google 서버로 가는 요청은 건드리지 않는다. */
 const VER = "nori-v5";
 const SHELL = ["./", "index.html", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>노리관리</title>
-<meta name="description" content="일정, 할일, 메모, 위치 기록을 한곳에서 관리하는 노리관리">
+<title>노비서</title>
+<meta name="description" content="일정, 할일, 메모, 위치 기록을 한곳에서 관리하는 노비서">
 <meta name="theme-color" content="#2a1846">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="노리관리">
+<meta name="apple-mobile-web-app-title" content="노비서">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -126,7 +126,7 @@ body[data-solo] .chead{cursor:default}
 #notice{margin:0 16px 10px;padding:8px 12px;border-left:3px solid var(--sun);border-radius:6px;background:var(--sheet);font-size:13.5px}
 </style>
 <claude-header>
-  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span><b id="backTitle"></b></button><img id="brandImg" alt="" width="30" height="30"><div class="brand">노리관리</div>
+  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span><b id="backTitle"></b></button><img id="brandImg" alt="" width="30" height="30"><div class="brand">노비서</div>
   <div id="hright">
   <button type="button" class="btn" id="fsBtn" hidden aria-label="전체 화면" title="전체 화면">⛶</button>
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
@@ -2221,7 +2221,7 @@ async function bioRegister() {
   lockBusy = true;
   try {
     const c = await navigator.credentials.create({ publicKey: {
-      challenge: rnd(32), rp: { name: "노리관리", id: location.hostname },
+      challenge: rnd(32), rp: { name: "노비서", id: location.hostname },
       user: { id: rnd(16), name: "nori-notes", displayName: "노리 메모 잠금" },
       pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
       authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "discouraged" },
@@ -3374,7 +3374,7 @@ function drawIcon() {
 let desk = null, deskNotify = false;
 let installEvt = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; renderPerm(); });
-addEventListener("appinstalled", () => { installEvt = null; renderPerm(); toast("노리관리를 앱으로 설치했습니다."); });
+addEventListener("appinstalled", () => { installEvt = null; renderPerm(); toast("노비서를 앱으로 설치했습니다."); });
 const isApp = () => matchMedia("(display-mode: fullscreen), (display-mode: standalone), (display-mode: minimal-ui)").matches || navigator.standalone === true;
 function permRow(title, note, action) {
   const row = document.createElement("div"); row.className = "prow";
@@ -3434,7 +3434,7 @@ function renderPerm() {
     const f = document.createElement("input"); f.type = "file"; f.accept = "application/json,.json";
     f.onchange = async () => {
       try { const o = JSON.parse(await f.files[0].text()); if (!o || typeof o !== "object" || !COLS.some(c => o[c])) throw 0; store.replace(store.merge(store.get(), o)); drive.run(); toast("백업을 합쳐 넣었습니다."); }
-      catch (e) { toast("노리관리 백업 파일이 아닙니다."); }
+      catch (e) { toast("노비서 백업 파일이 아닙니다."); }
     };
     f.click();
   });
@@ -3612,8 +3612,8 @@ function checkAlarms() {
       /* 설치한 앱(휴대폰)에서는 서비스 워커로 띄워야 한다. */
       const opt = { body, icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: key };
       (navigator.serviceWorker ? navigator.serviceWorker.getRegistration() : Promise.resolve(null))
-        .then(reg => { if (reg && reg.showNotification) return reg.showNotification("노리관리", opt); new Notification("노리관리", opt); })
-        .catch(() => { try { new Notification("노리관리", opt); } catch (e) {} });
+        .then(reg => { if (reg && reg.showNotification) return reg.showNotification("노비서", opt); new Notification("노비서", opt); })
+        .catch(() => { try { new Notification("노비서", opt); } catch (e) {} });
     }
   }
   for (const k in fired) if (now - fired[k] > 3 * 864e5) delete fired[k];

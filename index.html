@@ -141,7 +141,7 @@ body[data-solo] .chead{cursor:default}
 
 <style>
 #app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:0 16px 16px}
-#plan{min-height:0;display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:16px}
+#plan{min-height:0;display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:16px}
 #todos{width:100%;max-width:920px;justify-self:center}
 #miniTodo{padding:16px 18px}
 .mt-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
@@ -153,15 +153,15 @@ body[data-solo] .chead{cursor:default}
 #miniAdd{display:flex;gap:6px;margin-top:8px}
 #miniAdd input{flex:1;min-width:0;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);font-size:14px}
 #side{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto}
-.leaf-top{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-radius:13px 13px 0 0;color:var(--on-accent);font-weight:600;font-size:13.5px;
+.leaf-top{display:flex;justify-content:space-between;align-items:center;padding:6px 18px;border-radius:13px 13px 0 0;color:var(--on-accent);font-weight:600;font-size:13.5px;
   background:radial-gradient(circle at calc(50% - 20px) 50%,var(--sheet) 4px,transparent 4.6px),radial-gradient(circle at calc(50% + 20px) 50%,var(--sheet) 4px,transparent 4.6px),var(--accent)}
-.leaf-main{display:flex;align-items:flex-end;gap:14px;padding:12px 18px 16px;border-bottom:1px dashed var(--line)}
-#leafNum{font:800 clamp(84px,8vw,112px)/.9 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-height:.9em}
+.leaf-main{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px dashed var(--line)}
+#leafNum{font:800 40px/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-height:1em}
 .leaf-main[data-dow="0"] #leafNum{color:var(--sun)}
 .leaf-main[data-dow="6"] #leafNum{color:var(--sat)}
-.leaf-dow{display:flex;flex-direction:column;padding-bottom:8px}
-#leafDow{font:700 20px/1.3 var(--display)}
-#leafHanja{font:500 15px/1.3 var(--display);color:var(--muted)}
+.leaf-dow{display:flex;align-items:baseline;gap:6px}
+#leafDow{font:700 17px/1.3 var(--display)}
+#leafHanja{font:500 14px/1.3 var(--display);color:var(--muted)}
 .agenda{display:flex;flex-direction:column;padding:14px 18px 18px}
 .agenda-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .ev{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer}
@@ -257,7 +257,9 @@ body[data-solo] .chead{cursor:default}
 .ev.tododone .ti{text-decoration:line-through;color:var(--muted)}
 .chip.g{border-left-color:var(--ext);background:color-mix(in srgb,var(--ext) 14%,transparent)}
 .chip.g.allday{background:var(--ext);color:var(--sheet)}
-#gbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+/* Google 캘린더 상태·새로고침 기준: 일정 화면 맨 아래 따로 */
+#gfoot{grid-column:1/-1;padding:8px 12px;border:1px dashed var(--line);border-radius:12px}
+#gbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:12.5px;color:var(--muted)}
 #gbar::before{content:"";flex:none;width:9px;height:9px;border-radius:2px;background:var(--muted)}
 #gbar[data-s="ok"]::before{background:var(--ext)}
 #gbar[data-s="warn"]::before{background:var(--sun)}
@@ -305,17 +307,19 @@ body[data-solo] .chead{cursor:default}
     <div class="mhead">
       <h1 id="mTitle"></h1>
       <div class="mnav">
-        <div id="modeNav" role="group" aria-label="보기 단위"><button type="button" data-mode="year">연</button><button type="button" data-mode="month">월</button><button type="button" data-mode="week">주</button><button type="button" data-mode="day">일</button></div>
+        <div id="modeNav" role="group" aria-label="보기 단위"><button type="button" data-mode="year">연</button><button type="button" data-mode="month">월</button><button type="button" data-mode="day">일</button></div>
         <button type="button" class="btn" id="prevM" aria-label="이전">‹</button>
         <button type="button" class="btn" id="todayBtn">오늘</button>
         <button type="button" class="btn" id="nextM" aria-label="다음">›</button>
       </div>
     </div>
-    <div id="gbar" data-s="loading" role="status"><span id="gText">Google 캘린더 확인 중</span><button type="button" class="link" id="gBtn" hidden></button></div>
     <div class="dow" aria-hidden="true"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
     <div id="grid"></div>
     <div id="alt"></div>
   </section>
+  <footer id="gfoot">
+    <div id="gbar" data-s="loading" role="status"><span id="gText">Google 캘린더 확인 중</span><button type="button" class="link" id="gBtn" hidden></button></div>
+  </footer>
 </div>
 
 <style>
@@ -358,13 +362,29 @@ body[data-solo] .chead{cursor:default}
 #noteLinks::before{content:"링크 (누르면 새 창)";font-size:12px;color:var(--muted)}
 #noteLinks .nlink{color:var(--sat)}
 #noteDlg textarea{min-height:240px}
-#noteLock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 12px;text-align:center}
+/* 메모 잠금 화면: 휴대폰 잠금 화면처럼 점 6개 + 숫자 패드. PC에서는 키보드로 바로 쳐도 된다. */
+#noteLock{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 12px;overflow:auto}
 #noteLock[hidden]{display:none}
-#noteLock .lk-ico{font-size:44px;line-height:1}
-#noteLock h2{font:700 20px/1.2 var(--display)}
-#lkForm{display:flex;gap:8px}
-#lkPin{width:150px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:20px;letter-spacing:.3em;text-align:center}
-#lkErr{color:var(--sun);font-size:13.5px}
+.lk-card{width:100%;max-width:320px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 22px 18px;border-radius:20px;background:var(--wash);text-align:center}
+.lk-ico{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--accent);color:var(--on-accent)}
+#noteLock h2{margin:4px 0 0;font:700 19px/1.2 var(--display);color:var(--ink)}
+#lkHint{margin:0;font-size:13.5px}
+#lkForm{position:relative;margin:8px 0 2px}
+#lkPin{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;font-size:16px;caret-color:transparent}
+#lkDots{display:flex;gap:14px;padding:6px 4px}
+#lkDots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent-ink);transition:background .12s,transform .12s}
+#lkDots i.on{background:var(--accent-ink);transform:scale(1.08)}
+#lkForm:focus-within #lkDots{outline:2px solid color-mix(in srgb,var(--accent-ink) 35%,transparent);outline-offset:4px;border-radius:999px}
+#lkForm.shake{animation:lkShake .35s}
+@keyframes lkShake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){#lkForm.shake{animation:none}}
+#lkErr{margin:0;color:var(--sun);font-size:13px;min-height:1em}
+#lkPad{display:grid;grid-template-columns:repeat(3,64px);gap:10px 18px;margin-top:6px}
+#lkPad button{width:64px;height:64px;border:0;border-radius:50%;background:var(--sheet);color:var(--ink);font:600 24px/1 var(--display);font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#lkPad button:active{background:var(--accent);color:var(--on-accent)}
+#lkPad .lk-fn{display:grid;place-items:center;background:none;box-shadow:none;font-size:22px;color:var(--muted)}
+#lkPad .lk-fn[hidden]{display:block;visibility:hidden}
+#lkForgot{margin-top:6px;font-size:12.5px;color:var(--muted)}
 body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLockBtn,body[data-nlock] #noteCats,body[data-nlock] #noteList,body[data-nlock] #noteEmpty{display:none!important}
 .catbar{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
 .catbar button{padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:none;font-size:13px;font-weight:500;cursor:pointer}
@@ -452,13 +472,15 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 <section id="notes" class="sheet" aria-label="메모">
   <div class="nhead"><h1>메모</h1><input id="noteSearch" type="search" placeholder="메모 검색" aria-label="메모 검색"><button type="button" class="btn" id="noteLockBtn" aria-label="메모 잠금 설정" title="메모 잠금">🔒</button><button type="button" class="btn primary" id="noteAdd">새 메모</button></div>
   <div id="noteLock" hidden>
-    <div class="lk-ico" aria-hidden="true">🔒</div>
-    <h2>메모가 잠겨 있습니다</h2>
-    <p class="empty" id="lkHint">PIN 6자리를 넣어 주세요.</p>
-    <form id="lkForm" novalidate><input id="lkPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="PIN 6자리" aria-label="PIN 6자리"><button class="btn primary" id="lkGo">열기</button></form>
-    <button type="button" class="btn" id="lkBio" hidden>👆 지문으로 열기</button>
-    <p id="lkErr" role="alert" hidden></p>
-    <button type="button" class="link" id="lkForgot">PIN을 잊었나요?</button>
+    <div class="lk-card">
+      <div class="lk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg></div>
+      <h2>메모가 잠겨 있어요</h2>
+      <p class="empty" id="lkHint">PIN 6자리를 넣어 주세요.</p>
+      <form id="lkForm" novalidate><input id="lkPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="PIN 6자리"><div id="lkDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></form>
+      <p id="lkErr" role="alert" hidden></p>
+      <div id="lkPad" role="group" aria-label="숫자 패드"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" id="lkBio" class="lk-fn" aria-label="지문으로 열기" hidden>👆</button><span class="lk-gap" aria-hidden="true"></span><button type="button">0</button><button type="button" class="lk-fn" data-del aria-label="한 자리 지우기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/><path d="m11.5 9.5 5 5m0-5-5 5"/></svg></button></div>
+      <button type="button" class="link" id="lkForgot">PIN을 잊었나요?</button>
+    </div>
   </div>
   <div id="noteCats" class="catbar" role="group" aria-label="카테고리로 거르기" hidden></div>
   <ul id="noteList"></ul>
@@ -476,11 +498,13 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 .pday{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .pday .btn{padding:6px 11px}
 #placeDate{padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:15px}
+.pday .ldw{width:150px;flex:none}#todoDueWrap .ldw{width:150px}#todoDue{width:100%}
 #placeAll[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
 #placeSum{margin-left:auto;font-size:13px;color:var(--muted)}
 #placeDays{margin:0}
 #placeBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px}
 #placeMapWrap{position:relative;min-height:320px}
+#mapStyle{position:absolute;top:10px;right:10px;z-index:500;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #placeMap{position:absolute;inset:0;border:1px solid var(--line);border-radius:12px;isolation:isolate;z-index:0;background:var(--paper)}
 #placeMapNote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;max-width:80%;padding:8px 12px;border-radius:9px;background:var(--sheet);color:var(--muted);font-size:13.5px;text-align:center;pointer-events:none}
 #placeList{min-height:0;overflow:auto;margin:0;padding:0;list-style:none}
@@ -517,7 +541,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
   </div>
   <div id="placeDays" class="catbar" role="group" aria-label="기록한 날" hidden></div>
   <div id="placeBody">
-    <div id="placeMapWrap"><div id="placeMap" aria-label="기록한 위치 지도"></div><p id="placeMapNote" hidden></p></div>
+    <div id="placeMapWrap"><div id="placeMap" aria-label="기록한 위치 지도"></div><select id="mapStyle" aria-label="지도 모양"><option value="osm">기본 지도</option><option value="voyager">산뜻하게</option><option value="light">밝게</option><option value="dark">어둡게</option><option value="sat">위성 사진</option></select><p id="placeMapNote" hidden></p></div>
     <ol id="placeList"></ol>
   </div>
 </section>
@@ -537,6 +561,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #ledSheet td[data-off]{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--paper) 6px 8px)}
 #ledSheet td[data-off] input,#ledSheet td[data-off] select{opacity:.35;cursor:not-allowed}
 #ledSheet .amt{text-align:right;font-variant-numeric:tabular-nums}
+#ledSheet td[data-miss]{box-shadow:inset 0 0 0 2px var(--sun)}
 #ledSheet td.ck{background:var(--c-sch-wash)}
 .ldw{position:relative;display:flex;align-items:center}
 .ldw .ldate{flex:1;min-width:0;padding-right:34px!important}
@@ -559,6 +584,8 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 .lq .ldw{width:150px}.lq #ledFrom,.lq #ledTo{width:100%}
 .ldate{font-variant-numeric:tabular-nums}
 .ldate[data-bad]{color:var(--sun)}
+/* 모든 화면 공통: 필수 입력 칸은 제목을 빨간색으로 */
+label.req,#ledSheet th.req{color:var(--sun)!important}
 .lq #ledQCat,.lq #ledQKind{width:150px}
 .msel{position:relative}
 .msel>button{display:flex;align-items:center;gap:6px;width:100%;height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--c-sch-wash);font-size:15px;color:var(--ink);text-align:left;cursor:pointer}
@@ -661,6 +688,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 @media (max-width:1179px){
   #plan{display:flex;flex-direction:column;overflow:auto}
   #month{order:-1;flex:none}
+  #gfoot{order:99;flex:none}
   #side{flex:none;overflow:visible}
   #grid{flex:none;overflow:visible}
 }
@@ -685,7 +713,6 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
   .chip.g,.chip.g.allday{background:var(--ext)}
   .chip.todo{background:var(--sat);border:0}
   .chip i,.more{display:none}
-  #gbar{padding:0 6px}
   .wk{display:block}
   .wd{display:block;position:relative;min-height:54px;padding:6px 4px 2px 62px;border-left:0;border-top:1px solid var(--line)}
   .wd .wh{position:absolute;left:4px;top:4px;width:50px;border-bottom:0}
@@ -737,9 +764,9 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
 <dialog id="editor" aria-labelledby="evHead">
   <form id="evForm" novalidate>
     <h2 id="evHead">일정 추가</h2>
-    <div class="f"><label for="evTitle">제목</label><input id="evTitle" maxlength="200" autocomplete="off"></div>
+    <div class="f"><label for="evTitle" class="req">제목</label><input id="evTitle" required maxlength="200" autocomplete="off"></div>
     <div class="row">
-      <div class="f"><label for="evDate">날짜</label><input id="evDate" type="date"></div>
+      <div class="f"><label for="evDate" class="req">날짜</label><input id="evDate" type="date" required></div>
       <div class="f"><label for="evEndDate">종료일 (여러 날일 때)</label><input id="evEndDate" type="date"></div>
     </div>
     <label class="check" for="evAllDay"><input id="evAllDay" type="checkbox">종일</label>
@@ -795,7 +822,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
 <dialog id="todoDlg" aria-labelledby="todoHead">
   <form id="todoEdit" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
     <h2 id="todoHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">할일 수정</h2>
-    <div class="f"><label for="todoTitle">할일</label><input id="todoTitle" maxlength="200" autocomplete="off"></div>
+    <div class="f"><label for="todoTitle" class="req">할일</label><input id="todoTitle" required maxlength="200" autocomplete="off"></div>
     <div class="row">
       <div class="f"><label for="todoCatEdit">카테고리 (선택)</label><input id="todoCatEdit" maxlength="30" list="todoCatOpts" autocomplete="off"></div>
       <div class="f"><label for="todoDate">마감일 (선택)</label><input id="todoDate" type="date"></div>
@@ -812,10 +839,10 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
 <dialog id="goalDlg" aria-labelledby="goalHead">
   <form id="goalEdit" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
     <h2 id="goalHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">목표 수정</h2>
-    <div class="f"><label for="goalTitle">목표</label><input id="goalTitle" maxlength="200" autocomplete="off"></div>
+    <div class="f"><label for="goalTitle" class="req">목표</label><input id="goalTitle" required maxlength="200" autocomplete="off"></div>
     <div class="row">
-      <div class="f"><label for="goalPct">진행률 (%)</label><input id="goalPct" type="number" min="0" max="100" step="1" inputmode="numeric"></div>
-      <div class="f"><label for="goalYr">연도</label><input id="goalYr" type="number" min="2000" max="2100" step="1" inputmode="numeric"></div>
+      <div class="f"><label for="goalPct" class="req">진행률 (%)</label><input id="goalPct" required type="number" min="0" max="100" step="1" inputmode="numeric"></div>
+      <div class="f"><label for="goalYr" class="req">연도</label><input id="goalYr" required type="number" min="2000" max="2100" step="1" inputmode="numeric"></div>
     </div>
     <div class="f"><label for="goalMemo">메모</label><textarea id="goalMemo" rows="3" maxlength="2000"></textarea></div>
     <p id="goalErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
@@ -829,8 +856,8 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
 <dialog id="noteDlg" aria-labelledby="noteHead">
   <form id="noteForm" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
     <h2 id="noteHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">새 메모</h2>
-    <div class="f"><label for="noteTitle">제목 (선택)</label><input id="noteTitle" maxlength="200" autocomplete="off"></div>
-    <div class="f"><label for="noteCat">카테고리 (선택)</label><input id="noteCat" maxlength="30" list="noteCatOpts" autocomplete="off"><datalist id="noteCatOpts"></datalist></div>
+    <div class="f"><label for="noteTitle" class="req">제목</label><input id="noteTitle" required maxlength="200" autocomplete="off"></div>
+    <div class="f"><label for="noteCat">카테고리</label><input id="noteCat" maxlength="30" list="noteCatOpts" autocomplete="off"><datalist id="noteCatOpts"></datalist></div>
     <div class="f"><label for="noteBody">내용</label><textarea id="noteBody" rows="10" maxlength="20000"></textarea><div id="noteLinks" aria-label="메모 속 링크" hidden></div></div>
     <label class="check" for="notePin"><input id="notePin" type="checkbox">위에 고정</label>
     <p id="noteErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
@@ -845,9 +872,9 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
   <form id="lockForm" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
     <h2 id="lockHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">메모 잠금</h2>
     <p class="empty" id="lockAbout"></p>
-    <div class="f" id="lockCurF"><label for="lockCur">지금 PIN</label><input id="lockCur" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
-    <div class="f" id="lockNewF"><label for="lockNew" id="lockNewL">새 PIN (숫자 6자리)</label><input id="lockNew" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
-    <div class="f" id="lockNew2F"><label for="lockNew2">새 PIN 한 번 더</label><input id="lockNew2" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
+    <div class="f" id="lockCurF"><label for="lockCur" class="req">지금 PIN</label><input id="lockCur" required type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
+    <div class="f" id="lockNewF"><label for="lockNew" class="req" id="lockNewL">새 PIN (숫자 6자리)</label><input id="lockNew" required type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
+    <div class="f" id="lockNew2F"><label for="lockNew2" class="req">새 PIN 한 번 더</label><input id="lockNew2" required type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
     <label class="check" for="lockBioChk" id="lockBioRow"><input id="lockBioChk" type="checkbox">지문(생체 인증)으로도 열기</label>
     <p id="lockErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
     <div class="actions" style="flex-wrap:wrap">
@@ -923,7 +950,8 @@ const isDate = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && is
 const isTime = s => typeof s === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
 const today = () => iso(new Date());
 const DOW = ["일", "월", "화", "수", "목", "금", "토"], HANJA = ["日", "月", "火", "水", "木", "金", "土"];
-const kDate = ds => { const d = parse(ds); return (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DOW[d.getDay()] + ")"; };
+/* 날짜 표기는 가계부와 같이 yyyy-mm-dd (요일은 괄호로 덧붙임) */
+const kDate = ds => ds.slice(0, 10) + " (" + DOW[parse(ds).getDay()] + ")";
 const dayDiff = (a, b) => Math.round((parse(a) - parse(b)) / 864e5);
 const rel = ds => { const n = dayDiff(ds, today()); return n === 0 ? "오늘" : n === 1 ? "내일" : n === -1 ? "어제" : n > 0 ? "D-" + n : "D+" + (-n); };
 const timeLabel = ev => ev.start ? ev.start + (ev.end ? "–" + ev.end : "") : "종일";
@@ -1641,7 +1669,7 @@ async function gRemove(old) {
 }
 
 /* ---------- 달력 ---------- */
-const MODES = ["year", "month", "week", "day"];
+const MODES = ["year", "month", "day"]; /* 주 보기는 사용자 요청으로 뺐다(코드는 남김) */
 try { const m = localStorage.getItem("hub.mode.v1"); if (MODES.includes(m)) state.mode = m; } catch (e) {}
 function weItem(ev, withTime) {
   const b = el("button", "we" + (ev.todo ? " todo" + (ev.done ? " done" : "") : ev.google ? " g" : ""));
@@ -1726,9 +1754,9 @@ function renderMonth() {
   if (mode === "year") { title.append(state.ym.slice(0, 4) + "년"); renderYear(box); }
   else if (mode === "week") {
     const a = weekStart(state.sel), b = addDays(a, 6), pa = parse(a), pb = parse(b);
-    title.append(el("small", null, pa.getFullYear() + "년"), (pa.getMonth() + 1) + "월 " + pa.getDate() + "일 – " + (pb.getMonth() !== pa.getMonth() ? (pb.getMonth() + 1) + "월 " : "") + pb.getDate() + "일");
+    title.append(a + " ~ " + (b.slice(0, 4) !== a.slice(0, 4) ? b : b.slice(5)));
     renderWeek(box);
-  } else { title.append(el("small", null, parse(state.sel).getFullYear() + "년"), kDate(state.sel)); renderDayView(box); }
+  } else { title.append(kDate(state.sel)); renderDayView(box); }
   if (box.dataset.key === mode + state.sel || mode !== "day") box.scrollTop = keep;
   if (mcp && monthKey !== state.ym) { clearTimeout(gTimer); gTimer = setTimeout(gWatchMonth, 250); }
 }
@@ -1865,7 +1893,7 @@ function setTab(tab) {
   for (const b of $("tabs").children) b.setAttribute("aria-current", String(b.dataset.tab === tab));
   for (const b of $("viewNav").children) b.setAttribute("aria-current", String(b.dataset.tab === state.view));
   if (tab === "places") renderPlaces();
-  if (tab === "notes" && !wasNotes && noteLocked()) { if (lock.bio) tryBio(true); else setTimeout(() => $("lkPin").focus(), 0); }
+  if (tab === "notes" && !wasNotes && noteLocked()) { if (lock.bio) tryBio(true); else setTimeout(lkFocus, 0); }
   if (tab === "ledger") renderLedger();
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
@@ -2221,7 +2249,7 @@ function lockNotes() {
   if (!lockOn() || !noteOpen) return;
   if (ndlg.open) { noteDraft = { editing: noteEditing, title: $("noteTitle").value, body: $("noteBody").value, pin: $("notePin").checked, cat: $("noteCat").value }; closeNote(); }
   if ($("lockDlg").open) $("lockDlg").close();
-  noteOpen = false; $("lkPin").value = ""; $("lkErr").hidden = true; applyLock();
+  noteOpen = false; $("lkPin").value = ""; lkDots(); $("lkErr").hidden = true; applyLock();
 }
 function unlockNotes() {
   if (bioAbort) bioAbort.abort();
@@ -2236,7 +2264,7 @@ const lkErr = t => { $("lkErr").textContent = t; $("lkErr").hidden = !t; };
 async function tryBio(auto) {
   if (!noteLocked() || !lock.bio || lockBusy) return;
   lkErr("");
-  if (await bioCheck()) unlockNotes(); else if (noteLocked()) { if (auto !== true) lkErr("지문으로 열지 못했습니다. PIN을 넣어 주세요."); $("lkPin").focus(); }
+  if (await bioCheck()) unlockNotes(); else if (noteLocked()) { if (auto !== true) lkErr("지문으로 열지 못했습니다. PIN을 넣어 주세요."); lkFocus(); }
 }
 $("lkBio").addEventListener("click", () => tryBio());
 $("lkForm").addEventListener("submit", async e => {
@@ -2244,15 +2272,25 @@ $("lkForm").addEventListener("submit", async e => {
   const wait = Math.ceil(((lock.until || 0) - Date.now()) / 1000);
   if (wait > 0) { lkErr(wait + "초 뒤에 다시 해 주세요."); return; }
   const pin = $("lkPin").value.trim();
-  if (pin.length !== 6) { lkErr("PIN 6자리를 모두 넣어 주세요."); $("lkPin").focus(); return; }
+  if (pin.length !== 6) { lkErr("PIN 6자리를 모두 넣어 주세요."); lkFocus(); return; }
   if (await pinMatches(pin)) { unlockNotes(); return; }
   lock.fails = (lock.fails || 0) + 1;
   if (lock.fails % 5 === 0) lock.until = Date.now() + 30000 * Math.pow(2, lock.fails / 5 - 1);
-  saveLock(); $("lkPin").value = "";
+  saveLock(); $("lkPin").value = ""; lkDots();
+  $("lkForm").classList.remove("shake"); void $("lkForm").offsetWidth; $("lkForm").classList.add("shake");
   lkErr(lock.fails % 5 === 0 ? "PIN이 " + lock.fails + "번 틀렸습니다. " + Math.round((lock.until - Date.now()) / 1000) + "초 뒤에 다시 해 주세요." : "PIN이 맞지 않습니다.");
-  $("lkPin").focus();
+  lkFocus();
 });
-$("lkPin").addEventListener("input", () => { const v = $("lkPin").value.replace(/\D/g, "").slice(0, 6); if (v !== $("lkPin").value) $("lkPin").value = v; if (v.length === 6) $("lkForm").requestSubmit(); });
+const lkDots = () => { const n = $("lkPin").value.length; [...$("lkDots").children].forEach((d, i) => d.classList.toggle("on", i < n)); };
+$("lkPin").addEventListener("input", () => { const v = $("lkPin").value.replace(/\D/g, "").slice(0, 6); if (v !== $("lkPin").value) $("lkPin").value = v; lkDots(); if (v.length === 6) $("lkForm").requestSubmit(); });
+$("lkPad").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.id === "lkBio") return;
+  const i = $("lkPin");
+  if (b.hasAttribute("data-del")) i.value = i.value.slice(0, -1); else if (i.value.length < 6) i.value += b.textContent;
+  i.dispatchEvent(new Event("input"));
+});
+/* 휴대폰은 숫자 패드를 쓰니 시스템 키보드를 띄우지 않는다. PC는 바로 칠 수 있게 칸에 커서를 둔다. */
+const lkFocus = () => { if (!matchMedia("(pointer:coarse)").matches) $("lkPin").focus(); };
 $("lkForgot").addEventListener("click", async () => {
   const who = lock.email ? lock.email + " 계정" : "Google 계정";
   if (!confirm(who + "으로 다시 로그인하면 이 기기의 메모 잠금이 꺼집니다. 메모는 지워지지 않습니다. 계속할까요?")) return;
@@ -2430,6 +2468,7 @@ $("noteCancel").addEventListener("click", closeNote);
 $("noteForm").addEventListener("submit", async e => {
   e.preventDefault();
   let n;
+  if (!$("noteTitle").value.trim()) { $("noteErr").textContent = "제목을 적어 주세요."; $("noteErr").hidden = false; $("noteTitle").focus(); return; }
   try { n = buildNote(noteEditing, { title: $("noteTitle").value, body: $("noteBody").value, pinned: $("notePin").checked, category: $("noteCat").value }); }
   catch (x) { $("noteErr").textContent = x.message; $("noteErr").hidden = false; return; }
   closeNote(); await commitNote(n);
@@ -2488,10 +2527,22 @@ let placeSel = today(), placeAll = false;
 const placeSorted = () => [...places.values()].sort((a, b) => a.at - b.at);
 const placeShown = () => placeSorted().filter(p => placeAll || placeDayOf(p) === placeSel);
 
-function getPos() {
+/* 정확도 높이기: 첫 위치(대개 기지국·와이파이로 잡은 거친 값)를 바로 쓰지 않고,
+   GPS가 자리를 잡을 때까지 최대 maxMs 동안 계속 받아 오차가 가장 작은 값을 고른다. goodM 이하가 되면 바로 끝낸다. */
+function getPos(onProgress, maxMs = 15000, goodM = 15) {
   return new Promise((res, rej) => {
     if (!navigator.geolocation) { rej(new Error("이 브라우저는 위치 기능을 지원하지 않습니다.")); return; }
-    navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: true, timeout: 25000, maximumAge: 0 });
+    let best = null, done = false, id = null;
+    const finish = err => {
+      if (done) return; done = true; clearTimeout(timer);
+      if (id !== null) navigator.geolocation.clearWatch(id);
+      best ? res(best) : rej(err || { code: 3 });
+    };
+    const timer = setTimeout(() => finish(), maxMs);
+    id = navigator.geolocation.watchPosition(p => {
+      if (!best || p.coords.accuracy < best.coords.accuracy) { best = p; if (onProgress) onProgress(Math.round(p.coords.accuracy)); }
+      if (p.coords.accuracy <= goodM) finish();
+    }, e => { if (e.code === 1 || !best) finish(e); }, { enableHighAccuracy: true, timeout: maxMs, maximumAge: 0 });
   });
 }
 const geoErr = e => e && e.code === 1 ? "위치 권한이 꺼져 있습니다. 주소창 옆 자물쇠(사이트 설정)에서 위치를 '허용'으로 바꿔 주세요."
@@ -2503,8 +2554,9 @@ async function recordPlace(auto) {
   if (placeBusy) return;
   placeBusy = true; const go = $("placeGo"); go.setAttribute("aria-busy", "true"); if (!auto) go.textContent = "위치 찾는 중…";
   try {
-    const c = (await getPos()).coords;
+    const c = (await getPos(auto ? null : m => { go.textContent = "정확도 높이는 중… 오차 " + kmText(m); }, auto ? 10000 : 15000)).coords;
     const here = { lat: c.latitude, lng: c.longitude };
+    if (auto && c.accuracy > 150) return; /* 자동 기록은 오차가 큰 값은 버린다(지도에 튀는 점 방지) */
     if (auto) { const s = placeSorted(), last = s[s.length - 1]; if (last && distM(last, here) < Math.max(80, c.accuracy || 0)) return; }
     const now = Date.now();
     const p = { id: "p" + now.toString(36) + Math.random().toString(36).slice(2, 6), lat: here.lat, lng: here.lng, acc: Math.round(c.accuracy || 0), at: now,
@@ -2547,6 +2599,25 @@ function loadLeaflet() {
   });
   return leafletP;
 }
+/* 지도 모양: 이 기기에 저장. 모두 무료 공개 지도 타일이라 열쇠(API 키)가 필요 없다. */
+const MAP_KEY = "nori.mapStyle.v1", OSM_A = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', CARTO_A = OSM_A + ' &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const MAP_STYLES = {
+  osm: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: OSM_A }],
+  voyager: ["https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: CARTO_A }],
+  light: ["https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: CARTO_A }],
+  dark: ["https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: CARTO_A }],
+  sat: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Tiles &copy; Esri" }]
+};
+let ltiles = null;
+function setMapStyle(k) {
+  if (!MAP_STYLES[k]) k = "osm";
+  LS.set(MAP_KEY, k); $("mapStyle").value = k;
+  if (!lmap || !window.L) return;
+  if (ltiles) ltiles.remove();
+  ltiles = window.L.tileLayer(...MAP_STYLES[k]).addTo(lmap); ltiles.bringToBack();
+}
+$("mapStyle").value = LS.get(MAP_KEY, "osm");
+$("mapStyle").addEventListener("change", e => setMapStyle(e.target.value));
 async function drawPlaceMap(list) {
   if (state.view !== "places") return;
   const note = $("placeMapNote");
@@ -2555,7 +2626,7 @@ async function drawPlaceMap(list) {
   if (state.view !== "places") return;
   if (!lmap) {
     lmap = L.map("placeMap");
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(lmap);
+    setMapStyle(LS.get(MAP_KEY, "osm"));
     llayer = L.layerGroup().addTo(lmap);
     lmap.setView([36.4, 127.9], 7);
   }
@@ -2692,6 +2763,15 @@ function ledAttachPicker(inp) {
   pk.addEventListener("click", () => { pk.value = isDate(ledTodayParse(inp.value)) ? ledTodayParse(inp.value) : ""; try { pk.showPicker(); } catch (e) {} });
   pk.addEventListener("change", () => { if (!isDate(pk.value)) return; inp.value = pk.value; inp.removeAttribute("data-bad"); inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); });
 }
+/* 다른 화면의 날짜 칸도 가계부와 같은 yyyy-mm-dd 글자 칸 + 📅 고르기로 바꾼다. */
+for (const id of ["evDate", "evEndDate", "evUntil", "todoDate", "todoDue", "placeDate"]) {
+  const i = $(id); if (!i) continue;
+  i.type = "text"; i.classList.add("ldate"); i.inputMode = "numeric"; i.maxLength = 10; i.placeholder = "yyyy-mm-dd"; i.autocomplete = "off";
+  ledAttachPicker(i);
+}
+/* 칸을 벗어나기 전(변경 이벤트·Enter 저장)에도 형식을 맞춰 둔다. */
+document.addEventListener("change", e => { if (e.target.classList && e.target.classList.contains("ldate")) ledDateFix(e.target); }, true);
+document.addEventListener("submit", e => { for (const i of e.target.querySelectorAll(".ldate")) ledDateFix(i); }, true);
 function ledDateFix(i) { const v = i.value.trim(); if (!v) return; const d = ledTodayParse(v); i.value = d || v; i.toggleAttribute("data-bad", !d); }
 document.addEventListener("input", e => { if (e.target.classList && e.target.classList.contains("ldate") && !e.isComposing && e.inputType !== "deleteContentBackward") ledDateTyping(e.target); });
 document.addEventListener("focusout", e => { if (e.target.classList && e.target.classList.contains("ldate")) ledDateFix(e.target); });
@@ -2780,8 +2860,8 @@ function ledReadRow(tr) {
   const date = ledTodayParse(ledCell(tr, "date").value), kind = ledCell(tr, "kind").value.trim().slice(0, 40), cat = ledCell(tr, "cat").value || ledCatOfKind(kind), on = ledOn(cat, kind);
   const debit = on.has("debit") ? amt(ledCell(tr, "debit").value) : 0, credit = on.has("credit") ? amt(ledCell(tr, "credit").value) : 0;
   if (!isDate(date)) return { err: "일자" };
+  if (!ledCell(tr, "cat").value) return { err: "카테고리" };
   if (!kind) return { err: "구분" };
-  if (!cat) return { err: "카테고리" };
   if (!debit && !credit) return { err: "금액" };
   const extra = {};
   for (const it of ledItems()) {
@@ -2798,11 +2878,12 @@ async function ledSaveAll() {
   let ok = 0, edited = 0, bad = 0;
   for (const tr of rows) {
     const r = ledReadRow(tr);
+    for (const k of ["date", "cat", "kind"]) { const c = ledCell(tr, k); c.closest("td").toggleAttribute("data-miss", !c.value.trim()); }
     if (r.err) { tr.dataset.err = r.err; tr.title = r.err + "을(를) 넣어 주세요"; bad++; continue; }
     delete tr.dataset.err;
     if (await commitLedger(r.x)) { tr.remove(); ok++; if (r.edit) edited++; } else bad++;
   }
-  $("ledErr").textContent = bad ? bad + "줄은 저장하지 못했습니다. 빨간 줄의 빈 칸(일자·카테고리·구분·금액)을 채워 주세요." : "";
+  $("ledErr").textContent = bad ? bad + "줄은 저장하지 못했습니다. 빨간 줄의 빈 칸을 채워 주세요. 일자·카테고리·구분은 필수, 금액은 차변·대변 중 하나." : "";
   ledEnsureBlank(); renderLedger();
   if (ok) toast(ok + "줄을 가계부에 저장했습니다" + (edited ? " (고친 것 " + edited + "줄)" : "") + ".");
 }
@@ -2836,6 +2917,7 @@ function ledPaste(e) {
 function ledFocus(tr, k) { const c = tr && ledCell(tr, k); if (c) { c.focus(); if (c.select && c.tagName === "INPUT" && c.type !== "date") c.select(); } }
 $("ledSheetBody").addEventListener("input", e => {
   const c = e.target, tr = c.closest("tr");
+  if (c.value && c.closest("td")) c.closest("td").removeAttribute("data-miss");
   if (c.classList.contains("amt")) c.value = won(amt(c.value));
   if (c.dataset.k === "kind") { const cat = ledCatOfKind(c.value.trim()); if (cat && cat !== ledCell(tr, "cat").value) { ledCell(tr, "cat").value = cat; ledRowKinds(tr); } else ledRowRules(tr); }
   delete tr.dataset.err;
@@ -2876,9 +2958,14 @@ function renderLedgerMarks() {
   const ids = new Set([...$("ledSheetBody").children].map(r => r.dataset.id).filter(Boolean));
   for (const r of $("ledList").children) r.setAttribute("aria-current", String(ids.has(r.dataset.id)));
 }
+const LED_REQ_LABELS = ["일자", "카테고리", "구분"];
 function buildLedHead() {
   const tr = $("ledSheetHead"); tr.textContent = "";
-  for (const t of ["일자", "카테고리", "구분", "차변금액", "대변금액", "비고", ...ledItems().map(it => String(it.label || it.key)), ""]) tr.append(el("th", null, t));
+  for (const t of ["일자", "카테고리", "구분", "차변금액", "대변금액", "비고", ...ledItems().map(it => String(it.label || it.key)), ""]) {
+    const th = el("th", null, t);
+    if (LED_REQ_LABELS.includes(t)) { th.classList.add("req"); th.title = "필수 입력"; }
+    tr.append(th);
+  }
 }
 /* 여러 개 고르기 상자 */
 function mselBuild(box, groups, picked, onChange) {

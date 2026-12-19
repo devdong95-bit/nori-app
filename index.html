@@ -3659,7 +3659,7 @@ function renderPerm() {
       : bs.lastOk ? "Claude 앱의 노리와 연결됨 · " + ago(bs.lastOk) + " · 내 드라이브의 '노비서 노리 연결' 시트로 주고받습니다."
       : "다음 동기화 때 내 드라이브에 '노비서 노리 연결' 시트를 만들어 Claude 앱의 노리와 잇습니다.";
     const act = auth.missing().includes("bridge") ? permBtnEl("권한 다시 받기", () => auth.connect(true).catch(() => {}))
-      : bs.id ? (() => { const l = document.createElement("a"); l.className = "btn"; l.href = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(bs.id); l.target = "_blank"; l.rel = "noopener"; l.textContent = "시트 보기"; return l; })() : null;
+      : (() => { const l = document.createElement("a"); l.className = "btn"; l.href = "https://claude.ai/artifact/65Gyp6UuLjH7DF6REikQJY"; l.target = "_blank"; l.rel = "noopener"; l.textContent = "노리 열기"; return l; })();
     list.append(permRow("Claude 앱의 노리", note, act));
   }
   // 알림

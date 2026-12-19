@@ -869,7 +869,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 #wlBox:not([data-sub="disc"]) #wlCats,#wlBox:not([data-sub="disc"]) #wlList,#wlBox:not([data-sub="disc"]) #wlMore{display:none!important}
 .wlsec{margin-bottom:22px}
 .wlsec h3{font-size:15px;font-weight:700;margin:0 0 10px}
-.wlsec .empty,.wlsec .note,#wlPx .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.wlsec .empty,.wlnote{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .wlkpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .wlkpi .kp{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--sheet);min-width:0}
 .wlkpi small{font-size:12px;color:var(--muted)}
@@ -900,7 +900,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wlpxseg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
 #wlPx .ecplot .stk{stroke:var(--accent-ink);stroke-width:2.2}#wlPx .ecplot .idx{stroke:var(--muted);stroke-width:1.6}
 #wlPx .ectip span{color:var(--ink)}
-@media (max-width:759px){#wlSub{width:auto}#wlSub button{flex:1}.wlkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.wllist a{grid-template-columns:minmax(0,1fr)}.wllist .d{grid-row:auto}.wlpxseg{display:flex}.wlpxseg button{flex:1}}
+@media (max-width:759px){#wlSub{width:auto}#wlSub button{flex:1}.wlkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.wllist a,#wlList a{grid-template-columns:minmax(0,1fr)}.wllist .d,#wlList .d{grid-row:auto}.wlpxseg{display:flex}.wlpxseg button{flex:1}}
 #ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
 @media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:11.5px}#ecSeg{flex:1}#ecSeg button{flex:1}}
 </style>
@@ -2618,7 +2618,6 @@ async function wlJson(path, ttl) {
 }
 const wlSorted = () => [...watch.values()].sort((a, b) => (a.order || 0) - (b.order || 0));
 let wlRenderSeq = 0;
-function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function wlDiscRow(x, showName) {
   const a = document.createElement("a"); a.href = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + encodeURIComponent(x[2]); a.target = "_blank"; a.rel = "noopener";
   const t = el("span", "t"); if (x[0] === iso(new Date())) t.append(el("i", "", "오늘"));
@@ -2736,7 +2735,7 @@ async function renderWlFin(w, seq) {
       tbody.append(tr);
     }
     tb.append(tbody); const sc = el("div", "wlscroll"); sc.append(tb); sec1.append(sc);
-    sec1.append(el("p", "note", (fin.at(-1)[2] === "CFS" ? "연결" : "별도") + " 재무제표 기준, 단위 원. 4분기는 사업보고서 1년 값에서 3분기 누적을 뺀 값입니다."));
+    sec1.append(el("p", "wlnote", (fin.at(-1)[2] === "CFS" ? "연결" : "별도") + " 재무제표 기준, 단위 원. 4분기는 사업보고서 1년 값에서 3분기 누적을 뺀 값입니다."));
   }
   /* 가이던스: 회사가 직접 낸 잠정실적·경영계획 공시 */
   const sec2 = el("div", "wlsec"); sec2.append(el("h3", "", "가이던스 · 잠정실적 공시"));
@@ -2754,7 +2753,7 @@ async function renderWlFin(w, seq) {
     const l = el("div", "wllist");
     for (const r of items.slice(0, 20)) { const a = document.createElement("a"); a.href = r[2]; a.target = "_blank"; a.rel = "noopener"; a.append(el("span", "d", r[0]), el("span", "t", r[1]), el("span", "s", r[3])); l.append(a); }
     sec3.append(l);
-    sec3.append(el("p", "note", "증권사 컨센서스 원자료는 유료라서, 기사 제목에 나온 전망치·목표주가를 모아 보여 줍니다. 기사마다 기준(연결/별도, 분기/연간)이 다를 수 있습니다."));
+    sec3.append(el("p", "wlnote", "증권사 컨센서스 원자료는 유료라서, 기사 제목에 나온 전망치·목표주가를 모아 보여 줍니다. 기사마다 기준(연결/별도, 분기/연간)이 다를 수 있습니다."));
   }
   box.append(sec1, sec2, sec3);
 }
@@ -2794,7 +2793,7 @@ async function renderWlPx(w, seq) {
   const all = px.map(p => p[1]), k4 = el("div", "kp"); k4.append(el("small", "", "1년 최고 · 최저"), el("b", "", ecFmt(Math.max(...all), 0)), el("span", "flat", "최저 " + ecFmt(Math.min(...all), 0)));
   kpi.append(k1, k2, k3, k4); box.append(kpi);
   box.append(wlCompareChart(sN, iN, w.name, iname));
-  box.append(el("p", "note", "두 선 모두 기간 첫날을 100으로 맞춘 값입니다. 실시간 호가(매수·매도 잔량)는 유료 시세가 필요해 하루 종가로 보여 줍니다."));
+  box.append(el("p", "wlnote", "두 선 모두 기간 첫날을 100으로 맞춘 값입니다. 실시간 호가(매수·매도 잔량)는 유료 시세가 필요해 하루 종가로 보여 줍니다."));
 }
 function wlCompareChart(sN, iN, sname, iname) {
   const ns = "http://www.w3.org/2000/svg", W = 1000, H = 260, box = el("div", "echart");

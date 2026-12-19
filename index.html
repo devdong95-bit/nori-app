@@ -424,8 +424,8 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
   <div id="noteLock" hidden>
     <div class="lk-ico" aria-hidden="true">🔒</div>
     <h2>메모가 잠겨 있습니다</h2>
-    <p class="empty" id="lkHint">PIN을 넣으면 열립니다.</p>
-    <form id="lkForm" novalidate><input id="lkPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" placeholder="PIN" aria-label="PIN"><button class="btn primary" id="lkGo">열기</button></form>
+    <p class="empty" id="lkHint">PIN 6자리를 넣어 주세요.</p>
+    <form id="lkForm" novalidate><input id="lkPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="PIN 6자리" aria-label="PIN 6자리"><button class="btn primary" id="lkGo">열기</button></form>
     <button type="button" class="btn" id="lkBio" hidden>👆 지문으로 열기</button>
     <p id="lkErr" role="alert" hidden></p>
     <button type="button" class="link" id="lkForgot">PIN을 잊었나요?</button>
@@ -701,9 +701,9 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
   <form id="lockForm" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
     <h2 id="lockHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">메모 잠금</h2>
     <p class="empty" id="lockAbout"></p>
-    <div class="f" id="lockCurF"><label for="lockCur">지금 PIN</label><input id="lockCur" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8"></div>
-    <div class="f" id="lockNewF"><label for="lockNew" id="lockNewL">새 PIN (숫자 4~8자리)</label><input id="lockNew" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8"></div>
-    <div class="f" id="lockNew2F"><label for="lockNew2">새 PIN 한 번 더</label><input id="lockNew2" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8"></div>
+    <div class="f" id="lockCurF"><label for="lockCur">지금 PIN</label><input id="lockCur" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
+    <div class="f" id="lockNewF"><label for="lockNew" id="lockNewL">새 PIN (숫자 6자리)</label><input id="lockNew" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
+    <div class="f" id="lockNew2F"><label for="lockNew2">새 PIN 한 번 더</label><input id="lockNew2" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
     <label class="check" for="lockBioChk" id="lockBioRow"><input id="lockBioChk" type="checkbox">지문(생체 인증)으로도 열기</label>
     <p id="lockErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
     <div class="actions" style="flex-wrap:wrap">
@@ -1972,7 +1972,7 @@ async function pinHash(pin, salt) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveBits"]);
   return b64u(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unb64u(salt), iterations: 150000 }, key, 256));
 }
-const pinOk = p => /^[0-9]{4,8}$/.test(p);
+const pinOk = p => /^[0-9]{6}$/.test(p);
 async function pinMatches(pin) {
   if (!lockOn() || !pin) return false;
   const h = await pinHash(pin, lock.salt);
@@ -2010,7 +2010,7 @@ function applyLock() {
   if (locked) document.body.dataset.nlock = "1"; else delete document.body.dataset.nlock;
   $("noteLock").hidden = !locked;
   $("lkBio").hidden = !(locked && lock.bio);
-  $("lkHint").textContent = lock && lock.bio ? "지문이나 PIN으로 열 수 있습니다." : "PIN을 넣으면 열립니다.";
+  $("lkHint").textContent = lock && lock.bio ? "지문으로 열거나 PIN 6자리를 넣어 주세요." : "PIN 6자리를 넣어 주세요.";
   $("noteLockBtn").textContent = lockOn() ? "🔒" : "🔓";
   $("noteLockBtn").title = lockOn() ? "메모 잠금 설정 · 지금 잠그기" : "메모 잠금 켜기";
   renderNotes();
@@ -2042,6 +2042,7 @@ $("lkForm").addEventListener("submit", async e => {
   const wait = Math.ceil(((lock.until || 0) - Date.now()) / 1000);
   if (wait > 0) { lkErr(wait + "초 뒤에 다시 해 주세요."); return; }
   const pin = $("lkPin").value.trim();
+  if (pin.length !== 6) { lkErr("PIN 6자리를 모두 넣어 주세요."); $("lkPin").focus(); return; }
   if (await pinMatches(pin)) { unlockNotes(); return; }
   lock.fails = (lock.fails || 0) + 1;
   if (lock.fails % 5 === 0) lock.until = Date.now() + 30000 * Math.pow(2, lock.fails / 5 - 1);
@@ -2049,7 +2050,7 @@ $("lkForm").addEventListener("submit", async e => {
   lkErr(lock.fails % 5 === 0 ? "PIN이 " + lock.fails + "번 틀렸습니다. " + Math.round((lock.until - Date.now()) / 1000) + "초 뒤에 다시 해 주세요." : "PIN이 맞지 않습니다.");
   $("lkPin").focus();
 });
-$("lkPin").addEventListener("input", () => { if (lock && lock.len && $("lkPin").value.length === lock.len) $("lkForm").requestSubmit(); });
+$("lkPin").addEventListener("input", () => { const v = $("lkPin").value.replace(/\D/g, "").slice(0, 6); if (v !== $("lkPin").value) $("lkPin").value = v; if (v.length === 6) $("lkForm").requestSubmit(); });
 $("lkForgot").addEventListener("click", async () => {
   const who = lock.email ? lock.email + " 계정" : "Google 계정";
   if (!confirm(who + "으로 다시 로그인하면 이 기기의 메모 잠금이 꺼집니다. 메모는 지워지지 않습니다. 계속할까요?")) return;
@@ -2076,7 +2077,7 @@ async function openLockDlg() {
     ? "잠금이 켜져 있습니다. 메모 화면을 떠나거나 앱을 내리면 다시 잠깁니다. PIN을 바꾸거나 잠금을 끄려면 지금 PIN을 넣어 주세요."
     : "메모 화면에 들어갈 때 PIN" + (bio ? "이나 지문" : "") + "을 묻습니다. 이 기기에만 적용되며, 다른 기기는 따로 켜야 합니다.";
   $("lockCurF").hidden = !on; $("lockOff").hidden = !on; $("lockNow").hidden = !on;
-  $("lockNewL").textContent = on ? "새 PIN (바꿀 때만, 숫자 4~8자리)" : "PIN (숫자 4~8자리)";
+  $("lockNewL").textContent = on ? "새 PIN (바꿀 때만, 숫자 6자리)" : "PIN (숫자 6자리)";
   $("lockNew2F").querySelector("label").textContent = on ? "새 PIN 한 번 더" : "PIN 한 번 더";
   $("lockBioRow").hidden = !bio; $("lockBioChk").checked = on ? !!lock.bio : bio;
   $("lockSave").textContent = on ? "저장" : "잠금 켜기";
@@ -2095,11 +2096,11 @@ $("lockForm").addEventListener("submit", async e => {
   const on = lockOn(), cur = $("lockCur").value.trim(), p1 = $("lockNew").value.trim(), p2 = $("lockNew2").value.trim(), wantBio = !$("lockBioRow").hidden && $("lockBioChk").checked;
   if (on && !(await pinMatches(cur))) { lockErrMsg("지금 PIN이 맞지 않습니다."); return; }
   if (!on || p1 || p2) {
-    if (!pinOk(p1)) { lockErrMsg("PIN은 숫자 4~8자리로 정해 주세요."); return; }
+    if (!pinOk(p1)) { lockErrMsg("PIN은 숫자 6자리로 정해 주세요."); return; }
     if (p1 !== p2) { lockErrMsg("두 PIN이 서로 다릅니다."); return; }
   }
   const next = Object.assign({ bio: "", email: auth.email() || "", fails: 0, until: 0 }, lock || {});
-  if (p1) { next.salt = b64u(rnd(16)); next.hash = await pinHash(p1, next.salt); next.len = p1.length; }
+  if (p1) { next.salt = b64u(rnd(16)); next.hash = await pinHash(p1, next.salt); next.len = 6; }
   if (wantBio && !next.bio) {
     try { next.bio = await bioRegister(); } catch (x) { lockErrMsg("지문 등록을 마치지 못했습니다. 지문 없이 저장하려면 체크를 빼 주세요."); return; }
   }

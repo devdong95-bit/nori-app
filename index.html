@@ -946,7 +946,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 </style>
 <nav id="tabs" aria-label="화면 전환">
   <button type="button" data-tab="schedule" aria-current="true">일정</button>
-  <button type="button" data-tab="todos" aria-current="false">할일</button>
+  <button type="button" data-tab="todos" data-home-name="할일 · 목표" aria-current="false">할일</button>
   <button type="button" data-tab="notes" aria-current="false">메모</button>
   <button type="button" data-tab="places" aria-current="false">위치</button>
   <button type="button" data-tab="ledger" aria-current="false">가계부</button>
@@ -2626,7 +2626,7 @@ function renderHome() {
   grid.textContent = "";
   /* 아래 화면 전환 단추(#tabs)를 그대로 카드로 옮긴다. 메뉴가 늘면 카드도 저절로 는다. */
   for (const tb of $("tabs").querySelectorAll("button[data-tab]")) {
-    const tab = tb.dataset.tab, cs = getComputedStyle(tb), name = tb.textContent.trim();
+    const tab = tb.dataset.tab, cs = getComputedStyle(tb), name = tb.dataset.homeName || tb.textContent.trim();
     const b = document.createElement("button");
     b.type = "button"; b.className = "hcard"; b.dataset.tab = tab;
     for (const v of ["--accent", "--accent-ink", "--wash", "--on-accent"]) { const x = cs.getPropertyValue(v).trim(); if (x) b.style.setProperty(v, x); }

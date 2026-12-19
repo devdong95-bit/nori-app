@@ -3000,7 +3000,7 @@ function wlNewsFacts(items) {
 /* 수급 겹쳐 보기: 주가 그래프 위에 외국인·기관·개인 누적 순매수, 고객예탁금, 공매도 잔고를 켜고 끄며 겹친다.
    단위가 서로 달라 선마다 높이를 따로 맞춘다(투자자 셋은 같은 눈금). 실제 값은 짚으면 말풍선에 나온다. */
 const WL_FLOWS = [["frgn", "외국인", 1, "#14a37f"], ["inst", "기관", 2, "#c2410c"], ["indiv", "개인", 3, "#d6409f"]];
-const WL_OVL = [...WL_FLOWS.map(f => [f[0], f[1], f[3]]), ["dep", "예탁금", "#2563eb"], ["short", "공매도", "#475569"]];
+const WL_OVL = [...WL_FLOWS.map(f => [f[0], f[1], f[3]]), ["dep", "예탁금", "#2563eb"], ["short", "공매도(역)", "#475569"]];
 let wlFlowOn = LS.get("nori.wlFlow.v1", { frgn: true, inst: true, indiv: true });
 const wlOn = id => id === "frgn" || id === "inst" || id === "indiv" ? !!wlFlowOn[id] : wlFlowOn[id] !== false;
 const wlShares = v => { const a = Math.abs(v), s = v < 0 ? "−" : v > 0 ? "+" : ""; return s + (a >= 1e8 ? (a / 1e8).toFixed(1) + "억" : a >= 1e4 ? Math.round(a / 1e4).toLocaleString("ko-KR") + "만" : Math.round(a).toLocaleString("ko-KR")) + "주"; };
@@ -3021,7 +3021,7 @@ function wlWtBox(w, iname) {
     lb.append(el("span", "", name), inp); row.append(lb);
   }
   const rs = el("button", "btn", "모두 1로"); rs.type = "button"; rs.dataset.wtReset = w.code; row.append(rs);
-  box.append(row, el("p", "wlnote", "굵은 검은 \'종합\' 선은 켜진 선들의 높이를 이 가중치로 평균한 선이고(공매도 잔고는 뒤집어 셈), 색 밴드는 종합 선의 최근 5거래일 추세(오르면 빨강, 내리면 파랑)를 따릅니다. 0이면 종합에서 뺍니다. 종목마다 따로 저장되고 다른 기기에도 맞춰집니다."));
+  box.append(row, el("p", "wlnote", "굵은 검은 \'종합\' 선은 켜진 선들의 높이를 이 가중치로 평균한 선이고, 색 밴드는 종합 선의 최근 5거래일 방향(양(+) 빨강, 음(−) 파랑)을 따릅니다. 공매도는 음의 지표라 축을 뒤집어 그립니다(선이 올라가면 잔고 감소). 0이면 종합에서 뺍니다. 종목마다 따로 저장되고 다른 기기에도 맞춰집니다."));
   return box;
 }
 async function wlSaveWt(code, wt) {
@@ -3212,7 +3212,7 @@ async function renderWlPx(w, seq) {
   const miss = [[ov.inv, "frgn", "투자자별 순매수"], [ov.dep, "dep", "예탁금"], [ov.short, "short", "공매도"]].filter(([d, id]) => !d && (id !== "frgn" || WL_FLOWS.some(f => wlOn(f[0]))) && (id === "frgn" || wlOn(id))).map(x => x[2]);
   if (miss.length) box.append(el("p", "wlnote", miss.join(", ") + " 자료를 아직 받지 못했습니다. 상장사 전체를 돌아가며 받는 중이라 몇 시간 안에 채워집니다."));
   const sig = wlSignalBox(ov); if (sig) box.append(sig);
-  box.append(el("p", "wlnote", "주가 두 선은 기간 첫날을 100으로 맞춘 값입니다. 겹쳐 보는 선(수급·예탁금·공매도)은 단위가 달라 각자 높이를 맞춘 추이이고, 실제 값은 그래프를 짚으면 보입니다. 순매수는 기간 첫날부터 더한 누적 주식 수, 공매도는 순보유잔고(2거래일 늦게 나옴)와 아래 막대(당일 공매도량)입니다. 자료: 네이버 증권, 한국거래소. 실시간 호가는 유료 시세가 필요해 하루 종가로 보여 줍니다."));
+  box.append(el("p", "wlnote", "주가 두 선은 기간 첫날을 100으로 맞춘 값입니다. 겹쳐 보는 선(수급·예탁금·공매도)은 단위가 달라 각자 높이를 맞춘 추이이고, 실제 값은 그래프를 짚으면 보입니다. 순매수는 기간 첫날부터 더한 누적 주식 수, 공매도는 순보유잔고(2거래일 늦게 나옴, 음의 지표라 축을 뒤집어 선이 올라가면 잔고 감소)와 아래 막대(당일 공매도량)입니다. 자료: 네이버 증권, 한국거래소. 실시간 호가는 유료 시세가 필요해 하루 종가로 보여 줍니다."));
 }
 function wlCompareChart(sN, iN, sname, iname, ov) {
   const ns = "http://www.w3.org/2000/svg", W = 1000, H = 300, box = el("div", "echart");
@@ -3248,7 +3248,7 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
   if (ov && ov.short && wlOn("short")) {
     const vv = ov.short.vol.filter(v => v != null), vmax = Math.max(1, ...vv), bw = Math.max(1, W / sN.length * .7);
     ov.short.vol.forEach((v, i) => { if (v) svg.append(mk("rect", { x: (X(i) - bw / 2).toFixed(1), y: (H - v / vmax * H * .16).toFixed(1), width: bw.toFixed(1), height: (v / vmax * H * .16).toFixed(1), fill: "#475569", opacity: .28 })); });
-    const bl = ov.short.bal.line.filter(v => v != null); if (bl.length > 1) oline(ov.short.bal.line, ...wlSpan(bl, .2), "#475569", "6 4", -1, "short");
+    const bl = ov.short.bal.line.filter(v => v != null); if (bl.length > 1) oline(ov.short.bal.line, ...wlSpan(bl, .2).reverse(), "#475569", "6 4", 1, "short"); /* 공매도는 음의 지표라 축을 뒤집어 그린다: 선이 올라가면 잔고가 줄어 양(+) 방향 */
   }
   if (ov && ov.dep && wlOn("dep")) { const v = ov.dep.line.filter(x => x != null); oline(ov.dep.line, ...wlSpan(v, .1), "#2563eb", "2 3", 1, "dep"); }
   if (onInv.length) { const all = onInv.flatMap(([, k]) => ov.inv.cum[k]), lo = Math.min(0, ...all), hi = Math.max(0, ...all); for (const [f, k] of onInv) oline(ov.inv.cum[k], lo, hi, f[3], "", 1, f[0]); }
@@ -3286,12 +3286,12 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
     const row = (col, t) => { const sp = el("span", "ov"); const dot = el("i"); dot.style.background = col; sp.append(dot, t); tip.append(sp); };
     for (const [fl, k] of onInv) { const d = ov.inv.daily[i]; row(fl[3], fl[1] + " " + (d ? wlShares(d[fl[2]]) : "-") + " · 누적 " + wlShares(ov.inv.cum[k][i])); }
     if (ov && ov.dep && wlOn("dep")) row("#2563eb", "예탁금 " + (ov.dep.raw[i] != null ? wlJo(ov.dep.raw[i]) + "원" : "-") + (ov.dep.credit[i] != null ? " · 신용 " + wlJo(ov.dep.credit[i]) : ""));
-    if (vis.length >= 2 && wlOn("comp")) { const t = compTrend(i); row("var(--ink)", "종합 추세 " + (t > 0 ? "▲ 오름" : t < 0 ? "▼ 내림" : "– 보합")); }
+    if (vis.length >= 2 && wlOn("comp")) { const t = compTrend(i); row("var(--ink)", "종합 방향 " + (t > 0 ? "▲ 양(+)" : t < 0 ? "▼ 음(−)" : "– 보합")); }
     if (ov && ov.short && wlOn("short")) row("#475569", "공매도 " + (ov.short.vol[i] != null ? wlShares(ov.short.vol[i]).replace("+", "") : "-") + " · 잔고 " + (ov.short.bal.raw[i] != null ? wlShares(ov.short.bal.raw[i]).replace("+", "") : "-"));
     tip.style.left = Math.min(Math.max(X(i) / W * 100, 18), 82) + "%";
   }
   const xl = el("div", "xlab"); for (let k = 0; k < 5; k++) { const i = Math.round(k / 4 * (sN.length - 1)); xl.append(el("span", "", sN[i][0].slice(5))); }
-  const lg = el("div", "wllg"); lg.innerHTML = '<span><i class="stk"></i></span><span><i class="idx"></i></span><span><i class="cmp"></i>종합</span><span><i class="hu"></i>종합 오름세</span><span><i class="hd"></i>종합 내림세</span>';
+  const lg = el("div", "wllg"); lg.innerHTML = '<span><i class="stk"></i></span><span><i class="idx"></i></span><span><i class="cmp"></i>종합</span><span><i class="hu"></i>종합 양(+) 방향</span><span><i class="hd"></i>종합 음(−) 방향</span>';
   lg.children[0].append(sname); lg.children[1].append(iname);
   box.append(plot, xl, lg);
   return box;

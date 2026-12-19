@@ -128,7 +128,7 @@ body[data-solo] .chead{cursor:default}
 #notice{margin:0 16px 10px;padding:8px 12px;border-left:3px solid var(--sun);border-radius:6px;background:var(--sheet);font-size:13.5px}
 </style>
 <claude-header>
-  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span><b id="backTitle"></b></button><img id="brandImg" alt="" width="30" height="30"><div class="brand">노비서</div>
+  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span><b id="backTitle"></b></button><img id="brandImg" alt="" width="30" height="30"><div class="brand">노비서</div><span id="homeDate"></span>
   <div id="hright">
   <button type="button" class="btn" id="fsBtn" hidden aria-label="전체 화면" title="전체 화면">⛶</button>
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
@@ -186,10 +186,12 @@ body[data-solo] .chead{cursor:default}
   body[data-home] #app,body[data-home] #tabs{display:none!important}
   #tabs{display:none!important}
   body:not([data-home]) #backBtn{display:flex}
-  body:not([data-home]) #brandImg,.brand{display:none} /* 휴대폰 첫 화면에서는 앱 이름 글자 없이 아이콘만 */
+  #brandImg,.brand{display:none} /* 휴대폰 첫 화면 머리줄은 아이콘·앱 이름 대신 오늘 날짜 */
+  body[data-home] #homeDate{display:block}
 }
-#home{flex:1;overflow:auto;padding:4px 14px 24px}
-#homeDate{margin:2px 4px 14px;font-size:13.5px;color:var(--muted)}
+#home{flex:1;overflow:auto;padding:10px 14px 24px}
+#homeDate{display:none;margin:0 0 0 4px;font:700 17px/1.2 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hcard .hi img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
 #homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .hcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:16px 14px 14px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:18px;background:var(--wash);text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .hcard:active{transform:scale(.98)}
@@ -200,7 +202,7 @@ body[data-solo] .chead{cursor:default}
 #backBtn span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:var(--on-accent)}
 #backBtn svg{display:block}
 </style>
-<section id="home" aria-label="메뉴"><p id="homeDate"></p><div id="homeGrid"></div></section>
+<section id="home" aria-label="메뉴"><div id="homeGrid"></div></section>
 <main id="app">
 <div id="plan">
   <div id="side">
@@ -2058,7 +2060,8 @@ function renderHome() {
     b.type = "button"; b.className = "hcard"; b.dataset.tab = tab;
     for (const v of ["--accent", "--accent-ink", "--wash", "--on-accent"]) { const x = cs.getPropertyValue(v).trim(); if (x) b.style.setProperty(v, x); }
     const ic = document.createElement("span"); ic.className = "hi"; ic.setAttribute("aria-hidden", "true");
-    ic.textContent = HOME_ICON[tab] || (/가계/.test(name) ? "💰" : "•");
+    if (tab === "chat") { const im = document.createElement("img"); im.alt = ""; im.src = $("brandImg").src || drawIcon(); ic.append(im); ic.style.background = "none"; }
+    else ic.textContent = HOME_ICON[tab] || (/가계/.test(name) ? "💰" : "•");
     const t = document.createElement("b"); t.textContent = name;
     b.append(ic, t);
     const sub = homeSub(tab); if (sub) { const sm = document.createElement("small"); sm.textContent = sub; b.append(sm); }

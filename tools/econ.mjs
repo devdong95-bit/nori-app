@@ -11,7 +11,7 @@ const YAHOO = [
   { id: "usdkrw", name: "원/달러", sym: "KRW=X", g: "fx", u: "원", d: 2 },
   { id: "jpykrw", name: "원/엔(100엔)", sym: "JPYKRW=X", g: "fx", u: "원", d: 2, scale: 100 },
   { id: "eurkrw", name: "원/유로", sym: "EURKRW=X", g: "fx", u: "원", d: 2 },
-  { id: "cnykrw", name: "원/위안", sym: "CNYKRW=X", g: "fx", u: "원", d: 2 },
+  { id: "cnykrw", name: "원/위안", sym: "CNY=X", g: "fx", u: "원", d: 2, per: "usdkrw" }, // 원/달러 ÷ 위안/달러
   { id: "kospi", name: "코스피", sym: "^KS11", g: "kr", d: 2 },
   { id: "kosdaq", name: "코스닥", sym: "^KQ11", g: "kr", d: 2 },
   { id: "spx", name: "S&P 500", sym: "^GSPC", g: "world", d: 2 },
@@ -63,7 +63,10 @@ async function yahoo(c) {
 async function ecos(c) {
   const end = new Date(Date.now() + 9 * 3600e3), start = new Date(end - 13 * 86400e3);
   const f = d => d.toISOString().slice(0, 10).replace(/-/g, "");
-  const j = await getJson(`https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/${c.tbl}/D/${f(start)}/${f(end)}/${c.item}`);
+  const path = `ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/${c.tbl}/D/${f(start)}/${f(end)}/${c.item}`;
+  let j;
+  try { j = await getJson("https://" + path); }
+  catch (e) { console.log("ECOS https 실패:", e.cause ? e.cause.code || e.cause.message : e.message); j = await getJson("http://" + path); }
   const rows = (j.StatisticSearch && j.StatisticSearch.row) || [];
   if (!rows.length) throw new Error(j.RESULT ? j.RESULT.MESSAGE : "자료 없음");
   const h = rows.map(x => [x.TIME.slice(0, 4) + "-" + x.TIME.slice(4, 6) + "-" + x.TIME.slice(6, 8), Number(x.DATA_VALUE)]);
@@ -78,6 +81,13 @@ for (const c of [...YAHOO, ...ECOS]) {
   const meta = { id: c.id, name: c.name, g: c.g, u: c.u || "", d: c.d };
   try {
     let v = await (c.sym ? yahoo(c) : ecos(c));
+    if (c.per) {
+      const base = items.find(x => x.id === c.per); if (!base) throw new Error(c.per + " 없음");
+      const bm = new Map(base.hist), h = [];
+      for (const [d, x] of v.hist) if (bm.has(d) && x) h.push([d, rnd(bm.get(d) / x, c.d + 1)]);
+      if (h.length) h[h.length - 1][1] = rnd(base.price / v.price, c.d + 1);
+      v = { price: h.length ? h.at(-1)[1] : rnd(base.price / v.price, c.d + 1), prev: h.length > 1 ? h.at(-2)[1] : null, at: v.at, hist: h };
+    }
     /* ECOS는 열흘치만 오니, 지난 파일의 기록과 합쳐 1년치를 쌓는다. */
     if (!c.sym && old[c.id] && old[c.id].hist) {
       const m = new Map(old[c.id].hist); for (const [d, x] of v.hist) m.set(d, x);
@@ -86,7 +96,7 @@ for (const c of [...YAHOO, ...ECOS]) {
     }
     items.push({ ...meta, ...v });
   } catch (e) {
-    errs.push(c.id + ": " + e.message);
+    errs.push(c.id + ": " + e.message + (e.cause ? " (" + (e.cause.code || e.cause.message) + ")" : ""));
     if (old[c.id]) items.push({ ...old[c.id], ...meta, stale: true });
   }
 }

@@ -38,15 +38,16 @@ h2{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
 .link{background:none;border:0;padding:0;color:var(--accent-ink);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* 메뉴별 파스텔 색: 일정 하늘, 할일 민트, 메모 레몬, 노리 라일락 */
-:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
+:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-econ:#a6e3dc;--c-econ-ink:#1c756c;--c-econ-wash:#e5f6f3;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
+:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
 body[data-view="schedule"],#viewNav [data-tab="schedule"],#tabs [data-tab="schedule"]{--accent:var(--c-sch);--accent-ink:var(--c-sch-ink);--wash:var(--c-sch-wash);--on-accent:var(--on-pastel)}
 body[data-view="todos"],#viewNav [data-tab="todos"],#tabs [data-tab="todos"]{--accent:var(--c-todo);--accent-ink:var(--c-todo-ink);--wash:var(--c-todo-wash);--on-accent:var(--on-pastel)}
 body[data-view="notes"],#viewNav [data-tab="notes"],#tabs [data-tab="notes"]{--accent:var(--c-note);--accent-ink:var(--c-note-ink);--wash:var(--c-note-wash);--on-accent:var(--on-pastel)}
 body[data-view="places"],#viewNav [data-tab="places"],#tabs [data-tab="places"]{--accent:var(--c-place);--accent-ink:var(--c-place-ink);--wash:var(--c-place-wash);--on-accent:var(--on-pastel)}
 body[data-view="ledger"],#viewNav [data-tab="ledger"],#tabs [data-tab="ledger"]{--accent:var(--c-led);--accent-ink:var(--c-led-ink);--wash:var(--c-led-wash);--on-accent:var(--on-pastel)}
+body[data-view="econ"],#viewNav [data-tab="econ"],#tabs [data-tab="econ"]{--accent:var(--c-econ);--accent-ink:var(--c-econ-ink);--wash:var(--c-econ-wash);--on-accent:var(--on-pastel)}
 #chat,#talkBtn,#tabs [data-tab="chat"],#viewNav [data-tab="chat"],#brainDlg,body[data-embed]{--accent:var(--c-nori);--accent-ink:var(--c-nori-ink);--wash:var(--c-nori-wash);--on-accent:var(--on-pastel)}
 #viewNav button[aria-current="true"],#tabs button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
 #tabs button[aria-current="true"]{border-top-color:var(--accent-ink)}
@@ -80,8 +81,8 @@ claude-header{display:flex;align-items:center;gap:12px;padding:10px 16px;min-hei
 #viewNav{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
 #viewNav button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
 #viewNav button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
-body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger{display:none!important}
-body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #ledger,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
+body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger,body:not([data-view="econ"]) #econ{display:none!important}
+body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #ledger,body[data-solo] #econ,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
 body[data-solo] #app{grid-template-columns:minmax(0,1fr)}
 .chead>span{flex-wrap:wrap;justify-content:flex-end}
 #talkBtn{display:none!important}
@@ -134,7 +135,7 @@ body[data-solo] .chead{cursor:default}
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
   <div id="permWrap"><button type="button" class="btn" id="permBtn" aria-expanded="false" aria-controls="permPop" aria-label="설정" title="설정">⚙<span class="lbl"> 설정</span></button>
     <div id="permPop" role="dialog" aria-label="설정" hidden><div id="permList"></div></div></div>
-  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="chat" aria-current="false">대화하기</button></nav>
+  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="econ" aria-current="false">경제</button><button type="button" data-tab="chat" aria-current="false">대화하기</button></nav>
   <button type="button" class="btn primary" id="talkBtn" aria-expanded="false">노리랑 대화하기</button>
   </div>
 </claude-header>
@@ -778,6 +779,44 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
     <p class="empty" id="ledAEmpty" hidden>이 기간에는 가계부 내역이 없습니다.</p>
   </div>
 </section>
+<style>
+/* ---------- 경제 ---------- */
+#econ .nhead{margin-bottom:6px}
+#ecWhen{font-size:12.5px;color:var(--muted)}
+#ecBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+#ecSeg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
+#ecSeg button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
+#ecSeg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#ecMsg{font-size:13px;color:var(--muted)}
+#ecMsg.err{color:var(--sun)}
+.ecgrp{margin-bottom:18px}
+.ecgrp h2{margin-bottom:8px}
+.ecgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ecard{display:flex;flex-direction:column;gap:3px;min-width:0;padding:12px 13px 10px;border:1px solid var(--line);border-radius:13px;background:var(--sheet);text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.ecard:hover{border-color:color-mix(in srgb,var(--accent) 70%,var(--line))}
+.ecard[aria-expanded="true"]{grid-column:1/-1;background:var(--wash);border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.ecard .en{font-size:13px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:baseline}
+.ecard .en em{font-style:normal;font-weight:500;font-size:11.5px}
+.ecard .ev{font:700 21px/1.15 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecard .ev small{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:3px}
+.ecard .ec{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.ecard .ec span{font-weight:500;color:var(--muted);margin-left:6px}
+.up{color:#e0353b}.dn{color:#1f6fe0}.flat{color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .up{color:#ff6b70}:root:not([data-theme="light"]) .dn{color:#6aa5ff}}
+:root[data-theme="dark"] .up{color:#ff6b70}:root[data-theme="dark"] .dn{color:#6aa5ff}
+.ecard svg{display:block;width:100%;height:38px;margin-top:4px;overflow:visible}
+.ecard[aria-expanded="true"] svg{height:170px}
+.ecard .eminmax{display:none;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:4px}
+.ecard[aria-expanded="true"] .eminmax{display:flex}
+#ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
+@media (max-width:759px){.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:18px}.ecard .ec{font-size:12px}.ecard .ec span{display:block;margin-left:0}#ecSeg{flex:1}#ecSeg button{flex:1}}
+</style>
+<section id="econ" class="sheet" aria-label="경제">
+  <div class="nhead"><h1>경제</h1><span id="ecWhen"></span><button type="button" class="btn" id="ecReload">새로고침</button></div>
+  <div id="ecBar"><div id="ecSeg" role="tablist" aria-label="그래프 기간"><button type="button" role="tab" data-r="1m" aria-selected="true">1개월</button><button type="button" role="tab" data-r="3m" aria-selected="false">3개월</button><button type="button" role="tab" data-r="1y" aria-selected="false">1년</button></div><span id="ecMsg" role="status"></span></div>
+  <div id="ecBody"></div>
+  <p id="ecSrc">카드를 누르면 그래프가 크게 펼쳐집니다. 등락은 전 거래일 종가와 비교한 값이고, 상승은 빨강, 하락은 파랑입니다.<br>자료: Yahoo Finance, 한국은행 경제통계시스템(ECOS). 시세는 15~20분 이상 늦을 수 있어 투자 판단용으로는 맞지 않습니다.</p>
+</section>
 
 <aside id="chat" class="sheet" aria-label="노리와 대화하기">
   <div class="chead"><h2>노리와 대화하기</h2><span style="display:flex;gap:12px"><button type="button" class="link" id="soloBtn">채팅만 보기</button><button type="button" class="link" id="brainBtn">노리가 배운 것</button><button type="button" class="link" id="clearChat" hidden>대화 지우기</button><button type="button" class="link" id="chatClose" aria-label="노리 창 닫기">닫기 ✕</button></span></div>
@@ -828,7 +867,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   #viewNav{display:none}
   #notes{padding:14px 12px}
   #noteList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  #tabs{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);background:var(--sheet)}
+  #tabs{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);background:var(--sheet)}
   #month{padding:12px 8px}
   .mhead{padding:0 6px}
   .dow span{padding:0;text-align:center}
@@ -852,6 +891,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <button type="button" data-tab="notes" aria-current="false">메모</button>
   <button type="button" data-tab="places" aria-current="false">위치</button>
   <button type="button" data-tab="ledger" aria-current="false">가계부</button>
+  <button type="button" data-tab="econ" aria-current="false">경제</button>
   <button type="button" data-tab="chat" aria-current="false">대화하기</button>
 </nav>
 
@@ -2176,6 +2216,7 @@ function setTab(tab) {
   if (tab === "places") renderPlaces();
   if (tab === "notes" && !wasNotes && noteLocked()) setTimeout(lkFocus, 0);
   if (tab === "ledger") renderLedger();
+  if (tab === "econ") econEnter();
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.tab === "chat") { openNori(); return; } setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => {
@@ -2185,9 +2226,119 @@ $("viewNav").addEventListener("click", e => {
   setTab(b.dataset.tab);
 });
 
+/* ---------- 경제 ---------- */
+/* 시세는 GitHub Actions가 모아 econ-data 가지에 올린 econ.json 한 파일을 읽는다(tools/econ.mjs).
+   마지막으로 받은 것은 이 기기에 저장해 두어, 인터넷이 없을 때와 첫 화면 카드에 쓴다. */
+const ECON_URL = "https://raw.githubusercontent.com/devdong95-bit/nori-app/econ-data/econ.json";
+const ECON_GROUPS = [["fx", "환율"], ["kr", "국내 증시"], ["world", "해외 증시"], ["rate", "금리"], ["cmd", "원자재 · 코인"]];
+let econ = LS.get("nori.econ.v1", null), econGot = econ ? LS.get("nori.econGot.v1", 0) : 0, econBusy = null, econOpen = null;
+let econRange = LS.get("nori.econRange.v1", "1m");
+const ecFmt = (v, d) => v == null || isNaN(v) ? "-" : Number(v).toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const ecItem = id => econ && econ.items ? econ.items.find(x => x.id === id) : null;
+function ecDelta(x) {
+  if (!x || x.prev == null || x.price == null) return null;
+  const c = x.price - x.prev; return { c, p: x.prev ? c / x.prev * 100 : 0 };
+}
+function ecCls(v) { return v > 0 ? "up" : v < 0 ? "dn" : "flat"; }
+function ecArrow(v) { return v > 0 ? "▲" : v < 0 ? "▼" : "-"; }
+function econSub() {
+  const u = ecItem("usdkrw"), k = ecItem("kospi");
+  if (!u && !k) return "환율 · 증시 · 금리";
+  const dk = ecDelta(k);
+  return [u ? "달러 " + ecFmt(u.price, 1) + "원" : "", k ? "코스피 " + (dk ? ecArrow(dk.c) + Math.abs(dk.p).toFixed(2) + "%" : ecFmt(k.price, 0)) : ""].filter(Boolean).join(" · ");
+}
+async function loadEcon(force) {
+  if (econBusy) return econBusy;
+  if (!force && econ && Date.now() - econGot < 5 * 60e3) return;
+  econBusy = (async () => {
+    if (state.view === "econ") { $("ecMsg").className = ""; $("ecMsg").textContent = "불러오는 중…"; }
+    try {
+      const r = await fetch(ECON_URL + "?t=" + Math.floor(Date.now() / 60e3), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status === 404 ? "아직 자료가 준비되지 않았습니다" : "HTTP " + r.status);
+      const j = await r.json(); if (!j || !Array.isArray(j.items)) throw new Error("자료 형식이 다릅니다");
+      econ = j; econGot = Date.now(); LS.set("nori.econ.v1", j); LS.set("nori.econGot.v1", econGot);
+      if (state.view === "econ") $("ecMsg").textContent = "";
+    } catch (e) {
+      if (state.view === "econ") { $("ecMsg").className = "err"; $("ecMsg").textContent = "시세를 받지 못했습니다 (" + (e.message || e) + ")" + (econ ? ". 마지막으로 받은 값을 보여 줍니다." : ""); }
+    } finally { econBusy = null; }
+    if (state.view === "econ") renderEcon();
+    if (document.body.hasAttribute("data-home")) renderHome();
+  })();
+  return econBusy;
+}
+function econEnter() { renderEcon(); loadEcon(); }
+function ecSpark(hist, big) {
+  const W = 300, H = big ? 170 : 38, pad = big ? 6 : 3;
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+  if (!hist || hist.length < 2) return svg;
+  const vs = hist.map(h => h[1]), lo = Math.min(...vs), hi = Math.max(...vs), sp = hi - lo || 1;
+  const pts = hist.map((h, i) => [i / (hist.length - 1) * W, pad + (1 - (h[1] - lo) / sp) * (H - pad * 2)]);
+  const up = vs.at(-1) >= vs[0];
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  const area = document.createElementNS(ns, "path");
+  area.setAttribute("d", d + `L${W} ${H}L0 ${H}Z`); area.setAttribute("fill", "currentColor"); area.setAttribute("opacity", ".10");
+  const line = document.createElementNS(ns, "path");
+  line.setAttribute("d", d); line.setAttribute("fill", "none"); line.setAttribute("stroke", "currentColor");
+  line.setAttribute("stroke-width", big ? "2" : "1.6"); line.setAttribute("vector-effect", "non-scaling-stroke"); line.setAttribute("stroke-linejoin", "round");
+  svg.classList.add(up ? "up" : "dn"); svg.append(area, line);
+  return svg;
+}
+function ecHist(x) {
+  const h = x.hist || []; if (!h.length) return h;
+  const days = { "1m": 31, "3m": 92, "1y": 366 }[econRange] || 31;
+  const cut = iso(new Date(Date.now() - days * 86400e3));
+  return h.filter(p => p[0] >= cut);
+}
+function renderEcon() {
+  for (const b of $("ecSeg").children) b.setAttribute("aria-selected", String(b.dataset.r === econRange));
+  const body = $("ecBody"); body.textContent = "";
+  if (!econ) { $("ecWhen").textContent = ""; const p = document.createElement("p"); p.className = "empty"; p.textContent = econBusy ? "시세를 불러오는 중입니다." : "아직 받은 시세가 없습니다. 새로고침을 눌러 보세요."; body.append(p); return; }
+  const t = new Date(econ.updated);
+  $("ecWhen").textContent = isNaN(t) ? "" : iso(t) + " " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") + " 기준";
+  const rlabel = { "1m": "1개월", "3m": "3개월", "1y": "1년" }[econRange];
+  for (const [g, gname] of ECON_GROUPS) {
+    const its = econ.items.filter(x => x.g === g); if (!its.length) continue;
+    const sec = document.createElement("div"); sec.className = "ecgrp";
+    const h = document.createElement("h2"); h.textContent = gname;
+    const grid = document.createElement("div"); grid.className = "ecgrid";
+    for (const x of its) {
+      const big = econOpen === x.id, hs = ecHist(x), dl = ecDelta(x);
+      const c = document.createElement("button"); c.type = "button"; c.className = "ecard"; c.dataset.id = x.id; c.setAttribute("aria-expanded", String(big));
+      const n = document.createElement("span"); n.className = "en"; n.textContent = x.name;
+      if (x.stale) { const em = document.createElement("em"); em.textContent = "· 지난 값"; n.append(em); }
+      const v = document.createElement("span"); v.className = "ev"; v.textContent = ecFmt(x.price, x.d);
+      if (x.u) { const sm = document.createElement("small"); sm.textContent = x.u; v.append(sm); }
+      const ch = document.createElement("span"); ch.className = "ec " + (dl ? ecCls(dl.c) : "flat");
+      if (dl) {
+        ch.textContent = ecArrow(dl.c) + " " + ecFmt(Math.abs(dl.c), x.d) + (x.u === "%" ? "%p" : "") + " (" + (dl.p > 0 ? "+" : dl.p < 0 ? "−" : "") + Math.abs(dl.p).toFixed(2) + "%)";
+      } else ch.textContent = "전일 비교 없음";
+      if (hs.length > 1) {
+        const pc = (hs.at(-1)[1] - hs[0][1]) / (hs[0][1] || 1) * 100, s = document.createElement("span");
+        s.textContent = rlabel + " " + (pc > 0 ? "+" : pc < 0 ? "−" : "") + Math.abs(pc).toFixed(1) + "%"; ch.append(s);
+      }
+      c.append(n, v, ch, ecSpark(hs, big));
+      if (big && hs.length) {
+        const vs = hs.map(p => p[1]), mm = document.createElement("span"); mm.className = "eminmax";
+        const a = document.createElement("span"); a.textContent = hs[0][0] + " ~ " + hs.at(-1)[0];
+        const b = document.createElement("span"); b.textContent = "최저 " + ecFmt(Math.min(...vs), x.d) + " · 최고 " + ecFmt(Math.max(...vs), x.d);
+        mm.append(a, b); c.append(mm);
+      }
+      c.title = x.name + (x.at ? " · " + String(x.at).slice(0, 10) : "");
+      grid.append(c);
+    }
+    sec.append(h, grid); body.append(sec);
+  }
+}
+$("ecBody").addEventListener("click", e => { const c = e.target.closest(".ecard"); if (!c) return; econOpen = econOpen === c.dataset.id ? null : c.dataset.id; renderEcon(); const n = $("ecBody").querySelector('.ecard[data-id="' + c.dataset.id + '"]'); if (n) n.focus({ preventScroll: true }); });
+$("ecSeg").addEventListener("click", e => { const b = e.target.closest("button[data-r]"); if (!b) return; econRange = b.dataset.r; LS.set("nori.econRange.v1", econRange); renderEcon(); });
+$("ecReload").addEventListener("click", () => loadEcon(true));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (state.view === "econ" || document.body.hasAttribute("data-home"))) loadEcon(); });
+setTimeout(() => loadEcon(), 1500);
+
 /* ---------- 휴대폰 첫 화면(메뉴 카드) ---------- */
 const phoneMq = matchMedia("(max-width:759px)");
-const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰" };
+const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈" };
 let homePushed = false;
 function homeSub(tab) {
   try {
@@ -2195,6 +2346,7 @@ function homeSub(tab) {
     if (tab === "todos") { const n = [...todos.values()].filter(t => !t.done).length; return n ? "남은 할일 " + n + "개" : "남은 할일 없음"; }
     if (tab === "notes") return "메모 " + notes.size + "개";
     if (tab === "places") { const t = today(), n = [...places.values()].filter(p => p.at && iso(new Date(p.at)) === t).length; return n ? "오늘 기록 " + n + "곳" : "오늘 기록 없음"; }
+    if (tab === "econ") return econSub();
     if (tab === "chat") return "Claude 앱에서 열기";
   } catch (e) {}
   return "";
@@ -4762,9 +4914,9 @@ function start(saved) {
     return o;
   });
   if (typeof saved.draft === "string") { input.value = saved.draft; fit(); }
-  if (["notes", "todos", "places", "ledger"].includes(saved.view)) state.view = saved.view;
+  if (["notes", "todos", "places", "ledger", "econ"].includes(saved.view)) state.view = saved.view;
   if (MODES.includes(saved.mode)) state.mode = saved.mode;
-  setTab(["chat", "notes", "todos", "places", "ledger"].includes(saved.tab) ? saved.tab : state.view);
+  setTab(["chat", "notes", "todos", "places", "ledger", "econ"].includes(saved.tab) ? saved.tab : state.view);
   try { if (localStorage.getItem("hub.chatopen.v1") === "1") setChatOpen(true, true); } catch (e) {}
   renderAll(); renderChat(); renderNotes(); renderTodos();
   /* 휴대폰은 늘 메뉴 카드에서 시작한다. */

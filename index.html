@@ -3192,38 +3192,47 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
   for (const t of ticks) { svg.append(mk("line", { x1: 0, x2: W, y1: Y(t), y2: Y(t), class: "grid", "vector-effect": "non-scaling-stroke" })); const l = el("span", "ylab", ecFmt(t, 0)); l.style.top = (Y(t) / H * 100) + "%"; plot.append(l); }
   svg.append(mk("line", { x1: 0, x2: W, y1: Y(100), y2: Y(100), class: "base", "vector-effect": "non-scaling-stroke" }));
   const path = arr => arr.map((p, i) => p ? [i, p] : null).filter(Boolean).map(([i, p], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
-  /* 두 선 사이를 빗금으로: 종목이 지수보다 위면 빨강, 아래면 파랑. 선이 엇갈리는 곳에서 나눈다. */
-  if (iN && wlOn("idx")) {
-    const defs = mk("defs", {});
-    for (const [id, cls] of [["wlHatchUp", "up"], ["wlHatchDn", "dn"]]) {
-      const pt = mk("pattern", { id, patternUnits: "userSpaceOnUse", width: 9, height: 9, patternTransform: "rotate(45)" });
-      pt.append(mk("line", { x1: 0, y1: 0, x2: 0, y2: 9, class: "hl " + cls }));
-      defs.append(pt);
-    }
-    svg.append(defs);
-    if (wlOn("stk")) for (let i = 0; i < sN.length - 1; i++) {
-      const a = iN[i], b = iN[i + 1]; if (!a || !b) continue;
-      const d0 = sN[i][1] - a[1], d1 = sN[i + 1][1] - b[1], x0 = X(i), x1 = X(i + 1);
-      const quad = (xa, sa, ia, xb, sb, ib, up) => svg.append(mk("polygon", { points: `${xa},${Y(sa)} ${xb},${Y(sb)} ${xb},${Y(ib)} ${xa},${Y(ia)}`, fill: `url(#${up ? "wlHatchUp" : "wlHatchDn"})`, class: "hz" }));
-      if (d0 * d1 < 0) {
-        const t = d0 / (d0 - d1), xm = x0 + (x1 - x0) * t, vm = a[1] + (b[1] - a[1]) * t;
-        quad(x0, sN[i][1], a[1], xm, vm, vm, d0 > 0); quad(xm, vm, vm, x1, sN[i + 1][1], b[1], d1 > 0);
-      } else quad(x0, sN[i][1], a[1], x1, sN[i + 1][1], b[1], d0 + d1 >= 0);
-    }
-    svg.append(mk("path", { d: path(iN), class: "idx", fill: "none", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+  /* 빗금 밴드: 켜 있는 선들의 위·아래 끝 사이를 칠하고, 그 선들의 최근 추세를 종합해
+     오르는 쪽이면 빨강, 내리는 쪽이면 파랑으로 칠한다(공매도 잔고는 늘면 내림 쪽으로 센다). */
+  const defs = mk("defs", {});
+  for (const [id, cls] of [["wlHatchUp", "up"], ["wlHatchDn", "dn"]]) {
+    const pt = mk("pattern", { id, patternUnits: "userSpaceOnUse", width: 9, height: 9, patternTransform: "rotate(45)" });
+    pt.append(mk("line", { x1: 0, y1: 0, x2: 0, y2: 9, class: "hl " + cls }));
+    defs.append(pt);
   }
+  svg.append(defs);
+  const band = mk("g", {}); svg.append(band);
+  const vis = []; /* [y 값 배열(그림 좌표), 방향(+1 / −1)] */
+  if (iN && wlOn("idx")) { vis.push([iN.map(p => p ? Y(p[1]) : null), 1]); }
+  if (wlOn("stk")) vis.push([sN.map(p => Y(p[1])), 1]);
+  if (iN && wlOn("idx")) svg.append(mk("path", { d: path(iN), class: "idx", fill: "none", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
   if (wlOn("stk")) svg.append(mk("path", { d: path(sN), class: "stk", fill: "none", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
   /* 겹쳐 보는 선: 선마다(투자자 셋은 함께) 높이를 맞춘다 */
   const YO = (v, lo, hi) => H * .06 + (1 - (v - lo) / ((hi - lo) || 1)) * H * .88;
-  const oline = (vals, lo, hi, col, dash) => { const d = vals.map((v, i) => v == null ? null : [i, v]).filter(Boolean).map(([i, v], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + YO(v, lo, hi).toFixed(1)).join(""); if (d) svg.append(mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.8, "stroke-dasharray": dash || "", opacity: .9, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round", class: "ovl" })); };
+  const oline = (vals, lo, hi, col, dash, dir = 1) => { vis.push([vals.map(v => v == null ? null : YO(v, lo, hi)), dir]); const d = vals.map((v, i) => v == null ? null : [i, v]).filter(Boolean).map(([i, v], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + YO(v, lo, hi).toFixed(1)).join(""); if (d) svg.append(mk("path", { d, fill: "none", stroke: col, "stroke-width": 1.8, "stroke-dasharray": dash || "", opacity: .9, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round", class: "ovl" })); };
   const onInv = ov && ov.inv ? WL_FLOWS.map((f, k) => [f, k]).filter(([f]) => wlOn(f[0])) : [];
   if (ov && ov.short && wlOn("short")) {
     const vv = ov.short.vol.filter(v => v != null), vmax = Math.max(1, ...vv), bw = Math.max(1, W / sN.length * .7);
     ov.short.vol.forEach((v, i) => { if (v) svg.append(mk("rect", { x: (X(i) - bw / 2).toFixed(1), y: (H - v / vmax * H * .16).toFixed(1), width: bw.toFixed(1), height: (v / vmax * H * .16).toFixed(1), fill: "#475569", opacity: .28 })); });
-    const bl = ov.short.bal.line.filter(v => v != null); if (bl.length > 1) oline(ov.short.bal.line, ...wlSpan(bl, .2), "#475569", "6 4");
+    const bl = ov.short.bal.line.filter(v => v != null); if (bl.length > 1) oline(ov.short.bal.line, ...wlSpan(bl, .2), "#475569", "6 4", -1);
   }
   if (ov && ov.dep && wlOn("dep")) { const v = ov.dep.line.filter(x => x != null); oline(ov.dep.line, ...wlSpan(v, .1), "#2563eb", "2 3"); }
   if (onInv.length) { const all = onInv.flatMap(([, k]) => ov.inv.cum[k]), lo = Math.min(0, ...all), hi = Math.max(0, ...all); for (const [f, k] of onInv) oline(ov.inv.cum[k], lo, hi, f[3]); }
+  const n = sN.length, K = 5;
+  if (vis.length >= 2) {
+    const top = [], bot = [], trend = [];
+    for (let i = 0; i < n; i++) {
+      const ys = vis.map(v => v[0][i]).filter(y => y != null); top.push(ys.length > 1 ? Math.min(...ys) : null); bot.push(ys.length > 1 ? Math.max(...ys) : null);
+      let sum = 0, c = 0; const j = Math.max(0, i - K);
+      for (const [ya, dir] of vis) if (ya[i] != null && ya[j] != null && i > j) { sum += dir * (ya[j] - ya[i]) / H; c++; }
+      trend.push(c ? sum / c : 0);
+    }
+    for (let i = 0; i < n - 1; i++) {
+      if (top[i] == null || top[i + 1] == null) continue;
+      const t = trend[i + 1];
+      band.append(mk("polygon", { points: `${X(i)},${top[i]} ${X(i + 1)},${top[i + 1]} ${X(i + 1)},${bot[i + 1]} ${X(i)},${bot[i]}`, fill: `url(#${t >= 0 ? "wlHatchUp" : "wlHatchDn"})`, class: "hz", style: "opacity:" + Math.min(.85, .3 + Math.abs(t) * 10).toFixed(2) }));
+    }
+  }
   const vline = mk("line", { y1: 0, y2: H, class: "vline", "vector-effect": "non-scaling-stroke", visibility: "hidden" }); svg.append(vline);
   const tip = el("span", "ectip"); tip.hidden = true; plot.prepend(svg); plot.append(tip);
   plot.addEventListener("pointermove", e => show(e.clientX)); plot.addEventListener("pointerdown", e => show(e.clientX));
@@ -3242,7 +3251,7 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
     tip.style.left = Math.min(Math.max(X(i) / W * 100, 18), 82) + "%";
   }
   const xl = el("div", "xlab"); for (let k = 0; k < 5; k++) { const i = Math.round(k / 4 * (sN.length - 1)); xl.append(el("span", "", sN[i][0].slice(5))); }
-  const lg = el("div", "wllg"); lg.innerHTML = '<span><i class="stk"></i></span><span><i class="idx"></i></span><span><i class="hu"></i>지수보다 위</span><span><i class="hd"></i>지수보다 아래</span>';
+  const lg = el("div", "wllg"); lg.innerHTML = '<span><i class="stk"></i></span><span><i class="idx"></i></span><span><i class="hu"></i>켜진 선들 종합 오름세</span><span><i class="hd"></i>종합 내림세</span>';
   lg.children[0].append(sname); lg.children[1].append(iname);
   box.append(plot, xl, lg);
   return box;

@@ -53,7 +53,7 @@ body[data-view="ledger"],#viewNav [data-tab="ledger"],#tabs [data-tab="ledger"]{
 
 #themeBtn{padding:5px 9px;font-size:15px;line-height:1.2}
 @media (max-width:759px){#hright{gap:8px}#themeBtn{order:2;padding:3px 8px;font-size:14px}#sync{position:static!important;order:1;margin:0;padding:0}}
-@media (max-width:400px){#modeNav button{padding:4px 8px}#modeNav{margin-right:0}.mnav{gap:4px}.mnav .btn{padding:6px 9px}#mTitle{font-size:smaller}}
+@media (max-width:400px){#modeNav button{padding:4px 8px}#modeNav{margin-right:0}.mnav{gap:4px}.mnav .btn{padding:6px 9px}#mTitle{font-size:18px}}
 /* 펼친 폴드·태블릿처럼 넓은 터치 화면: 떠 있는 노리 창은 화면을 덮는 시트로 연다. */
 @media (min-width:760px) and (pointer:coarse){
   body[data-chat-open] #chat{left:12px!important;right:12px!important;top:64px!important;bottom:12px!important;width:auto!important;height:auto!important;max-height:none;resize:none}
@@ -126,7 +126,7 @@ body[data-solo] .chead{cursor:default}
 #notice{margin:0 16px 10px;padding:8px 12px;border-left:3px solid var(--sun);border-radius:6px;background:var(--sheet);font-size:13.5px}
 </style>
 <claude-header>
-  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true">‹</span><b id="backTitle"></b></button><img id="brandImg" alt="" width="30" height="30"><div class="brand">노리관리</div>
+  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span><b id="backTitle"></b></button><img id="brandImg" alt="" width="30" height="30"><div class="brand">노리관리</div>
   <div id="hright">
   <button type="button" class="btn" id="fsBtn" hidden aria-label="전체 화면" title="전체 화면">⛶</button>
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
@@ -195,7 +195,8 @@ body[data-solo] .chead{cursor:default}
 .hcard b{margin-top:auto;font-size:18px;font-weight:700;color:var(--ink)}
 .hcard small{font-size:12.5px;color:var(--muted);line-height:1.35}
 #backBtn{align-items:center;gap:6px;padding:4px 10px 4px 4px;border:0;background:none;font:700 19px/1 var(--display);color:var(--ink);cursor:pointer}
-#backBtn span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:24px;line-height:1;padding-bottom:3px}
+#backBtn span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:var(--on-accent)}
+#backBtn svg{display:block}
 </style>
 <section id="home" aria-label="메뉴"><p id="homeDate"></p><div id="homeGrid"></div></section>
 <main id="app">
@@ -228,9 +229,11 @@ body[data-solo] .chead{cursor:default}
 
 <style>
 #month{display:flex;flex-direction:column;min-height:0;padding:16px}
-.mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-#mTitle{display:flex;align-items:baseline;gap:6px;font:500 20px/1 var(--display);min-height:44px}
-#mTitle b{font-weight:800;font-size:44px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+/* 제목 길이와 상관없이 연·월·주·일 버튼 자리는 고정: 넓으면 한 줄(버튼 오른쪽 끝), 좁으면 제목 줄 아래 */
+.mhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;margin-bottom:10px}
+#mTitle{display:flex;align-items:baseline;gap:6px;height:32px;margin:0;font:700 20px/32px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#mTitle small{font:500 14px/32px var(--display);color:var(--muted)}
+@container (max-width:600px){.mhead{grid-template-columns:minmax(0,1fr)}.mhead .mnav{justify-content:flex-start;flex-wrap:nowrap}}
 .mnav{display:flex;gap:6px}
 .dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted)}
 .dow span{padding-left:12px}
@@ -264,7 +267,6 @@ body[data-solo] .chead{cursor:default}
 #modeNav button{padding:4px 12px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
 #modeNav button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
 #month:not([data-mode="month"]) .dow,#month:not([data-mode="month"]) #grid,#month[data-mode="month"] #alt{display:none}
-#month:not([data-mode="month"]) #mTitle{font-size:22px;font-weight:700;min-height:44px;align-items:center}
 #alt{flex:1;min-height:0;overflow:auto}
 .yr{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:16px 22px}
 .ym h3{margin:0 0 4px}
@@ -350,6 +352,11 @@ body[data-solo] .chead{cursor:default}
 .note b{font-weight:600;overflow-wrap:anywhere}
 .note .nb{flex:1;color:var(--muted);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .note small{font-size:12px;color:var(--muted)}
+.nlink{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;cursor:pointer}
+.note .nlink{color:var(--sat)}
+#noteLinks{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--paper);font-size:13.5px}
+#noteLinks::before{content:"링크 (누르면 새 창)";font-size:12px;color:var(--muted)}
+#noteLinks .nlink{color:var(--sat)}
 #noteDlg textarea{min-height:240px}
 #noteLock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 12px;text-align:center}
 #noteLock[hidden]{display:none}
@@ -806,7 +813,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <h2 id="noteHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">새 메모</h2>
     <div class="f"><label for="noteTitle">제목 (선택)</label><input id="noteTitle" maxlength="200" autocomplete="off"></div>
     <div class="f"><label for="noteCat">카테고리 (선택)</label><input id="noteCat" maxlength="30" list="noteCatOpts" autocomplete="off"><datalist id="noteCatOpts"></datalist></div>
-    <div class="f"><label for="noteBody">내용</label><textarea id="noteBody" rows="10" maxlength="20000"></textarea></div>
+    <div class="f"><label for="noteBody">내용</label><textarea id="noteBody" rows="10" maxlength="20000"></textarea><div id="noteLinks" aria-label="메모 속 링크" hidden></div></div>
     <label class="check" for="notePin"><input id="notePin" type="checkbox">위에 고정</label>
     <p id="noteErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
     <div class="actions">
@@ -1701,9 +1708,9 @@ function renderMonth() {
   if (mode === "year") { title.append(state.ym.slice(0, 4) + "년"); renderYear(box); }
   else if (mode === "week") {
     const a = weekStart(state.sel), b = addDays(a, 6), pa = parse(a), pb = parse(b);
-    title.append(pa.getFullYear() + "년 " + (pa.getMonth() + 1) + "월 " + pa.getDate() + "일 – " + (pb.getMonth() !== pa.getMonth() ? (pb.getMonth() + 1) + "월 " : "") + pb.getDate() + "일");
+    title.append(el("small", null, pa.getFullYear() + "년"), (pa.getMonth() + 1) + "월 " + pa.getDate() + "일 – " + (pb.getMonth() !== pa.getMonth() ? (pb.getMonth() + 1) + "월 " : "") + pb.getDate() + "일");
     renderWeek(box);
-  } else { title.append(parse(state.sel).getFullYear() + "년 " + kDate(state.sel)); renderDayView(box); }
+  } else { title.append(el("small", null, parse(state.sel).getFullYear() + "년"), kDate(state.sel)); renderDayView(box); }
   if (box.dataset.key === mode + state.sel || mode !== "day") box.scrollTop = keep;
   if (mcp && monthKey !== state.ym) { clearTimeout(gTimer); gTimer = setTimeout(gWatchMonth, 250); }
 }
@@ -1711,7 +1718,7 @@ $("modeNav").addEventListener("click", e => { const b = e.target.closest("button
 function renderMonthGrid() {
   const p = state.ym.split("-").map(Number), y = p[0], m = p[1];
   const title = $("mTitle"); title.textContent = "";
-  title.append(y + "년", el("b", null, String(m)), "월");
+  title.append(el("small", null, y + "년"), m + "월");
   const first = new Date(y, m - 1, 1), lastDate = new Date(y, m, 0).getDate();
   const weeks = Math.ceil((first.getDay() + lastDate) / 7), t = today();
   const grid = $("grid");
@@ -2204,7 +2211,7 @@ function unlockNotes() {
   if (noteDraft) {
     const d = noteDraft; noteDraft = null;
     openNote(d.editing && notes.get(d.editing.id) || d.editing);
-    $("noteTitle").value = d.title; $("noteBody").value = d.body; $("notePin").checked = d.pin; $("noteCat").value = d.cat;
+    $("noteTitle").value = d.title; $("noteBody").value = d.body; $("notePin").checked = d.pin; $("noteCat").value = d.cat; renderNoteLinks();
   }
 }
 const lkErr = t => { $("lkErr").textContent = t; $("lkErr").hidden = !t; };
@@ -2332,6 +2339,30 @@ function noteHits(q) {
   return [...notes.values()].filter(n => { const t = (n.title + "\n" + n.cat + "\n" + n.body).toLowerCase(); return words.every(w => t.includes(w)); }).sort(noteCmp);
 }
 let noteFilter = null;
+// 메모 속 주소(http://, https://, www.)를 눌러서 열 수 있는 링크로 바꾼다. 끝에 붙은 문장부호는 링크에서 뺀다.
+const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>"'`]+/gi;
+function linkify(text) {
+  const out = []; let last = 0;
+  for (const m of text.matchAll(URL_RE)) {
+    let u = m[0];
+    while (/[.,;:!?)\]}'"’”。、>]$/.test(u) && !(u.endsWith(")") && (u.match(/\(/g) || []).length >= (u.match(/\)/g) || []).length)) u = u.slice(0, -1);
+    if (!u) continue;
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const a = el("a", "nlink", u);
+    a.href = /^https?:/i.test(u) ? u : "https://" + u; a.target = "_blank"; a.rel = "noopener noreferrer";
+    out.push(a); last = m.index + u.length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+function renderNoteLinks() {
+  const box = $("noteLinks"); box.textContent = "";
+  const links = [...$("noteBody").value.matchAll(URL_RE)].length ? linkify($("noteBody").value).filter(x => typeof x !== "string") : [];
+  const seen = new Set();
+  for (const a of links) if (!seen.has(a.href)) { seen.add(a.href); box.append(a); }
+  box.hidden = !box.childElementCount;
+}
+$("noteBody").addEventListener("input", renderNoteLinks);
 const noteCatList = () => [...new Set([...notes.values()].map(n => n.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
 function renderNotes() {
   if (noteLocked()) { $("noteList").textContent = ""; $("noteCats").textContent = ""; $("noteCatOpts").textContent = ""; return; }
@@ -2349,14 +2380,15 @@ function renderNotes() {
   const ul = $("noteList"), q = $("noteSearch").value, list = noteHits(q).filter(n => noteFilter === null || n.cat === noteFilter);
   ul.textContent = "";
   for (const n of list) {
-    const li = el("li"), b = el("button", "note" + (n.pinned ? " pin" : ""));
-    b.type = "button";
+    const li = el("li"), b = el("div", "note" + (n.pinned ? " pin" : ""));
+    b.tabIndex = 0; b.setAttribute("role", "button");
+    b.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === b) { e.preventDefault(); openNote(n); } });
     if (n.cat) b.append(el("span", "cat", n.cat));
     b.append(el("b", null, (n.pinned ? "📌 " : "") + noteName(n)));
     const rest = n.title ? n.body : n.body.trim().split("\n").slice(1).join("\n");
-    if (rest.trim()) b.append(el("span", "nb", rest.trim()));
+    if (rest.trim()) { const nb = el("span", "nb"); nb.append(...linkify(rest.trim())); b.append(nb); }
     b.append(el("small", null, stamp(n.updatedAt)));
-    b.addEventListener("click", () => openNote(n));
+    b.addEventListener("click", e => { if (!e.target.closest("a")) openNote(n); });
     li.append(b); ul.append(li);
   }
   $("noteEmpty").hidden = list.length > 0;
@@ -2370,7 +2402,7 @@ function openNote(n) {
   noteEditing = n || null;
   $("noteHead").textContent = n ? "메모 수정" : "새 메모";
   $("noteTitle").value = n ? n.title : ""; $("noteBody").value = n ? n.body : ""; $("notePin").checked = n ? n.pinned : false; $("noteCat").value = n ? n.cat : noteFilter || "";
-  $("noteErr").hidden = true; $("noteDel").hidden = !n;
+  $("noteErr").hidden = true; $("noteDel").hidden = !n; renderNoteLinks();
   if (ndlg.showModal) ndlg.showModal(); else ndlg.setAttribute("open", "");
   (n ? $("noteBody") : $("noteTitle")).focus();
 }

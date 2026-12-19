@@ -2161,6 +2161,10 @@ $("grid").addEventListener("keydown", e => {
 setInterval(() => { if (today() !== shownToday) { shownToday = today(); renderAll(); } }, 60000);
 
 /* ---------- 화면 전환 ---------- */
+/* 대화하기는 Claude 앱의 노리(구독으로 쓰는 claude.ai 아티팩트)를 연다. 앱 안의 API 키 대화창은 설정에서만 연다. */
+const NORI_URL = "https://claude.ai/artifact/65Gyp6UuLjH7DF6REikQJY";
+function openNori() { const a = document.createElement("a"); a.href = NORI_URL; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); }
+function openInAppChat() { if (phoneMq.matches) setTab("chat"); else setChatOpen(true); }
 function setTab(tab) {
   leaveHome(tab);
   const wasNotes = state.tab === "notes";
@@ -2173,11 +2177,11 @@ function setTab(tab) {
   if (tab === "notes" && !wasNotes && noteLocked()) setTimeout(lkFocus, 0);
   if (tab === "ledger") renderLedger();
 }
-$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.tab === "chat") { openNori(); return; } setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   /* PC에서 대화하기는 지금 화면 위에 노리 창을 띄운다(일정을 보면서 대화). */
-  if (b.dataset.tab === "chat") { setChatOpen(!document.body.dataset.chatOpen); return; }
+  if (b.dataset.tab === "chat") { openNori(); return; }
   setTab(b.dataset.tab);
 });
 
@@ -2191,7 +2195,7 @@ function homeSub(tab) {
     if (tab === "todos") { const n = [...todos.values()].filter(t => !t.done).length; return n ? "남은 할일 " + n + "개" : "남은 할일 없음"; }
     if (tab === "notes") return "메모 " + notes.size + "개";
     if (tab === "places") { const t = today(), n = [...places.values()].filter(p => p.at && iso(new Date(p.at)) === t).length; return n ? "오늘 기록 " + n + "곳" : "오늘 기록 없음"; }
-    if (tab === "chat") return ai.key() ? "노리에게 말로 맡기기" : "API 키를 넣으면 시작";
+    if (tab === "chat") return "Claude 앱에서 열기";
   } catch (e) {}
   return "";
 }
@@ -2215,7 +2219,7 @@ function renderHome() {
     grid.append(b);
   }
 }
-$("homeGrid").addEventListener("click", e => { const b = e.target.closest(".hcard"); if (b) setTab(b.dataset.tab); });
+$("homeGrid").addEventListener("click", e => { const b = e.target.closest(".hcard"); if (!b) return; if (b.dataset.tab === "chat") { openNori(); return; } setTab(b.dataset.tab); });
 function leaveHome(tab) {
   const tb = $("tabs").querySelector('[data-tab="' + tab + '"]');
   $("backTitle").textContent = tb ? tb.textContent.trim() : "";
@@ -3877,10 +3881,11 @@ function renderPerm() {
   else list.append(permRow("앱으로 설치", "Chrome 메뉴(⋮)에서 '앱 설치' 또는 '홈 화면에 추가'를 누르면 설치됩니다.", null));
   // 노리 대화 (Claude API)
   {
-    const k = ai.key(), r = permRow("노리 대화 (Claude API)", k ? "키 저장됨 · …" + k.slice(-4) + " · 이 기기에만 저장" : "Claude Console에서 만든 API 키를 넣으면 노리와 대화할 수 있습니다.", null), d = r.querySelector("div");
+    const k = ai.key(), r = permRow("앱 안 노리 대화 (Claude API 키, 유료)", k ? "키 저장됨 · …" + k.slice(-4) + " · 이 기기에만 저장" : "Claude Console에서 만든 API 키를 넣으면 노리와 대화할 수 있습니다.", null), d = r.querySelector("div");
     const sel = document.createElement("select"); sel.setAttribute("aria-label", "노리가 쓸 모델");
     for (const [id, label] of AI_MODELS) { const o = document.createElement("option"); o.value = id; o.textContent = label; sel.append(o); }
     sel.value = ai.model(); sel.addEventListener("change", () => { ai.setModel(sel.value); toast("노리 모델을 바꿨습니다: " + sel.selectedOptions[0].textContent); });
+    { const go = permBtnEl("앱 안에서 열기", () => { setPermOpen(false); openInAppChat(); }); go.style.marginTop = "6px"; d.append(go); }
     if (k) { d.append(sel); const out = permBtnEl("키 지우기", () => { if (out.dataset.armed) { ai.setKey(""); renderPerm(); } else { out.dataset.armed = "1"; out.textContent = "한 번 더 누르면 지움"; } }); r.append(out); }
     else {
       const i = document.createElement("input"); i.type = "password"; i.placeholder = "sk-ant-…"; i.autocomplete = "off";

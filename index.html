@@ -126,7 +126,7 @@ body[data-solo] .chead{cursor:default}
 #notice{margin:0 16px 10px;padding:8px 12px;border-left:3px solid var(--sun);border-radius:6px;background:var(--sheet);font-size:13.5px}
 </style>
 <claude-header>
-  <img id="brandImg" alt="" width="30" height="30"><div class="brand">노리관리</div>
+  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true">‹</span><b id="backTitle"></b></button><img id="brandImg" alt="" width="30" height="30"><div class="brand">노리관리</div>
   <div id="hright">
   <button type="button" class="btn" id="fsBtn" hidden aria-label="전체 화면" title="전체 화면">⛶</button>
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
@@ -176,6 +176,28 @@ body[data-solo] .chead{cursor:default}
 .dd{justify-self:start;align-self:start;padding:2px 8px;border-radius:999px;background:var(--wash);color:var(--accent-ink);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
 .dd.now{background:var(--accent);color:var(--on-accent)}
 </style>
+<style>
+/* 휴대폰 첫 화면: 메뉴 카드 2열. 카드를 누르면 그 화면으로 들어가고, 왼쪽 위 ‹ 로 돌아온다. */
+#home,#backBtn{display:none}
+@media (max-width:759px){
+  body[data-home] #home{display:block}
+  body[data-home] #app,body[data-home] #tabs{display:none!important}
+  #tabs{display:none!important}
+  body:not([data-home]) #backBtn{display:flex}
+  body:not([data-home]) #brandImg,body:not([data-home]) .brand{display:none}
+}
+#home{flex:1;overflow:auto;padding:4px 14px 24px}
+#homeDate{margin:2px 4px 14px;font-size:13.5px;color:var(--muted)}
+#homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:16px 14px 14px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:18px;background:var(--wash);text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.hcard:active{transform:scale(.98)}
+.hcard .hi{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--accent);font-size:24px;line-height:1}
+.hcard b{margin-top:auto;font-size:18px;font-weight:700;color:var(--ink)}
+.hcard small{font-size:12.5px;color:var(--muted);line-height:1.35}
+#backBtn{align-items:center;gap:6px;padding:4px 10px 4px 4px;border:0;background:none;font:700 19px/1 var(--display);color:var(--ink);cursor:pointer}
+#backBtn span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:24px;line-height:1;padding-bottom:3px}
+</style>
+<section id="home" aria-label="메뉴"><p id="homeDate"></p><div id="homeGrid"></div></section>
 <main id="app">
 <div id="plan">
   <div id="side">
@@ -1771,7 +1793,7 @@ function renderMini() {
   $("miniAll").textContent = more > 0 ? "모두 보기 (+" + more + ")" : "모두 보기";
   $("miniEmpty").hidden = list.length > 0;
 }
-function renderAll() { remerge(); renderMonth(); renderDay(); renderUpcoming(); renderMini(); }
+function renderAll() { remerge(); renderMonth(); renderDay(); renderUpcoming(); renderMini(); if (document.body.hasAttribute("data-home")) renderHome(); }
 function go(ds, toSchedule) {
   state.sel = ds; state.ym = ds.slice(0, 7);
   if (toSchedule) setTab("schedule");
@@ -1799,6 +1821,7 @@ setInterval(() => { if (today() !== shownToday) { shownToday = today(); renderAl
 
 /* ---------- 화면 전환 ---------- */
 function setTab(tab) {
+  leaveHome(tab);
   const wasNotes = state.tab === "notes";
   if (tab !== "notes" && wasNotes) lockNotes();
   if (tab !== "chat") state.view = tab;
@@ -1811,6 +1834,62 @@ function setTab(tab) {
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
+
+/* ---------- 휴대폰 첫 화면(메뉴 카드) ---------- */
+const phoneMq = matchMedia("(max-width:759px)");
+const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰" };
+let homePushed = false;
+function homeSub(tab) {
+  try {
+    if (tab === "schedule") { const n = eventsOn(today()).filter(e => !e.todo).length; return n ? "오늘 일정 " + n + "개" : "오늘 일정 없음"; }
+    if (tab === "todos") { const n = [...todos.values()].filter(t => !t.done).length; return n ? "남은 할일 " + n + "개" : "남은 할일 없음"; }
+    if (tab === "notes") return "메모 " + notes.size + "개";
+    if (tab === "places") { const t = today(), n = [...places.values()].filter(p => p.at && iso(new Date(p.at)) === t).length; return n ? "오늘 기록 " + n + "곳" : "오늘 기록 없음"; }
+    if (tab === "chat") return "노리에게 부탁하기";
+  } catch (e) {}
+  return "";
+}
+function renderHome() {
+  const grid = $("homeGrid"); if (!grid) return;
+  const d = new Date();
+  $("homeDate").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + DOW[d.getDay()] + "요일";
+  grid.textContent = "";
+  /* 아래 화면 전환 단추(#tabs)를 그대로 카드로 옮긴다. 메뉴가 늘면 카드도 저절로 는다. */
+  for (const tb of $("tabs").querySelectorAll("button[data-tab]")) {
+    if (tb.dataset.tab === "chat" && document.body.hasAttribute("data-nochat")) continue;
+    const tab = tb.dataset.tab, cs = getComputedStyle(tb), name = tb.textContent.trim();
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "hcard"; b.dataset.tab = tab;
+    for (const v of ["--accent", "--accent-ink", "--wash", "--on-accent"]) { const x = cs.getPropertyValue(v).trim(); if (x) b.style.setProperty(v, x); }
+    const ic = document.createElement("span"); ic.className = "hi"; ic.setAttribute("aria-hidden", "true");
+    ic.textContent = HOME_ICON[tab] || (/가계/.test(name) ? "💰" : "•");
+    const t = document.createElement("b"); t.textContent = name;
+    b.append(ic, t);
+    const sub = homeSub(tab); if (sub) { const sm = document.createElement("small"); sm.textContent = sub; b.append(sm); }
+    grid.append(b);
+  }
+}
+$("homeGrid").addEventListener("click", e => { const b = e.target.closest(".hcard"); if (b) setTab(b.dataset.tab); });
+function leaveHome(tab) {
+  const tb = $("tabs").querySelector('[data-tab="' + tab + '"]');
+  $("backTitle").textContent = tb ? tb.textContent.trim() : "";
+  if (!document.body.hasAttribute("data-home")) return;
+  delete document.body.dataset.home;
+  /* 휴대폰 뒤로 가기 단추로 메뉴 카드에 돌아오게 기록을 하나 남긴다. */
+  if (phoneMq.matches) { try { history.pushState({ noriPage: 1 }, ""); homePushed = true; } catch (e) {} }
+  scrollTo(0, 0);
+}
+function goHome() {
+  if (document.body.hasAttribute("data-home")) return;
+  if (state.view === "notes" && typeof lockNotes === "function") lockNotes();
+  document.body.dataset.home = "";
+  renderHome();
+  $("home").scrollTop = 0;
+}
+$("backBtn").addEventListener("click", () => { if (homePushed) history.back(); else goHome(); });
+addEventListener("popstate", () => { homePushed = false; if (phoneMq.matches) goHome(); });
+$("themeBtn").addEventListener("click", () => setTimeout(renderHome));
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => setTimeout(renderHome));
 
 /* ---------- 할일 ---------- */
 const todos = new Map();
@@ -3851,6 +3930,8 @@ function start(saved) {
   setTab(["chat", "notes", "todos", "places", "ledger"].includes(saved.tab) ? saved.tab : state.view);
   try { if (localStorage.getItem("hub.chatopen.v1") === "1") setChatOpen(true, true); } catch (e) {}
   renderAll(); renderChat(); renderNotes(); renderTodos();
+  /* 휴대폰은 늘 메뉴 카드에서 시작한다. */
+  if (phoneMq.matches) goHome();
 }
 const hot = cl && cl.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ sel: state.sel, ym: state.ym, mode: state.mode, tab: state.tab, view: state.view, draft: input.value,

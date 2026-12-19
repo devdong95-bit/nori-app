@@ -437,6 +437,10 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 .td .due{font-size:12.5px;color:var(--muted);white-space:nowrap;padding-top:2px}
 .td .due.late{color:var(--sun);font-weight:600}
 #todoDoneHead{margin:18px 0 4px;display:flex;justify-content:space-between;align-items:center}
+.nodue{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.nodue input{width:17px!important;height:17px;margin:0;padding:0;accent-color:var(--accent-ink);cursor:pointer}
+.f .nodue{display:inline-flex;margin:6px 0 0}
+.ldw.off{opacity:.45}
 #todoSeg{flex:none;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);align-self:flex-start}
 #todoSeg button{padding:7px 16px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
 #todoSeg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
@@ -482,14 +486,14 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
   </div>
   <div class="sheet" id="todoAddBox">
     <h2>새 할일</h2>
-    <form id="todoForm"><input id="todoNew" maxlength="200" autocomplete="off" placeholder="할일을 적고 Enter" aria-label="새 할일"><input id="todoCat" maxlength="30" list="todoCatOpts" autocomplete="off" placeholder="카테고리" aria-label="카테고리"><datalist id="todoCatOpts"></datalist><label id="todoDueWrap">마감일<input id="todoDue" type="date" aria-label="마감일"></label><button class="btn primary">추가</button></form>
+    <form id="todoForm"><input id="todoNew" maxlength="200" autocomplete="off" placeholder="설명" aria-label="새 할일"><input id="todoCat" maxlength="30" list="todoCatOpts" autocomplete="off" placeholder="카테고리" aria-label="카테고리"><datalist id="todoCatOpts"></datalist><label id="todoDueWrap">마감일<input id="todoDue" type="date" aria-label="마감일"></label><label class="nodue"><input type="checkbox" id="todoNoDue">마감일 없음</label><button class="btn primary">추가</button></form>
   </div>
   <div class="sheet" id="todoScroll">
     <div class="nhead"><h1>할일</h1><span class="empty" id="todoCount"></span></div>
     <div id="todoCats" role="group" aria-label="카테고리로 거르기" hidden></div>
     <ul id="todoList"></ul>
     <p class="empty" id="todoEmpty">남은 할일이 없습니다.</p>
-    <div id="todoDoneHead" hidden><h2>완료한 일</h2><button type="button" class="link" id="todoClear">완료한 일 지우기</button></div>
+    <div id="todoDoneHead" hidden><h2>완료한 일</h2><span class="empty" id="todoDoneCount"></span></div>
     <ul id="todoDone"></ul>
   </div>
 </section>
@@ -997,7 +1001,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   body:not([data-tab="chat"]) #chat,body[data-tab="chat"] #plan,body[data-tab="chat"] #notes,body[data-tab="chat"] #todos,body[data-tab="chat"] #places,body[data-tab="chat"] #ledger{display:none!important}
   #todos{gap:10px}
   #todoNew{flex-basis:100%}
-  #todoCat{flex:1;width:auto;min-width:0}
+  #todoCat{flex:1 1 100%;width:auto;min-width:0}
   #todoScroll{padding:14px 12px}
   #viewNav{display:none}
   #notes{padding:14px 12px}
@@ -1022,7 +1026,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 </style>
 <nav id="tabs" aria-label="화면 전환">
   <button type="button" data-tab="schedule" aria-current="true">일정</button>
-  <button type="button" data-tab="todos" aria-current="false">할일</button>
+  <button type="button" data-tab="todos" data-home-name="할일 · 목표" aria-current="false">할일</button>
   <button type="button" data-tab="notes" aria-current="false">메모</button>
   <button type="button" data-tab="places" aria-current="false">위치</button>
   <button type="button" data-tab="ledger" aria-current="false">가계부</button>
@@ -1127,7 +1131,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <div class="f"><label for="todoTitle" class="req">할일</label><input id="todoTitle" required maxlength="200" autocomplete="off"></div>
     <div class="row">
       <div class="f"><label for="todoCatEdit">카테고리</label><input id="todoCatEdit" maxlength="30" list="todoCatOpts" autocomplete="off"></div>
-      <div class="f"><label for="todoDate">마감일</label><input id="todoDate" type="date"></div>
+      <div class="f"><label for="todoDate">마감일</label><input id="todoDate" type="date"><label class="nodue"><input type="checkbox" id="todoDateNone">마감일 없음</label></div>
     </div>
     <div class="f"><label for="todoMemo">메모</label><textarea id="todoMemo" rows="3" maxlength="2000"></textarea></div>
     <p id="todoErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
@@ -2778,7 +2782,7 @@ function renderHome() {
   grid.textContent = "";
   /* 아래 화면 전환 단추(#tabs)를 그대로 카드로 옮긴다. 메뉴가 늘면 카드도 저절로 는다. */
   for (const tb of $("tabs").querySelectorAll("button[data-tab]")) {
-    const tab = tb.dataset.tab, cs = getComputedStyle(tb), name = tb.textContent.trim();
+    const tab = tb.dataset.tab, cs = getComputedStyle(tb), name = tb.dataset.homeName || tb.textContent.trim();
     const b = document.createElement("button");
     b.type = "button"; b.className = "hcard"; b.dataset.tab = tab;
     for (const v of ["--accent", "--accent-ink", "--wash", "--on-accent"]) { const x = cs.getPropertyValue(v).trim(); if (x) b.style.setProperty(v, x); }
@@ -2879,7 +2883,8 @@ function renderTodos() {
   const open = openTodos().filter(inFilter), done = [...todos.values()].filter(t => t.done && inFilter(t)).sort((a, b) => b.doneAt - a.doneAt);
   $("todoList").textContent = ""; $("todoDone").textContent = "";
   for (const t of open) $("todoList").append(todoRow(t));
-  for (const t of done.slice(0, 50)) $("todoDone").append(todoRow(t));
+  for (const t of done) $("todoDone").append(todoRow(t));
+  $("todoDoneCount").textContent = done.length ? done.length + "개" : "";
   $("todoEmpty").hidden = open.length > 0;
   $("todoDoneHead").hidden = !done.length;
   const late = open.filter(t => t.due && t.due < today()).length;
@@ -2895,20 +2900,19 @@ $("miniAdd").addEventListener("submit", async e => {
 $("todoForm").addEventListener("submit", async e => {
   e.preventDefault();
   let t;
-  try { t = buildTodo(null, { title: $("todoNew").value, due: $("todoDue").value, category: $("todoCat").value || todoFilter || "" }); } catch (x) { $("todoNew").focus(); return; }
-  $("todoNew").value = ""; $("todoDue").value = ""; $("todoCat").value = "";
+  const noDue = $("todoNoDue").checked;
+  if (!$("todoNew").value.trim()) { $("todoNew").focus(); return; }
+  if (!noDue && !isDate($("todoDue").value)) { $("todoDue").setAttribute("data-bad", ""); toast("마감일을 넣거나 '마감일 없음'에 체크해 주세요."); $("todoDue").focus(); return; }
+  try { t = buildTodo(null, { title: $("todoNew").value, due: noDue ? "" : $("todoDue").value, category: $("todoCat").value || todoFilter || "" }); } catch (x) { $("todoNew").focus(); return; }
+  $("todoNew").value = ""; $("todoDue").value = ""; $("todoCat").value = ""; setNoDue("todoDue", "todoNoDue", false);
   await commitTodo(t); $("todoNew").focus();
-});
-$("todoClear").addEventListener("click", async () => {
-  const gone = [...todos.values()].filter(t => t.done && inFilter(t));
-  for (const t of gone) await removeTodo(t.id);
-  if (gone.length) toast("완료한 일 " + gone.length + "개를 지웠습니다.", "되돌리기", async () => { for (const t of gone) await commitTodo(t); });
 });
 const tdlg = $("todoDlg");
 let todoEditing = null;
 function openTodo(t) {
   todoEditing = t;
   $("todoTitle").value = t.title; $("todoDate").value = t.due; $("todoCatEdit").value = t.cat; $("todoMemo").value = t.memo; $("todoErr").hidden = true;
+  setNoDue("todoDate", "todoDateNone", !t.due);
   if (tdlg.showModal) tdlg.showModal(); else tdlg.setAttribute("open", "");
 }
 const closeTodo = () => { if (tdlg.close) tdlg.close(); else tdlg.removeAttribute("open"); };
@@ -2916,7 +2920,9 @@ $("todoCancel").addEventListener("click", closeTodo);
 $("todoEdit").addEventListener("submit", async e => {
   e.preventDefault();
   let t;
-  try { t = buildTodo(todoEditing, { title: $("todoTitle").value, due: $("todoDate").value, category: $("todoCatEdit").value, memo: $("todoMemo").value }); }
+  const noDue = $("todoDateNone").checked;
+  if (!noDue && !isDate($("todoDate").value)) { $("todoErr").textContent = "마감일을 넣거나 '마감일 없음'에 체크해 주세요."; $("todoErr").hidden = false; return; }
+  try { t = buildTodo(todoEditing, { title: $("todoTitle").value, due: noDue ? "" : $("todoDate").value, category: $("todoCatEdit").value, memo: $("todoMemo").value }); }
   catch (x) { $("todoErr").textContent = x.message; $("todoErr").hidden = false; return; }
   closeTodo(); await commitTodo(t);
 });
@@ -3679,6 +3685,13 @@ for (const id of ["evDate", "evEndDate", "evUntil", "todoDate", "todoDue", "plac
   i.type = "text"; i.classList.add("ldate"); i.inputMode = "numeric"; i.maxLength = 10; i.autocomplete = "off";
   ledAttachPicker(i);
 }
+/* 할일 "마감일 없음": 체크하면 마감일 칸을 비우고 잠근다. */
+function setNoDue(dateId, boxId, on) {
+  const i = $(dateId), b = $(boxId); b.checked = on;
+  if (on) { i.value = ""; i.removeAttribute("data-bad"); }
+  i.disabled = on; const w = i.closest(".ldw"); if (w) { w.classList.toggle("off", on); const pk = w.querySelector('input[type="date"]'); if (pk) pk.disabled = on; }
+}
+for (const [d, b] of [["todoDue", "todoNoDue"], ["todoDate", "todoDateNone"]]) $(b).addEventListener("change", () => { setNoDue(d, b, $(b).checked); if (!$(b).checked) $(d).focus(); });
 /* 칸을 벗어나기 전(변경 이벤트·Enter 저장)에도 형식을 맞춰 둔다. */
 document.addEventListener("change", e => { if (e.target.classList && e.target.classList.contains("ldate")) ledDateFix(e.target); }, true);
 document.addEventListener("submit", e => { for (const i of e.target.querySelectorAll(".ldate")) ledDateFix(i); }, true);

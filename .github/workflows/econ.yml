@@ -35,7 +35,6 @@ jobs:
       - name: 공시 핵심 요약 (규칙)
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-          DOCS_SAMPLES: "1"
         run: |
           node tools/docs.mjs /tmp/out /tmp/prev || { echo "요약 실패 - 지난 자료 유지"; rm -rf /tmp/out/docs; cp -r /tmp/prev/docs /tmp/out/ 2>/dev/null || true; }
       - name: 컨센서스 뉴스 모으기

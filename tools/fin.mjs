@@ -31,6 +31,7 @@ async function getJson(url) {
 }
 const codes = corps.map(c => c[2]), BATCH = Number(process.env.FIN_BATCH) || 50, BUDGET = Number(process.env.FIN_BUDGET_MS) || 6 * 60e3;
 /* 할 일 = (연도, 분기, 회사 묶음). 한 번 받은 묶음은 meta.done에 적어 두고, 가장 최근 두 보고서만 하루 한 번 다시 받는다. */
+if (meta.v !== 2) { meta.done = {}; meta.v = 2; } /* 계정 이름 맞춤을 바꿔서 다시 받음 */
 meta.done = meta.done || {};
 const due = [];
 for (const y of years) for (const [rc, q] of REP) { const d = new Date(Date.UTC(y + (q === 4 ? 1 : 0), q === 4 ? 2 : q * 3 + 1, 15)); if (d <= now) due.push([y, rc, q]); }
@@ -47,7 +48,9 @@ async function work([y, rc, q, i, k]) {
   if (j.status !== "000") throw new Error("fnlttMultiAcnt " + j.status + " " + j.message);
   const got = new Map();
   for (const x of j.list) {
-    if (!KEEP.includes(x.account_nm)) continue;
+    /* 회사마다 계정 이름이 조금씩 다르다: 당기순이익(손실), 수익(매출액) 등 */
+    const nm = x.account_nm.replace(/\s/g, ""), acc = /^(매출액|수익\(매출액\)|영업수익)$/.test(nm) ? "매출액" : /^영업이익/.test(nm) ? "영업이익" : /^당기순이익/.test(nm) ? "당기순이익" : x.account_nm;
+    if (!KEEP.includes(acc)) continue; x.account_nm = acc;
     const code = (x.stock_code || "").trim() || byCorp.get(x.corp_code); if (!code) continue;
     const n = s => s && s !== "-" ? Number(String(s).replace(/,/g, "")) : null;
     const g = got.get(code) || {}; (g[x.fs_div] = g[x.fs_div] || {})[x.account_nm] = [n(x.thstrm_amount), n(x.thstrm_add_amount)]; got.set(code, g);

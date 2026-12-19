@@ -5,14 +5,15 @@
 import { writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-const KEY = process.env.DART_API_KEY, MAX = Number(process.env.DOCS_PER_RUN) || 300;
+const KEY = process.env.DART_API_KEY, MAX = Number(process.env.DOCS_PER_RUN) || 500;
 const ROOT = process.argv[2] || "out", OUT = join(ROOT, "docs"), PREV = join(process.argv[3] || "prev", "docs");
 mkdirSync(OUT, { recursive: true });
 const keepFrom = new Date(Date.now() + 9 * 3600e3 - 60 * 86400e3).toISOString().slice(0, 10);
 const backFrom = new Date(Date.now() + 9 * 3600e3 - 14 * 86400e3).toISOString().slice(0, 10);
 /* 지난 요약 */
 const per = new Map();
-if (existsSync(PREV)) for (const f of readdirSync(PREV)) if (/^[0-9A-Z]{6}\.json$/.test(f)) try { per.set(f.slice(0, 6), JSON.parse(readFileSync(join(PREV, f), "utf8"))); } catch (e) {}
+const VER = "v2"; /* 요약 규칙을 바꾸면 올려서 다시 만든다 */
+if (existsSync(join(PREV, VER))) for (const f of readdirSync(PREV)) if (/^[0-9A-Z]{6}\.json$/.test(f)) try { per.set(f.slice(0, 6), JSON.parse(readFileSync(join(PREV, f), "utf8"))); } catch (e) {}
 /* 이번 공시 목록(dart/<code>.json)에서 할 일 고르기 */
 const DD = join(ROOT, "dart"), todo = [], alive = new Map();
 for (const f of readdirSync(DD)) {
@@ -35,14 +36,16 @@ const num = s => s && /[0-9]/.test(s) ? s : null;
 /* 표에서 라벨(re)이 있는 줄을 찾아 값(그 줄의 마지막 칸)을 돌려준다. skip이면 그 칸 자체가 라벨만 있는 줄은 넘김. */
 function pick(rows, re, opt = {}) {
   for (const r of rows) {
-    const i = r.findIndex(c => re.test(c)); if (i < 0) continue;
+    const i = r.findIndex(c => c.length <= 40 && re.test(c)); if (i < 0) continue;
     const v = opt.col != null ? r[opt.col] : r.slice(i + 1).filter(c => c && c !== "-").at(-1);
+    /* 정정 공시의 '정정전 정정후' 표처럼 한 칸에 숫자가 여러 개면 건너뛴다. */
+    if (v && opt.num && /\d[\d,.]*\s+[\d,.]*\d/.test(v)) continue;
     if (v && !re.test(v) && (!opt.num || num(v))) return v.length > 90 ? v.slice(0, 88) + "…" : v;
   }
   return null;
 }
 function rowOf(rows, re) { return rows.find(r => re.test(r[0]) || (r[1] && re.test(r[1]))); }
-const won = v => { if (!v) return v; const n = Number(v.replace(/[^0-9.-]/g, "")); if (!isFinite(n) || !/^[-0-9,.\s원]+$/.test(v)) return v; const a = Math.abs(n); return (n < 0 ? "−" : "") + (a >= 1e12 ? (a / 1e12).toFixed(2).replace(/\.?0+$/, "") + "조원" : a >= 1e8 ? Math.round(a / 1e8).toLocaleString("ko-KR") + "억원" : a >= 1e4 ? Math.round(a / 1e4).toLocaleString("ko-KR") + "만원" : a.toLocaleString("ko-KR") + "원"); };
+const won = v => { if (!v) return v; if (!/^-?[\d,]+(\.\d+)?\s*원?$/.test(v.trim())) return v; const n = Number(v.replace(/[^0-9.-]/g, "")); if (!isFinite(n)) return v; const a = Math.abs(n); return (n < 0 ? "−" : "") + (a >= 1e12 ? (a / 1e12).toFixed(2).replace(/\.?0+$/, "") + "조원" : a >= 1e8 ? Math.round(a / 1e8).toLocaleString("ko-KR") + "억원" : a >= 1e4 ? Math.round(a / 1e4).toLocaleString("ko-KR") + "만원" : a.toLocaleString("ko-KR") + "원"); };
 const L = (label, v, f) => v ? label + ": " + (f ? f(v) : v) : null;
 const RULES = [
   [/단일판매|공급계약/, rows => [L("계약", pick(rows, /계약명|체결계약명|판매ㆍ공급계약 내용|계약내용/)), L("금액", pick(rows, /계약금액|확정계약금액|총\s*계약금액/, { num: 1 }), won), L("매출액 대비", pick(rows, /매출액\s*대비/, { num: 1 }), v => v.replace(/\s/g, "") + (/%$/.test(v) ? "" : "%")), L("상대방", pick(rows, /계약상대/)), L("기간", [pick(rows, /시작일/), pick(rows, /종료일/)].filter(Boolean).join(" ~ ") || null)]],
@@ -70,12 +73,21 @@ const RULES = [
 ];
 const GENERIC = /(금액|비율|목적|사유|내용|상대|가액|수량|일자|결정일)$/;
 function summarize(title, rows) {
-  for (const [re, f] of RULES) if (re.test(title)) { const s = f(rows).filter(Boolean); if (s.length) return s.slice(0, 5); break; }
+  /* 정정 공시는 맨 위에 정정 사유 한 줄 */
+  const fix = /정정/.test(title) ? pick(rows, /정정사유|정정\s*사유/) : null, pre = fix ? ["정정 사유: " + fix] : [];
+  for (const [re, f] of RULES) if (re.test(title)) { const s = f(rows).filter(Boolean); if (s.length) return [...pre, ...s].slice(0, 6); break; }
   /* 정기보고서 등은 요약하지 않는다(제목으로 충분). 그 밖에는 눈에 띄는 항목 몇 개. */
-  if (/사업보고서|반기보고서|분기보고서|감사보고서/.test(title)) return [];
+  if (/사업보고서|반기보고서|분기보고서|감사보고서/.test(title)) return pre;
   const out = [];
-  for (const r of rows) { if (r.length < 2 || r[0].length > 24) continue; if (GENERIC.test(r[0].replace(/\s/g, "")) && r.at(-1) !== r[0]) { const v = r.at(-1); out.push(r[0].replace(/^\d+\.\s*/, "") + ": " + (v.length > 80 ? v.slice(0, 78) + "…" : v)); } if (out.length >= 4) break; }
-  return out;
+  for (const r of rows) {
+    if (r.length < 2 || r[0].length > 24) continue;
+    const k = r[0].replace(/^[\d가-하]+[.)]\s*/, ""), v = r.at(-1);
+    if (/정정(일자|사유)/.test(k) || !GENERIC.test(k.replace(/\s/g, "")) || v === r[0] || v === "-") continue;
+    if (!/[0-9]/.test(v) && v.length < 8 && /^(비고|소유주식|비율|발행총액|결정내용|수량|구분)/.test(v)) continue;
+    out.push(k + ": " + (/금액|가액/.test(k) ? won(v) : v.length > 80 ? v.slice(0, 78) + "…" : v));
+    if (out.length >= 4) break;
+  }
+  return [...pre, ...out];
 }
 if (!KEY) { console.log("DART_API_KEY 없음"); }
 let done = 0, fail = 0, samples = 0;
@@ -90,13 +102,13 @@ async function one([code, r]) {
       let xml = execFileSync("unzip", ["-p", f], { maxBuffer: 1 << 27 }).toString("utf8");
       const rows = tables(xml.slice(0, 600000));
       s = summarize(r[1], rows);
-      if (process.env.DOCS_SAMPLES && samples < 12 && /공급계약|잠정|배당|자기주식|대량보유|소유상황/.test(r[1])) { samples++; mkdirSync(join(OUT, "_samples"), { recursive: true }); writeFileSync(join(OUT, "_samples", r[2] + ".json"), JSON.stringify({ title: r[1], s, rows: rows.slice(0, 80) })); }
+      if (process.env.DOCS_SAMPLES_OFF && samples < 12 && /공급계약|잠정|배당|자기주식|대량보유|소유상황/.test(r[1])) { samples++; mkdirSync(join(OUT, "_samples"), { recursive: true }); writeFileSync(join(OUT, "_samples", r[2] + ".json"), JSON.stringify({ title: r[1], s, rows: rows.slice(0, 80) })); }
     } else { const t = buf.toString("utf8"); if (/"status":"0(20|800)"/.test(t)) throw new Error("한도 " + t.slice(0, 80)); }
     const m = per.get(code) || {}; m[r[2]] = s; per.set(code, m); done++;
   } catch (e) { fail++; if (/한도/.test(e.message)) queue.length = 0; }
 }
 await Promise.all(Array.from({ length: 3 }, async () => { while (queue.length) await one(queue.shift()); }));
-let files = 0;
+let files = 0; writeFileSync(join(OUT, VER), "");
 for (const [code, m] of per) {
   const keep = alive.get(code); if (!keep) continue;
   const o = {}; for (const k in m) if (keep.has(k)) o[k] = m[k];

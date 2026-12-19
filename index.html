@@ -876,7 +876,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wlkpi small{font-size:12px;color:var(--muted)}
 .wlkpi b{font:700 19px/1.2 var(--display);font-variant-numeric:tabular-nums}
 .wlkpi span{font-size:12.5px;font-weight:600}
-.wlbars{display:block;width:100%;height:auto;max-height:220px}
+.wlbars{display:block;width:100%;max-width:760px;height:auto}
 .wlbars .rev{fill:var(--c-sch)}.wlbars .op{fill:#e0353b;opacity:.8}.wlbars .opn{fill:#1f6fe0;opacity:.8}
 .wlbars .zero{stroke:var(--line)}.wlbars text{font-size:13px;fill:var(--muted)}
 .wllg{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin:4px 0 8px}
@@ -915,7 +915,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wldc li b{font-weight:600;color:var(--muted);margin-right:2px}
 .wldc .pend{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
 .wldc .f{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
-.wldc .f a{font-weight:600;color:var(--accent-ink);text-decoration:none}
+.wldc .f a{display:inline;padding:0;border:0;font-weight:600;color:var(--accent-ink);text-decoration:none;white-space:nowrap}
 .wldc .f a::after{content:" ›"}
 #ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
 @media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:11.5px}#ecSeg{flex:1}#ecSeg button{flex:1}}
@@ -2899,7 +2899,7 @@ async function renderWlFin(w, seq) {
     const kpi = el("div", "wlkpi");
     for (const k of WL_IS) {
       const g = yoy(k), t = el("div", "kp"); t.append(el("small", "", last.label + " " + k), el("b", "", eokFmt(eok(last[k])) + "원"));
-      t.append(el("span", g == null ? "flat" : ecCls(g), g == null ? "전년 같은 분기 비교 없음" : "전년比 " + ecArrow(g) + " " + Math.abs(g).toFixed(1) + "%"));
+      t.append(el("span", g == null ? "flat" : ecCls(g), g == null ? "전년 같은 분기 비교 없음" : "전년 대비 " + ecArrow(g) + " " + Math.abs(g).toFixed(1) + "%"));
       kpi.append(t);
     }
     const mg = last.매출액 ? last.영업이익 / last.매출액 * 100 : null;

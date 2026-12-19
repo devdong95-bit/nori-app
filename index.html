@@ -38,14 +38,15 @@ h2{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
 .link{background:none;border:0;padding:0;color:var(--accent-ink);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* 메뉴별 파스텔 색: 일정 하늘, 할일 민트, 메모 레몬, 노리 라일락 */
-:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
+:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
+:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
 body[data-view="schedule"],#viewNav [data-tab="schedule"],#tabs [data-tab="schedule"]{--accent:var(--c-sch);--accent-ink:var(--c-sch-ink);--wash:var(--c-sch-wash);--on-accent:var(--on-pastel)}
 body[data-view="todos"],#viewNav [data-tab="todos"],#tabs [data-tab="todos"]{--accent:var(--c-todo);--accent-ink:var(--c-todo-ink);--wash:var(--c-todo-wash);--on-accent:var(--on-pastel)}
 body[data-view="notes"],#viewNav [data-tab="notes"],#tabs [data-tab="notes"]{--accent:var(--c-note);--accent-ink:var(--c-note-ink);--wash:var(--c-note-wash);--on-accent:var(--on-pastel)}
 body[data-view="places"],#viewNav [data-tab="places"],#tabs [data-tab="places"]{--accent:var(--c-place);--accent-ink:var(--c-place-ink);--wash:var(--c-place-wash);--on-accent:var(--on-pastel)}
+body[data-view="ledger"],#viewNav [data-tab="ledger"],#tabs [data-tab="ledger"]{--accent:var(--c-led);--accent-ink:var(--c-led-ink);--wash:var(--c-led-wash);--on-accent:var(--on-pastel)}
 #chat,#talkBtn,#tabs [data-tab="chat"],#brainDlg,body[data-embed]{--accent:var(--c-nori);--accent-ink:var(--c-nori-ink);--wash:var(--c-nori-wash);--on-accent:var(--on-pastel)}
 #viewNav button[aria-current="true"],#tabs button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
 #tabs button[aria-current="true"]{border-top-color:var(--accent-ink)}
@@ -77,8 +78,8 @@ claude-header{display:flex;align-items:center;gap:12px;padding:10px 16px;min-hei
 #viewNav{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
 #viewNav button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
 #viewNav button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
-body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places{display:none!important}
-body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
+body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger{display:none!important}
+body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #ledger,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
 body[data-solo] #app{grid-template-columns:minmax(0,1fr)}
 .chead>span{flex-wrap:wrap;justify-content:flex-end}
 #talkBtn{padding:6px 14px;font-size:13.5px}
@@ -101,12 +102,12 @@ claude-header{width:100%;box-sizing:border-box}
 .prow input{width:100%;margin-top:6px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);font-size:14px}
 /* 노리 대화는 아직 꺼 둔다(Claude API 키를 넣기로 하면 켠다) */
 body[data-nochat] #talkBtn,body[data-nochat] #tabs [data-tab="chat"],body[data-nochat] #chat{display:none!important}
-@media (max-width:759px){body[data-nochat] #tabs{grid-template-columns:repeat(4,1fr)!important}}
+@media (max-width:759px){body[data-nochat] #tabs{grid-template-columns:repeat(5,1fr)!important}}
 html,body{overscroll-behavior-y:none}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 body[data-embed] claude-header,body[data-embed] #sync,body[data-embed] #notice,body[data-embed] #tabs,body[data-embed] #soloBtn,body[data-embed] #chatClose,body[data-embed] #popBtn{display:none!important}
 body[data-embed] #app{padding:0!important}
-body[data-embed] #plan,body[data-embed] #todos,body[data-embed] #notes,body[data-embed] #places{display:none!important}
+body[data-embed] #plan,body[data-embed] #todos,body[data-embed] #notes,body[data-embed] #places,body[data-embed] #ledger{display:none!important}
 body[data-embed] #app{grid-template-columns:minmax(0,1fr)}
 html body[data-embed] #chat{display:flex!important;position:static;width:auto;height:auto;max-width:none;max-height:none;resize:none;box-shadow:none;border-radius:0;border:0}
 body[data-embed] .chead{cursor:default}
@@ -131,7 +132,7 @@ body[data-solo] .chead{cursor:default}
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
   <div id="permWrap"><button type="button" class="btn" id="permBtn" aria-expanded="false" aria-controls="permPop" aria-label="설정" title="설정">⚙<span class="lbl"> 설정</span></button>
     <div id="permPop" role="dialog" aria-label="설정" hidden><div id="permList"></div></div></div>
-  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button></nav>
+  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button></nav>
   <button type="button" class="btn primary" id="talkBtn" aria-expanded="false">노리랑 대화하기</button>
   </div>
 </claude-header>
@@ -475,6 +476,90 @@ body[data-solo] .chead{cursor:default}
   </div>
 </section>
 
+<style>
+/* 가계부: 분홍 파스텔 */
+#ledger{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:16px;width:100%;max-width:1180px;justify-self:center}
+#ledSheetBox{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:12px;border-top:4px solid var(--accent-ink);background:var(--wash)}
+#ledSheetWrap{overflow:auto;max-height:46vh;border:1px solid var(--line);border-radius:8px;background:var(--sheet)}
+#ledSheet{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+#ledSheet th{position:sticky;top:0;z-index:1;background:var(--paper);padding:6px 8px;border:1px solid var(--line);border-top:0;font-size:12.5px;font-weight:600;color:var(--muted);text-align:left;white-space:nowrap}
+#ledSheet td{padding:0;border:1px solid var(--line);height:36px}
+#ledSheet tr>:first-child{border-left:0}#ledSheet tr>:last-child{border-right:0}
+#ledSheet th:nth-child(1){width:140px}#ledSheet th:nth-child(2){width:110px}#ledSheet th:nth-child(3){width:130px}#ledSheet th:nth-child(4),#ledSheet th:nth-child(5){width:120px}#ledSheet th:last-child{width:34px}
+#ledSheet td input,#ledSheet td select{display:block;width:100%;height:36px;padding:4px 8px;border:0;border-radius:0;background:transparent;font-size:15px;color:var(--ink);outline:0}
+#ledSheet td input:focus,#ledSheet td select:focus{box-shadow:inset 0 0 0 2px var(--accent-ink);background:var(--sheet)}
+#ledSheet td[data-off]{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--paper) 6px 8px)}
+#ledSheet td[data-off] input,#ledSheet td[data-off] select{opacity:.35;cursor:not-allowed}
+#ledSheet .amt{text-align:right;font-variant-numeric:tabular-nums}
+#ledSheet tr[data-id] td{background:color-mix(in srgb,var(--wash) 60%,var(--sheet))}
+#ledSheet tr[data-id] td:first-child{box-shadow:inset 3px 0 0 var(--accent-ink)}
+#ledSheet tr[data-err] td{background:color-mix(in srgb,var(--sun) 12%,var(--sheet))}
+#ledSheet .rx{text-align:center}
+#ledSheet .x{border:0;background:none;padding:2px 6px;color:var(--muted);font-size:14px;cursor:pointer}
+#ledActs{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#ledActs .hint{flex:1 1 280px;font-size:12.5px;color:var(--muted)}
+#ledErr{color:var(--sun);font-size:13px}
+.lmon{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lmon .btn{padding:6px 11px}
+#ledMonth{font:700 18px/1 var(--display);min-width:110px;text-align:center}
+#ledSum{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted)}
+#ledSum b{color:var(--ink);font-variant-numeric:tabular-nums}
+#ledCats{margin:0}
+.ltbl{width:100%;border-collapse:collapse;font-size:14px}
+.ltbl th{position:sticky;top:0;background:var(--sheet);text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ltbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ltbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ltbl tr[data-id]{cursor:pointer}
+.ltbl tr[data-id]:hover td{background:var(--wash)}
+.ltbl tr[aria-current="true"] td{background:var(--wash)}
+.ltbl .memo{color:var(--muted);overflow-wrap:anywhere}
+.ltbl .memo small{display:block;font-size:12px}
+.ltbl .x{border:0;background:none;padding:2px 6px;color:var(--muted);font-size:15px;cursor:pointer}
+.ltbl .x:hover{color:var(--sun)}
+.ltbl tfoot td{font-weight:700;border-bottom:0}
+@media (max-width:899px){
+  #ledger{padding:14px 12px}
+  #ledSheetBox{padding:10px}
+  #ledSheetWrap{max-height:60vh}
+  #ledActs .hint{flex-basis:100%}
+  .ltbl thead{display:none}
+  .ltbl,.ltbl tbody,.ltbl tfoot,.ltbl tr,.ltbl td{display:block}
+  .ltbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 8px;padding:9px 2px;border-bottom:1px solid var(--line)}
+  .ltbl td{padding:0;border:0}
+  .ltbl td.d{grid-column:1/2;font-size:12.5px;color:var(--muted)}
+  .ltbl td.c{grid-column:1/2}
+  .ltbl td.dr{grid-row:1/3;grid-column:2/3;align-self:center}
+  .ltbl td.cr{grid-row:1/3;grid-column:3/4;align-self:center}
+  .ltbl td.dr:not(:empty)::before{content:"차변 ";font-size:11px;color:var(--muted)}
+  .ltbl td.cr:not(:empty)::before{content:"대변 ";font-size:11px;color:var(--muted)}
+  .ltbl td.memo{grid-column:1/-1}
+  .ltbl td.del{grid-row:1/2;grid-column:4/5}
+  .ltbl tr{grid-template-columns:minmax(0,1fr) auto auto auto}
+  .ltbl tfoot tr{grid-template-columns:minmax(0,1fr) auto auto auto}
+}
+</style>
+<section id="ledger" class="sheet" aria-label="가계부">
+  <div class="nhead" style="margin-bottom:0"><h1>가계부</h1></div>
+  <div id="ledSheetBox">
+    <div id="ledSheetWrap"><table id="ledSheet"><thead><tr id="ledSheetHead"></tr></thead><tbody id="ledSheetBody"></tbody></table></div>
+    <div id="ledActs"><span class="hint">구분을 적으면 카테고리가 저절로 들어갑니다. 엑셀·구글시트에서 여러 줄을 복사해 붙여 넣어도 됩니다. Enter는 아래 줄, Ctrl+Enter는 저장.</span><span id="ledErr" role="alert"></span><button type="button" class="btn" id="ledAddRow">+ 줄 추가</button><button type="button" class="btn" id="ledClear" hidden>비우기</button><button type="button" class="btn primary" id="ledSaveAll">모두 저장</button></div>
+  </div>
+  <div class="lmon">
+    <button type="button" class="btn" id="ledPrev" aria-label="이전 달">◀</button>
+    <span id="ledMonth"></span>
+    <button type="button" class="btn" id="ledNext" aria-label="다음 달">▶</button>
+    <button type="button" class="btn" id="ledThis">이번 달</button>
+    <span id="ledSum"></span>
+  </div>
+  <div id="ledCats" class="catbar" role="group" aria-label="카테고리로 거르기" hidden></div>
+  <table class="ltbl">
+    <thead><tr><th>일자</th><th>카테고리 · 구분</th><th class="n">차변</th><th class="n">대변</th><th>비고</th><th></th></tr></thead>
+    <tbody id="ledList"></tbody>
+    <tfoot id="ledFoot"></tfoot>
+  </table>
+  <p class="empty" id="ledEmpty">이 달에는 적은 내역이 없습니다.</p>
+</section>
+
 <aside id="chat" class="sheet" aria-label="노리에게 요청">
   <div class="chead"><h2>노리에게 요청</h2><span style="display:flex;gap:12px"><button type="button" class="link" id="soloBtn">채팅만 보기</button><button type="button" class="link" id="brainBtn">노리가 배운 것</button><button type="button" class="link" id="clearChat" hidden>대화 지우기</button><button type="button" class="link" id="chatClose" aria-label="노리 창 닫기">닫기 ✕</button></span></div>
   <div id="log" aria-live="polite"></div>
@@ -506,7 +591,7 @@ body[data-solo] .chead{cursor:default}
 }
 @media (max-width:759px){
   #app{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}
-  body:not([data-tab="chat"]) #chat,body[data-tab="chat"] #plan,body[data-tab="chat"] #notes,body[data-tab="chat"] #todos,body[data-tab="chat"] #places{display:none!important}
+  body:not([data-tab="chat"]) #chat,body[data-tab="chat"] #plan,body[data-tab="chat"] #notes,body[data-tab="chat"] #todos,body[data-tab="chat"] #places,body[data-tab="chat"] #ledger{display:none!important}
   #todos{gap:10px}
   #todoNew{flex-basis:100%}
   #todoCat{flex:1;width:auto;min-width:0}
@@ -514,7 +599,7 @@ body[data-solo] .chead{cursor:default}
   #viewNav{display:none}
   #notes{padding:14px 12px}
   #noteList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  #tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--sheet)}
+  #tabs{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);background:var(--sheet)}
   #month{padding:12px 8px}
   .mhead{padding:0 6px}
   .dow span{padding:0;text-align:center}
@@ -538,6 +623,7 @@ body[data-solo] .chead{cursor:default}
   <button type="button" data-tab="todos" aria-current="false">할일</button>
   <button type="button" data-tab="notes" aria-current="false">메모</button>
   <button type="button" data-tab="places" aria-current="false">위치</button>
+  <button type="button" data-tab="ledger" aria-current="false">가계부</button>
   <button type="button" data-tab="chat" aria-current="false">노리</button>
 </nav>
 
@@ -944,12 +1030,12 @@ async function gapi(url, opt) {
 /* 데이터 한 덩어리: { events:{id:doc}, todos:{}, notes:{}, brain:{}, tomb:{"todos/id": 지운 시각} }
    기기마다 같은 덩어리를 드라이브의 앱 전용 폴더(사용자에게는 안 보이는 곳)에 한 파일로 두고,
    항목마다 updatedAt이 늦은 쪽이 이긴다. 지운 항목은 tomb에 남겨 다른 기기에서도 지워지게 한다. */
-const COLS = ["events", "todos", "notes", "brain", "places", "goals"];
+const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger"];
 const DATA_KEY = "nori.data.v1";
 const store = (() => {
   let data = LS.get(DATA_KEY, null);
   if (!data || typeof data !== "object") {
-    data = { events: {}, todos: {}, notes: {}, brain: {}, places: {}, goals: {}, tomb: {} };
+    data = { events: {}, todos: {}, notes: {}, brain: {}, places: {}, goals: {}, ledger: {}, tomb: {} };
     /* claude.ai 노리관리에 있던 할일을 옮겨 온다. */
     data.todos.tmxofhruwk9pmz = { title: "노리 교육시키기", due: "", cat: "", memo: "", done: false, doneAt: 0, createdAt: 1797322638920, updatedAt: 1797322644767 };
     data.todos.tmxofii2hkr0rg = { title: "보고서 내기", due: "2026-12-18", cat: "", memo: "", done: false, doneAt: 0, createdAt: 1797322672889, updatedAt: 1797322672890 };
@@ -1684,6 +1770,7 @@ function setTab(tab) {
   for (const b of $("tabs").children) b.setAttribute("aria-current", String(b.dataset.tab === tab));
   for (const b of $("viewNav").children) b.setAttribute("aria-current", String(b.dataset.tab === state.view));
   if (tab === "places") renderPlaces();
+  if (tab === "ledger") renderLedger();
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
@@ -2188,6 +2275,315 @@ dbP.then(db => {
     places.clear();
     for (const d of snap.docs) { if (!d.exists) continue; const p = normPlace(d.id, d.data()); if (p) places.set(p.id, p); }
     renderPlaces();
+  }, () => {});
+});
+
+/* ---------- 가계부 ----------
+   ▼ 카테고리·구분·관리항목 설정. 여기만 고치면 입력 화면이 따라 바뀐다.
+   - categories: { 카테고리: [그 카테고리의 구분, ...] }. 구분 이름은 서로 겹치지 않게 둔다(구분으로 카테고리를 찾는다).
+   - items: 기본 칸(debit 차변금액, credit 대변금액, memo 비고) 말고 더 둘 관리항목.
+       { key: "영문키", label: "화면 이름", type: "text" | "number" | "date" | "select", options: [...] (select일 때) }
+   - rules: 카테고리·구분 조합마다 켤 관리항목. 위에서부터 처음 맞는 규칙을 쓴다. "*"는 아무거나.
+       on에 없는 항목(debit, credit, memo 포함)은 흐리게 막히고 저장할 때 비운다. 맞는 규칙이 없으면 전부 켠다. */
+const LEDGER_CFG = {
+  categories: {
+    "근로소득": ["복지포인트"],
+    "금융": ["대출발생", "대출이자", "세금", "이자손익", "환차손익"],
+    "기타": ["기타손익", "용돈"],
+    "부동산": ["인터넷", "임대료", "임대손익"],
+    "생활": ["서비스", "선급금", "제품구매", "선물구매"],
+    "주식": ["배당금", "수수료", "유통이자", "주식결산"],
+    "포인트": ["기타포인트", "네이버페이"]
+  },
+  items: [],
+  rules: [
+    { cat: "*", kind: "*", on: ["debit", "credit", "memo"] }
+  ]
+};
+/* ▲ 설정 끝 */
+
+const LED_BASE = ["debit", "credit", "memo"];
+const ledItems = () => (LEDGER_CFG.items || []).filter(it => it && /^[A-Za-z]\w{0,29}$/.test(it.key) && !LED_BASE.includes(it.key));
+const ledCats = () => Object.keys(LEDGER_CFG.categories || {});
+const ledKindsOf = cat => cat ? (LEDGER_CFG.categories || {})[cat] || [] : ledCats().flatMap(c => LEDGER_CFG.categories[c]);
+const ledCatOfKind = k => ledCats().find(c => LEDGER_CFG.categories[c].includes(k)) || "";
+function ledOn(cat, kind) {
+  const r = (LEDGER_CFG.rules || []).find(r => (r.cat === "*" || r.cat === cat) && (r.kind === "*" || r.kind === kind));
+  return new Set(r ? r.on : [...LED_BASE, ...ledItems().map(it => it.key)]);
+}
+const ledgers = new Map();
+const amt = v => { const n = Math.round(Number(String(v == null ? "" : v).replace(/[^\d.-]/g, ""))); return isFinite(n) && n > 0 ? Math.min(n, 1e13) : 0; };
+const won = n => n ? n.toLocaleString("ko-KR") : "";
+function normLedger(id, d) {
+  if (!d || !isDate(d.date)) return null;
+  const extra = {};
+  if (d.extra && typeof d.extra === "object") for (const [k, v] of Object.entries(d.extra)) if (/^[A-Za-z]\w{0,29}$/.test(k) && (typeof v === "string" || typeof v === "number")) extra[k] = typeof v === "string" ? v.slice(0, 200) : v;
+  return { id, date: d.date, cat: str(d.cat, 40), kind: str(d.kind, 40), debit: amt(d.debit), credit: amt(d.credit), memo: str(d.memo, 500), extra, createdAt: Number(d.createdAt) || 0 };
+}
+const ledgerBody = x => ({ date: x.date, cat: x.cat, kind: x.kind, debit: x.debit, credit: x.credit, memo: x.memo, extra: x.extra, createdAt: x.createdAt });
+async function commitLedger(x) {
+  const prev = ledgers.get(x.id);
+  ledgers.set(x.id, x); renderLedger();
+  const db = await dbP;
+  if (!db) return true;
+  if (await write(() => db.doc("ledger/" + x.id).set(ledgerBody(x)))) return true;
+  if (prev) ledgers.set(x.id, prev); else ledgers.delete(x.id);
+  renderLedger(); return false;
+}
+async function removeLedger(id) {
+  const prev = ledgers.get(id);
+  if (!prev) return null;
+  ledgers.delete(id); renderLedger();
+  const db = await dbP;
+  if (db && !(await write(() => db.doc("ledger/" + id).delete()))) { ledgers.set(id, prev); renderLedger(); return null; }
+  return prev;
+}
+
+let ledYm = today().slice(0, 7), ledCatF = "";
+/* 입력 시트: 엑셀처럼 여러 줄을 한 번에 적고 ‘모두 저장’. 엑셀·구글시트에서 복사한 칸을 붙여 넣어도 된다.
+   열 순서: 일자, 카테고리, 구분, 차변금액, 대변금액, 비고, (관리항목...) */
+const LED_BLANK_ROWS = 5;
+function fillSelect(sel, list, keep) {
+  const cur = keep !== undefined ? keep : sel.value;
+  sel.textContent = "";
+  const opts = [...list];
+  if (cur && !opts.includes(cur)) opts.push(cur);
+  for (const v of opts) { const o = el("option", null, v); o.value = v; sel.append(o); }
+  sel.value = cur;
+}
+const ledCols = () => ["date", "cat", "kind", "debit", "credit", "memo", ...ledItems().map(it => it.key)];
+const ledTodayParse = s => {
+  s = String(s || "").trim().replace(/\s+/g, "");
+  if (!s) return "";
+  let m = s.match(/^(\d{4})[.\-\/년]?(\d{1,2})[.\-\/월]?(\d{1,2})일?\.?$/);
+  if (m) { const v = m[1] + "-" + pad(+m[2]) + "-" + pad(+m[3]); return isDate(v) ? v : ""; }
+  m = s.match(/^(\d{2})[.\-\/](\d{1,2})[.\-\/](\d{1,2})\.?$/);
+  if (m) { const v = "20" + m[1] + "-" + pad(+m[2]) + "-" + pad(+m[3]); return isDate(v) ? v : ""; }
+  m = s.match(/^(\d{1,2})[.\-\/월](\d{1,2})일?\.?$/);
+  if (m) { const v = ledYm.slice(0, 4) + "-" + pad(+m[1]) + "-" + pad(+m[2]); return isDate(v) ? v : ""; }
+  return "";
+};
+let ledRowN = 0;
+function ledCell(tr, key) { return tr.querySelector('[data-k="' + key + '"]'); }
+function ledRowRules(tr) {
+  const cat = ledCell(tr, "cat").value, kind = ledCell(tr, "kind").value.trim(), on = ledOn(cat || ledCatOfKind(kind), kind);
+  for (const k of [...LED_BASE, ...ledItems().map(it => it.key)]) { const c = ledCell(tr, k); if (c) { c.disabled = !on.has(k); c.closest("td").toggleAttribute("data-off", !on.has(k)); } }
+}
+function ledRowKinds(tr) {
+  const cat = ledCell(tr, "cat").value, k = ledCell(tr, "kind"), dl = tr.querySelector("datalist");
+  dl.textContent = "";
+  for (const v of ledKindsOf(cat)) { const o = el("option"); o.value = v; dl.append(o); }
+  if (cat && k.value && ledCatOfKind(k.value.trim()) && ledCatOfKind(k.value.trim()) !== cat) k.value = "";
+  ledRowRules(tr);
+}
+function ledSetRow(tr, x) {
+  ledCell(tr, "date").value = x.date || "";
+  fillSelect(ledCell(tr, "cat"), ["", ...ledCats()], x.cat || ledCatOfKind(x.kind || "") || "");
+  ledCell(tr, "cat").options[0].textContent = "";
+  ledCell(tr, "kind").value = x.kind || "";
+  ledCell(tr, "debit").value = won(amt(x.debit)); ledCell(tr, "credit").value = won(amt(x.credit)); ledCell(tr, "memo").value = x.memo || "";
+  for (const it of ledItems()) { const c = ledCell(tr, it.key), v = (x.extra || {})[it.key]; if (c) c.value = v == null ? "" : it.type === "number" ? won(amt(v)) : String(v); }
+  ledRowKinds(tr);
+}
+function ledAddRow(x, before) {
+  const tb = $("ledSheetBody"), tr = el("tr"), n = ++ledRowN;
+  const prev = before ? before.previousElementSibling : tb.lastElementChild;
+  const mk = (key, node) => { const td = el("td"); node.dataset.k = key; node.setAttribute("aria-label", key); td.append(node); tr.append(td); return node; };
+  const date = mk("date", el("input")); date.type = "date";
+  mk("cat", el("select"));
+  const kind = mk("kind", el("input")); kind.maxLength = 40; kind.autocomplete = "off"; kind.setAttribute("list", "ledKL" + n);
+  const dl = el("datalist"); dl.id = "ledKL" + n; kind.after(dl);
+  for (const k of ["debit", "credit"]) { const i = mk(k, el("input")); i.inputMode = "numeric"; i.autocomplete = "off"; i.className = "amt"; }
+  const memo = mk("memo", el("input")); memo.maxLength = 500; memo.autocomplete = "off";
+  for (const it of ledItems()) {
+    let i;
+    if (it.type === "select") { i = el("select"); fillSelect(i, ["", ...(it.options || []).map(String)]); }
+    else { i = el("input"); i.type = it.type === "date" ? "date" : "text"; i.maxLength = 200; i.autocomplete = "off"; if (it.type === "number") { i.inputMode = "numeric"; i.className = "amt"; } }
+    mk(it.key, i);
+  }
+  const labels = { date: "일자", cat: "카테고리", kind: "구분", debit: "차변금액", credit: "대변금액", memo: "비고" };
+  for (const it of ledItems()) labels[it.key] = String(it.label || it.key);
+  tr.querySelectorAll("[data-k]").forEach(c => c.setAttribute("aria-label", labels[c.dataset.k] || c.dataset.k));
+  const td = el("td", "rx"), xb = el("button", "x", "✕"); xb.type = "button"; xb.tabIndex = -1; xb.setAttribute("aria-label", "이 줄 비우기"); td.append(xb); tr.append(td);
+  if (before) tb.insertBefore(tr, before); else tb.append(tr);
+  ledSetRow(tr, x || { date: (prev && ledCell(prev, "date").value) || (ledYm === today().slice(0, 7) ? today() : ledYm + "-01") });
+  if (x && x.id) { tr.dataset.id = x.id; tr.title = "저장된 내역을 고치는 중"; }
+  return tr;
+}
+function ledRowBlank(tr) { return ["cat", "kind", "debit", "credit", "memo", ...ledItems().map(it => it.key)].every(k => { const c = ledCell(tr, k); return !c || !c.value.trim(); }); }
+function ledEnsureBlank() {
+  const tb = $("ledSheetBody");
+  while (tb.children.length < LED_BLANK_ROWS) ledAddRow();
+  const last = tb.lastElementChild;
+  if (last.dataset.id || !ledRowBlank(last)) ledAddRow();
+  ledSheetState();
+}
+function ledSheetState() {
+  const rows = [...$("ledSheetBody").children], filled = rows.filter(r => r.dataset.id || !ledRowBlank(r));
+  $("ledSaveAll").textContent = filled.length ? filled.length + "줄 저장" : "모두 저장";
+  $("ledSaveAll").disabled = !filled.length;
+  $("ledClear").hidden = !filled.length;
+  renderLedgerMarks();
+}
+function ledReadRow(tr) {
+  const date = ledCell(tr, "date").value, kind = ledCell(tr, "kind").value.trim().slice(0, 40), cat = ledCell(tr, "cat").value || ledCatOfKind(kind), on = ledOn(cat, kind);
+  const debit = on.has("debit") ? amt(ledCell(tr, "debit").value) : 0, credit = on.has("credit") ? amt(ledCell(tr, "credit").value) : 0;
+  if (!isDate(date)) return { err: "일자" };
+  if (!kind) return { err: "구분" };
+  if (!cat) return { err: "카테고리" };
+  if (!debit && !credit) return { err: "금액" };
+  const extra = {};
+  for (const it of ledItems()) {
+    if (!on.has(it.key)) continue;
+    const v = (ledCell(tr, it.key) || {}).value || "";
+    if (it.type === "number") { const n = amt(v); if (n) extra[it.key] = n; } else if (v.trim()) extra[it.key] = v.trim().slice(0, 200);
+  }
+  const prev = tr.dataset.id && ledgers.get(tr.dataset.id), now = Date.now();
+  return { x: { id: prev ? prev.id : "l" + now.toString(36) + Math.random().toString(36).slice(2, 8), date, cat, kind, debit, credit,
+    memo: on.has("memo") ? ledCell(tr, "memo").value.trim().slice(0, 500) : "", extra, createdAt: prev ? prev.createdAt : now }, edit: !!prev };
+}
+async function ledSaveAll() {
+  const rows = [...$("ledSheetBody").children].filter(r => r.dataset.id || !ledRowBlank(r));
+  let ok = 0, edited = 0, bad = 0, last = "";
+  for (const tr of rows) {
+    const r = ledReadRow(tr);
+    if (r.err) { tr.dataset.err = r.err; tr.title = r.err + "을(를) 넣어 주세요"; bad++; continue; }
+    delete tr.dataset.err;
+    if (await commitLedger(r.x)) { tr.remove(); ok++; if (r.edit) edited++; last = r.x.date; } else bad++;
+  }
+  if (last) ledYm = last.slice(0, 7);
+  $("ledErr").textContent = bad ? bad + "줄은 저장하지 못했습니다. 빨간 줄의 빈 칸(일자·카테고리·구분·금액)을 채워 주세요." : "";
+  ledEnsureBlank(); renderLedger();
+  if (ok) toast(ok + "줄을 가계부에 저장했습니다" + (edited ? " (고친 것 " + edited + "줄)" : "") + ".");
+}
+/* 엑셀·구글시트에서 복사한 칸 붙여 넣기 */
+function ledPaste(e) {
+  const c = e.target.closest("[data-k]");
+  if (!c) return;
+  const text = (e.clipboardData || window.clipboardData).getData("text");
+  if (!/[\t\n]/.test(text.replace(/\r?\n$/, ""))) return;
+  e.preventDefault();
+  const cols = ledCols(), lines = text.replace(/\r/g, "").replace(/\n$/, "").split("\n").map(l => l.split("\t"));
+  let tr = c.closest("tr"); const c0 = cols.indexOf(c.dataset.k);
+  for (const cells of lines) {
+    if (!tr) tr = ledAddRow();
+    const x = { date: ledCell(tr, "date").value };
+    for (const k of cols) { const el2 = ledCell(tr, k); if (el2 && k !== "date") x[k] = el2.value; }
+    x.extra = {}; for (const it of ledItems()) x.extra[it.key] = x[it.key];
+    cells.forEach((v, j) => {
+      const k = cols[c0 + j]; v = v.trim(); if (!k) return;
+      if (k === "date") x.date = ledTodayParse(v) || x.date;
+      else if (LED_BASE.includes(k) || ["cat", "kind"].includes(k)) x[k] = v;
+      else x.extra[k] = v;
+    });
+    if (x.cat && !ledCats().includes(x.cat) && ledCatOfKind(x.kind)) x.cat = "";
+    if (x.kind && !x.cat) x.cat = ledCatOfKind(x.kind);
+    ledSetRow(tr, x);
+    tr = tr.nextElementSibling;
+  }
+  ledEnsureBlank();
+}
+function ledFocus(tr, k) { const c = tr && ledCell(tr, k); if (c) { c.focus(); if (c.select && c.tagName === "INPUT" && c.type !== "date") c.select(); } }
+$("ledSheetBody").addEventListener("input", e => {
+  const c = e.target, tr = c.closest("tr");
+  if (c.classList.contains("amt")) c.value = won(amt(c.value));
+  if (c.dataset.k === "kind") { const cat = ledCatOfKind(c.value.trim()); if (cat && cat !== ledCell(tr, "cat").value) { ledCell(tr, "cat").value = cat; ledRowKinds(tr); } else ledRowRules(tr); }
+  delete tr.dataset.err;
+  ledSheetState();
+});
+$("ledSheetBody").addEventListener("change", e => {
+  const c = e.target, tr = c.closest("tr");
+  if (c.dataset.k === "cat") ledRowKinds(tr);
+  if (c.dataset.k === "date" && isDate(c.value)) { /* 아래 빈 줄도 같은 날짜로 */ let n = tr.nextElementSibling; while (n && !n.dataset.id && ledRowBlank(n)) { ledCell(n, "date").value = c.value; n = n.nextElementSibling; } }
+  ledSheetState();
+});
+$("ledSheetBody").addEventListener("paste", ledPaste);
+$("ledSheetBody").addEventListener("click", e => {
+  const xb = e.target.closest(".x"); if (!xb) return;
+  const tr = xb.closest("tr"); tr.remove(); ledEnsureBlank();
+});
+$("ledSheetBody").addEventListener("keydown", e => {
+  const c = e.target.closest("[data-k]"); if (!c || e.isComposing) return;
+  const tr = c.closest("tr"), k = c.dataset.k;
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ledSaveAll(); return; }
+  if (e.key === "Enter" || (c.tagName === "INPUT" && c.type !== "date" && (e.key === "ArrowDown" || e.key === "ArrowUp") && !c.list?.options.length)) {
+    e.preventDefault();
+    let n = e.key === "ArrowUp" ? tr.previousElementSibling : tr.nextElementSibling;
+    if (!n && e.key !== "ArrowUp") n = ledAddRow();
+    ledFocus(n, k);
+  }
+});
+$("ledAddRow").addEventListener("click", () => { const tr = ledAddRow(); ledSheetState(); ledFocus(tr, "kind"); });
+$("ledClear").addEventListener("click", () => { $("ledSheetBody").textContent = ""; $("ledErr").textContent = ""; ledEnsureBlank(); });
+$("ledSaveAll").addEventListener("click", ledSaveAll);
+function ledEditInSheet(x) {
+  const tb = $("ledSheetBody");
+  let tr = tb.querySelector('tr[data-id="' + x.id + '"]');
+  if (!tr) tr = ledAddRow(x, tb.firstElementChild);
+  ledSheetState(); ledFocus(tr, "debit");
+  $("ledSheetWrap").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function renderLedgerMarks() {
+  const ids = new Set([...$("ledSheetBody").children].map(r => r.dataset.id).filter(Boolean));
+  for (const r of $("ledList").children) r.setAttribute("aria-current", String(ids.has(r.dataset.id)));
+}
+function buildLedHead() {
+  const tr = $("ledSheetHead"); tr.textContent = "";
+  for (const t of ["일자", "카테고리", "구분", "차변금액", "대변금액", "비고", ...ledItems().map(it => String(it.label || it.key)), ""]) tr.append(el("th", null, t));
+}
+const shiftLedMonth = n => { const p = ledYm.split("-").map(Number), d = new Date(p[0], p[1] - 1 + n, 1); ledYm = iso(d).slice(0, 7); renderLedger(); };
+$("ledPrev").addEventListener("click", () => shiftLedMonth(-1));
+$("ledNext").addEventListener("click", () => shiftLedMonth(1));
+$("ledThis").addEventListener("click", () => { ledYm = today().slice(0, 7); renderLedger(); });
+
+const ledMonthList = () => [...ledgers.values()].filter(x => x.date.slice(0, 7) === ledYm).sort((a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt);
+function renderLedgerRows() {
+  const month = ledMonthList(), list = month.filter(x => !ledCatF || x.cat === ledCatF);
+  const tb = $("ledList"); tb.textContent = "";
+  const names = new Map(ledItems().map(it => [it.key, String(it.label || it.key)]));
+  let dr = 0, cr = 0;
+  for (const x of list) {
+    dr += x.debit; cr += x.credit;
+    const tr = el("tr"); tr.dataset.id = x.id; tr.tabIndex = 0;
+    const memo = el("td", "memo", x.memo);
+    const ex = Object.entries(x.extra).map(([k, v]) => (names.get(k) || k) + ": " + (typeof v === "number" ? won(v) : v));
+    if (ex.length) memo.append(el("small", null, ex.join(" · ")));
+    const del = el("td", "del"), xb = el("button", "x", "✕"); xb.type = "button"; xb.setAttribute("aria-label", kDate(x.date) + " 내역 지우기"); del.append(xb);
+    xb.addEventListener("click", async ev => { ev.stopPropagation(); const open = $("ledSheetBody").querySelector('tr[data-id="' + x.id + '"]'); if (open) { open.remove(); ledEnsureBlank(); } const r = await removeLedger(x.id); if (r) toast("가계부 내역을 지웠습니다.", "되돌리기", () => commitLedger(r)); });
+    tr.append(el("td", "d", kDate(x.date)), el("td", "c", [x.cat, x.kind].filter(Boolean).join(" · ")), el("td", "n dr", won(x.debit)), el("td", "n cr", won(x.credit)), memo, del);
+    tr.addEventListener("click", () => ledEditInSheet(x));
+    tr.addEventListener("keydown", ev => { if (ev.key === "Enter") ledEditInSheet(x); });
+    tb.append(tr);
+  }
+  const ft = $("ledFoot"); ft.textContent = "";
+  if (list.length) { const tr = el("tr"); tr.append(el("td", "d", "합계"), el("td", "c", list.length + "건"), el("td", "n dr", won(dr) || "0"), el("td", "n cr", won(cr) || "0"), el("td"), el("td")); ft.append(tr); }
+  $("ledEmpty").hidden = list.length > 0;
+  $("ledEmpty").textContent = month.length ? "이 카테고리는 이 달에 내역이 없습니다." : "이 달에는 적은 내역이 없습니다.";
+  const mdr = month.reduce((s, x) => s + x.debit, 0), mcr = month.reduce((s, x) => s + x.credit, 0), sum = $("ledSum"); sum.textContent = "";
+  if (month.length) for (const [k, v] of [["차변", mdr], ["대변", mcr], ["차액", mdr - mcr]]) { const s = el("span", null, k + " "); s.append(el("b", null, (v < 0 ? "−" : "") + (won(Math.abs(v)) || "0") + "원")); sum.append(s); }
+  const cats = [...new Set(month.map(x => x.cat).filter(Boolean))], bar = $("ledCats");
+  bar.textContent = ""; bar.hidden = cats.length < 2;
+  if (ledCatF && !cats.includes(ledCatF)) ledCatF = "";
+  for (const c of ["", ...cats]) {
+    const b = el("button", null, c || "전체"); b.type = "button"; b.setAttribute("aria-pressed", String(c === ledCatF));
+    b.addEventListener("click", () => { ledCatF = c; renderLedgerRows(); });
+    bar.append(b);
+  }
+}
+function renderLedger() {
+  const p = ledYm.split("-").map(Number);
+  $("ledMonth").textContent = p[0] + "년 " + p[1] + "월";
+  renderLedgerRows(); renderLedgerMarks();
+}
+buildLedHead();
+ledEnsureBlank();
+dbP.then(db => {
+  if (!db) return;
+  db.collection("ledger").onSnapshot(snap => {
+    ledgers.clear();
+    for (const d of snap.docs) { if (!d.exists) continue; const x = normLedger(d.id, d.data()); if (x) ledgers.set(x.id, x); }
+    for (const r of [...$("ledSheetBody").children]) if (r.dataset.id && !ledgers.has(r.dataset.id)) r.remove();
+    ledEnsureBlank(); renderLedger();
   }, () => {});
 });
 
@@ -3257,9 +3653,9 @@ function start(saved) {
     return o;
   });
   if (typeof saved.draft === "string") { input.value = saved.draft; fit(); }
-  if (["notes", "todos", "places"].includes(saved.view)) state.view = saved.view;
+  if (["notes", "todos", "places", "ledger"].includes(saved.view)) state.view = saved.view;
   if (MODES.includes(saved.mode)) state.mode = saved.mode;
-  setTab(["chat", "notes", "todos", "places"].includes(saved.tab) ? saved.tab : state.view);
+  setTab(["chat", "notes", "todos", "places", "ledger"].includes(saved.tab) ? saved.tab : state.view);
   try { if (localStorage.getItem("hub.chatopen.v1") === "1") setChatOpen(true, true); } catch (e) {}
   renderAll(); renderChat(); renderNotes(); renderTodos();
 }

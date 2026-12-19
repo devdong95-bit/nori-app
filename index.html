@@ -38,20 +38,23 @@ h2{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
 .link{background:none;border:0;padding:0;color:var(--accent-ink);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* 메뉴별 파스텔 색: 일정 하늘, 할일 민트, 메모 레몬, 노리 라일락 */
-:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
+:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-econ:#a6e3dc;--c-econ-ink:#1c756c;--c-econ-wash:#e5f6f3;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
+:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
 body[data-view="schedule"],#viewNav [data-tab="schedule"],#tabs [data-tab="schedule"]{--accent:var(--c-sch);--accent-ink:var(--c-sch-ink);--wash:var(--c-sch-wash);--on-accent:var(--on-pastel)}
 body[data-view="todos"],#viewNav [data-tab="todos"],#tabs [data-tab="todos"]{--accent:var(--c-todo);--accent-ink:var(--c-todo-ink);--wash:var(--c-todo-wash);--on-accent:var(--on-pastel)}
 body[data-view="notes"],#viewNav [data-tab="notes"],#tabs [data-tab="notes"]{--accent:var(--c-note);--accent-ink:var(--c-note-ink);--wash:var(--c-note-wash);--on-accent:var(--on-pastel)}
 body[data-view="places"],#viewNav [data-tab="places"],#tabs [data-tab="places"]{--accent:var(--c-place);--accent-ink:var(--c-place-ink);--wash:var(--c-place-wash);--on-accent:var(--on-pastel)}
 body[data-view="ledger"],#viewNav [data-tab="ledger"],#tabs [data-tab="ledger"]{--accent:var(--c-led);--accent-ink:var(--c-led-ink);--wash:var(--c-led-wash);--on-accent:var(--on-pastel)}
+body[data-view="econ"],#viewNav [data-tab="econ"],#tabs [data-tab="econ"]{--accent:var(--c-econ);--accent-ink:var(--c-econ-ink);--wash:var(--c-econ-wash);--on-accent:var(--on-pastel)}
 #chat,#talkBtn,#tabs [data-tab="chat"],#viewNav [data-tab="chat"],#brainDlg,body[data-embed]{--accent:var(--c-nori);--accent-ink:var(--c-nori-ink);--wash:var(--c-nori-wash);--on-accent:var(--on-pastel)}
 #viewNav button[aria-current="true"],#tabs button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
 #tabs button[aria-current="true"]{border-top-color:var(--accent-ink)}
 
 #themeBtn{padding:5px 9px;font-size:15px;line-height:1.2}
+/* PC 머리줄: 전체화면·다크모드·설정 버튼 높이를 같게 */
+@media (min-width:760px){#fsBtn,#themeBtn,#permBtn{height:34px;display:inline-flex;align-items:center;justify-content:center;padding-top:0;padding-bottom:0}}
 @media (max-width:759px){#hright{gap:8px}#themeBtn{order:2;padding:3px 8px;font-size:14px}#sync{position:static!important;order:1;margin:0;padding:0}}
 @media (max-width:400px){#modeNav button{padding:4px 8px}#modeNav{margin-right:0}.mnav{gap:4px}.mnav .btn{padding:6px 9px}#mTitle{font-size:18px}}
 /* 펼친 폴드·태블릿처럼 넓은 터치 화면: 떠 있는 노리 창은 화면을 덮는 시트로 연다. */
@@ -78,8 +81,8 @@ claude-header{display:flex;align-items:center;gap:12px;padding:10px 16px;min-hei
 #viewNav{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
 #viewNav button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
 #viewNav button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
-body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger{display:none!important}
-body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #ledger,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
+body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger,body:not([data-view="econ"]) #econ{display:none!important}
+body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #ledger,body[data-solo] #econ,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
 body[data-solo] #app{grid-template-columns:minmax(0,1fr)}
 .chead>span{flex-wrap:wrap;justify-content:flex-end}
 #talkBtn{display:none!important}
@@ -126,13 +129,13 @@ body[data-solo] .chead{cursor:default}
 #notice{margin:0 16px 10px;padding:8px 12px;border-left:3px solid var(--sun);border-radius:6px;background:var(--sheet);font-size:13.5px}
 </style>
 <claude-header>
-  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span><b id="backTitle"></b></button><img id="brandImg" alt="" width="30" height="30"><div class="brand">노비서</div>
+  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span><b id="backTitle"></b></button><img id="brandImg" alt="" width="30" height="30"><div class="brand">노비서</div><span id="homeDate"></span>
   <div id="hright">
   <button type="button" class="btn" id="fsBtn" hidden aria-label="전체 화면" title="전체 화면">⛶</button>
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
   <div id="permWrap"><button type="button" class="btn" id="permBtn" aria-expanded="false" aria-controls="permPop" aria-label="설정" title="설정">⚙<span class="lbl"> 설정</span></button>
     <div id="permPop" role="dialog" aria-label="설정" hidden><div id="permList"></div></div></div>
-  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="chat" aria-current="false">대화하기</button></nav>
+  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="econ" aria-current="false">경제</button><button type="button" data-tab="chat" aria-current="false">대화하기</button></nav>
   <button type="button" class="btn primary" id="talkBtn" aria-expanded="false">노리랑 대화하기</button>
   </div>
 </claude-header>
@@ -184,10 +187,12 @@ body[data-solo] .chead{cursor:default}
   body[data-home] #app,body[data-home] #tabs{display:none!important}
   #tabs{display:none!important}
   body:not([data-home]) #backBtn{display:flex}
-  body:not([data-home]) #brandImg,body:not([data-home]) .brand{display:none}
+  #brandImg,.brand{display:none} /* 휴대폰 첫 화면 머리줄은 아이콘·앱 이름 대신 오늘 날짜 */
+  body[data-home] #homeDate{display:block}
 }
-#home{flex:1;overflow:auto;padding:4px 14px 24px}
-#homeDate{margin:2px 4px 14px;font-size:13.5px;color:var(--muted)}
+#home{flex:1;overflow:auto;padding:10px 14px 24px}
+#homeDate{display:none;margin:0 0 0 4px;font:700 17px/1.2 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hcard .hi img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
 #homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .hcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:16px 14px 14px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:18px;background:var(--wash);text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .hcard:active{transform:scale(.98)}
@@ -198,7 +203,7 @@ body[data-solo] .chead{cursor:default}
 #backBtn span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:var(--on-accent)}
 #backBtn svg{display:block}
 </style>
-<section id="home" aria-label="메뉴"><p id="homeDate"></p><div id="homeGrid"></div></section>
+<section id="home" aria-label="메뉴"><div id="homeGrid"></div></section>
 <main id="app">
 <div id="plan">
   <div id="side">
@@ -252,9 +257,17 @@ body[data-solo] .chead{cursor:default}
 .chip i{margin-right:4px;font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted)}
 .chip.allday{border-left-color:var(--accent-ink);background:var(--accent);color:var(--on-accent)}
 .more{padding-left:6px;font-size:11.5px;color:var(--muted)}
-.chip.todo{border-left:3px dashed var(--sat);background:color-mix(in srgb,var(--sat) 12%,transparent)}
+/* 할일은 할일 메뉴 색(초록)과 점선 테두리 + ☐로, 일정(파랑, 꽉 찬 색)과 구분한다 */
+.chip.todo{border:1px dashed var(--c-todo-ink);border-left-width:1px;background:var(--c-todo-wash);color:var(--c-todo-ink);font-weight:600}
 .chip.todo.done{opacity:.55;text-decoration:line-through}
+.ev.todo .ti{color:var(--c-todo-ink);font-weight:600}
+.ev.todo .t{color:var(--c-todo-ink)}
 .ev.tododone .ti{text-decoration:line-through;color:var(--muted)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);margin-bottom:4px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.legend i.g{background:var(--ext)}
+.legend i.t{border-radius:2px;background:var(--c-todo-ink)}
 .chip.g{border-left-color:var(--ext);background:color-mix(in srgb,var(--ext) 14%,transparent)}
 .chip.g.allday{background:var(--ext);color:var(--sheet)}
 /* Google 캘린더 상태·새로고침 기준: 일정 화면 맨 아래 따로 */
@@ -293,7 +306,7 @@ body[data-solo] .chead{cursor:default}
 .we{display:block;width:100%;padding:4px 6px;border:0;border-left:3px solid var(--accent-ink);border-radius:5px;background:color-mix(in srgb,var(--accent) 55%,transparent);text-align:left;font-size:12.5px;line-height:1.35;cursor:pointer;overflow-wrap:anywhere}
 .we i{display:block;font-style:normal;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .we.g{border-left-color:var(--ext);background:color-mix(in srgb,var(--ext) 14%,transparent)}
-.we.todo{border-left:3px dashed var(--sat);background:color-mix(in srgb,var(--sat) 12%,transparent)}
+.we.todo{border:1px dashed var(--c-todo-ink);background:var(--c-todo-wash);color:var(--c-todo-ink);font-weight:600}
 .we.done{opacity:.55;text-decoration:line-through}
 .dv .allrow{display:flex;flex-direction:column;gap:4px;padding:0 0 10px 62px}
 .hr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;min-height:44px;border-top:1px solid var(--line)}
@@ -318,6 +331,7 @@ body[data-solo] .chead{cursor:default}
     <div id="alt"></div>
   </section>
   <footer id="gfoot">
+    <div class="legend" aria-hidden="true"><span><i></i>일정</span><span><i class="g"></i>Google 캘린더</span><span><i class="t"></i>할일</span></div>
     <div id="gbar" data-s="loading" role="status"><span id="gText">Google 캘린더 확인 중</span><button type="button" class="link" id="gBtn" hidden></button></div>
   </footer>
 </div>
@@ -446,7 +460,9 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 .goal.full .t{color:var(--muted)}
 .goal .ctl{display:flex;align-items:center;gap:8px;margin-top:8px}
 .goal .ctl .btn{width:34px;height:30px;padding:0;flex:none;font-weight:700}
-.goal input[type=range]{flex:1;min-width:0;height:22px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;--v:0%}
+.goal .rng{flex:1;min-width:0;display:flex;align-items:center;padding:8px 0;margin:-8px 0;touch-action:pan-y;cursor:ew-resize}
+.goal .rng.drag input[type=range]::-webkit-slider-thumb{transform:scale(1.2)}
+.goal input[type=range]{flex:1;min-width:0;height:22px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none;--v:0%}
 .goal input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:999px;background:linear-gradient(var(--accent-ink),var(--accent-ink)) 0/var(--v) 100% no-repeat,var(--line)}
 .goal input[type=range]::-moz-range-track{height:12px;border-radius:999px;background:var(--line)}
 .goal input[type=range]::-moz-range-progress{height:12px;border-radius:999px;background:var(--accent-ink)}
@@ -465,7 +481,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
   </div>
   <div class="sheet" id="todoAddBox">
     <h2>새 할일</h2>
-    <form id="todoForm"><input id="todoNew" maxlength="200" autocomplete="off" placeholder="할일을 적고 Enter" aria-label="새 할일"><input id="todoCat" maxlength="30" list="todoCatOpts" autocomplete="off" placeholder="카테고리 (선택)" aria-label="카테고리 (선택)"><datalist id="todoCatOpts"></datalist><label id="todoDueWrap">마감일<input id="todoDue" type="date" aria-label="마감일 (선택)"></label><button class="btn primary">추가</button></form>
+    <form id="todoForm"><input id="todoNew" maxlength="200" autocomplete="off" placeholder="할일을 적고 Enter" aria-label="새 할일"><input id="todoCat" maxlength="30" list="todoCatOpts" autocomplete="off" placeholder="카테고리" aria-label="카테고리"><datalist id="todoCatOpts"></datalist><label id="todoDueWrap">마감일<input id="todoDue" type="date" aria-label="마감일"></label><button class="btn primary">추가</button></form>
   </div>
   <div class="sheet" id="todoScroll">
     <div class="nhead"><h1>할일</h1><span class="empty" id="todoCount"></span></div>
@@ -486,7 +502,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
       <p class="empty" id="lkHint">PIN 6자리를 넣어 주세요.</p>
       <form id="lkForm" novalidate><input id="lkPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="PIN 6자리"><div id="lkDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></form>
       <p id="lkErr" role="alert" hidden></p>
-      <div id="lkPad" role="group" aria-label="숫자 패드"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><span class="lk-fn" aria-hidden="true"></span><span class="lk-gap" aria-hidden="true"></span><button type="button">0</button><button type="button" class="lk-fn" data-del aria-label="한 자리 지우기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/><path d="m11.5 9.5 5 5m0-5-5 5"/></svg></button></div>
+      <div id="lkPad" role="group" aria-label="숫자 패드"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><span class="lk-fn" aria-hidden="true"></span><button type="button">0</button><button type="button" class="lk-fn" data-del aria-label="한 자리 지우기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/><path d="m11.5 9.5 5 5m0-5-5 5"/></svg></button></div>
       <button type="button" class="link" id="lkForgot">PIN을 잊었나요?</button>
     </div>
   </div>
@@ -500,16 +516,17 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #places .nhead{margin-bottom:0}
 .psum{display:flex;flex-wrap:wrap;gap:6px}
 .psum span{padding:5px 11px;border-radius:999px;background:var(--wash);color:var(--accent-ink);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.pauto{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid transparent;border-radius:14px;background:var(--wash);cursor:pointer}
-.pai{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-size:20px}
+/* 자동 기록은 설정이라 맨 아래 작은 한 줄로 */
+.pauto{position:relative;flex:none;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:none;cursor:pointer}
+.pai{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:8px;background:var(--wash);color:var(--accent-ink);font-size:14px}
 .pat{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.pat b{font-size:15px;font-weight:700}
-.pat small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.pat b{font-size:13px;font-weight:600}
+.pat small{font-size:11.5px;color:var(--muted);line-height:1.3}
 #placeAuto{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.psw{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:var(--line);transition:background .2s}
-.psw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.psw{position:relative;flex:none;width:38px;height:22px;border-radius:999px;background:var(--line);transition:background .2s}
+.psw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
 #placeAuto:checked~.psw{background:var(--c-place-ink)}
-#placeAuto:checked~.psw::after{transform:translateX(20px)}
+#placeAuto:checked~.psw::after{transform:translateX(16px)}
 #placeAuto:focus-visible~.psw{outline:2px solid var(--accent-ink);outline-offset:2px}
 .pauto[data-busy] .pai{animation:ppulse 1.2s ease-in-out infinite}
 @keyframes ppulse{50%{transform:scale(.88);opacity:.7}}
@@ -569,7 +586,6 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 </style>
 <section id="places" class="sheet" aria-label="위치 기록">
   <div class="nhead"><h1>위치</h1><div id="placeSum" class="psum" aria-live="polite"></div></div>
-  <label class="pauto" id="placeAutoCard"><span class="pai" aria-hidden="true">📍</span><span class="pat"><b id="placeAutoTitle">자동 기록</b><small id="placeAutoSub"></small></span><input type="checkbox" id="placeAuto" role="switch" aria-label="자동 기록"><span class="psw" aria-hidden="true"></span></label>
   <div class="pday">
     <div class="pnav"><button type="button" class="btn" id="placePrev" aria-label="이전 날">‹</button><input type="date" id="placeDate" aria-label="볼 날짜"><button type="button" class="btn" id="placeNext" aria-label="다음 날">›</button></div>
     <button type="button" class="btn" id="placeAll" aria-pressed="false">모든 날 이어 보기</button>
@@ -579,6 +595,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
     <div id="placeMapWrap"><div id="placeMap" aria-label="기록한 위치 지도"></div><select id="mapStyle" aria-label="지도 모양"><option value="osm">기본 지도</option><option value="voyager">산뜻하게</option><option value="light">밝게</option><option value="dark">어둡게</option><option value="sat">위성 사진</option></select><p id="placeMapNote" hidden></p></div>
     <ol id="placeList" aria-label="기록한 곳"></ol>
   </div>
+  <label class="pauto" id="placeAutoCard"><span class="pai" aria-hidden="true">📍</span><span class="pat"><b id="placeAutoTitle">자동 기록</b><small id="placeAutoSub"></small></span><input type="checkbox" id="placeAuto" role="switch" aria-label="자동 기록"><span class="psw" aria-hidden="true"></span></label>
 </section>
 
 <style>
@@ -586,11 +603,11 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #ledger{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:16px;width:100%;max-width:1180px;justify-self:center}
 #ledSheetBox{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:12px;border-top:4px solid var(--accent-ink);background:var(--wash)}
 #ledSheetWrap{overflow:auto;max-height:46vh;border:1px solid var(--line);border-radius:8px;background:var(--sheet)}
-#ledSheet{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+#ledSheet{border-collapse:collapse;width:100%;min-width:620px;font-size:14px}
 #ledSheet th{position:sticky;top:0;z-index:1;background:var(--paper);padding:6px 8px;border:1px solid var(--line);border-top:0;font-size:12.5px;font-weight:600;color:var(--muted);text-align:left;white-space:nowrap}
 #ledSheet td{padding:0;border:1px solid var(--line);height:36px}
 #ledSheet tr>:first-child{border-left:0}#ledSheet tr>:last-child{border-right:0}
-#ledSheet th:nth-child(1){width:145px}#ledSheet th:nth-child(2){width:110px}#ledSheet th:nth-child(3){width:130px}#ledSheet th:nth-child(4),#ledSheet th:nth-child(5){width:120px}#ledSheet th:last-child{width:34px}
+#ledSheet th:nth-child(1){width:110px}#ledSheet th:nth-child(2){width:130px}#ledSheet th:nth-child(3),#ledSheet th:nth-child(4){width:120px}#ledSheet th:last-child{width:34px}
 #ledSheet td input,#ledSheet td select{display:block;width:100%;height:36px;padding:4px 8px;border:0;border-radius:0;background:transparent;font-size:15px;color:var(--ink);outline:0}
 #ledSheet td input:focus,#ledSheet td select:focus{box-shadow:inset 0 0 0 2px var(--accent-ink);background:var(--sheet)}
 #ledSheet td[data-off]{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--paper) 6px 8px)}
@@ -608,6 +625,56 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #ledSheet tr[data-err] td{background:color-mix(in srgb,var(--sun) 12%,var(--sheet))}
 #ledSheet .rx{text-align:center}
 #ledSheet .x{border:0;background:none;padding:2px 6px;color:var(--muted);font-size:14px;cursor:pointer}
+#ledDateBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+#ledDateBar label{margin:0;font-size:14px;font-weight:700}
+#ledDateBar .ldw{width:170px}
+#ledDateBar #ledDate{width:100%;height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);font-size:16px;font-weight:600;color:var(--ink)}
+#ledDateBar #ledDate[data-miss]{box-shadow:0 0 0 2px var(--sun)}
+#ledDateBar .ldw input[type="date"]{height:30px}
+#ledDateInfo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+#ledDateInfo .link{border:0;background:none;padding:2px 4px;color:var(--accent-ink);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer}
+#ledSeg{flex:none;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);align-self:flex-start}
+#ledSeg button{padding:7px 18px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
+#ledSeg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#ledger:not([data-mode="input"]) #ledSheetBox,#ledger:not([data-mode="input"]) .ledIn,#ledger:not([data-mode="query"]) #ledViewQ,#ledger:not([data-mode="stats"]) #ledViewA{display:none!important}
+#ledViewQ,#ledViewA{display:flex;flex-direction:column;gap:12px}
+#ledger{--dr:#257de0;--cr:#f47230}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ledger{--dr:#338ced;--cr:#e76624}}
+:root[data-theme="dark"] #ledger{--dr:#338ced;--cr:#e76624}
+.lapre>div{display:flex;gap:6px}.lapre .btn{padding:0 12px}
+#ledKpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#ledKpi div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+#ledKpi span{display:block;font-size:12.5px;color:var(--muted)}
+#ledKpi b{display:block;margin-top:2px;font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.lacard{position:relative;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+.lahead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.lahead h3{margin:0;font-size:15px}
+.lalg{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.lalg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+.lalg i.dr,#ledCats .bar.dr{background:var(--dr)}.lalg i.cr,#ledCats .bar.cr{background:var(--cr)}
+#ledMonthly{overflow-x:auto}
+#ledMonthly svg{display:block}
+#ledMonthly .g text{fill:var(--muted);font-size:11px}
+#ledMonthly .grid{stroke:var(--line);stroke-width:1}
+#ledMonthly .hit{fill:transparent;cursor:default}
+#ledMonthly .col:hover .hit{fill:var(--wash);fill-opacity:.6}
+#ledTip{position:absolute;z-index:3;pointer-events:none;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:12.5px;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ledTip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.lacard details{margin-top:8px;font-size:13px}.lacard summary{cursor:pointer;color:var(--muted)}
+.lanote{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+#ledCats .crow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line)}
+#ledCats .crow:first-child{border-top:0}
+#ledCats button.crow{width:100%;border-left:0;border-right:0;border-bottom:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+#ledCats button.crow:first-child{border-top:0}
+#ledCats button.crow:hover{background:var(--wash)}
+#ledCats .nm{font-weight:600;font-size:14px}
+#ledCats .nm small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+#ledCats .sub{padding-left:14px}#ledCats .sub .nm{font-weight:500;font-size:13px}
+#ledCats .bars{display:flex;flex-direction:column;gap:3px}
+#ledCats .br{display:flex;align-items:center;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
+#ledCats .bar{height:10px;border-radius:0 4px 4px 0;min-width:2px}
+#ledCats .br.z .bar{display:none}#ledCats .br.z{color:var(--muted)}
+@media (max-width:759px){#ledSeg{align-self:stretch}#ledSeg button{flex:1}#ledKpi{grid-template-columns:repeat(2,minmax(0,1fr))}#ledCats .crow{grid-template-columns:84px minmax(0,1fr)}.lapre{grid-column:1/-1}.lapre>div .btn{flex:1}}
 #ledActs{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
 #ledErr{flex:1 1 240px}
 #ledActs .hint{flex:1 1 280px;font-size:12.5px;color:var(--muted)}
@@ -675,11 +742,14 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 }
 </style>
 <section id="ledger" class="sheet" aria-label="가계부">
-  <div class="nhead" style="margin-bottom:0"><h1>가계부</h1><button type="button" class="btn" id="ledClear" hidden>비우기</button><button type="button" class="btn primary" id="ledSaveAll">모두 저장</button></div>
+  <div class="nhead" style="margin-bottom:0"><h1>가계부</h1><button type="button" class="btn ledIn" id="ledClear" hidden>비우기</button><button type="button" class="btn primary ledIn" id="ledSaveAll">모두 저장</button></div>
+  <div id="ledSeg" role="tablist" aria-label="가계부 입력 / 조회 / 분석"><button type="button" role="tab" data-mode="input" aria-selected="true">입력</button><button type="button" role="tab" data-mode="query" aria-selected="false">조회</button><button type="button" role="tab" data-mode="stats" aria-selected="false">분석</button></div>
   <div id="ledSheetBox">
+    <div id="ledDateBar"><label for="ledDate" class="req" title="필수 입력">일자</label><input id="ledDate" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate" aria-label="일자 (아래 모든 줄에 적용)"><span id="ledDateInfo"></span></div>
     <div id="ledSheetWrap"><table id="ledSheet"><thead><tr id="ledSheetHead"></tr></thead><tbody id="ledSheetBody"></tbody></table></div>
     <div id="ledActs"><span id="ledErr" role="alert"></span><button type="button" class="btn" id="ledAddRow">+행추가</button></div>
   </div>
+  <div id="ledViewQ">
   <form id="ledQuery" class="lq">
     <div class="f"><label for="ledFrom">조회기간</label><input id="ledFrom" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate" aria-label="조회기간 시작"></div>
     <span class="tilde">~</span>
@@ -695,6 +765,112 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
     <tfoot id="ledFoot"></tfoot>
   </table>
   <p class="empty" id="ledEmpty">조회 조건에 맞는 내역이 없습니다.</p>
+  </div>
+  <div id="ledViewA">
+    <form id="ledAQ" class="lq">
+      <div class="f"><label for="ledAFrom">분석기간</label><input id="ledAFrom" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate" aria-label="분석기간 시작"></div>
+      <span class="tilde">~</span>
+      <div class="f"><label for="ledATo" class="lq-blank">&nbsp;</label><input id="ledATo" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate" aria-label="분석기간 끝"></div>
+      <div class="f lapre"><label class="lq-blank">&nbsp;</label><div><button type="button" class="btn" data-pre="m">이번 달</button><button type="button" class="btn" data-pre="y">올해</button><button type="button" class="btn" data-pre="12">최근 12개월</button></div></div>
+      <button class="btn primary">분석</button>
+    </form>
+    <div id="ledKpi"></div>
+    <div class="lacard"><div class="lahead"><h3>월별 차변·대변</h3><span class="lalg"><i class="dr"></i>차변<i class="cr"></i>대변</span></div><div id="ledMonthly"></div><div id="ledTip" role="status" hidden></div>
+      <details><summary>표로 보기</summary><table class="ltbl" id="ledMTbl"></table></details></div>
+    <div class="lacard"><div class="lahead"><h3>카테고리별</h3><span class="lalg"><i class="dr"></i>차변<i class="cr"></i>대변</span></div><p class="lanote">카테고리를 누르면 구분별로 펼쳐집니다.</p><div id="ledCats"></div></div>
+    <p class="empty" id="ledAEmpty" hidden>이 기간에는 가계부 내역이 없습니다.</p>
+  </div>
+</section>
+<style>
+/* ---------- 경제 ---------- */
+#econ{min-height:0;overflow:auto;padding:16px;width:100%;max-width:1180px;justify-self:center}
+#econ .nhead{margin-bottom:6px}
+#ecWhen{font-size:12.5px;color:var(--muted)}
+#ecBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+#ecSeg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
+#ecSeg button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
+#ecSeg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#ecMsg{font-size:13px;color:var(--muted)}
+#ecMsg.err{color:var(--sun)}
+.ecgrp{margin-bottom:18px}
+.ecgrp h2{margin-bottom:8px}
+.ecgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ecard{display:flex;flex-direction:column;gap:3px;min-width:0;padding:12px 13px 10px;border:1px solid var(--line);border-radius:13px;background:var(--sheet);text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.ecard:hover{border-color:color-mix(in srgb,var(--accent) 70%,var(--line))}
+.ecard[aria-expanded="true"]{grid-column:1/-1;background:var(--wash);border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.ecard .en{font-size:13px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:baseline}
+.ecard .en em{font-style:normal;font-weight:500;font-size:11.5px}
+.ecard .ev{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:4px;font:700 21px/1.2 var(--display);letter-spacing:0;font-variant-numeric:tabular-nums}
+.ecard .ev small{font:600 12.5px/1 var(--body);letter-spacing:0;color:var(--muted)}
+.ecard .ec{font-size:12.5px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.ecard .ec span{font-weight:600;margin-left:3px}
+.up{color:#e0353b}.dn{color:#1f6fe0}.flat{color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .up{color:#ff6b70}:root:not([data-theme="light"]) .dn{color:#6aa5ff}}
+:root[data-theme="dark"] .up{color:#ff6b70}:root[data-theme="dark"] .dn{color:#6aa5ff}
+.ecard>svg{display:block;width:100%;height:40px;margin-top:4px;overflow:visible}
+.ecard .etr{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.ecard .etr small{font-size:12px;font-weight:600}
+.echart{margin-top:8px;cursor:default}
+.ecplot{position:relative;height:240px;margin-left:58px;touch-action:pan-y}
+.ecplot svg{display:block;width:100%;height:100%;overflow:visible}
+.ecplot .grid{stroke:var(--line);stroke-width:1}
+.ecplot .base{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4;opacity:.7}
+.ecplot .ma{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 4;opacity:.45}
+.ecplot .vline{stroke:var(--muted);stroke-width:1}
+.ecplot .ylab{position:absolute;right:calc(100% + 8px);transform:translateY(-50%);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ecdot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--sheet);border:2.5px solid var(--ink);pointer-events:none}
+.ectip{position:absolute;top:-6px;transform:translate(-50%,-100%);display:flex;flex-direction:column;gap:1px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:12px;color:var(--muted);white-space:nowrap;pointer-events:none;z-index:2}
+.ectip b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.xlab{display:flex;justify-content:space-between;margin:6px 0 0 58px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.eclg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.eclg b{color:var(--ink);font-weight:600}
+.eclg .malg{margin-left:auto}
+@media (max-width:759px){.ecplot{height:200px;margin-left:46px}.xlab{margin-left:46px}.xlab span:nth-child(2),.xlab span:nth-child(4){display:none}.ecplot .ylab{font-size:10.5px}.eclg .malg{margin-left:0}.ecard .etr{font-size:13.5px}}
+#ecSeg2{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);align-self:flex-start;width:max-content;margin-bottom:12px}
+#ecSeg2 button{padding:7px 18px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
+#ecSeg2 button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#econ:not([data-mode="watch"]) #wlBox,#econ[data-mode="watch"] #ecBar,#econ[data-mode="watch"] #ecBody,#econ[data-mode="watch"] #ecSrc,#econ[data-mode="watch"] #ecReload,#econ[data-mode="watch"] #ecWhen{display:none!important}
+#wlFind{position:relative;max-width:420px;margin-bottom:12px}
+#wlQ{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);font-size:16px;color:var(--ink)}
+#wlHits{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:320px;overflow:auto}
+#wlHits li button{display:flex;width:100%;gap:8px;align-items:baseline;padding:9px 10px;border:0;border-radius:7px;background:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+#wlHits li button:hover,#wlHits li button.on{background:var(--wash)}
+#wlHits small,.wlchip small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+#wlHits li.none{padding:9px 10px;color:var(--muted);font-size:13.5px}
+#wlChips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.wlchip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}
+.wlchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.wlchip[aria-pressed="true"] small{color:inherit;opacity:.75}
+.wlchip.all{padding-right:12px}
+.wlchip .x{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:13px;line-height:1;color:var(--muted)}
+.wlchip .x:hover{background:rgba(0,0,0,.08);color:var(--ink)}
+#wlList{display:flex;flex-direction:column}
+#wlList a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 12px;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+#wlList a:hover{background:var(--wash)}
+#wlList .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;grid-row:1/3}
+#wlList .t{font-weight:600;line-height:1.4}
+#wlList .t i{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--accent);color:var(--on-accent);margin-right:6px;vertical-align:1px}
+#wlList .s{font-size:12.5px;color:var(--muted)}
+#wlMsg{font-size:13px;color:var(--muted);margin-bottom:8px}
+#wlMore{margin-top:10px}
+@media (max-width:759px){#ecSeg2{width:auto;align-self:stretch;display:flex}#ecSeg2 button{flex:1}#wlFind{max-width:none}#wlList a{grid-template-columns:minmax(0,1fr)}#wlList .d{grid-row:auto}}
+#ecSrc{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.5}
+@media (max-width:759px){#econ{padding:14px 12px}.ecgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ecard{padding:10px 11px 8px}.ecard .ev{font-size:17.5px}.ecard .ec{font-size:11.5px}#ecSeg{flex:1}#ecSeg button{flex:1}}
+</style>
+<section id="econ" class="sheet" aria-label="경제" data-mode="market">
+  <div class="nhead"><h1>경제</h1><span id="ecWhen"></span><button type="button" class="btn" id="ecReload">새로고침</button></div>
+  <div id="ecSeg2" role="tablist" aria-label="시세 / 관심종목"><button type="button" role="tab" data-mode="market" aria-selected="true">시세</button><button type="button" role="tab" data-mode="watch" aria-selected="false">관심종목</button></div>
+  <div id="wlBox">
+    <div id="wlFind"><input id="wlQ" type="search" autocomplete="off" placeholder="종목 추가: 회사명 또는 종목코드" aria-label="관심종목 추가 검색" aria-controls="wlHits"><ul id="wlHits" role="listbox" hidden></ul></div>
+    <div id="wlChips"></div>
+    <p id="wlMsg" role="status"></p>
+    <div id="wlList"></div>
+    <button type="button" class="btn" id="wlMore" hidden>더 보기</button>
+    <p id="ecSrc2" style="margin-top:10px;font-size:12px;color:var(--muted)">공시는 금융감독원 전자공시(DART)에서 최근 90일치를 받아 옵니다. 제목을 누르면 DART 원문이 열립니다.</p>
+  </div>
+  <div id="ecBar"><div id="ecSeg" role="tablist" aria-label="그래프 기간"><button type="button" role="tab" data-r="1m" aria-selected="true">1개월</button><button type="button" role="tab" data-r="3m" aria-selected="false">3개월</button><button type="button" role="tab" data-r="1y" aria-selected="false">1년</button><button type="button" role="tab" data-r="5y" aria-selected="false">5년</button></div><span id="ecMsg" role="status"></span></div>
+  <div id="ecBody"></div>
+  <p id="ecSrc">카드의 큰 글씨는 고른 기간 동안의 변화(추이)이고, 작은 글씨는 전 거래일 대비입니다. 상승은 빨강, 하락은 파랑입니다. 카드를 누르면 눈금과 이동평균이 있는 큰 그래프가 펼쳐지고, 그래프를 짚으면 그날 값이 나옵니다.<br>자료: Yahoo Finance. 시세는 15~20분 이상 늦을 수 있어 투자 판단용으로는 맞지 않습니다.</p>
 </section>
 
 <aside id="chat" class="sheet" aria-label="노리와 대화하기">
@@ -746,7 +922,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   #viewNav{display:none}
   #notes{padding:14px 12px}
   #noteList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  #tabs{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);background:var(--sheet)}
+  #tabs{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);background:var(--sheet)}
   #month{padding:12px 8px}
   .mhead{padding:0 6px}
   .dow span{padding:0;text-align:center}
@@ -755,7 +931,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   .chips{flex-direction:row;justify-content:center;gap:3px}
   .chip,.chip.allday{flex:none;width:6px;height:6px;padding:0;border:0;border-radius:50%;background:var(--accent);font-size:0}
   .chip.g,.chip.g.allday{background:var(--ext)}
-  .chip.todo{background:var(--sat);border:0}
+  .chip.todo{width:7px;height:7px;border:0;border-radius:2px;background:var(--c-todo-ink)}
   .chip i,.more{display:none}
   .wk{display:block}
   .wd{display:block;position:relative;min-height:54px;padding:6px 4px 2px 62px;border-left:0;border-top:1px solid var(--line)}
@@ -770,6 +946,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <button type="button" data-tab="notes" aria-current="false">메모</button>
   <button type="button" data-tab="places" aria-current="false">위치</button>
   <button type="button" data-tab="ledger" aria-current="false">가계부</button>
+  <button type="button" data-tab="econ" aria-current="false">경제</button>
   <button type="button" data-tab="chat" aria-current="false">대화하기</button>
 </nav>
 
@@ -816,7 +993,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <label class="check" for="evAllDay"><input id="evAllDay" type="checkbox">종일</label>
     <div class="row" id="evTimes">
       <div class="f"><label for="evStart">시작 시각</label><input id="evStart" type="time"></div>
-      <div class="f"><label for="evEnd">종료 시각 (선택)</label><input id="evEnd" type="time"></div>
+      <div class="f"><label for="evEnd">종료 시각</label><input id="evEnd" type="time"></div>
     </div>
     <div class="row">
       <div class="f"><label for="evRepeat">반복</label><select id="evRepeat"><option value="">반복 안 함</option><option value="daily">매일</option><option value="weekly">매주</option><option value="monthly">매월</option><option value="yearly">매년</option></select></div>
@@ -868,8 +1045,8 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <h2 id="todoHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">할일 수정</h2>
     <div class="f"><label for="todoTitle" class="req">할일</label><input id="todoTitle" required maxlength="200" autocomplete="off"></div>
     <div class="row">
-      <div class="f"><label for="todoCatEdit">카테고리 (선택)</label><input id="todoCatEdit" maxlength="30" list="todoCatOpts" autocomplete="off"></div>
-      <div class="f"><label for="todoDate">마감일 (선택)</label><input id="todoDate" type="date"></div>
+      <div class="f"><label for="todoCatEdit">카테고리</label><input id="todoCatEdit" maxlength="30" list="todoCatOpts" autocomplete="off"></div>
+      <div class="f"><label for="todoDate">마감일</label><input id="todoDate" type="date"></div>
     </div>
     <div class="f"><label for="todoMemo">메모</label><textarea id="todoMemo" rows="3" maxlength="2000"></textarea></div>
     <p id="todoErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
@@ -974,7 +1151,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
   .brand{font-size:16px}
   /* 휴대폰: 동기화 점이 설정 버튼을 겸한다(누르면 설정). 톱니 버튼은 숨긴다. */
   #permBtn{display:none}
-  #sync{font-size:0!important;gap:0;display:grid!important;place-items:center;width:32px;height:32px;padding:0!important;border-radius:50%;cursor:pointer}
+  #sync{font-size:0!important;gap:0;display:flex!important;align-items:center;justify-content:center;line-height:0;width:32px;height:32px;padding:0!important;border-radius:50%;cursor:pointer}
   #sync::before{width:11px;height:11px}
   #sync[data-attn]::before{box-shadow:0 0 0 2.5px var(--sheet),0 0 0 4.5px var(--sun)}
   #themeBtn{padding:2px 6px;font-size:13px}
@@ -1108,7 +1285,7 @@ const LS = {
 };
 
 /* ---------- Google 로그인 (Google Identity Services, 토큰 방식) ---------- */
-const SCOPES = "openid email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/drive.appdata";
+const SCOPES = "openid email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/drive.file";
 const auth = (() => {
   const K = "nori.gauth.v1";
   let st = LS.get(K, null) || {};            // { connected, email, token, exp }
@@ -1157,7 +1334,7 @@ const auth = (() => {
     async token() { if (valid()) return st.token; throw { code: st.connected ? "auth_expired" : "auth_needed" }; },
     connect: force => request(force || !st.connected),
     /* 로그인 창에서 체크를 빼면 그 권한 없이 연결된다. 빠진 권한을 알려 준다. */
-    missing() { if (!st.scope) return []; const out = []; if (!/drive\.appdata/.test(st.scope)) out.push("drive"); if (!/calendar/.test(st.scope)) out.push("calendar"); return out; },
+    missing() { if (!st.scope) return []; const out = []; if (!/drive\.appdata/.test(st.scope)) out.push("drive"); if (!/calendar/.test(st.scope)) out.push("calendar"); if (!/drive\.file/.test(st.scope)) out.push("bridge"); return out; },
     refresh: () => request(false),
     expire() { st.token = ""; st.exp = 0; save(); emit(); },
     disconnect() {
@@ -1196,12 +1373,12 @@ async function gapi(url, opt) {
 /* 데이터 한 덩어리: { events:{id:doc}, todos:{}, notes:{}, brain:{}, tomb:{"todos/id": 지운 시각} }
    기기마다 같은 덩어리를 드라이브의 앱 전용 폴더(사용자에게는 안 보이는 곳)에 한 파일로 두고,
    항목마다 updatedAt이 늦은 쪽이 이긴다. 지운 항목은 tomb에 남겨 다른 기기에서도 지워지게 한다. */
-const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger"];
+const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger", "watch"];
 const DATA_KEY = "nori.data.v1";
 const store = (() => {
   let data = LS.get(DATA_KEY, null);
   if (!data || typeof data !== "object") {
-    data = { events: {}, todos: {}, notes: {}, brain: {}, places: {}, goals: {}, ledger: {}, tomb: {} };
+    data = { events: {}, todos: {}, notes: {}, brain: {}, places: {}, goals: {}, ledger: {}, watch: {}, tomb: {} };
     /* claude.ai 노리관리에 있던 할일을 옮겨 온다. */
     data.todos.tmxofhruwk9pmz = { title: "노리 교육시키기", due: "", cat: "", memo: "", done: false, doneAt: 0, createdAt: 1797322638920, updatedAt: 1797322644767 };
     data.todos.tmxofii2hkr0rg = { title: "보고서 내기", due: "2026-12-18", cat: "", memo: "", done: false, doneAt: 0, createdAt: 1797322672889, updatedAt: 1797322672890 };
@@ -1301,6 +1478,7 @@ const drive = (() => {
       if (!remote || sig(merged) !== sig(remote)) { merged.savedAt = Date.now(); fileId = await upload(fileId, merged); LS.set(FKEY, fileId); }
       store.replace(store.merge(store.get(), merged));
       lastOk = Date.now(); LS.set("nori.lastSync", lastOk);
+      bridge.run().then(n => { if (n) setTimeout(run, 300); }, () => {});
     } catch (e) { lastErr = e; LS.set("nori.lastSyncErr", { at: Date.now(), code: e && e.code, message: e && e.message }); console.warn("drive sync", e); }
     finally { busy = false; emit(); if (again) { again = false; setTimeout(run, 300); } }
   }
@@ -1309,6 +1487,84 @@ const drive = (() => {
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") run(); });
   addEventListener("online", run);
   return { run, onChange: f => listeners.add(f), state: () => ({ busy, lastOk, lastErr }) };
+})();
+
+/* ---------- Claude 앱의 노리(claude.ai 아티팩트)와 잇는 다리 ----------
+   드라이브의 앱 전용 폴더는 다른 프로그램이 못 읽는다. 그래서 내 드라이브에 스프레드시트 하나를 두고
+   - data 탭: 이 앱이 동기화할 때마다 할일·메모·가계부 등을 한 줄에 하나씩 적어 둔다(Claude 앱의 노리가 읽는다).
+   - inbox 탭: Claude 앱의 노리가 바꾼 내용을 한 줄씩 덧붙인다. 이 앱이 읽어 합치고 그 줄을 비운다.
+   inbox 한 줄: [요청id, 시각(ms), put|del, 컬렉션, 항목id, 항목 JSON] */
+const bridge = (() => {
+  const TITLE = "노비서 노리 연결", FKEY = "nori.bridgeSheet.v1", SIG = "nori.bridgeSig.v1", SHEETS = "https://sheets.googleapis.com/v4/spreadsheets";
+  const COLS_B = ["todos", "notes", "brain", "goals", "ledger", "events", "places", "watch"];
+  let id = LS.get(FKEY, ""), busy = false, lastOk = LS.get("nori.bridgeOk", 0), lastErr = null;
+  const val = r => SHEETS + "/" + id + "/values/" + encodeURIComponent(r);
+  async function find() {
+    const q = encodeURIComponent("name='" + TITLE + "' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false");
+    const r = await gapi("https://www.googleapis.com/drive/v3/files?fields=files(id)&orderBy=createdTime&q=" + q);
+    return (r && r.files && r.files[0] && r.files[0].id) || "";
+  }
+  async function create() {
+    const r = await gapi(SHEETS, { method: "POST", json: { properties: { title: TITLE }, sheets: [{ properties: { title: "안내" } }, { properties: { title: "data" } }, { properties: { title: "inbox" } }] } });
+    await gapi(SHEETS + "/" + r.spreadsheetId + "/values:batchUpdate", { method: "POST", json: { valueInputOption: "RAW", data: [
+      { range: "안내!A1", values: [["노비서 앱과 Claude 앱의 노리가 데이터를 주고받는 시트입니다. 지우거나 고치지 마세요."], ["data: 노비서 앱이 적는 현재 데이터 / inbox: 노리가 보낸 변경(노비서 앱이 읽어 합치고 비움)"]] },
+      { range: "inbox!A1", values: [["req", "at", "op", "col", "id", "json"]] }] } });
+    return r.spreadsheetId;
+  }
+  async function locate() { id = await find() || await create(); LS.set(FKEY, id); LS.del(SIG); }
+  /* inbox를 읽어 이 기기 데이터에 합친다. 합친 줄 수를 돌려준다. */
+  async function pull() {
+    const r = await gapi(val("inbox!A2:F") + "?valueRenderOption=UNFORMATTED_VALUE");
+    const rows = (r && r.values) || [];
+    if (!rows.length) return 0;
+    const patch = { tomb: {} };
+    let n = 0;
+    for (const row of rows) {
+      const [, at, op, col, itemId, json] = row || [];
+      const t = Number(at) || Date.now();
+      if (!COLS_B.includes(col) || !itemId) continue;
+      if (op === "del") { patch.tomb[col + "/" + itemId] = t; n++; continue; }
+      if (op !== "put") continue;
+      let v; try { v = JSON.parse(json); } catch (e) { continue; }
+      if (!v || typeof v !== "object" || Array.isArray(v)) continue;
+      delete v.id;
+      v.updatedAt = Math.max(Number(v.updatedAt) || 0, t);
+      (patch[col] = patch[col] || {})[String(itemId)] = v; n++;
+    }
+    if (n) store.replace(store.merge(store.get(), patch));
+    await gapi(val("inbox!A2:F" + (rows.length + 1)) + ":clear", { method: "POST", json: {} });
+    return n;
+  }
+  /* 지금 데이터를 data 탭에 적는다(바뀌었을 때만). 위치 기록은 최근 31일만. */
+  async function push() {
+    const d = store.get(), since = Date.now() - 31 * 864e5, rows = [["col", "id", "updatedAt", "json"]];
+    rows.push(["_meta", "ledger_cfg", 0, JSON.stringify({ categories: LEDGER_CFG.categories })]);
+    for (const c of COLS_B) for (const [k, v] of Object.entries(d[c] || {})) {
+      if (c === "places" && !((Number(v.at) || 0) >= since)) continue;
+      rows.push([c, k, Number(v.updatedAt) || 0, JSON.stringify(v).slice(0, 49000)]);
+    }
+    let h = 7; for (const r of rows) { const t = r[0] + r[1] + r[2]; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 2147483647; }
+    const sig = id + ":" + rows.length + ":" + h + ":" + rows[1][3].length;
+    if (sig === LS.get(SIG, "")) return;
+    await gapi(val("data!A:D") + ":clear", { method: "POST", json: {} });
+    await gapi(val("data!A1") + "?valueInputOption=RAW", { method: "PUT", json: { values: rows } });
+    LS.set(SIG, sig);
+  }
+  async function run() {
+    if (busy || !auth.valid() || auth.missing().includes("bridge")) return 0;
+    busy = true; lastErr = null;
+    try {
+      if (!id) await locate();
+      let n;
+      try { n = await pull(); }
+      catch (e) { if (e.code !== "not_found" && e.code !== "forbidden") throw e; await locate(); n = await pull(); }
+      await push();
+      lastOk = Date.now(); LS.set("nori.bridgeOk", lastOk);
+      return n;
+    } catch (e) { lastErr = e; console.warn("bridge", e); return 0; }
+    finally { busy = false; }
+  }
+  return { run, state: () => ({ id, lastOk, lastErr }) };
 })();
 
 /* ---------- Google 캘린더: 예전 커넥터와 같은 모양으로 감싼다 ---------- */
@@ -1958,7 +2214,7 @@ function evRow(ev, lead, onClick) {
   if (lead.sub) t.append(el("small", null, lead.sub));
   const main = el("span");
   main.append(el("span", "ti", ev.title));
-  if (ev.todo) { b.classList.toggle("tododone", ev.done); main.firstChild.textContent = (ev.done ? "☑ " : "☐ ") + ev.title; }
+  if (ev.todo) { b.classList.add("todo"); b.classList.toggle("tododone", ev.done); main.firstChild.textContent = (ev.done ? "☑ " : "☐ ") + ev.title; }
   const meta = [lead.meta, ev.todo ? (ev.done ? "할일 · 완료" : "할일") : "", ev.google ? "Google 캘린더" + (ev.rid ? " 반복" : "") : ev.gcalId ? "Google 연동" : "", repeatLabel(ev), ev.remind !== null && ev.remind !== undefined ? "알림 " + remindText(ev.remind, !ev.start) : "", ev.location, ev.memo].filter(Boolean).join(" · ");
   if (meta) main.append(el("span", "meta", meta));
   main.style.display = "flex"; main.style.flexDirection = "column"; main.style.minWidth = "0";
@@ -2035,6 +2291,10 @@ $("grid").addEventListener("keydown", e => {
 setInterval(() => { if (today() !== shownToday) { shownToday = today(); renderAll(); } }, 60000);
 
 /* ---------- 화면 전환 ---------- */
+/* 대화하기는 Claude 앱의 노리(구독으로 쓰는 claude.ai 아티팩트)를 연다. 앱 안의 API 키 대화창은 설정에서만 연다. */
+const NORI_URL = "https://claude.ai/artifact/65Gyp6UuLjH7DF6REikQJY";
+function openNori() { const a = document.createElement("a"); a.href = NORI_URL; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); }
+function openInAppChat() { if (phoneMq.matches) setTab("chat"); else setChatOpen(true); }
 function setTab(tab) {
   leaveHome(tab);
   const wasNotes = state.tab === "notes";
@@ -2046,18 +2306,338 @@ function setTab(tab) {
   if (tab === "places") renderPlaces();
   if (tab === "notes" && !wasNotes && noteLocked()) setTimeout(lkFocus, 0);
   if (tab === "ledger") renderLedger();
+  if (tab === "econ") econEnter();
 }
-$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.tab === "chat") { openNori(); return; } setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   /* PC에서 대화하기는 지금 화면 위에 노리 창을 띄운다(일정을 보면서 대화). */
-  if (b.dataset.tab === "chat") { setChatOpen(!document.body.dataset.chatOpen); return; }
+  if (b.dataset.tab === "chat") { openNori(); return; }
   setTab(b.dataset.tab);
 });
 
+/* ---------- 경제 ---------- */
+/* 시세는 GitHub Actions가 모아 econ-data 가지에 올린 econ.json 한 파일을 읽는다(tools/econ.mjs).
+   마지막으로 받은 것은 이 기기에 저장해 두어, 인터넷이 없을 때와 첫 화면 카드에 쓴다. */
+const ECON_URL = "https://raw.githubusercontent.com/devdong95-bit/nori-app/econ-data/econ.json";
+const ECON_GROUPS = [["fx", "환율"], ["kr", "국내 증시"], ["world", "해외 증시"], ["rate", "금리"], ["cmd", "원자재 · 코인"]];
+let econ = LS.get("nori.econ.v1", null), econGot = econ ? LS.get("nori.econGot.v1", 0) : 0, econBusy = null, econOpen = null;
+let econRange = LS.get("nori.econRange.v1", "1m");
+const ecFmt = (v, d) => v == null || isNaN(v) ? "-" : Number(v).toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const ecItem = id => econ && econ.items ? econ.items.find(x => x.id === id) : null;
+function ecDelta(x) {
+  if (!x || x.prev == null || x.price == null) return null;
+  const c = x.price - x.prev; return { c, p: x.prev ? c / x.prev * 100 : 0 };
+}
+function ecCls(v) { return v > 0 ? "up" : v < 0 ? "dn" : "flat"; }
+function ecArrow(v) { return v > 0 ? "▲" : v < 0 ? "▼" : "-"; }
+function econSub() {
+  const u = ecItem("usdkrw"), k = ecItem("kospi");
+  if (!u && !k) return "환율 · 증시 · 금리";
+  const dk = ecDelta(k);
+  return [u ? "달러 " + ecFmt(u.price, 1) + "원" : "", k ? "코스피 " + (dk ? ecArrow(dk.c) + Math.abs(dk.p).toFixed(2) + "%" : ecFmt(k.price, 0)) : ""].filter(Boolean).join(" · ");
+}
+async function loadEcon(force) {
+  if (econBusy) return econBusy;
+  if (!force && econ && Date.now() - econGot < 5 * 60e3) return;
+  econBusy = (async () => {
+    if (state.view === "econ") { $("ecMsg").className = ""; $("ecMsg").textContent = "불러오는 중…"; }
+    try {
+      const r = await fetch(ECON_URL + "?t=" + Math.floor(Date.now() / 60e3), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status === 404 ? "아직 자료가 준비되지 않았습니다" : "HTTP " + r.status);
+      const j = await r.json(); if (!j || !Array.isArray(j.items)) throw new Error("자료 형식이 다릅니다");
+      econ = j; econGot = Date.now(); LS.set("nori.econ.v1", j); LS.set("nori.econGot.v1", econGot);
+      if (state.view === "econ") $("ecMsg").textContent = "";
+    } catch (e) {
+      if (state.view === "econ") { $("ecMsg").className = "err"; $("ecMsg").textContent = "시세를 받지 못했습니다 (" + (e.message || e) + ")" + (econ ? ". 마지막으로 받은 값을 보여 줍니다." : ""); }
+    } finally { econBusy = null; }
+    if (state.view === "econ") renderEcon();
+    if (document.body.hasAttribute("data-home")) renderHome();
+  })();
+  return econBusy;
+}
+function econEnter() { renderEcon(); loadEcon(); if (econMode === "watch") renderWatch(); }
+function ecSpark(hist, big) {
+  const W = 300, H = big ? 170 : 38, pad = big ? 6 : 3;
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+  if (!hist || hist.length < 2) return svg;
+  const vs = hist.map(h => h[1]), lo = Math.min(...vs), hi = Math.max(...vs), sp = hi - lo || 1;
+  const pts = hist.map((h, i) => [i / (hist.length - 1) * W, pad + (1 - (h[1] - lo) / sp) * (H - pad * 2)]);
+  const up = vs.at(-1) >= vs[0];
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  const area = document.createElementNS(ns, "path");
+  area.setAttribute("d", d + `L${W} ${H}L0 ${H}Z`); area.setAttribute("fill", "currentColor"); area.setAttribute("opacity", ".10");
+  const line = document.createElementNS(ns, "path");
+  line.setAttribute("d", d); line.setAttribute("fill", "none"); line.setAttribute("stroke", "currentColor");
+  line.setAttribute("stroke-width", big ? "2" : "1.6"); line.setAttribute("vector-effect", "non-scaling-stroke"); line.setAttribute("stroke-linejoin", "round");
+  svg.classList.add(up ? "up" : "dn"); svg.append(area, line);
+  return svg;
+}
+const EC_RANGES = { "1m": ["1개월", 31], "3m": ["3개월", 92], "1y": ["1년", 366], "5y": ["5년", 1830] };
+function ecHist(x) {
+  const days = (EC_RANGES[econRange] || EC_RANGES["1m"])[1];
+  /* 5년은 주 단위 자료(histW), 나머지는 날마다 자료(hist, 1년치) */
+  const h = (econRange === "5y" && x.histW && x.histW.length > 1 ? x.histW : x.hist) || []; if (!h.length) return h;
+  const cut = iso(new Date(Date.now() - days * 86400e3));
+  return h.filter(p => p[0] >= cut);
+}
+/* 이동평균: 1·3개월은 5개(일주일), 1년은 20개(한 달), 5년(주 단위)은 13개(석 달) */
+function ecMA(hs) {
+  const n = econRange === "1y" ? 20 : econRange === "5y" ? 13 : 5;
+  if (hs.length < n * 2) return null;
+  const out = []; let sum = 0;
+  hs.forEach((p, i) => { sum += p[1]; if (i >= n) sum -= hs[i - n][1]; if (i >= n - 1) out.push([i, sum / n]); });
+  return { n, pts: out };
+}
+function ecNice(lo, hi, k) {
+  const raw = (hi - lo) / k || Math.abs(hi) / 10 || 1, mag = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw) || raw;
+  const ticks = []; for (let v = Math.ceil(lo / st) * st; v <= hi + st * 1e-9; v += st) ticks.push(v);
+  return { ticks, step: st };
+}
+/* 펼친 카드의 큰 그래프: 눈금, 이동평균(점선), 짚으면 그날 값 */
+function ecBigChart(x, hs) {
+  const ns = "http://www.w3.org/2000/svg", W = 1000, H = 260;
+  const box = document.createElement("div"); box.className = "echart";
+  if (hs.length < 2) { box.textContent = "그래프를 그릴 자료가 모자랍니다."; return box; }
+  const vs = hs.map(p => p[1]), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = (hi0 - lo0) * .08 || Math.abs(hi0) * .01 || 1;
+  const lo = lo0 - pad, hi = hi0 + pad, X = i => i / (hs.length - 1) * W, Y = v => (1 - (v - lo) / (hi - lo)) * H;
+  const plot = document.createElement("div"); plot.className = "ecplot";
+  const svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+  const up = vs.at(-1) >= vs[0]; svg.classList.add(up ? "up" : "dn");
+  const mk = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const { step, ticks } = ecNice(lo, hi, 4), dd = step >= 1 ? 0 : Math.min(x.d, Math.ceil(-Math.log10(step)));
+  for (const t of ticks) {
+    svg.append(mk("line", { x1: 0, x2: W, y1: Y(t), y2: Y(t), class: "grid", "vector-effect": "non-scaling-stroke" }));
+    const l = document.createElement("span"); l.className = "ylab"; l.style.top = (Y(t) / H * 100) + "%"; l.textContent = ecFmt(t, dd); plot.append(l);
+  }
+  /* 기간 첫 값 기준선 */
+  svg.append(mk("line", { x1: 0, x2: W, y1: Y(vs[0]), y2: Y(vs[0]), class: "base", "vector-effect": "non-scaling-stroke" }));
+  const d = hs.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+  svg.append(mk("path", { d: d + `L${W} ${H}L0 ${H}Z`, fill: "currentColor", opacity: ".10" }));
+  const ma = ecMA(hs);
+  if (ma) svg.append(mk("path", { d: ma.pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join(""), class: "ma", fill: "none", "vector-effect": "non-scaling-stroke" }));
+  svg.append(mk("path", { d, fill: "none", stroke: "currentColor", "stroke-width": "2", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+  const vline = mk("line", { y1: 0, y2: H, class: "vline", "vector-effect": "non-scaling-stroke", visibility: "hidden" }); svg.append(vline);
+  const dot = document.createElement("i"); dot.className = "ecdot"; dot.hidden = true;
+  const tip = document.createElement("span"); tip.className = "ectip"; tip.hidden = true;
+  plot.prepend(svg); plot.append(dot, tip);
+  const xl = document.createElement("div"); xl.className = "xlab";
+  const nx = 5; for (let k = 0; k < nx; k++) { const i = Math.round(k / (nx - 1) * (hs.length - 1)), s = document.createElement("span"); s.textContent = econRange === "1m" || econRange === "3m" ? hs[i][0].slice(5) : hs[i][0].slice(0, 7); xl.append(s); }
+  function show(clientX) {
+    const r = plot.getBoundingClientRect(), i = Math.max(0, Math.min(hs.length - 1, Math.round((clientX - r.left) / r.width * (hs.length - 1))));
+    const px = X(i) / W * 100, py = Y(hs[i][1]) / H * 100, ch = (hs[i][1] - vs[0]) / (vs[0] || 1) * 100;
+    vline.setAttribute("x1", X(i)); vline.setAttribute("x2", X(i)); vline.setAttribute("visibility", "visible");
+    dot.hidden = false; dot.style.left = px + "%"; dot.style.top = py + "%";
+    tip.hidden = false; tip.textContent = "";
+    const b1 = document.createElement("b"); b1.textContent = ecFmt(hs[i][1], x.d) + (x.u ? " " + x.u : "");
+    const s1 = document.createElement("span"); s1.textContent = hs[i][0] + (econRange === "5y" ? " 주" : "") + " · 기간 첫날 대비 " + (ch > 0 ? "+" : ch < 0 ? "−" : "") + Math.abs(ch).toFixed(2) + "%";
+    tip.append(b1, s1); tip.style.left = Math.min(Math.max(px, 18), 82) + "%";
+  }
+  function hide() { vline.setAttribute("visibility", "hidden"); dot.hidden = true; tip.hidden = true; }
+  plot.addEventListener("pointermove", e => show(e.clientX));
+  plot.addEventListener("pointerdown", e => show(e.clientX));
+  plot.addEventListener("pointerleave", hide);
+  box.addEventListener("click", e => e.stopPropagation());
+  const lg = document.createElement("div"); lg.className = "eclg";
+  const i0 = vs.indexOf(lo0), i1 = vs.indexOf(hi0);
+  const parts = [["기간", hs[0][0] + " ~ " + hs.at(-1)[0]], ["최저", ecFmt(lo0, x.d) + " (" + hs[i0][0] + ")"], ["최고", ecFmt(hi0, x.d) + " (" + hs[i1][0] + ")"]];
+  for (const [k, v] of parts) { const s = document.createElement("span"); const b = document.createElement("b"); b.textContent = k; s.append(b, " " + v); lg.append(s); }
+  if (ma) { const s = document.createElement("span"); s.className = "malg"; s.textContent = "점선: " + ma.n + (econRange === "5y" ? "주" : "일") + " 이동평균"; lg.append(s); }
+  box.append(plot, xl, lg);
+  return box;
+}
+function renderEcon() {
+  for (const b of $("ecSeg").children) b.setAttribute("aria-selected", String(b.dataset.r === econRange));
+  const body = $("ecBody"); body.textContent = "";
+  if (!econ) { $("ecWhen").textContent = ""; const p = document.createElement("p"); p.className = "empty"; p.textContent = econBusy ? "시세를 불러오는 중입니다." : "아직 받은 시세가 없습니다. 새로고침을 눌러 보세요."; body.append(p); return; }
+  const t = new Date(econ.updated);
+  $("ecWhen").textContent = isNaN(t) ? "" : iso(t) + " " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") + " 기준";
+  const rlabel = (EC_RANGES[econRange] || EC_RANGES["1m"])[0];
+  for (const [g, gname] of ECON_GROUPS) {
+    const its = econ.items.filter(x => x.g === g); if (!its.length) continue;
+    const sec = document.createElement("div"); sec.className = "ecgrp";
+    const h = document.createElement("h2"); h.textContent = gname;
+    const grid = document.createElement("div"); grid.className = "ecgrid";
+    for (const x of its) {
+      const big = econOpen === x.id, hs = ecHist(x), dl = ecDelta(x);
+      const c = document.createElement("div"); c.className = "ecard"; c.dataset.id = x.id; c.tabIndex = 0; c.setAttribute("role", "button"); c.setAttribute("aria-expanded", String(big));
+      const n = document.createElement("span"); n.className = "en"; n.textContent = x.name;
+      if (x.stale) { const em = document.createElement("em"); em.textContent = "· 지난 값"; n.append(em); }
+      const v = document.createElement("span"); v.className = "ev"; v.textContent = ecFmt(x.price, x.d);
+      if (x.u) { const sm = document.createElement("small"); sm.textContent = x.u; v.append(sm); }
+      /* 추이가 먼저: 고른 기간 동안의 변화를 크게, 전일 대비는 작게 */
+      const tr = document.createElement("span");
+      if (hs.length > 1) {
+        const a0 = hs[0][1], a1 = hs.at(-1)[1], pc = (a1 - a0) / (a0 || 1) * 100, df = a1 - a0;
+        tr.className = "etr " + ecCls(df);
+        tr.textContent = rlabel + " " + ecArrow(df) + " " + Math.abs(pc).toFixed(Math.abs(pc) < 10 ? 2 : 1) + "%";
+        if (x.u === "%") { const s = document.createElement("small"); s.textContent = (df > 0 ? "+" : df < 0 ? "−" : "") + ecFmt(Math.abs(df), 2) + "%p"; tr.append(" ", s); }
+      } else { tr.className = "etr flat"; tr.textContent = rlabel + " 추이 자료 없음"; }
+      const ch = document.createElement("span"); ch.className = "ec";
+      if (dl) {
+        const s = document.createElement("span"); s.className = ecCls(dl.c);
+        s.textContent = ecArrow(dl.c) + " " + ecFmt(Math.abs(dl.c), x.d) + (x.u === "%" ? "%p" : "") + " (" + (dl.p > 0 ? "+" : dl.p < 0 ? "−" : "") + Math.abs(dl.p).toFixed(2) + "%)";
+        ch.append("전일 ", s);
+      } else ch.textContent = "전일 비교 없음";
+      c.append(n, v, tr, ch, big ? ecBigChart(x, hs) : ecSpark(hs, false));
+      c.title = x.name + (x.at ? " · " + String(x.at).slice(0, 10) : "");
+      grid.append(c);
+    }
+    sec.append(h, grid); body.append(sec);
+  }
+}
+function ecToggle(c) { econOpen = econOpen === c.dataset.id ? null : c.dataset.id; renderEcon(); const n = $("ecBody").querySelector('.ecard[data-id="' + c.dataset.id + '"]'); if (n) { n.focus({ preventScroll: true }); if (econOpen) n.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
+$("ecBody").addEventListener("click", e => { const c = e.target.closest(".ecard"); if (c) ecToggle(c); });
+$("ecBody").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("ecard")) { e.preventDefault(); ecToggle(e.target); } });
+$("ecSeg").addEventListener("click", e => { const b = e.target.closest("button[data-r]"); if (!b) return; econRange = b.dataset.r; LS.set("nori.econRange.v1", econRange); renderEcon(); });
+$("ecReload").addEventListener("click", () => loadEcon(true));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && (state.view === "econ" || document.body.hasAttribute("data-home"))) loadEcon(); });
+setTimeout(() => loadEcon(), 1500);
+
+/* ---------- 관심종목 · 공시 ----------
+   관심종목은 store 컬렉션 "watch" {code, name, corp, mkt, order}로 기기 간 동기화된다.
+   공시는 GitHub Actions(tools/dart.mjs)가 econ-data 가지의 dart/<종목코드>.json에 회사별로 올려 둔 것을 읽는다. */
+const DART_BASE = "https://raw.githubusercontent.com/devdong95-bit/nori-app/econ-data/dart/";
+const watch = new Map();
+let wlSel = LS.get("nori.wlSel.v1", "all"), wlCorps = null, wlCorpsP = null, wlShow = 40, wlHitIx = -1;
+const wlCache = new Map(); // 종목코드 -> { at, rows|null }
+let econMode = LS.get("nori.econMode.v1", "market");
+function setEconMode(m) {
+  econMode = m === "watch" ? "watch" : "market"; LS.set("nori.econMode.v1", econMode);
+  $("econ").dataset.mode = econMode;
+  for (const b of $("ecSeg2").children) b.setAttribute("aria-selected", String(b.dataset.mode === econMode));
+  if (econMode === "watch") renderWatch();
+}
+$("ecSeg2").addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (b) setEconMode(b.dataset.mode); });
+function loadCorps() {
+  if (wlCorps) return Promise.resolve(wlCorps);
+  if (!wlCorpsP) wlCorpsP = fetch(DART_BASE + "corps.json?t=" + Math.floor(Date.now() / 36e5), { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status === 404 ? "종목 목록이 아직 준비되지 않았습니다" : "HTTP " + r.status); return r.json(); })
+    .then(j => (wlCorps = j.list.map(c => ({ code: c[0], name: c[1], corp: c[2], mkt: c[3] || "", key: c[1].toLowerCase().replace(/\s/g, "") }))))
+    .catch(e => { wlCorpsP = null; throw e; });
+  return wlCorpsP;
+}
+const wlMkt = m => m === "Y" ? "코스피" : m === "K" ? "코스닥" : "";
+function wlHits(q) {
+  q = q.trim().toLowerCase().replace(/\s/g, ""); if (!q || !wlCorps) return [];
+  /* 정확히 같은 것 → 앞부분이 같은 것 → 들어 있는 것. 같은 단계에서는 코스피·코스닥 상장사, 짧은 이름 먼저. */
+  const hit = [];
+  for (const c of wlCorps) {
+    const r = c.code === q || c.key === q ? 0 : c.key.startsWith(q) || c.code.startsWith(q) ? 1 : c.key.includes(q) ? 2 : -1;
+    if (r >= 0) hit.push([r, c.mkt ? 0 : 1, c.key.length, c]);
+  }
+  hit.sort((x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2]);
+  return hit.slice(0, 12).map(h => h[3]);
+}
+async function showHits() {
+  const ul = $("wlHits"), q = $("wlQ").value;
+  if (!q.trim()) { ul.hidden = true; return; }
+  try { await loadCorps(); } catch (e) { ul.textContent = ""; const li = document.createElement("li"); li.className = "none"; li.textContent = "종목 목록을 받지 못했습니다 (" + e.message + ")"; ul.append(li); ul.hidden = false; return; }
+  if ($("wlQ").value !== q) return;
+  const hs = wlHits(q); ul.textContent = ""; wlHitIx = hs.length ? 0 : -1;
+  if (!hs.length) { const li = document.createElement("li"); li.className = "none"; li.textContent = "맞는 상장사가 없습니다."; ul.append(li); }
+  hs.forEach((c, i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.dataset.code = c.code; b.setAttribute("role", "option"); if (i === 0) b.className = "on";
+    const n = document.createElement("span"); n.textContent = c.name;
+    const sm = document.createElement("small"); sm.textContent = c.code + (wlMkt(c.mkt) ? " · " + wlMkt(c.mkt) : "") + (watch.has(c.code) ? " · 추가됨" : "");
+    b.append(n, sm); li.append(b); ul.append(li);
+  });
+  ul.hidden = false;
+}
+$("wlQ").addEventListener("input", showHits);
+$("wlQ").addEventListener("focus", () => { loadCorps().catch(() => {}); if ($("wlQ").value.trim()) showHits(); });
+$("wlQ").addEventListener("keydown", e => {
+  const bs = [...$("wlHits").querySelectorAll("button")];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (!bs.length) return; e.preventDefault(); wlHitIx = (wlHitIx + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length; bs.forEach((b, i) => b.classList.toggle("on", i === wlHitIx)); bs[wlHitIx].scrollIntoView({ block: "nearest" }); }
+  else if (e.key === "Enter") { e.preventDefault(); if (bs[wlHitIx]) addWatch(bs[wlHitIx].dataset.code); }
+  else if (e.key === "Escape") $("wlHits").hidden = true;
+});
+$("wlHits").addEventListener("mousedown", e => e.preventDefault());
+$("wlHits").addEventListener("click", e => { const b = e.target.closest("button[data-code]"); if (b) addWatch(b.dataset.code); });
+document.addEventListener("click", e => { if (!e.target.closest("#wlFind")) $("wlHits").hidden = true; });
+async function addWatch(code) {
+  const c = (wlCorps || []).find(x => x.code === code); if (!c) return;
+  $("wlQ").value = ""; $("wlHits").hidden = true;
+  if (watch.has(code)) { wlSel = code; LS.set("nori.wlSel.v1", wlSel); renderWatch(); return; }
+  const order = Math.max(0, ...[...watch.values()].map(w => w.order || 0)) + 1;
+  const w = { code, name: c.name, corp: c.corp, mkt: c.mkt, order, createdAt: Date.now() };
+  watch.set(code, w); wlSel = code; LS.set("nori.wlSel.v1", wlSel); renderWatch();
+  const db = await dbP; if (db && !(await write(() => db.doc("watch/" + code).set(w)))) { watch.delete(code); renderWatch(); }
+}
+async function removeWatch(code) {
+  const prev = watch.get(code); if (!prev) return;
+  watch.delete(code); if (wlSel === code) { wlSel = "all"; LS.set("nori.wlSel.v1", wlSel); } renderWatch();
+  const db = await dbP; if (db && !(await write(() => db.doc("watch/" + code).delete()))) { watch.set(code, prev); renderWatch(); return; }
+  toast(prev.name + "을(를) 관심종목에서 뺐습니다.", "되돌리기", async () => { watch.set(code, prev); renderWatch(); const d = await dbP; if (d) write(() => d.doc("watch/" + code).set(Object.assign({}, prev, { updatedAt: Date.now() }))); });
+}
+async function wlRows(code) {
+  const c = wlCache.get(code); if (c && Date.now() - c.at < 5 * 60e3) return c.rows;
+  const r = await fetch(DART_BASE + code + ".json?t=" + Math.floor(Date.now() / 60e3), { cache: "no-store" });
+  let rows;
+  if (r.status === 404) rows = []; else if (!r.ok) throw new Error("HTTP " + r.status); else rows = await r.json();
+  wlCache.set(code, { at: Date.now(), rows }); return rows;
+}
+const wlSorted = () => [...watch.values()].sort((a, b) => (a.order || 0) - (b.order || 0));
+let wlRenderSeq = 0;
+async function renderWatch() {
+  const chips = $("wlChips"); chips.textContent = "";
+  const ws = wlSorted();
+  if (wlSel !== "all" && !watch.has(wlSel)) wlSel = "all";
+  if (ws.length) {
+    const all = document.createElement("button"); all.type = "button"; all.className = "wlchip all"; all.dataset.code = "all"; all.textContent = "전체"; all.setAttribute("aria-pressed", String(wlSel === "all")); chips.append(all);
+  }
+  for (const w of ws) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "wlchip"; b.dataset.code = w.code; b.setAttribute("aria-pressed", String(wlSel === w.code));
+    const n = document.createElement("span"); n.textContent = w.name;
+    const sm = document.createElement("small"); sm.textContent = w.code;
+    const x = document.createElement("span"); x.className = "x"; x.dataset.del = w.code; x.setAttribute("role", "button"); x.setAttribute("aria-label", w.name + " 빼기"); x.textContent = "✕";
+    b.append(n, sm, x); chips.append(b);
+  }
+  const list = $("wlList"), msg = $("wlMsg"), more = $("wlMore");
+  list.textContent = ""; more.hidden = true;
+  if (!ws.length) { msg.textContent = "위 칸에서 회사명이나 종목코드로 관심종목을 추가하면, 그 회사의 공시가 여기에 모입니다."; return; }
+  const codes = wlSel === "all" ? ws.map(w => w.code) : [wlSel];
+  const seq = ++wlRenderSeq; msg.textContent = "공시를 불러오는 중…";
+  const res = await Promise.allSettled(codes.map(wlRows));
+  if (seq !== wlRenderSeq) return;
+  const rows = [], bad = [];
+  res.forEach((r, i) => { if (r.status === "fulfilled") for (const x of r.value) rows.push([...x, codes[i]]); else bad.push(watch.get(codes[i]).name); });
+  rows.sort((a, b) => a[2] < b[2] ? 1 : -1);
+  const today = iso(new Date());
+  msg.textContent = (rows.length ? "최근 90일 공시 " + rows.length + "건" : "최근 90일 동안 올라온 공시가 없습니다.") + (bad.length ? " · 받지 못함: " + bad.join(", ") : "");
+  for (const x of rows.slice(0, wlShow)) {
+    const a = document.createElement("a"); a.href = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + encodeURIComponent(x[2]); a.target = "_blank"; a.rel = "noopener";
+    const d = document.createElement("span"); d.className = "d"; d.textContent = x[0];
+    const t = document.createElement("span"); t.className = "t";
+    if (x[0] === today) { const i = document.createElement("i"); i.textContent = "오늘"; t.append(i); }
+    t.append(x[1]);
+    const s2 = document.createElement("span"); s2.className = "s";
+    const w = watch.get(x[5]); s2.textContent = (wlSel === "all" && w ? w.name + " · " : "") + "제출 " + x[3];
+    a.append(d, t, s2); list.append(a);
+  }
+  if (rows.length > wlShow) { more.hidden = false; more.textContent = "더 보기 (" + (rows.length - wlShow) + "건 남음)"; }
+}
+$("wlChips").addEventListener("click", e => {
+  const x = e.target.closest("[data-del]"); if (x) { e.stopPropagation(); removeWatch(x.dataset.del); return; }
+  const b = e.target.closest(".wlchip"); if (!b) return;
+  wlSel = b.dataset.code; wlShow = 40; LS.set("nori.wlSel.v1", wlSel); renderWatch();
+});
+$("wlMore").addEventListener("click", () => { wlShow += 60; renderWatch(); });
+dbP.then(db => {
+  if (!db) return;
+  db.collection("watch").onSnapshot(snap => {
+    watch.clear();
+    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (v && v.code && v.name) watch.set(d.id, { code: String(v.code), name: String(v.name), corp: String(v.corp || ""), mkt: String(v.mkt || ""), order: Number(v.order) || 0, createdAt: Number(v.createdAt) || 0 }); }
+    if (state.view === "econ" && econMode === "watch") renderWatch();
+  }, () => {});
+});
+setEconMode(econMode);
+
 /* ---------- 휴대폰 첫 화면(메뉴 카드) ---------- */
 const phoneMq = matchMedia("(max-width:759px)");
-const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰" };
+const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈" };
 let homePushed = false;
 function homeSub(tab) {
   try {
@@ -2065,7 +2645,8 @@ function homeSub(tab) {
     if (tab === "todos") { const n = [...todos.values()].filter(t => !t.done).length; return n ? "남은 할일 " + n + "개" : "남은 할일 없음"; }
     if (tab === "notes") return "메모 " + notes.size + "개";
     if (tab === "places") { const t = today(), n = [...places.values()].filter(p => p.at && iso(new Date(p.at)) === t).length; return n ? "오늘 기록 " + n + "곳" : "오늘 기록 없음"; }
-    if (tab === "chat") return ai.key() ? "노리에게 말로 맡기기" : "API 키를 넣으면 시작";
+    if (tab === "econ") return econSub();
+    if (tab === "chat") return "Claude 앱에서 열기";
   } catch (e) {}
   return "";
 }
@@ -2081,14 +2662,15 @@ function renderHome() {
     b.type = "button"; b.className = "hcard"; b.dataset.tab = tab;
     for (const v of ["--accent", "--accent-ink", "--wash", "--on-accent"]) { const x = cs.getPropertyValue(v).trim(); if (x) b.style.setProperty(v, x); }
     const ic = document.createElement("span"); ic.className = "hi"; ic.setAttribute("aria-hidden", "true");
-    ic.textContent = HOME_ICON[tab] || (/가계/.test(name) ? "💰" : "•");
+    if (tab === "chat") { const im = document.createElement("img"); im.alt = ""; im.src = $("brandImg").src || drawIcon(); ic.append(im); ic.style.background = "none"; }
+    else ic.textContent = HOME_ICON[tab] || (/가계/.test(name) ? "💰" : "•");
     const t = document.createElement("b"); t.textContent = name;
     b.append(ic, t);
     const sub = homeSub(tab); if (sub) { const sm = document.createElement("small"); sm.textContent = sub; b.append(sm); }
     grid.append(b);
   }
 }
-$("homeGrid").addEventListener("click", e => { const b = e.target.closest(".hcard"); if (b) setTab(b.dataset.tab); });
+$("homeGrid").addEventListener("click", e => { const b = e.target.closest(".hcard"); if (!b) return; if (b.dataset.tab === "chat") { openNori(); return; } setTab(b.dataset.tab); });
 function leaveHome(tab) {
   const tb = $("tabs").querySelector('[data-tab="' + tab + '"]');
   $("backTitle").textContent = tb ? tb.textContent.trim() : "";
@@ -2269,12 +2851,32 @@ function goalRow(g) {
   const ctl = el("div", "ctl"), minus = el("button", "btn", "−"), plus = el("button", "btn", "+"), r = el("input");
   r.type = "range"; r.min = 0; r.max = 100; r.step = 5; r.value = g.progress; r.style.setProperty("--v", g.progress + "%");
   r.setAttribute("aria-label", g.title + " 진행률");
-  r.addEventListener("input", () => { p.textContent = r.value + "%"; r.style.setProperty("--v", r.value + "%"); });
+  const show = () => { p.textContent = r.value + "%"; r.style.setProperty("--v", r.value + "%"); };
+  r.addEventListener("input", show);
   r.addEventListener("change", () => commitGoal(Object.assign({}, g, { progress: Number(r.value) })));
+  /* 스크롤하다 손가락이 막대를 스쳐도 진행률이 바뀌지 않게: 막대는 직접 누르지 않고(pointer-events:none),
+     감싼 칸이 '분명히 가로로 끄는' 동작일 때만 값을 바꾼다. 세로 움직임·톡 누르기는 무시하고 화면 스크롤에 맡긴다. */
+  const wrap = el("div", "rng"); wrap.append(r);
+  let st = null;
+  const valAt = x => { const b = r.getBoundingClientRect(), t = 22, f = (x - b.left - t / 2) / Math.max(1, b.width - t); return Math.min(100, Math.max(0, Math.round(f * 20) * 5)); };
+  const end = ok => { if (!st) return; const was = st; st = null; wrap.classList.remove("drag");
+    if (!was.on) return;
+    if (ok && Number(r.value) !== g.progress) commitGoal(Object.assign({}, g, { progress: Number(r.value) })); else { r.value = g.progress; show(); } };
+  wrap.addEventListener("pointerdown", e => { if (e.button) return; st = { x: e.clientX, y: e.clientY, id: e.pointerId, on: false, mouse: e.pointerType === "mouse" };
+    if (st.mouse) { st.on = true; wrap.classList.add("drag"); wrap.setPointerCapture(e.pointerId); r.value = valAt(e.clientX); show(); e.preventDefault(); } });
+  wrap.addEventListener("pointermove", e => { if (!st || e.pointerId !== st.id) return;
+    if (!st.on) { const dx = Math.abs(e.clientX - st.x), dy = Math.abs(e.clientY - st.y);
+      if (dy > 8 && dy >= dx) { st = null; return; }          /* 세로로 움직였다 = 스크롤 */
+      if (dx < 12 || dx < dy * 2) return;                       /* 아직 가로인지 모르겠다 */
+      st.on = true; wrap.classList.add("drag"); try { wrap.setPointerCapture(e.pointerId); } catch {} }
+    r.value = valAt(e.clientX); show(); });
+  wrap.addEventListener("pointerup", e => { if (st && e.pointerId === st.id) end(true); });
+  wrap.addEventListener("pointercancel", () => end(false));
+  wrap.addEventListener("lostpointercapture", () => end(true));
   const bump = n => commitGoal(Object.assign({}, g, { progress: Math.min(100, Math.max(0, Math.round((g.progress + n) / 10) * 10)) }));
   minus.type = plus.type = "button"; minus.setAttribute("aria-label", "10% 줄이기"); plus.setAttribute("aria-label", "10% 늘리기");
   minus.addEventListener("click", () => bump(-10)); plus.addEventListener("click", () => bump(10));
-  ctl.append(minus, r, plus);
+  ctl.append(minus, wrap, plus);
   li.append(top, ctl);
   return li;
 }
@@ -2726,22 +3328,28 @@ function loadLeaflet() {
   });
   return leafletP;
 }
-/* 지도 모양: 이 기기에 저장. 모두 무료 공개 지도 타일이라 열쇠(API 키)가 필요 없다. */
-const MAP_KEY = "nori.mapStyle.v1", OSM_A = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', CARTO_A = OSM_A + ' &copy; <a href="https://carto.com/attributions">CARTO</a>';
+/* 지도 모양: 이 기기에 저장. 모두 열쇠(API 키) 없이 쓰는 공개 지도 타일이다.
+   CARTO 지도는 이제 API 키를 요구해 'API KEY REQUIRED' 그림만 나오므로 Esri 지도로 바꿨다(이름은 그대로 두어 저장된 선택이 이어진다). */
+const MAP_KEY = "nori.mapStyle.v1", OSM_A = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', ESRI_A = "Tiles &copy; Esri";
+const ESRI = n => "https://server.arcgisonline.com/ArcGIS/rest/services/" + n + "/MapServer/tile/{z}/{y}/{x}";
 const MAP_STYLES = {
   osm: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: OSM_A }],
-  voyager: ["https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: CARTO_A }],
-  light: ["https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: CARTO_A }],
-  dark: ["https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: CARTO_A }],
-  sat: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Tiles &copy; Esri" }]
+  voyager: [ESRI("World_Street_Map"), { maxZoom: 19, attribution: ESRI_A }],
+  light: [ESRI("Canvas/World_Light_Gray_Base"), { maxZoom: 19, maxNativeZoom: 16, attribution: ESRI_A }],
+  dark: [ESRI("Canvas/World_Dark_Gray_Base"), { maxZoom: 19, maxNativeZoom: 16, attribution: ESRI_A }],
+  sat: [ESRI("World_Imagery"), { maxZoom: 19, attribution: ESRI_A }]
 };
-let ltiles = null;
+let ltiles = null, mapFellBack = false;
 function setMapStyle(k) {
   if (!MAP_STYLES[k]) k = "osm";
   LS.set(MAP_KEY, k); $("mapStyle").value = k;
   if (!lmap || !window.L) return;
   if (ltiles) ltiles.remove();
   ltiles = window.L.tileLayer(...MAP_STYLES[k]).addTo(lmap); ltiles.bringToBack();
+  /* 타일이 계속 안 오면(막힘·장애) 다른 지도로 한 번 바꿔 준다. */
+  let bad = 0, good = 0; const me = ltiles;
+  me.on("tileload", () => { good++; });
+  me.on("tileerror", () => { if (++bad >= 6 && good === 0 && ltiles === me && !mapFellBack && navigator.onLine !== false) { mapFellBack = true; const nx = k === "voyager" ? "osm" : "voyager"; toast("지도를 불러오지 못해 다른 지도로 바꿨습니다."); setMapStyle(nx); } });
 }
 $("mapStyle").value = LS.get(MAP_KEY, "osm");
 $("mapStyle").addEventListener("change", e => setMapStyle(e.target.value));
@@ -2760,7 +3368,7 @@ async function drawPlaceMap(list) {
   lmap.invalidateSize();
   llayer.clearLayers(); lmarks.clear();
   note.hidden = list.length > 0;
-  note.textContent = places.size ? "이 날은 기록한 위치가 없습니다." : "아직 기록한 위치가 없습니다. 위의 자동 기록을 켜 보세요.";
+  note.textContent = places.size ? "이 날은 기록한 위치가 없습니다." : "아직 기록한 위치가 없습니다. 맨 아래 자동 기록을 켜 보세요.";
   const pts = list.map(p => [p.lat, p.lng]);
   const ink = getComputedStyle(document.body).getPropertyValue("--c-place-ink").trim() || "#a84a1c";
   if (pts.length > 1) L.polyline(pts, { color: ink, weight: 4, opacity: .85 }).addTo(llayer);
@@ -2926,7 +3534,8 @@ async function removeLedger(id) {
 const ledMonthEnd = ym => { const p = ym.split("-").map(Number); return iso(new Date(p[0], p[1], 0)); };
 let ledQ = { from: today().slice(0, 7) + "-01", to: ledMonthEnd(today().slice(0, 7)), cat: [], kind: [] };
 /* 입력 시트: 엑셀처럼 여러 줄을 한 번에 적고 ‘모두 저장’. 엑셀·구글시트에서 복사한 칸을 붙여 넣어도 된다.
-   열 순서: 일자, 카테고리, 구분, 차변금액, 대변금액, 비고, (관리항목...) */
+   일자는 시트 위 한 칸에서 한 번만 고르고, 아래 여러 줄(카테고리·구분·금액)이 모두 그 날짜로 저장된다(한 날짜 : 여러 건).
+   열 순서: 카테고리, 구분, 차변금액, 대변금액, 비고, (관리항목...) */
 const LED_BLANK_ROWS = 5;
 /* 날짜는 yyyy-mm-dd 글자로 받는다. 숫자만 쳐도 하이픈이 들어가고, 칸을 벗어나면 12/19, 2026.12.19 같은 꼴도 고친다. */
 function ledDateTyping(i) {
@@ -2946,7 +3555,7 @@ function ledAttachPicker(inp) {
 /* 다른 화면의 날짜 칸도 가계부와 같은 yyyy-mm-dd 글자 칸 + 📅 고르기로 바꾼다. */
 for (const id of ["evDate", "evEndDate", "evUntil", "todoDate", "todoDue", "placeDate"]) {
   const i = $(id); if (!i) continue;
-  i.type = "text"; i.classList.add("ldate"); i.inputMode = "numeric"; i.maxLength = 10; i.placeholder = "yyyy-mm-dd"; i.autocomplete = "off";
+  i.type = "text"; i.classList.add("ldate"); i.inputMode = "numeric"; i.maxLength = 10; i.autocomplete = "off";
   ledAttachPicker(i);
 }
 /* 칸을 벗어나기 전(변경 이벤트·Enter 저장)에도 형식을 맞춰 둔다. */
@@ -2963,7 +3572,7 @@ function fillSelect(sel, list, keep) {
   for (const v of opts) { const o = el("option", null, v); o.value = v; sel.append(o); }
   sel.value = cur;
 }
-const ledCols = () => ["date", "cat", "kind", "debit", "credit", "memo", ...ledItems().map(it => it.key)];
+const ledCols = () => ["cat", "kind", "debit", "credit", "memo", ...ledItems().map(it => it.key)];
 const ledTodayParse = s => {
   s = String(s || "").trim().replace(/\s+/g, "");
   if (!s) return "";
@@ -2989,7 +3598,6 @@ function ledRowKinds(tr) {
   ledRowRules(tr);
 }
 function ledSetRow(tr, x) {
-  ledCell(tr, "date").value = x.date || "";
   fillSelect(ledCell(tr, "cat"), ["", ...ledCats()], x.cat || ledCatOfKind(x.kind || "") || "");
   ledCell(tr, "cat").options[0].textContent = "";
   ledCell(tr, "kind").value = x.kind || "";
@@ -3000,7 +3608,6 @@ function ledSetRow(tr, x) {
 function ledAddRow(x, before) {
   const tb = $("ledSheetBody"), tr = el("tr"), n = ++ledRowN;
   const mk = (key, node) => { const td = el("td"); node.dataset.k = key; node.setAttribute("aria-label", key); td.append(node); tr.append(td); return node; };
-  const date = mk("date", el("input")); date.inputMode = "numeric"; date.maxLength = 10; date.autocomplete = "off"; date.className = "ldate"; ledAttachPicker(date);
   mk("cat", el("select")).parentElement.className = "ck";
   const kind = mk("kind", el("input")); kind.parentElement.className = "ck"; kind.maxLength = 40; kind.autocomplete = "off"; kind.setAttribute("list", "ledKL" + n);
   const dl = el("datalist"); dl.id = "ledKL" + n; kind.after(dl);
@@ -3012,16 +3619,16 @@ function ledAddRow(x, before) {
     else { i = el("input"); i.type = it.type === "date" ? "date" : "text"; i.maxLength = 200; i.autocomplete = "off"; if (it.type === "number") { i.inputMode = "numeric"; i.className = "amt"; } }
     mk(it.key, i);
   }
-  const labels = { date: "일자", cat: "카테고리", kind: "구분", debit: "차변금액", credit: "대변금액", memo: "비고" };
+  const labels = { cat: "카테고리", kind: "구분", debit: "차변금액", credit: "대변금액", memo: "비고" };
   for (const it of ledItems()) labels[it.key] = String(it.label || it.key);
   tr.querySelectorAll("[data-k]").forEach(c => c.setAttribute("aria-label", labels[c.dataset.k] || c.dataset.k));
   const td = el("td", "rx"), xb = el("button", "x", "✕"); xb.type = "button"; xb.tabIndex = -1; xb.setAttribute("aria-label", "이 줄 비우기"); td.append(xb); tr.append(td);
   if (before) tb.insertBefore(tr, before); else tb.append(tr);
-  ledSetRow(tr, x || { date: "" });
+  ledSetRow(tr, x || {});
   if (x && x.id) { tr.dataset.id = x.id; tr.title = "저장된 내역을 고치는 중"; }
   return tr;
 }
-function ledRowBlank(tr) { return ["date", "cat", "kind", "debit", "credit", "memo", ...ledItems().map(it => it.key)].every(k => { const c = ledCell(tr, k); return !c || !c.value.trim(); }); }
+function ledRowBlank(tr) { return ["cat", "kind", "debit", "credit", "memo", ...ledItems().map(it => it.key)].every(k => { const c = ledCell(tr, k); return !c || !c.value.trim(); }); }
 function ledEnsureBlank() {
   const tb = $("ledSheetBody");
   while (tb.children.length < LED_BLANK_ROWS) ledAddRow();
@@ -3034,10 +3641,10 @@ function ledSheetState() {
   $("ledSaveAll").textContent = filled.length ? filled.length + "줄 저장" : "모두 저장";
   $("ledSaveAll").disabled = !filled.length;
   $("ledClear").hidden = !filled.length;
-  renderLedgerMarks();
+  renderLedgerMarks(); ledDateInfo();
 }
 function ledReadRow(tr) {
-  const date = ledTodayParse(ledCell(tr, "date").value), kind = ledCell(tr, "kind").value.trim().slice(0, 40), cat = ledCell(tr, "cat").value || ledCatOfKind(kind), on = ledOn(cat, kind);
+  const date = ledTodayParse($("ledDate").value), kind = ledCell(tr, "kind").value.trim().slice(0, 40), cat = ledCell(tr, "cat").value || ledCatOfKind(kind), on = ledOn(cat, kind);
   const debit = on.has("debit") ? amt(ledCell(tr, "debit").value) : 0, credit = on.has("credit") ? amt(ledCell(tr, "credit").value) : 0;
   if (!isDate(date)) return { err: "일자" };
   if (!ledCell(tr, "cat").value) return { err: "카테고리" };
@@ -3056,14 +3663,18 @@ function ledReadRow(tr) {
 async function ledSaveAll() {
   const rows = [...$("ledSheetBody").children].filter(r => r.dataset.id || !ledRowBlank(r));
   let ok = 0, edited = 0, bad = 0;
+  if (rows.length && !isDate(ledTodayParse($("ledDate").value))) {
+    $("ledDate").setAttribute("data-miss", ""); $("ledErr").textContent = "위의 일자를 먼저 넣어 주세요. 아래 줄은 모두 그 날짜로 저장됩니다."; $("ledDate").focus(); return;
+  }
+  $("ledDate").removeAttribute("data-miss");
   for (const tr of rows) {
     const r = ledReadRow(tr);
-    for (const k of ["date", "cat", "kind"]) { const c = ledCell(tr, k); c.closest("td").toggleAttribute("data-miss", !c.value.trim()); }
+    for (const k of ["cat", "kind"]) { const c = ledCell(tr, k); c.closest("td").toggleAttribute("data-miss", !c.value.trim()); }
     if (r.err) { tr.dataset.err = r.err; tr.title = r.err + "을(를) 넣어 주세요"; bad++; continue; }
     delete tr.dataset.err;
     if (await commitLedger(r.x)) { tr.remove(); ok++; if (r.edit) edited++; } else bad++;
   }
-  $("ledErr").textContent = bad ? bad + "줄은 저장하지 못했습니다. 빨간 줄의 빈 칸을 채워 주세요. 일자·카테고리·구분은 필수, 금액은 차변·대변 중 하나." : "";
+  $("ledErr").textContent = bad ? bad + "줄은 저장하지 못했습니다. 빨간 줄의 빈 칸을 채워 주세요. 카테고리·구분은 필수, 금액은 차변·대변 중 하나." : "";
   ledEnsureBlank(); renderLedger();
   if (ok) toast(ok + "줄을 가계부에 저장했습니다" + (edited ? " (고친 것 " + edited + "줄)" : "") + ".");
 }
@@ -3076,15 +3687,19 @@ function ledPaste(e) {
   e.preventDefault();
   const cols = ledCols(), lines = text.replace(/\r/g, "").replace(/\n$/, "").split("\n").map(l => l.split("\t"));
   let tr = c.closest("tr"); const c0 = cols.indexOf(c.dataset.k);
+  /* 붙여 넣은 첫 칸이 날짜면(예전 시트 형식) 떼어 내고, 위의 일자가 비어 있으면 그 날짜로 채운다. */
+  if (c0 === 0 && lines.every(l => l.length > 1 && ledTodayParse(l[0]))) {
+    if (!isDate(ledTodayParse($("ledDate").value))) { $("ledDate").value = ledTodayParse(lines[0][0]); $("ledDate").removeAttribute("data-miss"); }
+    for (const l of lines) l.shift();
+  }
   for (const cells of lines) {
     if (!tr) tr = ledAddRow();
-    const x = { date: ledCell(tr, "date").value };
-    for (const k of cols) { const el2 = ledCell(tr, k); if (el2 && k !== "date") x[k] = el2.value; }
+    const x = {};
+    for (const k of cols) { const el2 = ledCell(tr, k); if (el2) x[k] = el2.value; }
     x.extra = {}; for (const it of ledItems()) x.extra[it.key] = x[it.key];
     cells.forEach((v, j) => {
       const k = cols[c0 + j]; v = v.trim(); if (!k) return;
-      if (k === "date") x.date = ledTodayParse(v) || x.date;
-      else if (LED_BASE.includes(k) || ["cat", "kind"].includes(k)) x[k] = v;
+      if (LED_BASE.includes(k) || ["cat", "kind"].includes(k)) x[k] = v;
       else x.extra[k] = v;
     });
     if (x.cat && !ledCats().includes(x.cat) && ledCatOfKind(x.kind)) x.cat = "";
@@ -3127,21 +3742,44 @@ $("ledSheetBody").addEventListener("keydown", e => {
 $("ledAddRow").addEventListener("click", () => { ledAddRow(); ledSheetState(); });
 $("ledClear").addEventListener("click", () => { $("ledSheetBody").textContent = ""; $("ledErr").textContent = ""; ledEnsureBlank(); });
 $("ledSaveAll").addEventListener("click", ledSaveAll);
-function ledEditInSheet(x) {
-  const tb = $("ledSheetBody");
-  let tr = tb.querySelector('tr[data-id="' + x.id + '"]');
-  if (!tr) tr = ledAddRow(x, tb.firstElementChild);
-  ledSheetState(); ledFocus(tr, "debit");
-  $("ledSheetWrap").scrollIntoView({ block: "nearest", behavior: "smooth" });
+/* 저장된 내역을 고칠 때는 그 날짜의 내역을 모두 시트로 불러온다(한 날짜 : 여러 건).
+   다른 날짜를 고치던 줄은 내려놓고, 새로 적던 줄은 남겨 두어 바뀐 일자로 저장된다. */
+function ledLoadDate(date, focusId) {
+  const tb = $("ledSheetBody"), cur = ledTodayParse($("ledDate").value);
+  if (cur !== date) {
+    for (const r of [...tb.children]) if (r.dataset.id) r.remove();
+    const kept = [...tb.children].some(r => !ledRowBlank(r));
+    $("ledDate").value = date; $("ledDate").removeAttribute("data-miss"); $("ledDate").removeAttribute("data-bad");
+    if ($("ledErr").textContent.startsWith("위의 일자")) $("ledErr").textContent = "";
+    if (kept) toast("일자를 " + date + "로 바꿨습니다. 새로 적던 줄도 이 날짜로 저장됩니다.");
+  }
+  const day = [...ledgers.values()].filter(x => x.date === date).sort((a, b) => a.createdAt - b.createdAt);
+  let anchor = tb.firstElementChild;
+  for (const x of day) if (!tb.querySelector('tr[data-id="' + x.id + '"]')) ledAddRow(x, anchor);
+  ledEnsureBlank();
+  const tr = focusId && tb.querySelector('tr[data-id="' + focusId + '"]');
+  if (tr) ledFocus(tr, "debit");
+  $("ledDateBar").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function ledEditInSheet(x) { setLedMode("input"); ledLoadDate(x.date, x.id); }
+function ledDateInfo() {
+  const box = $("ledDateInfo"); box.textContent = "";
+  const d = ledTodayParse($("ledDate").value);
+  if (!isDate(d)) { box.append(el("span", null, "아래 모든 줄이 이 날짜로 저장됩니다.")); return; }
+  const day = [...ledgers.values()].filter(x => x.date === d);
+  const open = new Set([...$("ledSheetBody").children].map(r => r.dataset.id).filter(Boolean));
+  const rest = day.filter(x => !open.has(x.id)).length;
+  box.append(el("span", null, kDate(d) + " · 저장된 내역 " + day.length + "건"));
+  if (rest) { const b = el("button", "link", "불러와서 고치기"); b.type = "button"; b.addEventListener("click", () => ledLoadDate(d)); box.append(b); }
 }
 function renderLedgerMarks() {
   const ids = new Set([...$("ledSheetBody").children].map(r => r.dataset.id).filter(Boolean));
   for (const r of $("ledList").children) r.setAttribute("aria-current", String(ids.has(r.dataset.id)));
 }
-const LED_REQ_LABELS = ["일자", "카테고리", "구분"];
+const LED_REQ_LABELS = ["카테고리", "구분"];
 function buildLedHead() {
   const tr = $("ledSheetHead"); tr.textContent = "";
-  for (const t of ["일자", "카테고리", "구분", "차변금액", "대변금액", "비고", ...ledItems().map(it => String(it.label || it.key)), ""]) {
+  for (const t of ["카테고리", "구분", "차변금액", "대변금액", "비고", ...ledItems().map(it => String(it.label || it.key)), ""]) {
     const th = el("th", null, t);
     if (LED_REQ_LABELS.includes(t)) { th.classList.add("req"); th.title = "필수 입력"; }
     tr.append(th);
@@ -3221,10 +3859,116 @@ function renderLedgerRows() {
   if (list.length) for (const [k, v] of [["차변", dr], ["대변", cr], ["차액", dr - cr]]) { const s2 = el("span", null, k + " "); s2.append(el("b", null, (v < 0 ? "−" : "") + (won(Math.abs(v)) || "0") + "원")); sum.append(s2); }
 }
 function renderLedger() {
-  renderLedgerRows(); renderLedgerMarks();
+  renderLedgerRows(); renderLedgerMarks(); renderLedStats();
+}
+/* ---------- 가계부 탭: 입력 / 조회 / 분석 ---------- */
+function setLedMode(m) {
+  if (!["input", "query", "stats"].includes(m)) m = "input";
+  $("ledger").dataset.mode = m; LS.set("nori.ledMode.v1", m);
+  for (const b of $("ledSeg").children) b.setAttribute("aria-selected", String(b.dataset.mode === m));
+  if (m === "stats") renderLedStats();
+}
+$("ledSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLedMode(b.dataset.mode); });
+let ledA = { from: today().slice(0, 4) + "-01-01", to: today().slice(0, 4) + "-12-31" };
+function ledAPreset(p) {
+  const t = today(), y = t.slice(0, 4), ym = t.slice(0, 7);
+  if (p === "m") ledA = { from: ym + "-01", to: ledMonthEnd(ym) };
+  else if (p === "y") ledA = { from: y + "-01-01", to: y + "-12-31" };
+  else { const d = parse(t); const s = new Date(d.getFullYear(), d.getMonth() - 11, 1); ledA = { from: iso(s), to: ledMonthEnd(ym) }; }
+  $("ledAFrom").value = ledA.from; $("ledATo").value = ledA.to; renderLedStats();
+}
+$("ledAQ").addEventListener("click", e => { const b = e.target.closest("[data-pre]"); if (b) ledAPreset(b.dataset.pre); });
+$("ledAQ").addEventListener("submit", e => {
+  e.preventDefault();
+  let from = ledTodayParse($("ledAFrom").value), to = ledTodayParse($("ledATo").value);
+  if (from && to && from > to) [from, to] = [to, from];
+  ledA = { from: isDate(from) ? from : "", to: isDate(to) ? to : "" };
+  $("ledAFrom").value = ledA.from; $("ledATo").value = ledA.to; renderLedStats();
+});
+const wonT = v => (v < 0 ? "−" : "") + (won(Math.abs(v)) || "0") + "원";
+const wonS = v => { const a = Math.abs(v); return a >= 1e8 ? +(a / 1e8).toFixed(1) + "억" : a >= 1e4 ? Math.round(a / 1e4).toLocaleString("ko-KR") + "만" : won(a) || "0"; };
+let ledCatOpen = new Set();
+function renderLedStats() {
+  if ($("ledger").dataset.mode !== "stats") return;
+  const list = [...ledgers.values()].filter(x => (!ledA.from || x.date >= ledA.from) && (!ledA.to || x.date <= ledA.to));
+  let dr = 0, cr = 0; for (const x of list) { dr += x.debit; cr += x.credit; }
+  const kpi = $("ledKpi"); kpi.textContent = "";
+  for (const [k, v] of [["차변 합계", wonT(dr)], ["대변 합계", wonT(cr)], ["순액 (대변−차변)", wonT(cr - dr)], ["건수", list.length + "건"]]) { const d = el("div"); d.append(el("span", null, k), el("b", null, v)); kpi.append(d); }
+  $("ledAEmpty").hidden = list.length > 0;
+  for (const c of document.querySelectorAll("#ledViewA .lacard")) c.hidden = !list.length;
+  if (!list.length) return;
+  /* 월별: 기간 안의 모든 달(빈 달 포함) */
+  const months = [], first = (ledA.from || list.reduce((m, x) => x.date < m ? x.date : m, "9999")).slice(0, 7), last = (ledA.to || list.reduce((m, x) => x.date > m ? x.date : m, "0000")).slice(0, 7);
+  for (let [y, m] = first.split("-").map(Number); months.length < 240; m++) { if (m > 12) { m = 1; y++; } const k = y + "-" + pad(m); months.push(k); if (k >= last) break; }
+  const mm = new Map(months.map(k => [k, { dr: 0, cr: 0, n: 0 }]));
+  for (const x of list) { const v = mm.get(x.date.slice(0, 7)); if (v) { v.dr += x.debit; v.cr += x.credit; v.n++; } }
+  const max = Math.max(1, ...[...mm.values()].flatMap(v => [v.dr, v.cr]));
+  const step = (() => { const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(f => f * p).find(s => s >= raw); })(), top = Math.ceil(max / step) * step;
+  const H = 200, padL = 46, padB = 24, colW = Math.max(36, Math.floor((($("ledMonthly").clientWidth || 640) - padL - 8) / months.length)), W = padL + colW * months.length + 8, bw = Math.max(6, Math.min(20, Math.floor((colW - 10) / 2) - 1));
+  const NS = "http://www.w3.org/2000/svg", mk = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+  const svg = mk("svg", { width: W, height: H + padB, viewBox: "0 0 " + W + " " + (H + padB), role: "img", "aria-label": "월별 차변·대변 막대 그래프" });
+  const y = v => 8 + (H - 8) * (1 - v / top);
+  const g = mk("g", { class: "g" });
+  for (let v = 0; v <= top + 1e-9; v += step) { g.append(mk("line", { class: "grid", x1: padL, x2: W, y1: y(v), y2: y(v) })); const t = mk("text", { x: padL - 6, y: y(v) + 4, "text-anchor": "end" }); t.textContent = wonS(v); g.append(t); }
+  svg.append(g);
+  const tip = $("ledTip"), box = $("ledMonthly");
+  months.forEach((k, i) => {
+    const v = mm.get(k), x0 = padL + i * colW, cx = x0 + colW / 2, c = mk("g", { class: "col" });
+    c.append(mk("rect", { class: "hit", x: x0, y: 0, width: colW, height: H }));
+    const bar = (val, x, fill) => { if (!val) return; const h = Math.max(2, H - y(val)), r = Math.min(4, bw / 2, h); c.append(mk("path", { fill, d: "M" + x + "," + H + "V" + (H - h + r) + "q0,-" + r + " " + r + ",-" + r + "H" + (x + bw - r) + "q" + r + ",0 " + r + "," + r + "V" + H + "Z" })); };
+    bar(v.dr, cx - bw - 1, "var(--dr)"); bar(v.cr, cx + 1, "var(--cr)");
+    const t = mk("text", { x: cx, y: H + 16, "text-anchor": "middle" }); t.textContent = months.length > 12 && i % 3 && i !== months.length - 1 ? "" : (first.slice(0, 4) !== last.slice(0, 4) && (k.endsWith("-01") || i === 0) ? k.slice(2, 4) + "년 " : "") + (+k.slice(5)) + "월";
+    const tg = mk("g", { class: "g" }); tg.append(t); c.append(tg);
+    c.addEventListener("pointerenter", () => {
+      tip.textContent = ""; tip.append(el("b", null, k.slice(0, 4) + "년 " + (+k.slice(5)) + "월"), el("br"));
+      for (const [nm, val, col] of [["차변", v.dr, "var(--dr)"], ["대변", v.cr, "var(--cr)"]]) { const i2 = el("i"); i2.style.background = col; tip.append(i2, document.createTextNode(nm + " " + wonT(val)), el("br")); }
+      tip.append(document.createTextNode(v.n + "건"));
+      tip.hidden = false;
+      const cr2 = $("ledMonthly").getBoundingClientRect(), card = box.parentElement.getBoundingClientRect();
+      let left = cr2.left - card.left + cx - box.scrollLeft + 10; if (left + tip.offsetWidth > card.width - 6) left = cr2.left - card.left + cx - box.scrollLeft - tip.offsetWidth - 10;
+      tip.style.left = Math.max(6, left) + "px"; tip.style.top = (cr2.top - card.top + 10) + "px";
+    });
+    c.addEventListener("pointerleave", () => { tip.hidden = true; });
+    svg.append(c);
+  });
+  box.textContent = ""; box.append(svg);
+  const mt = $("ledMTbl"); mt.textContent = "";
+  const th = el("thead"), hr = el("tr"); for (const t of ["월", "차변", "대변", "순액", "건수"]) hr.append(el("th", t === "월" ? null : "n", t)); th.append(hr);
+  const tb = el("tbody"); for (const k of months) { const v = mm.get(k), r = el("tr"); r.append(el("td", null, k), el("td", "n", won(v.dr) || "0"), el("td", "n", won(v.cr) || "0"), el("td", "n", wonT(v.cr - v.dr)), el("td", "n", v.n)); tb.append(r); }
+  mt.append(th, tb);
+  /* 카테고리별 → 구분별 */
+  const cm = new Map();
+  for (const x of list) {
+    const c = cm.get(x.cat || "(없음)") || { dr: 0, cr: 0, n: 0, kinds: new Map() }; c.dr += x.debit; c.cr += x.credit; c.n++;
+    const kk = c.kinds.get(x.kind || "(없음)") || { dr: 0, cr: 0, n: 0 }; kk.dr += x.debit; kk.cr += x.credit; kk.n++; c.kinds.set(x.kind || "(없음)", kk); cm.set(x.cat || "(없음)", c);
+  }
+  const cmax = Math.max(1, ...[...cm.values()].flatMap(c => [c.dr, c.cr]));
+  const bars = (v, mx) => { const b = el("div", "bars"); for (const [cls, val] of [["dr", v.dr], ["cr", v.cr]]) { const r = el("div", "br" + (val ? "" : " z")), bb = el("span", "bar " + cls); bb.style.width = (val / mx * 78) + "%"; r.append(bb, el("span", null, val ? won(val) : "−")); r.title = (cls === "dr" ? "차변 " : "대변 ") + wonT(val); b.append(r); } return b; };
+  const cats = $("ledCats"); cats.textContent = "";
+  for (const [name, c] of [...cm].sort((a, b) => (b[1].dr + b[1].cr) - (a[1].dr + a[1].cr))) {
+    const row = el("button", "crow"); row.type = "button"; row.setAttribute("aria-expanded", String(ledCatOpen.has(name)));
+    const nm = el("div", "nm", (ledCatOpen.has(name) ? "▾ " : "▸ ") + name); nm.append(el("small", null, c.n + "건 · 순액 " + wonT(c.cr - c.dr)));
+    row.append(nm, bars(c, cmax));
+    row.addEventListener("click", () => { ledCatOpen.has(name) ? ledCatOpen.delete(name) : ledCatOpen.add(name); renderLedStats(); });
+    cats.append(row);
+    if (ledCatOpen.has(name)) for (const [kn, k] of [...c.kinds].sort((a, b) => (b[1].dr + b[1].cr) - (a[1].dr + a[1].cr))) {
+      const r = el("div", "crow sub"), n2 = el("div", "nm", kn); n2.append(el("small", null, k.n + "건")); r.append(n2, bars(k, cmax)); cats.append(r);
+    }
+  }
 }
 buildLedHead();
+ledAttachPicker($("ledDate"));
+$("ledDate").addEventListener("input", () => { $("ledDate").removeAttribute("data-miss"); if ($("ledErr").textContent.startsWith("위의 일자")) $("ledErr").textContent = ""; ledDateInfo(); });
+$("ledDate").addEventListener("change", ledDateInfo);
+$("ledDate").addEventListener("keydown", e => {
+  if (e.isComposing || e.key !== "Enter") return;
+  e.preventDefault();
+  if (e.ctrlKey || e.metaKey) { ledSaveAll(); return; }
+  ledDateFix($("ledDate")); ledFocus($("ledSheetBody").querySelector("tr:not([data-id])") || $("ledSheetBody").firstElementChild, "cat");
+});
 ledQInit();
+$("ledAFrom").value = ledA.from; $("ledATo").value = ledA.to; ledAttachPicker($("ledAFrom")); ledAttachPicker($("ledATo"));
+setLedMode(LS.get("nori.ledMode.v1", "input"));
 ledEnsureBlank();
 dbP.then(db => {
   if (!db) return;
@@ -3591,6 +4335,18 @@ function renderPerm() {
     : d.busy ? "동기화하는 중…" : d.lastErr ? syncWhy(d.lastErr) + (d.lastOk ? " (마지막 성공: " + ago(d.lastOk) + ")" : "") : d.lastOk ? "Google 드라이브에 저장됨 · " + ago(d.lastOk) : "아직 동기화하지 않았습니다.",
     !auth.connected() ? null : auth.missing().length || (d.lastErr && /scope|permission|insufficient/i.test(d.lastErr.message || "")) ? permBtnEl("권한 다시 받기", () => auth.connect(true).catch(() => {}))
       : permBtnEl("지금 동기화", () => auth.valid() ? drive.run() : auth.refresh().catch(() => {}))));
+  // Claude 앱의 노리 연결
+  if (auth.connected()) {
+    const bs = bridge.state(), em = bs.lastErr ? String(bs.lastErr.message || bs.lastErr.code || "") : "";
+    const note = auth.missing().includes("bridge") ? "Claude 앱에서 노리와 대화한 내용을 여기에 반영하려면 '권한 다시 받기'를 누르고 모든 항목을 체크해 주세요."
+      : /has not been used|is disabled|SERVICE_DISABLED|accessNotConfigured/i.test(em) ? "Google Cloud의 nori 프로젝트에서 'Google Sheets API'를 '사용'으로 켜 주세요."
+      : em ? "연결 시트에 쓰지 못했습니다. 오류: " + em.slice(0, 140)
+      : bs.lastOk ? "Claude 앱의 노리와 연결됨 · " + ago(bs.lastOk) + " · 내 드라이브의 '노비서 노리 연결' 시트로 주고받습니다."
+      : "다음 동기화 때 내 드라이브에 '노비서 노리 연결' 시트를 만들어 Claude 앱의 노리와 잇습니다.";
+    const act = auth.missing().includes("bridge") ? permBtnEl("권한 다시 받기", () => auth.connect(true).catch(() => {}))
+      : (() => { const l = document.createElement("a"); l.className = "btn"; l.href = "https://claude.ai/artifact/65Gyp6UuLjH7DF6REikQJY"; l.target = "_blank"; l.rel = "noopener"; l.textContent = "노리 열기"; return l; })();
+    list.append(permRow("Claude 앱의 노리", note, act));
+  }
   // 알림
   const N = "Notification" in window ? Notification.permission : "unsupported";
   if (N === "granted") list.append(permRow("알림", "앱이 열려 있을 때 일정 알림을 휴대폰·PC 알림으로도 띄웁니다. 앱을 닫아 두었을 때는 Google 캘린더 알림이 대신 옵니다.", permDone("켜짐")));
@@ -3602,10 +4358,11 @@ function renderPerm() {
   else list.append(permRow("앱으로 설치", "Chrome 메뉴(⋮)에서 '앱 설치' 또는 '홈 화면에 추가'를 누르면 설치됩니다.", null));
   // 노리 대화 (Claude API)
   {
-    const k = ai.key(), r = permRow("노리 대화 (Claude API)", k ? "키 저장됨 · …" + k.slice(-4) + " · 이 기기에만 저장" : "Claude Console에서 만든 API 키를 넣으면 노리와 대화할 수 있습니다.", null), d = r.querySelector("div");
+    const k = ai.key(), r = permRow("앱 안 노리 대화 (Claude API 키, 유료)", k ? "키 저장됨 · …" + k.slice(-4) + " · 이 기기에만 저장" : "Claude Console에서 만든 API 키를 넣으면 노리와 대화할 수 있습니다.", null), d = r.querySelector("div");
     const sel = document.createElement("select"); sel.setAttribute("aria-label", "노리가 쓸 모델");
     for (const [id, label] of AI_MODELS) { const o = document.createElement("option"); o.value = id; o.textContent = label; sel.append(o); }
     sel.value = ai.model(); sel.addEventListener("change", () => { ai.setModel(sel.value); toast("노리 모델을 바꿨습니다: " + sel.selectedOptions[0].textContent); });
+    { const go = permBtnEl("앱 안에서 열기", () => { setPermOpen(false); openInAppChat(); }); go.style.marginTop = "6px"; d.append(go); }
     if (k) { d.append(sel); const out = permBtnEl("키 지우기", () => { if (out.dataset.armed) { ai.setKey(""); renderPerm(); } else { out.dataset.armed = "1"; out.textContent = "한 번 더 누르면 지움"; } }); r.append(out); }
     else {
       const i = document.createElement("input"); i.type = "password"; i.placeholder = "sk-ant-…"; i.autocomplete = "off";
@@ -4476,9 +5233,9 @@ function start(saved) {
     return o;
   });
   if (typeof saved.draft === "string") { input.value = saved.draft; fit(); }
-  if (["notes", "todos", "places", "ledger"].includes(saved.view)) state.view = saved.view;
+  if (["notes", "todos", "places", "ledger", "econ"].includes(saved.view)) state.view = saved.view;
   if (MODES.includes(saved.mode)) state.mode = saved.mode;
-  setTab(["chat", "notes", "todos", "places", "ledger"].includes(saved.tab) ? saved.tab : state.view);
+  setTab(["chat", "notes", "todos", "places", "ledger", "econ"].includes(saved.tab) ? saved.tab : state.view);
   try { if (localStorage.getItem("hub.chatopen.v1") === "1") setChatOpen(true, true); } catch (e) {}
   renderAll(); renderChat(); renderNotes(); renderTodos();
   /* 휴대폰은 늘 메뉴 카드에서 시작한다. */

@@ -3912,13 +3912,12 @@ function goalItems(g) {
   if (items.length) {
     const ul = el("ul", "gilist");
     for (const it of items) {
-      const li = el("li", "gi" + (it.done ? " done" : "")), lab = el("label"), c = el("input"), x = el("button", "gix", "×");
+      const li = el("li", "gi" + (it.done ? " done" : "")), lab = el("label"), c = el("input");
       c.type = "checkbox"; c.checked = it.done;
       c.addEventListener("change", () => save(items.map(y => y.id === it.id ? Object.assign({}, y, { done: c.checked }) : y)));
       lab.append(c, el("span", null, it.t));
-      x.type = "button"; x.setAttribute("aria-label", it.t + " 항목 지우기");
-      x.addEventListener("click", () => save(items.filter(y => y.id !== it.id)));
-      li.append(lab, x); ul.append(li);
+      /* 체크하다 잘못 눌러 지워지지 않게 항목별 × 단추는 두지 않는다(2026-12-20 사용자 요청). */
+      li.append(lab); ul.append(li);
     }
     box.append(ul);
   }

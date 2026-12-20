@@ -548,6 +548,30 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #placeDays button{flex:none;padding:6px 13px}
 #placeDays button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
 #placeBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+#places .nhead{flex-wrap:wrap;gap:10px}
+#placeSeg{flex:none;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+#placeSeg button{padding:6px 14px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
+#placeSeg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#favPane{display:none;min-height:0;flex-direction:column;gap:10px;overflow:auto;padding:2px}
+#places[data-mode="fav"] #favPane{display:flex}
+#places[data-mode="fav"] .pday,#places[data-mode="fav"] #placeDays,#places[data-mode="fav"] #placeList,#places[data-mode="fav"] #placeAutoCard{display:none!important}
+.fvtool{display:flex;gap:8px}
+.fvtool input{flex:1;min-width:0;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--ink);font:inherit;font-size:16px}
+.fvhelp{border:1px dashed var(--line);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.55;color:var(--muted)}
+.fvhelp summary{cursor:pointer;font-weight:600;color:var(--accent-ink)}
+.fvhelp ol{margin:8px 0 6px;padding-left:18px}.fvhelp p{margin:0}.fvhelp a{color:var(--accent-ink)}
+#favList{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.fv{border:1px solid var(--line);border-radius:12px;background:var(--sheet);overflow:hidden}
+.fv.on{border-color:var(--c-place-ink);box-shadow:0 0 0 3px var(--wash)}
+.fvm{display:flex;flex-direction:column;gap:2px;width:100%;border:0;background:none;padding:9px 12px 4px;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.fvm b{font-size:15px;overflow-wrap:anywhere}.fvm small{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}.fvm span{font-size:13px;white-space:pre-wrap}
+.fva{display:flex;align-items:center;gap:6px;padding:4px 10px 9px 12px;flex-wrap:wrap}
+.fva a,.fva button{padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--accent-ink);font:600 12px/1.3 var(--body);text-decoration:none;cursor:pointer}
+.fva .x{margin-left:auto;border:0;color:var(--muted);font-size:15px;padding:2px 8px}
+.fva .nomap{border:0;padding:0;color:var(--muted);font:500 12px/1.3 var(--body);cursor:default}
+.fvstar{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f5b400;color:#fff;font-size:14px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.fvstar.sel{transform:scale(1.3)}
+#favClear{align-self:flex-start;font-size:12.5px;color:var(--muted)}
 #placeMapWrap{position:relative;min-height:320px}
 #mapStyle{position:absolute;top:10px;right:10px;z-index:500;padding:6px 9px;border:0;border-radius:10px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 #placeMap{position:absolute;inset:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;isolation:isolate;z-index:0;background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.06)}
@@ -593,7 +617,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 }
 </style>
 <section id="places" class="sheet" aria-label="위치 기록">
-  <div class="nhead"><h1>위치</h1><div id="placeSum" class="psum" aria-live="polite"></div></div>
+  <div class="nhead"><h1>위치</h1><div id="placeSeg" role="tablist" aria-label="기록 / 즐겨찾기"><button type="button" role="tab" data-mode="log" aria-selected="true">기록</button><button type="button" role="tab" data-mode="fav" aria-selected="false">⭐ 즐겨찾기</button></div><div id="placeSum" class="psum" aria-live="polite"></div></div>
   <div class="pday">
     <div class="pnav"><button type="button" class="btn" id="placePrev" aria-label="이전 날">‹</button><input type="date" id="placeDate" aria-label="볼 날짜"><button type="button" class="btn" id="placeNext" aria-label="다음 날">›</button></div>
     <button type="button" class="btn" id="placeAll" aria-pressed="false">모든 날 이어 보기</button><a class="btn" id="placeGmap" target="_blank" rel="noopener" hidden>🗺️ 구글 지도로 경로 보기</a>
@@ -602,6 +626,18 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
   <div id="placeBody">
     <div id="placeMapWrap"><div id="placeMap" aria-label="기록한 위치 지도"></div><select id="mapStyle" aria-label="지도 모양"><option value="osm">기본 지도</option><option value="voyager">산뜻하게</option><option value="light">밝게</option><option value="dark">어둡게</option><option value="sat">위성 사진</option></select><p id="placeMapNote" hidden></p></div>
     <ol id="placeList" aria-label="기록한 곳"></ol>
+    <div id="favPane">
+      <div class="fvtool"><input id="favSearch" type="search" placeholder="즐겨찾기 검색" aria-label="즐겨찾기 검색"><button type="button" class="btn primary" id="favImport">불러오기</button><input type="file" id="favFile" accept=".zip,.csv,.json,.geojson,application/zip,text/csv,application/json" multiple hidden></div>
+      <details class="fvhelp" id="favHelp"><summary>구글 지도 즐겨찾기 가져오는 법</summary>
+        <ol><li><a href="https://takeout.google.com/" target="_blank" rel="noopener">Google 테이크아웃</a>을 엽니다(노비서와 같은 Google 계정).</li>
+        <li>‘모두 선택 해제’를 누르고 <b>저장됨</b>과 <b>지도(내 장소)</b>만 체크합니다.</li>
+        <li>‘다음 단계 → 내보내기 만들기’를 누르면 몇 분 뒤 메일로 zip 파일이 옵니다.</li>
+        <li>받은 <b>zip 파일을 그대로</b> 위 ‘불러오기’로 고르면 됩니다(풀어서 csv·json만 골라도 돼요).</li></ol>
+        <p>구글 지도는 즐겨찾기를 앱이 직접 읽는 길을 열어 두지 않아서, 이렇게 파일로 가져와야 해요. 다시 불러오면 같은 곳은 겹치지 않고 새 곳만 늘어납니다.</p></details>
+      <div id="favLists" class="catbar" role="group" aria-label="목록으로 거르기" hidden></div>
+      <ul id="favList" aria-label="즐겨찾기"></ul>
+      <button type="button" class="link" id="favClear" hidden>즐겨찾기 모두 지우기</button>
+    </div>
   </div>
   <label class="pauto" id="placeAutoCard"><span class="pai" aria-hidden="true">📍</span><span class="pat"><b id="placeAutoTitle">자동 기록</b><small id="placeAutoSub"></small></span><input type="checkbox" id="placeAuto" role="switch" aria-label="자동 기록"><span class="psw" aria-hidden="true"></span></label>
 </section>
@@ -1204,7 +1240,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <fieldset id="evDays" class="days" hidden><legend>반복할 요일</legend></fieldset>
     <div class="f" id="evUntilRow" hidden><label for="evUntil">반복 종료일 (비우면 계속)</label><input id="evUntil" type="date"></div>
     <p class="empty" id="evGNote" hidden></p>
-    <div class="f"><label for="evLoc">장소</label><input id="evLoc" maxlength="200" autocomplete="off" placeholder="예: 강남역, 서울시청"><div class="gmapl" id="evMap" hidden><a id="evMapView" target="_blank" rel="noopener">🗺️ 구글 지도</a><a id="evMapDir" target="_blank" rel="noopener">🧭 길찾기</a></div></div>
+    <div class="f"><label for="evLoc">장소</label><input id="evLoc" maxlength="200" autocomplete="off" placeholder="예: 강남역, 서울시청 (즐겨찾기에서 고를 수 있어요)" list="favOpts"><datalist id="favOpts"></datalist><div class="gmapl" id="evMap" hidden><a id="evMapView" target="_blank" rel="noopener">🗺️ 구글 지도</a><a id="evMapDir" target="_blank" rel="noopener">🧭 길찾기</a></div></div>
     <div class="f"><label for="evMemo">메모</label><textarea id="evMemo" rows="3" maxlength="2000"></textarea></div>
     <div class="f lkbox" id="evNotesBox" hidden></div>
     <div id="evGRow" hidden>
@@ -1674,7 +1710,7 @@ async function gapi(url, opt) {
 /* 데이터 한 덩어리: { events:{id:doc}, todos:{}, notes:{}, brain:{}, tomb:{"todos/id": 지운 시각} }
    기기마다 같은 덩어리를 드라이브의 앱 전용 폴더(사용자에게는 안 보이는 곳)에 한 파일로 두고,
    항목마다 updatedAt이 늦은 쪽이 이긴다. 지운 항목은 tomb에 남겨 다른 기기에서도 지워지게 한다. */
-const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger", "watch", "cars", "carLog", "carPlan"];
+const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger", "watch", "cars", "carLog", "carPlan", "favs"];
 const DATA_KEY = "nori.data.v1";
 const store = (() => {
   let data = LS.get(DATA_KEY, null);
@@ -1702,6 +1738,16 @@ const store = (() => {
         async update(v) { data[c][id] = Object.assign({}, data[c][id] || {}, v, { updatedAt: Date.now() }); delete data.tomb[path]; persist(); onWrite(); },
         async delete() { delete data[c][id]; data.tomb[path] = Date.now(); persist(); onWrite(); }
       };
+    },
+    /* 여러 항목을 한 번에 저장(v가 null이면 지움). 저장·동기화를 한 번만 한다. */
+    async setMany(c, items) {
+      if (!COLS.includes(c)) throw { code: "invalid_argument" };
+      const now = Date.now();
+      for (const [id, v] of Object.entries(items)) {
+        if (v) { data[c][id] = Object.assign({}, v, { updatedAt: Math.max(Number(v.updatedAt) || 0, now) }); delete data.tomb[c + "/" + id]; }
+        else { delete data[c][id]; data.tomb[c + "/" + id] = now; }
+      }
+      persist(); onWrite();
     }
   };
   /* 두 덩어리를 합친다. 바뀐 컬렉션 이름 목록과 결과를 돌려준다. */
@@ -4279,6 +4325,7 @@ function placeEditor(p) {
   return f;
 }
 function renderPlaces() {
+  if (placeMode === "fav") { renderFavs(); return; }
   const all = placeSorted(), list = placeShown();
   if (placeEdit && !places.has(placeEdit)) { placeEdit = null; placeDraft = null; }
   $("placeDate").value = placeSel;
@@ -4326,6 +4373,227 @@ dbP.then(db => {
     places.clear();
     for (const d of snap.docs) { if (!d.exists) continue; const p = normPlace(d.id, d.data()); if (p) places.set(p.id, p); }
     renderPlaces();
+  }, () => {});
+});
+
+
+/* ---------- 구글 지도 즐겨찾기: Google 테이크아웃 파일(zip·csv·json)을 읽어 favs에 담는다 ---------- */
+const favs = new Map();
+let placeMode = LS.get("nori.placeMode.v1", "log") === "fav" ? "fav" : "log", favFilter = null, favSel = null, favClearArmed = false;
+function normFav(id, d) {
+  if (!d) return null;
+  const name = str(d.name, 200).trim(); if (!name) return null;
+  const lat = d.lat === null || d.lat === undefined || d.lat === "" ? NaN : Number(d.lat), lng = d.lng === null || d.lng === undefined || d.lng === "" ? NaN : Number(d.lng);
+  const ok = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
+  return { id, name, addr: str(d.addr, 300), url: (u => /^https:\/\//.test(u) ? u : "")(str(d.url, 1000).trim().replace(/^http:\/\//i, "https://")), note: str(d.note, 1000),
+    lists: Array.isArray(d.lists) ? d.lists.map(x => str(x, 60)).filter(Boolean).slice(0, 20) : [], lat: ok ? lat : null, lng: ok ? lng : null, at: Number(d.at) || 0, createdAt: Number(d.createdAt) || 0 };
+}
+const favBody = f => ({ name: f.name, addr: f.addr, url: f.url, note: f.note, lists: f.lists, lat: f.lat, lng: f.lng, at: f.at, createdAt: f.createdAt });
+const favUrl = f => f.url || (f.lat !== null ? gmapLL(f) : gmapQ(f.name + (f.addr ? " " + f.addr : "")));
+const favByName = n => { n = String(n || "").trim(); if (!n) return null; for (const f of favs.values()) if (f.name === n) return f; return null; };
+function favHash(t) { let h1 = 0x811c9dc5, h2 = 0; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = (h2 * 31 + c) >>> 0; } return "f" + h1.toString(36) + h2.toString(36); }
+/* 주소 속 좌표: @37.5,127.0 / !3d37.5!4d127.0 / ?q=37.5,127.0 / /search/37.5,+127.0 */
+function llFromUrl(u) {
+  u = decodeURIComponent(String(u || "").replace(/\+/g, " "));
+  const m = u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || u.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || u.match(/\/(?:search|place)\/(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+}
+function parseCsv(text) {
+  const rows = [], n = text.length; let row = [], cell = "", q = false;
+  for (let i = 0; i < n; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; continue; }
+    if (c === '"') q = true; else if (c === ",") { row.push(cell); cell = ""; } else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+/* 파일 하나에서 장소들을 뽑는다. 즐겨찾기 파일이 아니면 빈 배열. */
+function favsFromFile(name, text) {
+  const base = String(name).split("/").pop().replace(/\.(csv|json|geojson)$/i, "").trim(), out = [];
+  text = text.replace(/^\uFEFF/, "");
+  if (/\.csv$/i.test(name)) {
+    const rows = parseCsv(text); if (rows.length < 2) return out;
+    const head = rows[0].map(h => h.trim().toLowerCase());
+    let ui = head.findIndex(h => h === "url" || h.includes("url"));
+    if (ui < 0) ui = rows[1].findIndex(x => /^https?:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(x.trim()));
+    if (ui < 0) return out;
+    const ni = head.findIndex(h => /title|제목|name|이름/.test(h)), ti = ni < 0 ? (ui === 0 ? 1 : 0) : ni;
+    const noteI = head.findIndex(h => /^note$|메모/.test(h)), comI = head.findIndex(h => /comment|댓글|설명/.test(h));
+    for (const r of rows.slice(1)) {
+      const url = (r[ui] || "").trim(), nm = (r[ti] || "").trim();
+      if (!url && !nm) continue;
+      const ll = llFromUrl(url), note = [(r[noteI] || "").trim(), (r[comI] || "").trim()].filter(Boolean).join("\n");
+      out.push({ name: nm || (ll ? ll.join(", ") : "이름 없는 장소"), addr: "", url, note, lists: [base], lat: ll ? ll[0] : null, lng: ll ? ll[1] : null });
+    }
+    return out;
+  }
+  let j; try { j = JSON.parse(text); } catch (e) { return out; }
+  const feats = j && Array.isArray(j.features) ? j.features : Array.isArray(j) ? j : [];
+  for (const f of feats) {
+    const pr = (f && f.properties) || f || {}, loc = pr.location || pr.Location || {};
+    const url = String(pr.google_maps_url || pr["Google Maps URL"] || pr.url || "");
+    const nm = String(loc.name || loc["Business Name"] || pr.Title || pr.name || pr.title || loc.address || loc.Address || "").trim();
+    if (!nm && !url) continue;
+    if (!url && !(f.geometry && f.geometry.coordinates)) continue;
+    let lat = null, lng = null; const c = f.geometry && Array.isArray(f.geometry.coordinates) ? f.geometry.coordinates : null;
+    if (c && c.length >= 2 && isFinite(c[0]) && isFinite(c[1]) && !(Number(c[0]) === 0 && Number(c[1]) === 0)) { lng = Number(c[0]); lat = Number(c[1]); }
+    else if (loc["Geo Coordinates"]) { lat = Number(loc["Geo Coordinates"].Latitude); lng = Number(loc["Geo Coordinates"].Longitude); }
+    else { const ll = llFromUrl(url); if (ll) [lat, lng] = ll; }
+    const at = Date.parse(pr.date || pr.Published || pr.Updated || "") || 0;
+    out.push({ name: nm || "이름 없는 장소", addr: String(loc.address || loc.Address || ""), url, note: String(pr.Comment || pr.comment || ""), lists: [/saved places|별표|starred/i.test(base) ? "별표" : base], lat, lng, at });
+  }
+  return out;
+}
+/* zip 풀기: 중앙 디렉터리를 읽고 압축(deflate)은 브라우저 내장 DecompressionStream으로 푼다. */
+async function unzipTexts(buf, want) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), dec = new TextDecoder("utf-8"), out = [];
+  let e = -1; for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error("zip 파일을 읽지 못했어요.");
+  let p = dv.getUint32(e + 16, true); const cnt = dv.getUint16(e + 10, true);
+  if (p === 0xffffffff) throw new Error("zip 파일이 너무 커요. 풀어서 csv·json 파일만 골라 주세요.");
+  for (let k = 0; k < cnt && dv.getUint32(p, true) === 0x02014b50; k++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+    if (!want(name) || csize > 30e6) continue;
+    const start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), raw = u8.subarray(start, start + csize);
+    let bytes;
+    if (method === 0) bytes = raw;
+    else if (method === 8 && typeof DecompressionStream === "function") bytes = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+    else continue;
+    out.push({ name, text: dec.decode(bytes) });
+  }
+  return out;
+}
+async function favImport(files) {
+  const got = [];
+  try {
+    for (const f of files) {
+      if (/\.zip$/i.test(f.name) || f.type === "application/zip") got.push(...await unzipTexts(await f.arrayBuffer(), n => /\.(csv|json|geojson)$/i.test(n) && !/(^|\/)__MACOSX\//.test(n)));
+      else got.push({ name: f.name, text: await f.text() });
+    }
+  } catch (x) { toast(x.message || "파일을 읽지 못했어요."); return; }
+  const found = new Map();
+  for (const g of got) for (const it of favsFromFile(g.name, g.text)) {
+    const id = favHash(it.url ? it.url.replace(/[?&]hl=[^&]*/g, "") : it.name + "|" + it.addr), prev = found.get(id) || favs.get(id);
+    const m = prev ? Object.assign({}, prev, { lists: [...new Set([...(prev.lists || []), ...it.lists])], lat: prev.lat !== null && prev.lat !== undefined ? prev.lat : it.lat, lng: prev.lat !== null && prev.lat !== undefined ? prev.lng : it.lng, addr: prev.addr || it.addr, note: prev.note || it.note })
+      : Object.assign({ id, createdAt: Date.now(), at: 0 }, it);
+    found.set(id, m);
+  }
+  if (!found.size) { toast("즐겨찾기를 찾지 못했어요. 테이크아웃의 ‘저장됨’ 또는 ‘지도(내 장소)’ 파일인지 확인해 주세요."); return; }
+  const isNew = [...found.keys()].filter(id => !favs.has(id)).length, items = {};
+  for (const [id, f] of found) { const n = normFav(id, f); if (n) { favs.set(id, n); items[id] = favBody(n); } }
+  const db = await dbP;
+  if (db && !(await write(() => db.setMany("favs", items)))) return;
+  const noLL = [...found.values()].filter(f => f.lat === null || f.lat === undefined).length;
+  toast("즐겨찾기 " + found.size + "곳을 불러왔어요" + (isNew < found.size ? " (새로 " + isNew + "곳)" : "") + "." + (noLL ? " " + noLL + "곳은 파일에 좌표가 없어 지도 대신 구글 지도로 열려요." : ""));
+  favFilter = null; renderPlaces(); paintFavOpts();
+}
+function paintFavOpts() {
+  const dl = $("favOpts"); dl.textContent = "";
+  for (const f of [...favs.values()].sort((a, b) => a.name.localeCompare(b.name, "ko")).slice(0, 2000)) { const o = new Option(f.addr || f.lists.join(", "), f.name); o.value = f.name; o.label = f.addr || f.lists.join(", "); dl.append(o); }
+}
+function favShown() {
+  const words = $("favSearch").value.toLowerCase().split(/\s+/).filter(Boolean);
+  return [...favs.values()].filter(f => (favFilter === null || f.lists.includes(favFilter)) && words.every(w => (f.name + " " + f.addr + " " + f.note + " " + f.lists.join(" ")).toLowerCase().includes(w)))
+    .sort((a, b) => a.name.localeCompare(b.name, "ko"));
+}
+async function removeFav(id) {
+  const prev = favs.get(id); if (!prev) return null;
+  favs.delete(id); renderPlaces(); paintFavOpts();
+  const db = await dbP;
+  if (db && !(await write(() => db.doc("favs/" + id).delete()))) { favs.set(id, prev); renderPlaces(); return null; }
+  return prev;
+}
+async function restoreFavs(list) {
+  const items = {}; for (const f of list) { favs.set(f.id, f); items[f.id] = favBody(f); }
+  const db = await dbP; if (db) await write(() => db.setMany("favs", items));
+  renderPlaces(); paintFavOpts();
+}
+function renderFavs() {
+  const all = [...favs.values()], lists = [...new Set(all.flatMap(f => f.lists))].sort((a, b) => a === "별표" ? -1 : b === "별표" ? 1 : a.localeCompare(b, "ko"));
+  if (favFilter !== null && !lists.includes(favFilter)) favFilter = null;
+  const list = favShown(), withLL = list.filter(f => f.lat !== null);
+  const sum = $("placeSum"); sum.textContent = "";
+  if (all.length) { sum.append(el("span", null, "⭐ " + list.length + "곳")); if (withLL.length < list.length) sum.append(el("span", null, "지도 " + withLL.length + "곳")); }
+  const bar = $("favLists"); bar.textContent = ""; bar.hidden = lists.length < 2;
+  for (const [v, label] of [[null, "전체"], ...lists.map(l => [l, l])]) {
+    const b = el("button", null, label + " " + all.filter(f => v === null || f.lists.includes(v)).length); b.type = "button"; b.setAttribute("aria-pressed", String(favFilter === v));
+    b.addEventListener("click", () => { favFilter = v; renderPlaces(); }); bar.append(b);
+  }
+  const ul = $("favList"); ul.textContent = "";
+  $("favHelp").open = !all.length;
+  if (!all.length) ul.append(el("li", "pempty", "아직 불러온 즐겨찾기가 없어요.\n위 ‘가져오는 법’대로 받은 파일을 ‘불러오기’로 골라 주세요."));
+  else if (!list.length) ul.append(el("li", "pempty", "맞는 곳이 없어요."));
+  for (const f of list.slice(0, 500)) {
+    const li = el("li", "fv" + (favSel === f.id ? " on" : "")), m = el("button", "fvm"), a = el("div", "fva");
+    li.dataset.id = f.id; m.type = "button"; li.style.whiteSpace = "normal";
+    m.append(el("b", null, f.name));
+    const sub = [f.addr, f.lists.join(" · ")].filter(Boolean).join(" · "); if (sub) m.append(el("small", null, sub));
+    if (f.note) m.append(el("span", null, f.note));
+    m.addEventListener("click", () => { favSel = f.id; const mk = lmarks.get(f.id); if (mk && lmap) { lmap.setView(mk.getLatLng(), Math.max(lmap.getZoom(), 16)); mk.openPopup(); $("placeMapWrap").scrollIntoView({ block: "nearest", behavior: "smooth" }); } else window.open(favUrl(f), "_blank", "noopener"); renderFavsSel(); });
+    const o = el("a", null, "🗺️ 구글 지도"); o.href = favUrl(f); o.target = "_blank"; o.rel = "noopener";
+    const d = el("a", null, "🧭 길찾기"); d.href = gmapDir(f.lat !== null ? f.lat.toFixed(6) + "," + f.lng.toFixed(6) : f.name + (f.addr ? " " + f.addr : "")); d.target = "_blank"; d.rel = "noopener";
+    const x = el("button", "x", "×"); x.type = "button"; x.title = "즐겨찾기에서 빼기"; x.setAttribute("aria-label", f.name + " 즐겨찾기에서 빼기");
+    x.addEventListener("click", async () => { const r = await removeFav(f.id); if (r) toast("‘" + r.name + "’을(를) 뺐습니다.", "되돌리기", () => restoreFavs([r])); });
+    a.append(o, d); if (f.lat === null) a.append(el("span", "nomap", "좌표 없음")); a.append(x);
+    li.append(m, a); ul.append(li);
+  }
+  if (list.length > 500) ul.append(el("li", "pempty", "앞의 500곳만 보여요. 검색으로 좁혀 보세요."));
+  $("favClear").hidden = !all.length;
+  $("favClear").textContent = favClearArmed ? "한 번 더 누르면 모두 지웁니다" : "즐겨찾기 모두 지우기";
+  drawFavMap(withLL);
+}
+function renderFavsSel() { for (const li of $("favList").children) li.classList.toggle("on", li.dataset.id === favSel); for (const [id, mk] of lmarks) { const e = mk.getElement && mk.getElement(); if (e && e.firstChild) e.firstChild.classList.toggle("sel", id === favSel); } }
+async function drawFavMap(list) {
+  if (state.view !== "places") return;
+  const note = $("placeMapNote");
+  let L;
+  try { L = await loadLeaflet(); } catch (e) { note.textContent = "지도를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요."; note.hidden = false; return; }
+  if (state.view !== "places" || placeMode !== "fav") return;
+  if (!lmap) { lmap = L.map("placeMap"); setMapStyle(LS.get(MAP_KEY, "osm")); llayer = L.layerGroup().addTo(lmap); lmap.setView([36.4, 127.9], 7); }
+  lmap.invalidateSize();
+  llayer.clearLayers(); lmarks.clear();
+  note.hidden = list.length > 0;
+  note.textContent = favs.size ? "지도에 찍을 수 있는 곳이 없어요(파일에 좌표가 없는 곳은 목록에서 구글 지도로 열어 주세요)." : "구글 지도 즐겨찾기를 불러오면 여기에 별로 표시돼요.";
+  for (const f of list) {
+    const mk = L.marker([f.lat, f.lng], { icon: L.divIcon({ className: "", html: '<span class="fvstar' + (favSel === f.id ? " sel" : "") + '">★</span>', iconSize: [26, 26], iconAnchor: [13, 13] }) });
+    const pop = el("div", "ppop"); pop.append(el("b", null, f.name)); if (f.addr) pop.append(el("small", null, f.addr)); if (f.note) pop.append(el("div", null, f.note));
+    const ga = el("a", "pga", "🗺️ 구글 지도"); ga.href = favUrl(f); ga.target = "_blank"; ga.rel = "noopener";
+    const gd = el("a", "pga", "🧭 길찾기"); gd.href = gmapDir(f.lat.toFixed(6) + "," + f.lng.toFixed(6)); gd.target = "_blank"; gd.rel = "noopener";
+    pop.append(ga, gd);
+    mk.bindPopup(pop); mk.on("click", () => { favSel = f.id; renderFavsSel(); const li = $("favList").querySelector('[data-id="' + f.id + '"]'); if (li) li.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    mk.addTo(llayer); lmarks.set(f.id, mk);
+  }
+  const pts = list.map(f => [f.lat, f.lng]);
+  if (pts.length === 1) lmap.setView(pts[0], 15); else if (pts.length) lmap.fitBounds(pts, { padding: [30, 30], maxZoom: 16 });
+}
+function setPlaceMode(m) {
+  placeMode = m === "fav" ? "fav" : "log"; LS.set("nori.placeMode.v1", placeMode);
+  $("places").dataset.mode = placeMode;
+  for (const b of $("placeSeg").querySelectorAll("button")) b.setAttribute("aria-selected", String(b.dataset.mode === placeMode));
+  favClearArmed = false; renderPlaces();
+}
+$("placeSeg").addEventListener("click", e => { const b = e.target.closest("button[data-mode]"); if (b) setPlaceMode(b.dataset.mode); });
+$("favImport").addEventListener("click", () => $("favFile").click());
+$("favFile").addEventListener("change", e => { const fs = [...e.target.files]; e.target.value = ""; if (fs.length) favImport(fs); });
+$("favSearch").addEventListener("input", () => renderPlaces());
+$("favClear").addEventListener("click", async () => {
+  if (!favClearArmed) { favClearArmed = true; renderPlaces(); setTimeout(() => { if (favClearArmed) { favClearArmed = false; if (placeMode === "fav") renderPlaces(); } }, 4000); return; }
+  favClearArmed = false;
+  const all = [...favs.values()], items = {}; for (const f of all) items[f.id] = null;
+  favs.clear(); renderPlaces(); paintFavOpts();
+  const db = await dbP; if (db && !(await write(() => db.setMany("favs", items)))) { restoreFavs(all); return; }
+  toast("즐겨찾기 " + all.length + "곳을 지웠습니다.", "되돌리기", () => restoreFavs(all));
+});
+$("places").dataset.mode = placeMode;
+for (const b of $("placeSeg").querySelectorAll("button")) b.setAttribute("aria-selected", String(b.dataset.mode === placeMode));
+dbP.then(db => {
+  if (!db) return;
+  db.collection("favs").onSnapshot(snap => {
+    favs.clear();
+    for (const d of snap.docs) { if (!d.exists) continue; const f = normFav(d.id, d.data()); if (f) favs.set(f.id, f); }
+    paintFavOpts(); if (placeMode === "fav") renderPlaces();
   }, () => {});
 });
 
@@ -5029,7 +5297,8 @@ function gmapRoute(list) {
 function paintMapLinks(pre, loc) {
   const w = $(pre + "Map"); loc = String(loc || "").trim(); w.hidden = !loc;
   if (!loc) return;
-  $(pre + "MapView").href = gmapQ(loc); $(pre + "MapDir").href = gmapDir(loc);
+  const f = favByName(loc), ll = f && f.lat !== null ? f.lat.toFixed(6) + "," + f.lng.toFixed(6) : "";
+  $(pre + "MapView").href = f ? favUrl(f) : gmapQ(loc); $(pre + "MapDir").href = gmapDir(ll || (f && f.addr ? f.name + " " + f.addr : loc));
 }
 $("evLoc").addEventListener("input", () => paintMapLinks("ev", $("evLoc").value));
 

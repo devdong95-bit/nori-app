@@ -505,6 +505,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
     <p class="empty" id="todoEmpty">남은 할일이 없습니다.</p>
     <div id="todoDoneHead" hidden><h2>완료한 일</h2><span class="empty" id="todoDoneCount"></span></div>
     <ul id="todoDone"></ul>
+    <label class="pauto" id="todoPushCard" for="todoPush"><span class="pai" aria-hidden="true">🔔</span><span class="pat"><b>휴대폰 알림</b><small id="todoPushSub"></small></span><select id="todoPushAt" aria-label="알림 시각"></select><input type="checkbox" id="todoPush" role="switch" aria-label="할일 휴대폰 알림"><span class="psw" aria-hidden="true"></span></label>
   </div>
 </section>
 
@@ -543,6 +544,13 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #placeAuto:checked~.psw{background:var(--c-place-ink)}
 #placeAuto:checked~.psw::after{transform:translateX(16px)}
 #placeAuto:focus-visible~.psw{outline:2px solid var(--accent-ink);outline-offset:2px}
+#todoPushCard{margin-top:14px}
+#todoPush{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#todoPush:checked~.psw{background:var(--c-todo-ink)}
+#todoPush:checked~.psw::after{transform:translateX(16px)}
+#todoPush:focus-visible~.psw{outline:2px solid var(--accent-ink);outline-offset:2px}
+#todoPushAt{flex:none;font-size:13px;padding:4px 6px}
+#todoPushCard:not([data-on]) #todoPushAt{display:none}
 .pauto[data-busy] .pai{animation:ppulse 1.2s ease-in-out infinite}
 @keyframes ppulse{50%{transform:scale(.88);opacity:.7}}
 .pday{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -1893,6 +1901,19 @@ const bridge = (() => {
     await gapi(val("inbox!A2:F" + (rows.length + 1)) + ":clear", { method: "POST", json: {} });
     return n;
   }
+  /* 휴대폰 위젯(Claude 앱)이 읽는 todos 탭: 남은 할일만, 마감일 순, 100개까지. 없으면 탭을 만든다. */
+  async function pushTodos(d) {
+    const open = Object.entries(d.todos || {}).map(([k, v]) => normTodo(k, v)).filter(t => t && !t.done)
+      .sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999") || a.createdAt - b.createdAt).slice(0, 100);
+    const rows = [["id", "title", "due", "cat"], ...open.map(t => [t.id, t.title, t.due, t.cat])];
+    const put = async () => { await gapi(val("todos!A:D") + ":clear", { method: "POST", json: {} }); await gapi(val("todos!A1") + "?valueInputOption=RAW", { method: "PUT", json: { values: rows } }); };
+    try { await put(); }
+    catch (e) {
+      if (!/Unable to parse range|not found/i.test(String(e.message || ""))) throw e;
+      await gapi(SHEETS + "/" + id + ":batchUpdate", { method: "POST", json: { requests: [{ addSheet: { properties: { title: "todos" } } }] } });
+      await put();
+    }
+  }
   /* 지금 데이터를 data 탭에 적는다(바뀌었을 때만). 위치 기록은 최근 31일만. */
   async function push() {
     const d = store.get(), since = Date.now() - 31 * 864e5, rows = [["col", "id", "updatedAt", "json"]];
@@ -1906,6 +1927,7 @@ const bridge = (() => {
     if (sig === LS.get(SIG, "")) return;
     await gapi(val("data!A:D") + ":clear", { method: "POST", json: {} });
     await gapi(val("data!A1") + "?valueInputOption=RAW", { method: "PUT", json: { values: rows } });
+    await pushTodos(d);
     LS.set(SIG, sig);
   }
   async function run() {
@@ -2118,7 +2140,7 @@ $("sync").tabIndex = 0; $("sync").setAttribute("aria-label", "동기화 상태 �
 $("sync").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setPermOpen($("permPop").hidden); } });
 auth.onChange(() => {
   paintSync(); gSetAvail(auth.connected());
-  if (auth.valid()) { drive.run(); gcal.refreshAll(); }
+  if (auth.valid()) { drive.run(); gcal.refreshAll(); try { todoPush.schedule(); } catch (e) {} }
   else if (!auth.connected()) { gClear(); gError({ code: "auth_needed" }); }
 });
 dbP.then(db => {
@@ -2169,6 +2191,8 @@ function plain(html) {
 }
 function gNorm(g) {
   if (!g || typeof g.id !== "string" || g.status === "cancelled") return null;
+  /* 할일 알림용으로 보낸 일정은 앱 달력에 할일로 이미 보이므로 숨긴다. */
+  if (g.extendedProperties && g.extendedProperties.private && g.extendedProperties.private.noriKind === "todo") return null;
   const s = g.start || {}, e = g.end || {};
   let date = "", endDate = "", start = "", end = "";
   if (typeof s.date === "string") {
@@ -3615,7 +3639,7 @@ async function commitTodo(t) {
   todos.set(t.id, t); renderTodos();
   const db = await dbP;
   if (!db) return true;
-  if (await write(() => db.doc("todos/" + t.id).set({ title: t.title, due: t.due, cat: t.cat, memo: t.memo, done: t.done, doneAt: t.doneAt, createdAt: t.createdAt, updatedAt: Date.now() }))) return true;
+  if (await write(() => db.doc("todos/" + t.id).set({ title: t.title, due: t.due, cat: t.cat, memo: t.memo, done: t.done, doneAt: t.doneAt, createdAt: t.createdAt, updatedAt: Date.now() }))) { todoPush.schedule(); return true; }
   if (prev) todos.set(t.id, prev); else todos.delete(t.id);
   renderTodos(); return false;
 }
@@ -3625,6 +3649,7 @@ async function removeTodo(id) {
   todos.delete(id); renderTodos();
   const db = await dbP;
   if (db && !(await write(() => db.doc("todos/" + id).delete()))) { todos.set(id, prev); renderTodos(); return null; }
+  todoPush.schedule();
   return prev;
 }
 const todoCmp = (a, b) => (a.due || "9999").localeCompare(b.due || "9999") || a.createdAt - b.createdAt;
@@ -3712,8 +3737,99 @@ dbP.then(db => {
     todos.clear();
     for (const d of snap.docs) { if (!d.exists) continue; const t = normTodo(d.id, d.data()); if (t) todos.set(t.id, t); }
     renderTodos();
+    todoPush.loaded = true; todoPush.schedule();
   }, () => {});
 });
+
+/* ---------- 할일 휴대폰 알림: 마감일 있는 할일을 Google 캘린더 일정(알림 포함)으로 보낸다 ----------
+   앱을 닫아도 Google 캘린더 앱이 알림을 띄운다. 일정은 extendedProperties(noriKind=todo, noriTodo=할일 id)로 찾으므로
+   어느 기기에서 맞춰도 중복되지 않는다. 완료·삭제·마감일 없음이 되면 일정을 지운다. 끄면 보낸 일정을 모두 지운다. */
+const TODO_PUSH = "nori.todoPush.v1", TODO_PUSH_AT = "nori.todoPushAt.v1", TODO_PUSH_SIG = "nori.todoPushSig.v1";
+const todoPush = (() => {
+  let timer = 0, busy = false, again = false, lastErr = null, lastOk = 0;
+  const on = () => LS.get(TODO_PUSH, false) === true;
+  const at = () => { const v = LS.get(TODO_PUSH_AT, "09:00"); return /^\d\d:\d\d$/.test(v) ? v : "09:00"; };
+  const hhmm = m => pad(Math.floor(m / 60)) + ":" + pad(m % 60);
+  const sigOf = t => t.title + "|" + t.due + "|" + at();
+  function body(t) {
+    const [h, m] = at().split(":").map(Number), end = Math.min(h * 60 + m + 15, 23 * 60 + 59);
+    return {
+      summary: "✅ " + t.title,
+      description: "노비서 할일" + (t.cat ? " · " + t.cat : "") + (t.memo ? "\n" + t.memo : "") + "\n\n앱에서 완료하거나 지우면 이 일정도 사라져요.",
+      start: { dateTime: t.due + "T" + at() + ":00", timeZone: TZ }, end: { dateTime: t.due + "T" + hhmm(end) + ":00", timeZone: TZ },
+      reminders: { useDefault: false, overrides: [{ method: "popup", minutes: 0 }] },
+      colorId: "10", transparency: "transparent",
+      extendedProperties: { private: { noriKind: "todo", noriTodo: t.id, noriSig: sigOf(t) } }
+    };
+  }
+  async function listMine() {
+    const out = []; let pt = "";
+    for (let i = 0; i < 10; i++) {
+      const qs = new URLSearchParams({ privateExtendedProperty: "noriKind=todo", maxResults: "2500" });
+      if (pt) qs.set("pageToken", pt);
+      const r = await gapi(CAL + "?" + qs);
+      for (const g of (r && r.items) || []) if (g.status !== "cancelled") out.push(g);
+      pt = r && r.nextPageToken; if (!pt) break;
+    }
+    return out;
+  }
+  const del = g => gapi(CAL + "/" + encodeURIComponent(g.id) + "?sendUpdates=none", { method: "DELETE" }).catch(e => { if (e.code !== "not_found") throw e; });
+  async function run(force) {
+    if (!auth.valid() || !todoPush.loaded) return;
+    if (busy) { again = true; return; }
+    const want = new Map(), t0 = today();
+    if (on()) for (const t of todos.values()) if (!t.done && t.due && t.due >= t0) want.set(t.id, t);
+    const sig = (on() ? "1" : "0") + ":" + [...want.values()].map(t => t.id + "=" + sigOf(t)).sort().join(";");
+    const prev = LS.get(TODO_PUSH_SIG, null);
+    /* 바뀐 게 없으면 6시간에 한 번만 다시 맞춘다(다른 기기에서 고친 것도 따라잡게). 꺼진 상태로 이미 정리했으면 아무것도 안 한다. */
+    if (!force && prev && prev.sig === sig && (sig.startsWith("0:") || Date.now() - prev.at < 6 * 3600e3)) return;
+    /* 한 번도 켠 적 없는 기기는 손대지 않는다(다른 기기에서 켠 알림을 지우지 않도록). */
+    if (!on() && (!prev || prev.sig.startsWith("0:"))) { LS.set(TODO_PUSH_SIG, { sig, at: Date.now() }); return; }
+    busy = true; lastErr = null;
+    try {
+      const mine = await listMine(), seen = new Set();
+      for (const g of mine) {
+        const p = (g.extendedProperties && g.extendedProperties.private) || {}, id = p.noriTodo, t = todos.get(id), w = want.get(id);
+        /* 이 기기에 아직 안 들어온 할일(다른 기기에서 막 만든 것)은 지우지 않는다. 지운 기록(tomb)이 있을 때만 지운다. */
+        const gone = !t && !!((store.get().tomb || {})["todos/" + id]);
+        if (!on() || gone || (t && (t.done || !t.due)) || seen.has(id)) { await del(g); continue; }
+        if (!w) continue; /* 마감이 지난 할일: 지난 알림은 그대로 둔다 */
+        seen.add(id);
+        if (p.noriSig !== sigOf(w)) await gapi(CAL + "/" + encodeURIComponent(g.id) + "?sendUpdates=none", { method: "PATCH", json: body(w) });
+      }
+      for (const w of want.values()) if (!seen.has(w.id)) await gapi(CAL + "?sendUpdates=none", { method: "POST", json: body(w) });
+      LS.set(TODO_PUSH_SIG, { sig, at: Date.now() }); lastOk = Date.now();
+    } catch (e) { lastErr = e; console.warn("todoPush", e); }
+    finally { busy = false; paint(); if (again) { again = false; schedule(0); } }
+  }
+  function schedule(ms) { clearTimeout(timer); timer = setTimeout(() => run(false), ms === undefined ? 2500 : ms); }
+  function paint() {
+    const card = $("todoPushCard"); if (!card) return;
+    const o = on(); $("todoPush").checked = o; $("todoPushAt").value = at();
+    if (o) card.dataset.on = "1"; else delete card.dataset.on;
+    const n = [...todos.values()].filter(t => !t.done && t.due && t.due >= today()).length;
+    const m = String((lastErr && lastErr.message) || "");
+    $("todoPushSub").textContent = !o ? "켜면 마감일 아침에 Google 캘린더 알림이 휴대폰으로 옵니다. 앱을 닫아 두어도 와요."
+      : !auth.connected() ? "Google을 연결하면 알림 일정을 보냅니다."
+      : /scope|insufficient|permission/i.test(m) ? "Google 캘린더 권한이 없습니다. 설정에서 '권한 다시 받기'를 눌러 주세요."
+      : lastErr ? "알림 일정을 보내지 못했습니다. 잠시 뒤 다시 시도합니다."
+      : "마감일 " + at() + "에 알림 · 남은 할일 " + n + "개를 Google 캘린더로 보냅니다" + (lastOk ? " · " + ago(lastOk) + " 맞춤" : "");
+  }
+  return { loaded: false, schedule, run, paint, on, set(v) { LS.set(TODO_PUSH, !!v); paint(); run(true); }, setAt(v) { LS.set(TODO_PUSH_AT, v); paint(); run(true); } };
+})();
+{
+  const sel = $("todoPushAt");
+  for (let h = 5; h <= 23; h++) for (const m of [0, 30]) { const v = pad(h) + ":" + pad(m), o = document.createElement("option"); o.value = v; o.textContent = (h < 12 ? "오전 " : "오후 ") + (h % 12 || 12) + (m ? ":30" : "시"); sel.append(o); }
+  sel.addEventListener("change", () => todoPush.setAt(sel.value));
+  sel.addEventListener("click", e => e.stopPropagation());
+  $("todoPush").addEventListener("change", e => {
+    if (e.target.checked && !auth.connected()) { e.target.checked = false; toast("먼저 Google을 연결해 주세요."); setPermOpen(true); return; }
+    todoPush.set(e.target.checked);
+    if (e.target.checked) toast("마감일 있는 할일을 Google 캘린더 알림으로 보냅니다. 휴대폰 Google 캘린더 앱 알림이 켜져 있어야 해요.");
+  });
+  todoPush.paint();
+  setInterval(() => { if (document.visibilityState === "visible") todoPush.schedule(0); }, 30 * 60e3);
+}
 
 /* ---------- 신년목표: 해마다 목표 여러 개, 목표마다 진행률(0~100%) ---------- */
 const goals = new Map();

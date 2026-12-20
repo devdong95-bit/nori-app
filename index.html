@@ -345,13 +345,19 @@ body[data-tab="chat"] #backBtn{--accent:var(--c-nori);--on-accent:var(--on-paste
 .ym h3 button{border:0;background:none;padding:2px 4px;font:700 16px/1.2 var(--display);cursor:pointer;color:var(--ink)}
 .ym h3 button:hover,.ym.cur h3 button{color:var(--accent-ink)}
 .ymg{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
-.ymg span{font-size:10.5px;text-align:center;color:var(--muted)}
-.yd{position:relative;width:24px;height:24px;justify-self:center;display:grid;place-items:center;border:0;border-radius:50%;background:none;font-size:12px;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.ymg>span{font-size:10.5px;text-align:center;color:var(--muted)}
+.yd{position:relative;width:100%;max-width:28px;height:31px;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;border-radius:7px;background:none;font-size:12px;font-variant-numeric:tabular-nums;cursor:pointer;padding:1px 0 0}
 .yd:hover{background:var(--paper)}
-.yd.has{background:color-mix(in srgb,var(--accent) 45%,transparent);font-weight:600}
-.yd.many{background:var(--accent)}
-.yd.today{background:var(--ink);color:var(--sheet);font-weight:700}
+.ydn{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;line-height:1}
+.yd.has .ydn{font-weight:700}
+.yd.today .ydn{background:var(--ink);color:var(--sheet)}
 .yd.sel{box-shadow:inset 0 0 0 2px var(--accent-ink)}
+/* 종류별 표시: 월 보기·범례와 같은 모양과 색 */
+.ydm{display:flex;justify-content:center;align-items:center;gap:2px;height:7px}
+.ydm i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.ydm i.kg{background:var(--ext)}
+.ydm i.kt{border-radius:1.5px;background:var(--c-todo-ink)}
+.ydm i.ka{width:5px;height:5px;margin:0 .5px;border-radius:1px;transform:rotate(45deg);background:var(--ann)}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-height:100%}
 .wd{display:flex;flex-direction:column;gap:4px;min-width:0;padding:0 4px 8px;border-left:1px solid var(--line)}
 .wd:first-child{border-left:0}
@@ -1488,6 +1494,8 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   #gfoot{order:99;flex:none}
   #side{flex:none;overflow:visible}
   #grid{flex:none;overflow:visible}
+  /* 화면 전체가 스크롤될 때 연·월·오늘 줄은 달력 위에 붙어 있게 한다(2026-12-20 사용자 요청) */
+  .mhead{position:sticky;top:0;z-index:3;margin:-16px -16px 10px;padding:16px 16px 8px;border-radius:14px 14px 0 0;background:var(--sheet);box-shadow:0 1px 0 var(--line)}
 }
 @media (max-width:759px){
   #app{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}
@@ -1500,7 +1508,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   #noteList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #tabs{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);background:var(--sheet)}
   #month{padding:12px 8px}
-  .mhead{padding:0 6px}
+  .mhead{margin:-12px -8px 8px;padding:12px 14px 8px}
   .dow span{padding:0;text-align:center}
   #grid{grid-auto-rows:54px}
   .day{align-items:center;padding:4px 0}
@@ -2940,11 +2948,16 @@ function weItem(ev, withTime) {
 }
 const weekStart = ds => addDays(ds, -parse(ds).getDay());
 function renderYear(box) {
-  const y = Number(state.ym.slice(0, 4)), t = today(), counts = new Map();
+  const y = Number(state.ym.slice(0, 4)), t = today(), counts = new Map(), kinds = new Map();
   for (const ev of within(y + "-01-01", y + "-12-31")) {
-    const last = ev.endDate || ev.date;
-    for (let d = ev.date, n = 0; d <= last && n < 370; d = addDays(d, 1), n++) counts.set(d, (counts.get(d) || 0) + 1);
+    const last = ev.endDate || ev.date, k = ev.anniv ? "a" : ev.todo ? "t" : ev.google ? "g" : "e";
+    for (let d = ev.date, n = 0; d <= last && n < 370; d = addDays(d, 1), n++) {
+      counts.set(d, (counts.get(d) || 0) + 1);
+      let m = kinds.get(d); if (!m) kinds.set(d, m = {}); m[k] = (m[k] || 0) + 1;
+    }
   }
+  /* 연 보기 날짜 아래 표시: 일정(동그라미) · Google(갈색 동그라미) · 할일(초록 네모) · 기념일(장미색 마름모) — 월 보기·범례와 같은 모양 */
+  const YK = [["e", "일정"], ["g", "Google 일정"], ["t", "할일"], ["a", "기념일"]];
   const wrap = el("div", "yr");
   for (let m = 0; m < 12; m++) {
     const ym = y + "-" + pad(m + 1), sec = el("section", "ym" + (t.slice(0, 7) === ym ? " cur" : "")), h = el("h3"), hb = el("button", null, (m + 1) + "월"), g = el("div", "ymg");
@@ -2954,8 +2967,12 @@ function renderYear(box) {
     const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
     for (let i = 0; i < first; i++) g.append(el("span"));
     for (let d = 1; d <= days; d++) {
-      const ds = ym + "-" + pad(d), n = counts.get(ds) || 0, b = el("button", "yd" + (n ? " has" : "") + (n > 2 ? " many" : "") + (ds === t ? " today" : "") + (ds === state.sel ? " sel" : ""), String(d));
-      b.type = "button"; b.setAttribute("aria-label", kDate(ds) + (n ? ", 일정 " + n + "개" : ""));
+      const ds = ym + "-" + pad(d), n = counts.get(ds) || 0, km = kinds.get(ds) || {}, b = el("button", "yd" + (n ? " has" : "") + (ds === t ? " today" : "") + (ds === state.sel ? " sel" : ""));
+      b.append(el("span", "ydn", String(d)));
+      const mk = el("span", "ydm"), said = [];
+      for (const [k, nm] of YK) if (km[k]) { mk.append(el("i", "k" + k)); said.push(nm + " " + km[k] + "개"); }
+      b.append(mk);
+      b.type = "button"; b.setAttribute("aria-label", kDate(ds) + (said.length ? ", " + said.join(", ") : ""));
       try { const hn = holidayName(ds); if (hn) { b.classList.add("hol"); b.title = hn; } } catch (e) {}
       b.addEventListener("click", () => { state.sel = ds; state.ym = ym; setMode("month"); });
       g.append(b);

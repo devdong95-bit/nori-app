@@ -38,16 +38,17 @@ h2{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
 .link{background:none;border:0;padding:0;color:var(--accent-ink);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* 메뉴별 파스텔 색: 일정 하늘, 할일 민트, 메모 레몬, 노리 라일락 */
-:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-econ:#a6e3dc;--c-econ-ink:#1c756c;--c-econ-wash:#e5f6f3;--c-car:#bcc6f7;--c-car-ink:#3d4fb0;--c-car-wash:#eceffd;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--on-pastel:#1f2535;--accent-ink:var(--accent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-car-ink:#bcc6f7;--c-car-wash:#232a47;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}}
+:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-econ:#a6e3dc;--c-econ-ink:#1c756c;--c-econ-wash:#e5f6f3;--c-car:#bcc6f7;--c-car-ink:#3d4fb0;--c-car-wash:#eceffd;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--c-set:#cfd5df;--c-set-ink:#4a5568;--c-set-wash:#f0f2f6;--on-pastel:#1f2535;--accent-ink:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-car-ink:#bcc6f7;--c-car-wash:#232a47;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440;--c-set-ink:#cfd5df;--c-set-wash:#262b33}}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-car-ink:#bcc6f7;--c-car-wash:#232a47;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440}
+:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-car-ink:#bcc6f7;--c-car-wash:#232a47;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440;--c-set-ink:#cfd5df;--c-set-wash:#262b33}
 body[data-view="schedule"],#viewNav [data-tab="schedule"],#tabs [data-tab="schedule"]{--accent:var(--c-sch);--accent-ink:var(--c-sch-ink);--wash:var(--c-sch-wash);--on-accent:var(--on-pastel)}
 body[data-view="todos"],#viewNav [data-tab="todos"],#tabs [data-tab="todos"]{--accent:var(--c-todo);--accent-ink:var(--c-todo-ink);--wash:var(--c-todo-wash);--on-accent:var(--on-pastel)}
 body[data-view="notes"],#viewNav [data-tab="notes"],#tabs [data-tab="notes"]{--accent:var(--c-note);--accent-ink:var(--c-note-ink);--wash:var(--c-note-wash);--on-accent:var(--on-pastel)}
 body[data-view="places"],#viewNav [data-tab="places"],#tabs [data-tab="places"]{--accent:var(--c-place);--accent-ink:var(--c-place-ink);--wash:var(--c-place-wash);--on-accent:var(--on-pastel)}
 body[data-view="ledger"],#viewNav [data-tab="ledger"],#tabs [data-tab="ledger"]{--accent:var(--c-led);--accent-ink:var(--c-led-ink);--wash:var(--c-led-wash);--on-accent:var(--on-pastel)}
 body[data-view="econ"],#viewNav [data-tab="econ"],#tabs [data-tab="econ"]{--accent:var(--c-econ);--accent-ink:var(--c-econ-ink);--wash:var(--c-econ-wash);--on-accent:var(--on-pastel)}
+body[data-view="settings"],#viewNav [data-tab="settings"],#tabs [data-tab="settings"]{--accent:var(--c-set);--accent-ink:var(--c-set-ink);--wash:var(--c-set-wash);--on-accent:var(--on-pastel)}
 body[data-view="car"],#viewNav [data-tab="car"],#tabs [data-tab="car"]{--accent:var(--c-car);--accent-ink:var(--c-car-ink);--wash:var(--c-car-wash);--on-accent:var(--on-pastel)}
 #chat,#talkBtn,#tabs [data-tab="chat"],#viewNav [data-tab="chat"],#brainDlg,body[data-embed]{--accent:var(--c-nori);--accent-ink:var(--c-nori-ink);--wash:var(--c-nori-wash);--on-accent:var(--on-pastel)}
 #viewNav button[aria-current="true"],#tabs button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
@@ -82,8 +83,8 @@ claude-header{display:flex;align-items:center;gap:12px;padding:10px 16px;min-hei
 #viewNav{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
 #viewNav button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
 #viewNav button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
-body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger,body:not([data-view="econ"]) #econ,body:not([data-view="car"]) #car{display:none!important}
-body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #ledger,body[data-solo] #econ,body[data-solo] #car,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
+body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger,body:not([data-view="econ"]) #econ,body:not([data-view="car"]) #car,body:not([data-view="settings"]) #settings{display:none!important}
+body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #ledger,body[data-solo] #econ,body[data-solo] #car,body[data-solo] #settings,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
 body[data-solo] #app{grid-template-columns:minmax(0,1fr)}
 .chead>span{flex-wrap:wrap;justify-content:flex-end}
 #talkBtn{display:none!important}
@@ -136,7 +137,7 @@ body[data-solo] .chead{cursor:default}
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
   <div id="permWrap"><button type="button" class="btn" id="permBtn" aria-expanded="false" aria-controls="permPop" aria-label="설정" title="설정">⚙<span class="lbl"> 설정</span></button>
     <div id="permPop" role="dialog" aria-label="설정" hidden><div id="permList"></div></div></div>
-  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="econ" aria-current="false">경제</button><button type="button" data-tab="chat" aria-current="false">대화하기</button></nav>
+  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="econ" aria-current="false">경제</button><button type="button" data-tab="chat" aria-current="false">대화하기</button><button type="button" data-tab="settings" aria-current="false">설정</button></nav>
   <button type="button" class="btn primary" id="talkBtn" aria-expanded="false">노리랑 대화하기</button>
   </div>
 </claude-header>
@@ -1108,6 +1109,25 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 #carDlg .ldw input.ldate,#cpDlg .ldw input.ldate{width:100%}
 @media (max-width:759px){#car{padding:14px 12px}.cp{grid-template-columns:minmax(0,1fr)}.cp small{grid-column:1/-1}.cp .st{grid-row:auto;grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;margin-top:6px}#carKpi{grid-template-columns:repeat(2,minmax(0,1fr))}#carKpi b{font-size:18px}.cr{grid-template-columns:minmax(0,1fr) auto}.cr .d{grid-column:1/-1}}
 </style>
+<style>
+#settings{display:flex;flex-direction:column;gap:18px;width:100%;max-width:760px;justify-self:center;padding:18px 20px;overflow:auto}
+#settings .sgrp h2{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--muted)}
+#settings .sgrp>.sbox{border:1px solid var(--line);border-radius:12px;padding:4px}
+#settings .sbox .pauto{border:0;margin:0}
+#settings .sbox .pauto+.pauto,#settings .sbox .prow+.pauto,#settings .sbox .pauto+.prow{border-top:1px solid var(--line);border-radius:0}
+#settings #permList .prow{border-radius:0}
+#settings .prow select{width:auto;max-width:48%;flex:none;font-size:13px;padding:4px 6px}
+#permWrap{display:none!important}
+@media (max-width:759px){#settings{padding:14px 12px}}
+</style>
+<section id="settings" class="sheet" aria-label="설정">
+  <div class="nhead"><h1>설정</h1></div>
+  <div class="sgrp"><h2>계정 · 동기화 · 앱</h2><div class="sbox" id="setAcct"></div></div>
+  <div class="sgrp"><h2>화면</h2><div class="sbox" id="setView"></div></div>
+  <div class="sgrp"><h2>할일</h2><div class="sbox" id="setTodo"></div></div>
+  <div class="sgrp"><h2>메모</h2><div class="sbox" id="setNote"></div></div>
+  <div class="sgrp"><h2>위치</h2><div class="sbox" id="setPlace"></div></div>
+</section>
 <section id="car" class="sheet" aria-label="차량">
   <div class="nhead"><h1>차량</h1><span style="margin-left:auto"></span><button type="button" class="btn primary" id="carAdd">+ 기록</button></div>
   <div id="carBar"><div id="carChips" role="tablist" aria-label="차량 고르기"></div><button type="button" class="btn" id="carNew">+ 차량 등록</button></div>
@@ -1204,6 +1224,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <button type="button" data-tab="ledger" aria-current="false">가계부</button>
   <button type="button" data-tab="econ" aria-current="false">경제</button>
   <button type="button" data-tab="chat" aria-current="false">대화하기</button>
+  <button type="button" data-tab="settings" aria-current="false">설정</button>
 </nav>
 
 <style>
@@ -2132,13 +2153,13 @@ function paintSync() {
   else if (d.lastOk) setSync("live");
   else setSync("busy");
   $("sync").title = d.lastOk ? "마지막 동기화 " + new Date(d.lastOk).toLocaleString("ko-KR") : "";
-  if (!$("permPop").hidden) renderPerm();
+  if (state.view === "settings") renderPerm();
 }
 drive.onChange(paintSync);
 $("sync").style.cursor = "pointer";
-$("sync").addEventListener("click", e => { e.stopPropagation(); setPermOpen($("permPop").hidden); });
+$("sync").addEventListener("click", e => { e.stopPropagation(); setPermOpen(true); });
 $("sync").tabIndex = 0; $("sync").setAttribute("aria-label", "동기화 상태 · 설정 열기");
-$("sync").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setPermOpen($("permPop").hidden); } });
+$("sync").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setPermOpen(true); } });
 auth.onChange(() => {
   paintSync(); gSetAvail(auth.connected());
   if (auth.valid()) { drive.run(); gcal.refreshAll(); try { todoPush.schedule(); } catch (e) {} }
@@ -2657,6 +2678,7 @@ function setTab(tab) {
   if (tab === "ledger") renderLedger();
   if (tab === "econ") econEnter();
   if (tab === "car") renderCar();
+  if (tab === "settings") { try { renderPerm(); renderSettings(); } catch (e) {} }
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.tab === "chat") { openNori(); return; } setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => {
@@ -3563,7 +3585,7 @@ setEconMode(econMode);
 const phoneMq = matchMedia("(max-width:759px)");
 /* 첫 화면에서 뺀 메뉴(2026-12-20 사용자 요청: 차량 카드 지움). PC 메뉴에는 남는다. */
 const HOME_HIDE = ["car"];
-const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗" };
+const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗", settings: "⚙️" };
 let homePushed = false;
 function homeSub(tab) {
   try {
@@ -3574,6 +3596,7 @@ function homeSub(tab) {
     if (tab === "econ") return econSub();
     if (tab === "car") return carSub();
     if (tab === "chat") return "Claude 앱에서 열기";
+    if (tab === "settings") return "연결 · 알림 · 잠금";
   } catch (e) {}
   return "";
 }
@@ -5795,11 +5818,12 @@ function renderPerm() {
   list.append(permRow("백업", "모든 일정·할일·메모를 파일로 내려받거나, 받아 둔 파일을 합쳐 넣습니다.", box));
   if (auth.connected() && !auth.valid() || (N === "default")) { $("permBtn").dataset.dot = "1"; $("sync").dataset.attn = "1"; } else { delete $("permBtn").dataset.dot; delete $("sync").dataset.attn; }
 }
+/* 설정은 '설정' 메뉴 한 곳에 모았다(2026-12-20). ⚙ 단추와 동기화 점은 설정 메뉴를 연다. */
 function setPermOpen(on) {
-  $("permPop").hidden = !on; $("permBtn").setAttribute("aria-expanded", String(on));
-  if (on) renderPerm();
+  $("permPop").hidden = true; $("permBtn").setAttribute("aria-expanded", "false");
+  if (on) { setTab("settings"); renderPerm(); }
 }
-$("permBtn").addEventListener("click", e => { e.stopPropagation(); setPermOpen($("permPop").hidden); });
+$("permBtn").addEventListener("click", e => { e.stopPropagation(); setPermOpen(true); });
 document.addEventListener("click", e => { if (!$("permPop").hidden && !e.composedPath().includes($("permWrap"))) setPermOpen(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("permPop").hidden) { setPermOpen(false); $("permBtn").focus(); } });
 async function deskSetup() { renderPerm(); }
@@ -5825,6 +5849,45 @@ try { const t = localStorage.getItem(THEME_KEY); if (t === "dark" || t === "ligh
 $("themeBtn").addEventListener("click", () => setTheme(curDark() ? "light" : "dark"));
 sysDark.addEventListener("change", paintThemeBtn);
 paintThemeBtn();
+
+/* ---------- 설정 메뉴: 앱 곳곳의 설정을 한곳에 모은다 ----------
+   계정·동기화·앱(예전 ⚙ 창), 화면(다크 모드), 할일 휴대폰 알림, 메모 잠금, 위치 자동 기록·지도 모양.
+   스위치 카드는 원래 자리에서 옮겨 오므로 동작 코드는 그대로다. */
+function setRow(title, note, ...acts) {
+  const r = permRow(title, note, null);
+  for (const a of acts) if (a) r.append(a);
+  return r;
+}
+function setSelect(label, opts, value, onChange) {
+  const sel = document.createElement("select"); sel.setAttribute("aria-label", label);
+  for (const [v, t] of opts) { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.append(o); }
+  sel.value = value; sel.addEventListener("change", () => onChange(sel.value));
+  return sel;
+}
+function renderSettings() {
+  const S = $("settings"); if (!S) return;
+  if (!$("setAcct").contains($("permList"))) $("setAcct").append($("permList"));
+  if (!$("setTodo").contains($("todoPushCard"))) $("setTodo").append($("todoPushCard"));
+  if (!$("setPlace").contains($("placeAutoCard"))) $("setPlace").prepend($("placeAutoCard"));
+  /* 화면 */
+  const v = $("setView"); v.textContent = "";
+  const t = document.documentElement.dataset.theme || "";
+  v.append(setRow("화면 모드", curDark() ? "지금은 다크 모드입니다." : "지금은 라이트 모드입니다.",
+    setSelect("화면 모드", [["", "기기 설정 따르기"], ["light", "라이트"], ["dark", "다크"]], t, x => { setTheme(x || null); renderSettings(); })));
+  /* 메모 잠금 */
+  const n = $("setNote"); n.textContent = "";
+  let on = false; try { on = lockOn(); } catch (e) {}
+  n.append(setRow("메모 잠금", on ? "켜짐 · PIN 6자리 · 메모 탭을 떠나거나 앱을 닫으면 다시 잠깁니다." : "꺼짐 · 켜면 메모를 볼 때 PIN 6자리를 묻습니다.",
+    permBtnEl(on ? "잠금 설정" : "잠금 켜기", () => openLockDlg())));
+  /* 지도 모양 */
+  const old = $("setPlace").querySelector(".prow"); if (old) old.remove();
+  $("setPlace").append(setRow("지도 모양", "위치 화면 지도의 모양입니다.",
+    setSelect("지도 모양", [...$("mapStyle").options].map(o => [o.value, o.textContent]), $("mapStyle").value, x => setMapStyle(x))));
+}
+renderSettings();
+$("mapStyle").hidden = true;
+ldlg.addEventListener("close", () => renderSettings());
+$("themeBtn").addEventListener("click", () => setTimeout(renderSettings));
 /* 휴대폰 화면에서는 동기화 표시를 머리줄 안으로 옮겨 내용과 겹치지 않게 한다. */
 const mqPhone = matchMedia("(max-width:759px)");
 function placeSync() { if (mqPhone.matches) $("hright").prepend($("sync")); else document.body.insertBefore($("sync"), $("notice")); }
@@ -6946,9 +7009,9 @@ function start(saved) {
     return o;
   });
   if (typeof saved.draft === "string") { input.value = saved.draft; fit(); }
-  if (["notes", "todos", "places", "ledger", "econ"].includes(saved.view)) state.view = saved.view;
+  if (["notes", "todos", "places", "ledger", "econ", "settings"].includes(saved.view)) state.view = saved.view;
   if (MODES.includes(saved.mode)) state.mode = saved.mode;
-  setTab(["notes", "todos", "places", "ledger", "econ"].includes(saved.tab) ? saved.tab : state.view);
+  setTab(["notes", "todos", "places", "ledger", "econ", "settings"].includes(saved.tab) ? saved.tab : state.view);
   try { if (localStorage.getItem("hub.chatopen.v1") === "1") setChatOpen(true, true); } catch (e) {}
   renderAll(); renderChat(); renderNotes(); renderTodos();
   /* 휴대폰은 늘 메뉴 카드에서 시작한다. */

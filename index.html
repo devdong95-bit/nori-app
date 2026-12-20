@@ -1404,7 +1404,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
       <div class="f"><label for="goalYr" class="req">연도</label><input id="goalYr" required type="number" min="2000" max="2100" step="1" inputmode="numeric"></div>
     </div>
     <div class="f"><label for="goalMemo">메모</label><textarea id="goalMemo" rows="3" maxlength="2000"></textarea></div>
-    <div class="f" id="goalItemsEd" hidden><div class="gieh"><label>회차 항목 정리</label><button type="button" class="btn" id="goalItemsClr">모두 지우기</button></div><ul id="goalItemsEdList"></ul><small class="hint">× 로 뺀 항목은 '저장'을 눌러야 지워집니다.</small></div>
+    <div class="f" id="goalItemsEd"><div class="gieh"><label for="goalGenN">회차 항목</label><button type="button" class="btn" id="goalItemsClr">모두 지우기</button></div><ul id="goalItemsEdList"></ul><div class="giadd"><input id="goalGenN" type="number" min="1" max="300" inputmode="numeric" placeholder="개수" aria-label="만들 회차 개수"><input id="goalGenU" maxlength="6" value="회" placeholder="단위(회, 권…)" aria-label="회차 단위"><button type="button" class="btn" id="goalGen">회차 만들기</button></div><small class="hint">만들거나 × 로 뺀 항목은 '저장'을 눌러야 반영됩니다.</small></div>
     <p id="goalErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
     <div class="actions">
       <button type="button" class="btn" id="goalDel" style="margin-right:auto;color:var(--sun)">삭제</button>
@@ -3929,23 +3929,12 @@ function goalItems(g) {
     }
     box.append(ul);
   }
-  /* 항목 하나 추가, 또는 '회차 N개 만들기'(예: 10 → 1회 ~ 10회) */
+  /* 항목 하나 추가. '회차 N개 만들기'는 목표 편집 창으로 옮겼다(2026-12-20 사용자 요청). */
   const f = el("form", "giadd"), inp = el("input"), add = el("button", "btn", "추가");
   inp.placeholder = "항목 이름"; inp.maxLength = 100; inp.setAttribute("aria-label", g.title + " 항목 추가"); add.type = "submit";
   f.append(inp, add);
   f.addEventListener("submit", e => { e.preventDefault(); const t = inp.value.trim(); if (!t) { inp.focus(); return; } save([...items, { id: giId(), t, done: false }]); });
-  const f2 = el("form", "giadd"), num = el("input"), unit = el("input"), mk = el("button", "btn", "회차 만들기");
-  num.type = "number"; num.min = 1; num.max = 300; num.inputMode = "numeric"; num.placeholder = "개수"; num.setAttribute("aria-label", "만들 회차 개수");
-  unit.placeholder = "단위(회, 권…)"; unit.maxLength = 6; unit.value = "회"; unit.setAttribute("aria-label", "회차 단위");
-  mk.type = "submit"; f2.append(num, unit, mk);
-  f2.addEventListener("submit", e => {
-    e.preventDefault();
-    const n = Math.round(Number(num.value)), u = unit.value.trim();
-    if (!(n >= 1 && n <= 300) || items.length + n > 300) { toast("회차는 1에서 300개까지 만들 수 있어요."); num.focus(); return; }
-    const start = items.length;
-    save([...items, ...Array.from({ length: n }, (_, i) => ({ id: giId() + i, t: (start + i + 1) + u, done: false }))]);
-  });
-  box.append(f, f2);
+  box.append(f);
   return box;
 }
 async function commitGoal(g) {
@@ -4058,8 +4047,7 @@ let goalEditing = null;
 function openGoal(g) {
   goalEditing = g;
   $("goalTitle").value = g.title; $("goalPct").value = g.progress; $("goalYr").value = g.year; $("goalMemo").value = g.memo; $("goalErr").hidden = true;
-  const auto = !!(g.items && g.items.length);
-  $("goalPct").disabled = auto; $("goalPct").title = auto ? "회차 항목의 완료율로 자동 계산됩니다." : "";
+  $("goalGenN").value = ""; $("goalGenU").value = "회";
   goalEdItems = (g.items || []).slice(); paintGoalItemsEd();
   if (gdlg.showModal) gdlg.showModal(); else gdlg.setAttribute("open", "");
 }
@@ -4067,7 +4055,11 @@ function openGoal(g) {
 let goalEdItems = [];
 function paintGoalItemsEd() {
   const ul = $("goalItemsEdList"); ul.textContent = "";
-  $("goalItemsEd").hidden = !goalEdItems.length && !(goalEditing && goalEditing.items && goalEditing.items.length);
+  const auto = goalEdItems.length > 0;
+  $("goalPct").disabled = auto; $("goalPct").title = auto ? "회차 항목의 완료율로 자동 계산됩니다." : "";
+  if (auto) $("goalPct").value = goalPctOf(goalEdItems);
+  $("goalItemsClr").hidden = !auto;
+  ul.hidden = !auto && !(goalEditing && goalEditing.items && goalEditing.items.length);
   for (const it of goalEdItems) {
     const li = el("li", it.done ? "done" : ""), x = el("button", "gix", "×");
     x.type = "button"; x.setAttribute("aria-label", it.t + " 항목 빼기");
@@ -4077,6 +4069,16 @@ function paintGoalItemsEd() {
   if (!goalEdItems.length) ul.append(el("li", null, "항목이 모두 빠졌습니다."));
 }
 $("goalItemsClr").addEventListener("click", () => { goalEdItems = []; paintGoalItemsEd(); });
+/* 회차 N개 만들기(예: 10 → 1회 ~ 10회). 이미 있는 항목 뒤로 번호를 이어 붙인다. */
+function goalGen() {
+  const n = Math.round(Number($("goalGenN").value)), u = $("goalGenU").value.trim();
+  if (!(n >= 1 && n <= 300) || goalEdItems.length + n > 300) { toast("회차는 1에서 300개까지 만들 수 있어요."); $("goalGenN").focus(); return; }
+  const start = goalEdItems.length, base = giId();
+  goalEdItems = [...goalEdItems, ...Array.from({ length: n }, (_, i) => ({ id: base + i, t: (start + i + 1) + u, done: false }))];
+  $("goalGenN").value = ""; paintGoalItemsEd();
+}
+$("goalGen").addEventListener("click", goalGen);
+for (const id of ["goalGenN", "goalGenU"]) $(id).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); goalGen(); } });
 const closeGoal = () => { if (gdlg.close) gdlg.close(); else gdlg.removeAttribute("open"); };
 $("goalCancel").addEventListener("click", closeGoal);
 $("goalEdit").addEventListener("submit", async e => {

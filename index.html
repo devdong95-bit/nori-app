@@ -2006,6 +2006,8 @@ const ai = {
   setModel(m) { LS.set(AI_MODEL_KEY, m); },
   noFallback: false
 };
+/* 앱 안 API 키 대화는 쓰지 않기로 했다(2026-12-20). 예전에 저장한 키는 이 기기에서 지운다. */
+try { localStorage.removeItem(AI_KEY); } catch (e) {}
 function aiKeyState() {
   const has = !!ai.key();
   if (has) delete document.body.dataset.nokey; else document.body.dataset.nokey = "1";
@@ -5774,21 +5776,6 @@ function renderPerm() {
   if (isApp()) list.append(permRow("앱", "앱으로 설치해서 쓰고 있습니다.", permDone("설치됨")));
   else if (installEvt) list.append(permRow("앱으로 설치", "홈 화면(휴대폰)이나 바탕화면(PC)에 노리 아이콘이 생기고, 누르면 바로 앱으로 열립니다.", permBtnEl("설치", async () => { const e = installEvt; installEvt = null; try { await e.prompt(); await e.userChoice; } catch (x) {} renderPerm(); })));
   else list.append(permRow("앱으로 설치", "Chrome 메뉴(⋮)에서 '앱 설치' 또는 '홈 화면에 추가'를 누르면 설치됩니다.", null));
-  // 노리 대화 (Claude API)
-  {
-    const k = ai.key(), r = permRow("앱 안 노리 대화 (Claude API 키, 유료)", k ? "키 저장됨 · …" + k.slice(-4) + " · 이 기기에만 저장" : "Claude Console에서 만든 API 키를 넣으면 노리와 대화할 수 있습니다.", null), d = r.querySelector("div");
-    const sel = document.createElement("select"); sel.setAttribute("aria-label", "노리가 쓸 모델");
-    for (const [id, label] of AI_MODELS) { const o = document.createElement("option"); o.value = id; o.textContent = label; sel.append(o); }
-    sel.value = ai.model(); sel.addEventListener("change", () => { ai.setModel(sel.value); toast("노리 모델을 바꿨습니다: " + sel.selectedOptions[0].textContent); });
-    { const go = permBtnEl("앱 안에서 열기", () => { setPermOpen(false); openInAppChat(); }); go.style.marginTop = "6px"; d.append(go); }
-    if (k) { d.append(sel); const out = permBtnEl("키 지우기", () => { if (out.dataset.armed) { ai.setKey(""); renderPerm(); } else { out.dataset.armed = "1"; out.textContent = "한 번 더 누르면 지움"; } }); r.append(out); }
-    else {
-      const i = document.createElement("input"); i.type = "password"; i.placeholder = "sk-ant-…"; i.autocomplete = "off";
-      d.append(i, sel);
-      r.append(permBtnEl("저장", () => { const v = i.value.trim(); if (!/^sk-ant-[\w-]{20,}$/.test(v)) { toast("Claude API 키는 sk-ant- 로 시작합니다."); return; } ai.setKey(v); renderPerm(); toast("키를 저장했습니다. 이제 노리와 대화할 수 있습니다."); }));
-    }
-    list.append(r);
-  }
   // 백업
   const ex = permBtnEl("내려받기", () => {
     const blob = new Blob([JSON.stringify(store.get(), null, 1)], { type: "application/json" });
@@ -6957,7 +6944,7 @@ function start(saved) {
   if (typeof saved.draft === "string") { input.value = saved.draft; fit(); }
   if (["notes", "todos", "places", "ledger", "econ", "car"].includes(saved.view)) state.view = saved.view;
   if (MODES.includes(saved.mode)) state.mode = saved.mode;
-  setTab(["chat", "notes", "todos", "places", "ledger", "econ", "car"].includes(saved.tab) ? saved.tab : state.view);
+  setTab(["notes", "todos", "places", "ledger", "econ", "car"].includes(saved.tab) ? saved.tab : state.view);
   try { if (localStorage.getItem("hub.chatopen.v1") === "1") setChatOpen(true, true); } catch (e) {}
   renderAll(); renderChat(); renderNotes(); renderTodos();
   /* 휴대폰은 늘 메뉴 카드에서 시작한다. */

@@ -871,11 +871,11 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wlsec{margin-bottom:22px}
 .wlsec h3{font-size:15px;font-weight:700;margin:0 0 10px}
 .wlsec .empty,.wlnote{font-size:12.5px;color:var(--muted);margin:8px 0 0}
-.wlinfow{display:flex;justify-content:flex-end;margin-top:4px}
+.wlinfo{margin-right:8px;vertical-align:middle}.wlmsgrow .wlinfo,.wlwtrow .wlinfo{margin-right:0}.wlwtrow .wlinfo{align-self:center}
 .wlinfo{display:inline-grid;place-items:center;width:20px;height:20px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--sheet);font:italic 700 12px/1 Georgia,serif;color:var(--muted);cursor:pointer;flex:none}
 .wlinfo:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
-.wlmsgrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}#wlBox:not([data-sub="disc"]) .wlmsgrow .wlinfo{display:none}.wlmsgrow #wlMsg{margin:0}
-.infopop{position:fixed;z-index:60;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:13px;line-height:1.55;color:var(--ink)}
+.wlmsgrow{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-bottom:8px}#wlBox:not([data-sub="disc"]) .wlmsgrow .wlinfo{display:none}.wlmsgrow #wlMsg{margin:0}
+.infopop{white-space:pre-line;position:fixed;z-index:60;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:13px;line-height:1.55;color:var(--ink)}
 .wlkpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .wlkpi .kp{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--sheet);min-width:0}
 .wlkpi small{font-size:12px;color:var(--muted)}
@@ -930,6 +930,13 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wlflow{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .wlftg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
 .wlftg .lb{font-size:13px;font-weight:700;margin-right:4px}
+.wlftg .wlitem{display:inline-flex;align-items:center}
+.wlftg .wlitem.hasw button{border-top-right-radius:0;border-bottom-right-radius:0;padding-right:9px}
+.wlftg .wlitem input{width:54px;height:100%;padding:5px 6px;border:1px solid var(--line);border-left:0;border-radius:0 999px 999px 0;background:var(--wash);color:var(--ink);font-size:12.5px;font-variant-numeric:tabular-nums;text-align:center}
+.wlftg .wlitem button[aria-pressed="true"]+input{border-color:var(--fc)}
+.wlftg button.wlwtb{padding:5px 10px;font-weight:600;color:var(--muted);border-style:dashed}.wlftg button.wlwtb::before{display:none}
+.wlftg button.wlinfo{display:inline-grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;font:italic 700 12px/1 Georgia,serif;color:var(--muted)}.wlftg button.wlinfo::before{display:none}
+
 .wlftg button{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
 .wlftg button::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--fc,var(--muted))}
 .wlftg button[aria-pressed="true"]{color:var(--ink);border-color:var(--fc)}
@@ -970,7 +977,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
     <div id="wlChips"></div>
     <div id="wlSub" role="tablist" aria-label="주가 / 재무 / 공시" hidden><button type="button" role="tab" data-sub="px" aria-selected="true">주가</button><button type="button" role="tab" data-sub="fin" aria-selected="false">재무</button><button type="button" role="tab" data-sub="disc" aria-selected="false">공시</button></div>
     <div id="wlCats"></div>
-    <div class="wlmsgrow"><p id="wlMsg" role="status"></p><button type="button" class="wlinfo" data-info="공시·재무는 금융감독원 전자공시(DART), 주가는 Yahoo Finance·네이버 증권, 수급은 네이버 증권, 공매도는 한국거래소, 컨센서스는 Google 뉴스 기사에서 가져옵니다. 공시 카드의 ↗ 를 누르면 DART 원문이 열립니다. 요약은 최근 2주 공시부터 무료 규칙으로 만듭니다." aria-label="자료 설명">i</button></div>
+    <div class="wlmsgrow"><button type="button" class="wlinfo" data-info="공시·재무는 금융감독원 전자공시(DART), 주가는 Yahoo Finance·네이버 증권, 수급은 네이버 증권, 공매도는 한국거래소, 컨센서스는 Google 뉴스 기사에서 가져옵니다. 공시 카드의 ↗ 를 누르면 DART 원문이 열립니다. 요약은 최근 2주 공시부터 무료 규칙으로 만듭니다." aria-label="자료 설명">i</button><p id="wlMsg" role="status"></p></div>
     <div id="wlList"></div>
     <button type="button" class="btn" id="wlMore" hidden>더 보기</button>
     <div id="wlFin"></div>
@@ -2880,7 +2887,9 @@ const wlSorted = () => [...watch.values()].sort((a, b) => (a.order || 0) - (b.or
 let wlRenderSeq = 0;
 /* 공시 한 건 = 요약 카드: 무엇(제목)·언제·핵심 줄, 원문 링크는 맨 아래 */
 /* 설명은 작은 (i) 아이콘으로: 누르면 팝업 */
-function wlInfo(text) { const b = el("button", "wlinfo", "i"); b.type = "button"; b.dataset.info = text; b.setAttribute("aria-label", "설명 보기"); const w = el("div", "wlinfow"); w.append(b); return w; }
+function wlInfo(text) { const b = el("button", "wlinfo", "i"); b.type = "button"; b.dataset.info = text; b.setAttribute("aria-label", "설명 보기"); return b; }
+/* 설명 아이콘은 그 자리의 맨 앞(기간 단추·제목 앞)에 붙인다 */
+function wlFront(box, btn) { const t = box.querySelector(".wlpxseg, h3, .h, .wlwtrow"); if (!t) box.prepend(btn); else if (t.classList.contains("wlpxseg")) t.before(btn); else t.prepend(btn); }
 function wlShowInfo(btn) {
   let pop = $("infoPop"); if (!pop) { pop = el("div", "infopop"); pop.id = "infoPop"; pop.setAttribute("role", "dialog"); document.body.append(pop); }
   if (!pop.hidden && pop._for === btn) { pop.hidden = true; pop._for = null; return; }
@@ -3020,7 +3029,7 @@ async function renderWlFin(w, seq) {
       tbody.append(tr);
     }
     tb.append(tbody); const sc = el("div", "wlscroll"); sc.append(tb); sec1.append(sc);
-    sec1.append(wlInfo((fin.at(-1)[2] === "CFS" ? "연결" : "별도") + " 재무제표 기준, 단위 원. 4분기는 사업보고서 1년 값에서 3분기 누적을 뺀 값입니다."));
+    wlFront(sec1, wlInfo((fin.at(-1)[2] === "CFS" ? "연결" : "별도") + " 재무제표 기준, 단위 원. 4분기는 사업보고서 1년 값에서 3분기 누적을 뺀 값입니다."));
   }
   /* 가이던스: 회사가 직접 낸 잠정실적·경영계획 공시 */
   const sec2 = el("div", "wlsec"); sec2.append(el("h3", "", "가이던스 · 잠정실적 공시"));
@@ -3038,7 +3047,7 @@ async function renderWlFin(w, seq) {
     const l = el("div", "wllist");
     for (const r of items.slice(0, 20)) { const a = document.createElement("a"); a.href = r[2]; a.target = "_blank"; a.rel = "noopener"; a.append(el("span", "d", r[0]), el("span", "t", r[1]), el("span", "s", r[3])); l.append(a); }
     sec3.append(l);
-    sec3.append(wlInfo("증권사 컨센서스 원자료는 유료라서, 기사 제목에 나온 전망치·목표주가를 모아 보여 줍니다. 기사마다 기준(연결/별도, 분기/연간)이 다를 수 있습니다."));
+    wlFront(sec3, wlInfo("증권사 컨센서스 원자료는 유료라서, 기사 제목에 나온 전망치·목표주가를 모아 보여 줍니다. 기사마다 기준(연결/별도, 분기/연간)이 다를 수 있습니다."));
   }
   box.append(sec1, sec2, sec3);
 }
@@ -3066,32 +3075,28 @@ function wlSpan(v, frac) { const lo = Math.min(...v), hi = Math.max(...v), m = (
 /* 지표별 가중치(종목마다, 기본 1): 색 밴드의 종합 추세를 낼 때 쓴다. watch 문서의 wt에 저장해 기기 간 동기화 */
 const wlWt = (wt, id) => { const v = wt && wt[id]; return v == null || isNaN(v) ? 1 : Math.max(0, Number(v)); };
 let wlWtOpen = false;
-function wlWtBox(w, iname) {
-  const box = el("div", "wlwt"); const tg = el("button", "wlwtbtn", (wlWtOpen ? "▾" : "▸") + " 지표별 가중치"); tg.type = "button"; tg.dataset.wtToggle = "1";
-  const changed = WL_OVL.concat([["stk"], ["idx"]]).some(([id]) => wlWt(w.wt, id) !== 1);
-  if (changed && !wlWtOpen) tg.append(el("small", "", " (바꿈)"));
-  box.append(tg); if (!wlWtOpen) return box;
-  const row = el("div", "wlwtrow");
-  for (const [id, name] of [["stk", w.name], ["idx", iname], ...WL_OVL.map(o => [o[0], o[1]])]) {
-    const lb = el("label"); const inp = document.createElement("input"); inp.type = "number"; inp.min = "0"; inp.max = "10"; inp.step = "0.01"; inp.inputMode = "decimal"; inp.value = wlWt(w.wt, id).toFixed(2); inp.dataset.wt = id; inp.dataset.code = w.code;
-    lb.append(el("span", "", name), inp); row.append(lb);
-  }
+/* 겹쳐 보기 + 지표별 가중치(종목마다, 기본 1): 항목마다 켜고 끄는 단추와 가중치 칸을 한 줄에 */
+function wlWtInfo(w, iname) {
   let autoNote = null;
-  const rs = el("button", "btn", "모두 1로"); rs.type = "button"; rs.dataset.wtReset = w.code; row.append(rs);
-  const au = el("button", "btn", "자동"); au.type = "button"; au.dataset.wtAuto = w.code; au.title = "지난 1년 자료로 지표 가중치를 계산해 넣기"; row.append(au);
-  if (w.wtAuto && w.wtAuto.rho) { const nm = { stk: w.name, idx: iname, ...Object.fromEntries(WL_OVL.map(o => [o[0], o[1]])) }; autoNote = wlInfo("자동 계산(" + iso(new Date(w.wtAuto.at)) + "): 지난 1년 일자별로, 각 지표의 하루 변화(순매수는 그날 순매수량)와 그날 주가 등락률의 상관 — " + Object.entries(w.wtAuto.rho).map(([k, v]) => (nm[k] || k) + " " + (v > 0 ? "+" : "") + v.toFixed(2)).join(", ") + ". 가중치 = 1 + 2×상관(0.1~3), 주가는 기준이라 1입니다."); }
-  box.append(row, wlInfo("굵은 검은 \'종합\' 선은 켜진 선들의 높이를 이 가중치로 평균한 선이고, 색 밴드는 종합 선의 최근 5거래일 방향(양(+) 빨강, 음(−) 파랑)을 따릅니다. 공매도와 개인은 음의 지표라 축을 뒤집어 그립니다(선이 올라가면 공매도 잔고 감소, 개인 순매도). 0이면 종합에서 뺍니다. 종목마다 따로 저장되고 다른 기기에도 맞춰집니다."));
-  if (autoNote) box.append(autoNote);
-  return box;
+  if (w.wtAuto && w.wtAuto.rho) { const nm = { stk: w.name, idx: iname, ...Object.fromEntries(WL_OVL.map(o => [o[0], o[1]])) }; autoNote = ("자동 계산(" + iso(new Date(w.wtAuto.at)) + "): 지난 1년 일자별로, 각 지표의 하루 변화(순매수는 그날 순매수량)와 그날 주가 등락률의 상관 — " + Object.entries(w.wtAuto.rho).map(([k, v]) => (nm[k] || k) + " " + (v > 0 ? "+" : "") + v.toFixed(2)).join(", ") + ". 가중치 = 1 + 2×상관(0.1~3), 주가는 기준이라 1입니다."); }
+  return "켜진 항목만 그래프에 겹쳐 그리고, 단추 옆 숫자는 그 항목의 가중치입니다(기본 1, 0이면 종합에서 뺌). " + "굵은 검은 \'종합\' 선은 켜진 선들의 높이를 이 가중치로 평균한 선이고, 색 밴드는 종합 선의 최근 5거래일 방향(양(+) 빨강, 음(−) 파랑)을 따릅니다. 공매도와 개인은 음의 지표라 축을 뒤집어 그립니다(선이 올라가면 공매도 잔고 감소, 개인 순매도). 0이면 종합에서 뺍니다. 종목마다 따로 저장되고 다른 기기에도 맞춰집니다." + (autoNote ? "\n\n" + autoNote : "");
 }
 async function wlSaveWt(code, wt) {
   const prev = watch.get(code); if (!prev) return;
   const w = Object.assign({}, prev, { wt, updatedAt: Date.now() }); watch.set(code, w); renderWatch();
   const db = await dbP; if (db) write(() => db.doc("watch/" + code).set(w));
 }
-function wlOvlBar(sname, iname, only) {
-  const bar = el("div", "wlftg"); bar.append(el("span", "lb", "겹쳐 보기"));
-  for (const [id, name, col] of only ? [["stk", sname || "주가", "#6a3fd6"], ["idx", iname || "지수", "#f08a24"]] : [["comp", "종합", "#111827"], ["stk", sname || "주가", "#6a3fd6"], ["idx", iname || "지수", "#f08a24"], ...WL_OVL]) { const b = el("button", "", name); b.type = "button"; b.dataset.flow = id; b.style.setProperty("--fc", col); b.setAttribute("aria-pressed", String(wlOn(id))); bar.append(b); }
+function wlOvlBar(sname, iname, only, w) {
+  const bar = el("div", "wlftg");
+  if (w) bar.append(wlInfo(wlWtInfo(w, iname)));
+  bar.append(el("span", "lb", "겹쳐 보기"));
+  for (const [id, name, col] of only ? [["stk", sname || "주가", "#6a3fd6"], ["idx", iname || "지수", "#f08a24"]] : [["comp", "종합", "#111827"], ["stk", sname || "주가", "#6a3fd6"], ["idx", iname || "지수", "#f08a24"], ...WL_OVL]) {
+    const it = el("span", "wlitem"); it.style.setProperty("--fc", col);
+    const b = el("button", "", name); b.type = "button"; b.dataset.flow = id; b.style.setProperty("--fc", col); b.setAttribute("aria-pressed", String(wlOn(id))); it.append(b);
+    if (w && id !== "comp") { const inp = document.createElement("input"); inp.type = "number"; inp.min = "0"; inp.max = "10"; inp.step = "0.01"; inp.inputMode = "decimal"; inp.value = wlWt(w.wt, id).toFixed(2); inp.dataset.wt = id; inp.dataset.code = w.code; inp.title = name + " 가중치"; inp.setAttribute("aria-label", name + " 가중치"); it.append(inp); it.classList.add("hasw"); }
+    bar.append(it);
+  }
+  if (w) { const rs = el("button", "wlwtb", "모두 1로"); rs.type = "button"; rs.dataset.wtReset = w.code; const au = el("button", "wlwtb", "자동"); au.type = "button"; au.dataset.wtAuto = w.code; au.title = "지난 1년 자료로 지표 가중치를 계산해 넣기"; bar.append(rs, au); }
   return bar;
 }
 /* 날짜(주가 거래일)에 맞춘 수급 자료 만들기 */
@@ -3126,7 +3131,7 @@ function wlSignalBox(o) {
   const box = el("div", "wlsig"), pos = s.filter(x => x[0] > 0).length, neg = s.filter(x => x[0] < 0).length;
   const h = el("div", "h"); h.append(el("b", "", "수급 신호"), el("span", pos > neg ? "up" : neg > pos ? "dn" : "flat", pos > neg ? "오를 쪽 우세 (" + pos + ":" + neg + ")" : neg > pos ? "내릴 쪽 우세 (" + pos + ":" + neg + ")" : "엇갈림 (" + pos + ":" + neg + ")"));
   const ul = el("ul"); for (const [v, t] of s) { const li = el("li"); li.append(el("i", v > 0 ? "up" : v < 0 ? "dn" : "flat", v > 0 ? "▲" : v < 0 ? "▼" : "–"), t); ul.append(li); }
-  box.append(h, ul, wlInfo("선택한 기간의 수급을 규칙으로 센 참고용 판단이며 투자 권유가 아닙니다."));
+  box.append(h, ul); wlFront(box, wlInfo("선택한 기간의 수급을 규칙으로 센 참고용 판단이며 투자 권유가 아닙니다."));
   return box;
 }
 /* ---- 전체 비교: 관심종목끼리 나란히 ---- */
@@ -3210,7 +3215,7 @@ async function renderWlPxCmp(ws, seq) {
   box.append(wlMultiChart(axis, lines, { base: 100, xfmt: d => d.slice(5) }));
   rows.sort((a, b) => (b.chg ?? -1e9) - (a.chg ?? -1e9));
   box.append(wlCmpTable(["종목", "종가", "기간 등락", "지수 대비", "외국인 누적", "기관 누적", "공매도 잔고", "수급 신호"], rows));
-  box.append(wlInfo("모든 선은 기간 첫날을 100으로 맞췄습니다(점선은 지수). 표는 기간 등락 순이고, 줄을 누르면 그 종목의 주가·수급을 자세히 봅니다. 수급 신호는 외국인·기관 매매, 공매도 잔고, 고객예탁금을 규칙으로 센 오를 쪽:내릴 쪽 개수(참고용)입니다."));
+  wlFront(box, wlInfo("모든 선은 기간 첫날을 100으로 맞췄습니다(점선은 지수). 표는 기간 등락 순이고, 줄을 누르면 그 종목의 주가·수급을 자세히 봅니다. 수급 신호는 외국인·기관 매매, 공매도 잔고, 고객예탁금을 규칙으로 센 오를 쪽:내릴 쪽 개수(참고용)입니다."));
 }
 async function renderWlFinCmp(ws, seq) {
   const box = $("wlFin"); $("wlMsg").textContent = "재무를 불러오는 중…";
@@ -3239,7 +3244,7 @@ async function renderWlFinCmp(ws, seq) {
     const s3 = el("div", "wlsec"); s3.append(el("h3", "", "영업이익 성장률 (전년 같은 분기 대비)"), wlMultiChart(labels, gLines.map(l => ({ ...l, vals: l.vals.map(v => v == null ? null : Math.max(-200, Math.min(300, v))) })), { base: 0, yfmt: v => v.toFixed(0) + "%", H: 220 }));
     box.append(s2, s3);
   }
-  box.append(wlInfo("표는 영업이익률 순이고, 줄을 누르면 그 종목의 분기 실적·가이던스·컨센서스를 자세히 봅니다. 회사마다 연결/별도 기준이 다를 수 있고, 성장률은 −200%~+300% 사이로 잘라 그렸습니다."));
+  wlFront(box, wlInfo("표는 영업이익률 순이고, 줄을 누르면 그 종목의 분기 실적·가이던스·컨센서스를 자세히 봅니다. 회사마다 연결/별도 기준이 다를 수 있고, 성장률은 −200%~+300% 사이로 잘라 그렸습니다."));
 }
 /* ---- 주가: 같은 출발점(100)에서 종목과 거래소 지수를 겹친다 ---- */
 /* ---- 1일: 하루치 5분 간격 주가(전일 종가 = 100) ---- */
@@ -3260,7 +3265,7 @@ async function renderWlPx1d(w, px, seq) {
   const vs = s.t.map(x => x[1]), k4 = el("div", "kp"); k4.append(el("small", "", "하루 고가 · 저가"), el("b", "", ecFmt(Math.max(...vs), 0)), el("span", "flat", "저가 " + ecFmt(Math.min(...vs), 0)));
   kpi.append(k1, k2, k3, k4);
   box.append(kpi, wlOvlBar(w.name, iname, true), wlCompareChart(sN, iN, w.name, iname, null));
-  box.append(wlInfo(s.d + " 하루치를 5분 간격으로 보여 줍니다(정규장 09:00~15:30). 100 = 전일 종가입니다. 장중에는 종목마다 약 1시간 간격으로 새로 받아 늦을 수 있습니다. 수급·예탁금·공매도는 하루 단위 자료라 1일 보기에는 겹치지 않습니다. 자료: 네이버 금융."));
+  wlFront(box, wlInfo(s.d + " 하루치를 5분 간격으로 보여 줍니다(정규장 09:00~15:30). 100 = 전일 종가입니다. 장중에는 종목마다 약 1시간 간격으로 새로 받아 늦을 수 있습니다. 수급·예탁금·공매도는 하루 단위 자료라 1일 보기에는 겹치지 않습니다. 자료: 네이버 금융."));
 }
 async function renderWlPxCmp1d(ws, seq) {
   const box = $("wlPx");
@@ -3287,7 +3292,7 @@ async function renderWlPxCmp1d(ws, seq) {
   box.append(wlMultiChart(axis, lines, { base: 100 }));
   rows.sort((a, b) => (b.chg ?? -1e9) - (a.chg ?? -1e9));
   box.append(wlCmpTable(["종목", "현재가", "전일 대비", "지수 대비"], rows));
-  box.append(wlInfo(d + " 하루치를 5분 간격으로 겹쳤습니다(100 = 전일 종가, 점선은 지수). 장중에는 종목마다 약 1시간 간격으로 새로 받아 늦을 수 있습니다. 줄을 누르면 그 종목을 자세히 봅니다."));
+  wlFront(box, wlInfo(d + " 하루치를 5분 간격으로 겹쳤습니다(100 = 전일 종가, 점선은 지수). 장중에는 종목마다 약 1시간 간격으로 새로 받아 늦을 수 있습니다. 줄을 누르면 그 종목을 자세히 봅니다."));
 }
 async function renderWlPx(w, seq) {
   const box = $("wlPx"); $("wlMsg").textContent = "주가를 불러오는 중…";
@@ -3317,11 +3322,11 @@ async function renderWlPx(w, seq) {
   if (seq !== wlRenderSeq) return;
   const ov = wlOvlData(sN.map(p => p[0]), fl.value, dp.value, sh.value);
   ov.wt = w.wt || {};
-  box.append(wlOvlBar(w.name, iname), wlWtBox(w, iname), wlCompareChart(sN, iN, w.name, iname, ov));
+  box.append(wlOvlBar(w.name, iname, false, w), wlCompareChart(sN, iN, w.name, iname, ov));
   const miss = [[ov.inv, "frgn", "투자자별 순매수"], [ov.dep, "dep", "예탁금"], [ov.short, "short", "공매도"]].filter(([d, id]) => !d && (id !== "frgn" || WL_FLOWS.some(f => wlOn(f[0]))) && (id === "frgn" || wlOn(id))).map(x => x[2]);
   if (miss.length) box.append(el("p", "wlnote", miss.join(", ") + " 자료를 아직 받지 못했습니다. 상장사 전체를 돌아가며 받는 중이라 몇 시간 안에 채워집니다."));
   const sig = wlSignalBox(ov); if (sig) box.append(sig);
-  box.append(wlInfo("주가 두 선은 기간 첫날을 100으로 맞춘 값입니다. 겹쳐 보는 선(수급·예탁금·공매도)은 단위가 달라 각자 높이를 맞춘 추이이고, 실제 값은 그래프를 짚으면 보입니다. 순매수는 기간 첫날부터 더한 누적 주식 수, 공매도는 순보유잔고(2거래일 늦게 나옴, 음의 지표라 축을 뒤집어 선이 올라가면 잔고 감소)와 아래 막대(당일 공매도량)입니다. 자료: 네이버 증권, 한국거래소. 실시간 호가는 유료 시세가 필요해 하루 종가로 보여 줍니다."));
+  wlFront(box, wlInfo("주가 두 선은 기간 첫날을 100으로 맞춘 값입니다. 겹쳐 보는 선(수급·예탁금·공매도)은 단위가 달라 각자 높이를 맞춘 추이이고, 실제 값은 그래프를 짚으면 보입니다. 순매수는 기간 첫날부터 더한 누적 주식 수, 공매도는 순보유잔고(2거래일 늦게 나옴, 음의 지표라 축을 뒤집어 선이 올라가면 잔고 감소)와 아래 막대(당일 공매도량)입니다. 자료: 네이버 증권, 한국거래소. 실시간 호가는 유료 시세가 필요해 하루 종가로 보여 줍니다."));
 }
 function wlCompareChart(sN, iN, sname, iname, ov) {
   const ns = "http://www.w3.org/2000/svg", W = 1000, H = 300, box = el("div", "echart");
@@ -3414,7 +3419,7 @@ $("wlChips").addEventListener("click", e => {
 });
 $("wlSub").addEventListener("click", e => { const b = e.target.closest("button[data-sub]"); if (!b) return; wlSub = b.dataset.sub; LS.set("nori.wlSub.v2", wlSub); renderWatch(); });
 $("wlCats").addEventListener("click", e => { const b = e.target.closest("button[data-cat]"); if (!b) return; wlCatSel = b.dataset.cat; wlShow = 40; renderWatch(); });
-$("wlPx").addEventListener("click", e => { if (e.target.closest("[data-wt-toggle]")) { wlWtOpen = !wlWtOpen; renderWatch(); return; } const r = e.target.closest("[data-wt-reset]"); if (r) { wlSaveWt(r.dataset.wtReset, {}); return; } const au = e.target.closest("[data-wt-auto]"); if (au) { au.disabled = true; au.textContent = "계산 중…"; wlApplyAutoWt(au.dataset.wtAuto); return; } });
+$("wlPx").addEventListener("click", e => { const r = e.target.closest("[data-wt-reset]"); if (r) { wlSaveWt(r.dataset.wtReset, {}); return; } const au = e.target.closest("[data-wt-auto]"); if (au) { au.disabled = true; au.textContent = "계산 중…"; wlApplyAutoWt(au.dataset.wtAuto); return; } });
 $("wlPx").addEventListener("change", e => { const i = e.target.closest("input[data-wt]"); if (!i) return; const w = watch.get(i.dataset.code); if (!w) return; const v = Math.round(Math.max(0, Math.min(10, Number(i.value))) * 100) / 100; const wt = Object.assign({}, w.wt || {}); if (isNaN(v) || v === 1) delete wt[i.dataset.wt]; else wt[i.dataset.wt] = v; wlSaveWt(w.code, wt); });
 $("wlPx").addEventListener("click", e => { const f = e.target.closest(".wlftg button[data-flow]"); if (f) { wlFlowOn[f.dataset.flow] = !wlOn(f.dataset.flow); LS.set("nori.wlFlow.v1", wlFlowOn); renderWatch(); return; } });
 $("wlPx").addEventListener("click", e => { const b = e.target.closest(".wlpxseg button[data-r]"); if (!b) return; wlPxRange = b.dataset.r; LS.set("nori.wlPx.v1", wlPxRange); renderWatch(); });

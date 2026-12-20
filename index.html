@@ -1386,7 +1386,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <label class="check" for="evAllDay"><input id="evAllDay" type="checkbox">종일</label>
     <div class="row" id="evTimes">
       <div class="f"><label for="evStart">시작 시각</label><input id="evStart" type="time"></div>
-      <div class="f"><label for="evEnd">종료 시각</label><input id="evEnd" type="time"></div>
+      <div class="f" hidden><label for="evEnd">종료 시각</label><input id="evEnd" type="time"></div>
     </div>
     <div class="row">
       <div class="f"><label for="evRepeat">반복</label><select id="evRepeat"><option value="">반복 안 함</option><option value="daily">매일</option><option value="weekly">매주</option><option value="monthly">매월</option><option value="yearly">매년</option></select></div>
@@ -5857,7 +5857,8 @@ function formFields() {
   if (allDay && $("evStart").value) $("evAllDay").checked = false;
   const r = readRemind();
   return { title: $("evTitle").value, date: $("evDate").value, endDate: $("evEndDate").value,
-    start: allDay ? "" : $("evStart").value, end: allDay ? "" : $("evEnd").value, location: $("evLoc").value, memo: $("evMemo").value,
+    /* 종료 시각 칸은 숨겼다(2026-12-20 사용자 요청: 시작 시각만). 기존 일정의 종료 시각은 시작보다 늦을 때만 그대로 둔다. */
+    start: allDay ? "" : $("evStart").value, end: allDay || (!$("evEndDate").value && $("evEnd").value <= $("evStart").value) ? "" : $("evEnd").value, location: $("evLoc").value, memo: $("evMemo").value,
     remind: r === "d" ? undefined : r, remindDefault: r === "d",
     repeat: $("evRepeat").value, repeatDays: dayBoxes().filter(b => b.checked).map(b => Number(b.value)), repeatUntil: $("evUntil").value };
 }

@@ -3562,6 +3562,8 @@ setEconMode(econMode);
 
 /* ---------- 휴대폰 첫 화면(메뉴 카드) ---------- */
 const phoneMq = matchMedia("(max-width:759px)");
+/* 첫 화면에서 뺀 메뉴(2026-12-20 사용자 요청: 차량 카드 지움). PC 메뉴에는 남는다. */
+const HOME_HIDE = ["car"];
 const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗" };
 let homePushed = false;
 function homeSub(tab) {
@@ -3584,6 +3586,7 @@ function renderHome() {
   /* 아래 화면 전환 단추(#tabs)를 그대로 카드로 옮긴다. 메뉴가 늘면 카드도 저절로 는다. */
   for (const tb of $("tabs").querySelectorAll("button[data-tab]")) {
     const tab = tb.dataset.tab, cs = getComputedStyle(tb), name = tb.dataset.homeName || tb.textContent.trim();
+    if (HOME_HIDE.includes(tab)) continue;
     const b = document.createElement("button");
     b.type = "button"; b.className = "hcard"; b.dataset.tab = tab;
     for (const v of ["--accent", "--accent-ink", "--wash", "--on-accent"]) { const x = cs.getPropertyValue(v).trim(); if (x) b.style.setProperty(v, x); }
@@ -5763,9 +5766,9 @@ function renderPerm() {
       : em ? "연결 시트에 쓰지 못했습니다. 오류: " + em.slice(0, 140)
       : bs.lastOk ? "Claude 앱의 노리와 연결됨 · " + ago(bs.lastOk) + " · 내 드라이브의 '노비서 노리 연결' 시트로 주고받습니다."
       : "다음 동기화 때 내 드라이브에 '노비서 노리 연결' 시트를 만들어 Claude 앱의 노리와 잇습니다.";
-    const act = auth.missing().includes("bridge") ? permBtnEl("권한 다시 받기", () => auth.connect(true).catch(() => {}))
-      : (() => { const l = document.createElement("a"); l.className = "btn"; l.href = "https://claude.ai/artifact/65Gyp6UuLjH7DF6REikQJY"; l.target = "_blank"; l.rel = "noopener"; l.textContent = "노리 열기"; return l; })();
-    list.append(permRow("Claude 앱의 노리", note, act));
+    /* 노리는 대화하기 버튼으로 연다. 이 줄은 연결에 문제가 있을 때만 보인다. */
+    const bad = auth.missing().includes("bridge") || !!em;
+    if (bad) list.append(permRow("Claude 앱의 노리 연결", note, auth.missing().includes("bridge") ? permBtnEl("권한 다시 받기", () => auth.connect(true).catch(() => {})) : null));
   }
   // 알림
   const N = "Notification" in window ? Notification.permission : "unsupported";

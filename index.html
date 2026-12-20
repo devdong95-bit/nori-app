@@ -6199,6 +6199,8 @@ async function openBrief(force) {
   })();
   return briefBusy;
 }
+/* 휴대폰 첫 화면(메뉴 카드)에서는 화면 본문이 숨겨지므로, 브리핑 창은 body 바로 아래로 옮겨 어디서든 보이게 한다. */
+document.body.append($("briefDlg"));
 $("bfClose").addEventListener("click", () => $("briefDlg").close());
 $("bfRe").addEventListener("click", () => openBrief(true));
 $("bfAsk").addEventListener("click", () => {

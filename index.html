@@ -1237,31 +1237,60 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 @media (max-width:759px){#car{padding:14px 12px}.cp{grid-template-columns:minmax(0,1fr)}.cp small{grid-column:1/-1}.cp .st{grid-row:auto;grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;margin-top:6px}#carKpi{grid-template-columns:repeat(2,minmax(0,1fr))}#carKpi b{font-size:18px}.cr{grid-template-columns:minmax(0,1fr) auto}.cr .d{grid-column:1/-1}}
 </style>
 <style>
-#settings{display:flex;flex-direction:column;gap:18px;width:100%;max-width:760px;justify-self:center;padding:18px 20px;overflow:auto}
+#settings{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;width:100%;max-width:980px;justify-self:center;padding:18px 20px;overflow:auto}
+/* 설정은 항목 목록 → 한 항목씩 본다(2026-12-20 사용자: 보기 어렵다). PC는 왼쪽 목록 + 오른쪽 내용. */
+#settings .nhead{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0}
+#setBack{font-size:14px;font-weight:600;color:var(--accent-ink);padding:2px 0;text-decoration:none}
+#settings .sgrp{display:none}
+#settings .sgrp.on{display:block}
+#settings .sgrp h2{display:none}
+#setMenu{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--sheet)}
+#setMenu button{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 14px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--ink)}
+#setMenu button:first-child{border-top:0}
+#setMenu button .si{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:var(--c-set-wash)}
+#setMenu button b{display:block;font-size:16px;font-weight:650}
+#setMenu button small{display:block;margin-top:2px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#setMenu button::after{content:"›";font-size:22px;color:var(--muted)}
+#setMenu button[aria-current="true"]{background:var(--c-set-wash)}
+#settings[data-sec] #setMenu{display:none}
+#settings .prow{padding:14px 14px;gap:12px}
+#settings .prow b{font-size:15.5px;font-weight:650;margin-bottom:3px}
+#settings .prow small{font-size:13.5px;line-height:1.55}
+#settings .prow select,#settings .prow .btn{min-height:38px}
+#settings .sbox .pauto{padding:14px}
+@media (min-width:760px){
+  #settings{grid-template-columns:260px minmax(0,1fr);column-gap:22px}
+  #settings .nhead{grid-column:1/-1}
+  #settings #setMenu,#settings[data-sec] #setMenu{display:flex;grid-column:1;grid-row:2 / span 20;align-self:start;position:sticky;top:0}
+  #settings .sgrp.on{grid-column:2;grid-row:2}
+  #setBack{display:none}
+  #setMenu button small{white-space:normal}
+}
 #settings .sgrp h2{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--muted)}
 #settings .sgrp>.sbox{border:1px solid var(--line);border-radius:12px;padding:4px}
 #settings .sbox .pauto{border:0;margin:0}
 #settings .sbox .pauto+.pauto,#settings .sbox .prow+.pauto,#settings .sbox .pauto+.prow{border-top:1px solid var(--line);border-radius:0}
 #settings #permList .prow{border-radius:0}
 #settings .prow .setlink{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--accent-ink)}
-#settings .prow select{width:auto;max-width:48%;flex:none;font-size:13px;padding:4px 6px}
+#settings .prow select{width:auto;max-width:48%;flex:none;font-size:14px;padding:4px 8px}
 #permWrap{display:none!important}
 /* 설정 메뉴에 있는 항목은 각 화면에서 숨긴다(2026-12-20 사용자 요청). */
 #themeBtn,#noteLockBtn{display:none!important}
-@media (max-width:759px){#settings{padding:14px 12px}}
+@media (max-width:759px){#settings{padding:14px 12px}#settings .prow{flex-wrap:wrap}#settings .prow>div{flex:1 1 200px}}
 </style>
 <section id="settings" class="sheet" aria-label="설정">
-  <div class="nhead"><h1>설정</h1></div>
-  <div class="sgrp"><h2>계정 · 동기화 · 앱</h2><div class="sbox" id="setAcct"></div></div>
-  <div class="sgrp"><h2>노리 대화</h2><div class="sbox" id="setAi"></div></div>
-  <div class="sgrp"><h2>화면</h2><div class="sbox" id="setView"></div></div>
-  <div class="sgrp"><h2>할일</h2><div class="sbox" id="setTodo"></div></div>
-  <div class="sgrp"><h2>아침 브리핑</h2><div class="sbox" id="setBrief"></div></div>
-  <div class="sgrp"><h2>가계부</h2><div class="sbox" id="setLedRec"></div></div>
-  <div class="sgrp"><h2>관심종목 알림</h2><div class="sbox" id="setAlert"></div></div>
-  <div class="sgrp"><h2>메모</h2><div class="sbox" id="setNote"></div></div>
-  <div class="sgrp"><h2>위치</h2><div class="sbox" id="setPlace"></div></div>
-  <div class="sgrp"><h2>연동한 API</h2><div class="sbox" id="setApi"></div></div>
+  <div class="nhead"><button type="button" class="link" id="setBack" hidden>‹ 전체 설정</button><h1 id="setTitle">설정</h1></div>
+  <nav id="setMenu" aria-label="설정 항목"></nav>
+  <div class="sgrp" data-sec="acct"><h2>계정 · 동기화 · 앱</h2><div class="sbox" id="setAcct"></div></div>
+  <div class="sgrp" data-sec="ai"><h2>노리 대화</h2><div class="sbox" id="setAi"></div></div>
+  <div class="sgrp" data-sec="view"><h2>화면</h2><div class="sbox" id="setView"></div></div>
+  <div class="sgrp" data-sec="todo"><h2>할일</h2><div class="sbox" id="setTodo"></div></div>
+  <div class="sgrp" data-sec="brief"><h2>아침 브리핑</h2><div class="sbox" id="setBrief"></div></div>
+  <div class="sgrp" data-sec="led"><h2>가계부</h2><div class="sbox" id="setLedRec"></div></div>
+  <div class="sgrp" data-sec="alert"><h2>관심종목 알림</h2><div class="sbox" id="setAlert"></div></div>
+  <div class="sgrp" data-sec="note"><h2>메모</h2><div class="sbox" id="setNote"></div></div>
+  <div class="sgrp" data-sec="place"><h2>위치</h2><div class="sbox" id="setPlace"></div></div>
+  <div class="sgrp" data-sec="api"><h2>연동한 API</h2><div class="sbox" id="setApi"></div></div>
 </section>
 <dialog id="briefDlg" aria-labelledby="bfTitle">
   <div class="bfhead"><div><h2 id="bfTitle">☀️ 아침 브리핑</h2><small id="bfDate"></small></div><button type="button" class="link" id="bfClose" aria-label="브리핑 닫기">닫기 ✕</button></div>
@@ -3095,6 +3124,7 @@ function openChat() { openInAppChat(); }
 function openInAppChat() { if (phoneMq.matches) setTab("chat"); else setChatOpen(true); }
 function setTab(tab) {
   if (tab === "brief") { openBrief(); return; }
+  const wasView = document.body.hasAttribute("data-home") ? "" : state.view;
   leaveHome(tab);
   const wasNotes = state.tab === "notes";
   if (tab !== "notes" && wasNotes) lockNotes();
@@ -3107,7 +3137,7 @@ function setTab(tab) {
   if (tab === "ledger") renderLedger();
   if (tab === "econ") econEnter();
   if (tab === "car") renderCar();
-  if (tab === "settings") { try { renderPerm(); renderSettings(); } catch (e) {} }
+  if (tab === "settings") { try { if (phoneMq.matches && wasView !== "settings") setSec = ""; renderPerm(); renderSettings(); } catch (e) {} }
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.tab === "chat") { openChat(); return; } setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => {
@@ -6173,6 +6203,8 @@ async function openBrief(force) {
   })();
   return briefBusy;
 }
+/* 휴대폰 첫 화면(메뉴 카드)에서는 화면 본문이 숨겨지므로, 브리핑 창은 body 바로 아래로 옮겨 어디서든 보이게 한다. */
+document.body.append($("briefDlg"));
 $("bfClose").addEventListener("click", () => $("briefDlg").close());
 $("bfRe").addEventListener("click", () => openBrief(true));
 $("bfAsk").addEventListener("click", () => {
@@ -6199,7 +6231,7 @@ function openFromUrl(href) {
   const p = u.searchParams; let hit = false;
   if (p.get("brief")) { openBrief(); hit = true; }
   else if (/^[0-9A-Z]{6}$/.test(p.get("wl") || "")) { openStock(p.get("wl"), p.get("sub") === "disc" ? "disc" : ""); hit = true; }
-  else if (p.get("go") === "settings") { setTab("settings"); hit = true; }
+  else if (p.get("go") === "settings") { setTab("settings"); openSetSec("alert"); hit = true; }
   return hit;
 }
 setTimeout(() => {
@@ -6421,7 +6453,46 @@ function renderSetLedRec() {
   L.append(setRow("정기 지출", n ? "켜진 정기 지출 " + n + "건 · 매달 정한 날 가계부에 저절로 들어갑니다." : "월세·구독료처럼 매달 나가는 돈을 한 번 등록하면 매달 저절로 가계부에 들어갑니다.",
     permBtnEl("가계부에서 관리", () => { setTab("ledger"); setLedMode("recur"); })));
 }
-function renderSetExtra() { renderSetBrief(); renderSetLedRec(); renderSetAlert(); stkAlert.loadStatus().then(s => { if (s) renderSetAlert(); }); }
+const SET_ICON = { acct: "👤", ai: "😈", view: "🎨", todo: "✅", brief: "☀️", led: "💰", alert: "🔔", note: "📝", place: "📍", api: "🔌" };
+let setSec = "";
+function setSecSum(k) {
+  try {
+    if (k === "acct") return auth.connected() ? "Google 연결됨 · 동기화 · 백업" : "Google 연결 안 됨 · 이 기기에만 저장";
+    if (k === "ai") return ai.key() ? "API 키 저장됨 · " + ((AI_MODELS.find(m => m[0] === ai.model()) || [0, ai.model()])[1]) : "API 키를 넣어야 대화할 수 있어요";
+    if (k === "view") return curDark() ? "다크 모드" : "라이트 모드";
+    if (k === "todo") return LS.get("nori.todoPush.v1", false) === true ? "휴대폰 알림 켜짐" : "휴대폰 알림 꺼짐";
+    if (k === "brief") return "매일 " + briefAt() + (briefPush.on() ? " · 알림 켜짐" : "") + (LS.get(BRIEF_AUTO, true) ? " · 자동으로 열기" : "");
+    if (k === "led") { const n = [...recurs.values()].filter(r => !r.off).length; return n ? "정기 지출 " + n + "건" : "정기 지출 없음"; }
+    if (k === "alert") { const n = wlSorted().filter(w => w.alert).length; return (stkAlert.on() ? "알림 켜짐" : "알림 꺼짐") + (n ? " · 종목 " + n + "개" : ""); }
+    if (k === "note") return lockOn() ? "메모 잠금 켜짐" : "메모 잠금 꺼짐";
+    if (k === "place") return (LS.get("nori.placeAuto.v1", false) ? "자동 기록 켜짐" : "자동 기록 꺼짐") + " · 지도 모양";
+    if (k === "api") return "공휴일 · 날씨 · 음력 · 이동 시간 · 환율 등";
+  } catch (e) {}
+  return "";
+}
+function renderSetMenu() {
+  const S = $("settings"), M = $("setMenu"); if (!S || !M) return;
+  const wide = !phoneMq.matches;
+  if (wide && !setSec) setSec = "acct";
+  M.textContent = "";
+  for (const g of S.querySelectorAll(".sgrp[data-sec]")) {
+    const k = g.dataset.sec, b = el("button"); b.type = "button"; b.dataset.sec = k;
+    b.setAttribute("aria-current", String(k === setSec));
+    const ic = el("span", "si", SET_ICON[k] || "•"); ic.setAttribute("aria-hidden", "true");
+    const t = el("span"); t.append(el("b", null, g.querySelector("h2").textContent), el("small", null, setSecSum(k)));
+    b.append(ic, t); M.append(b);
+    g.classList.toggle("on", k === setSec);
+  }
+  if (setSec) S.dataset.sec = setSec; else delete S.dataset.sec;
+  const cur = setSec && S.querySelector('.sgrp[data-sec="' + setSec + '"] h2');
+  $("setTitle").textContent = !wide && cur ? cur.textContent : "설정";
+  $("setBack").hidden = wide || !setSec;
+}
+function openSetSec(k) { setSec = k; renderSetMenu(); $("settings").scrollTop = 0; }
+$("setMenu").addEventListener("click", e => { const b = e.target.closest("button[data-sec]"); if (b) openSetSec(b.dataset.sec); });
+$("setBack").addEventListener("click", () => openSetSec(""));
+phoneMq.addEventListener("change", () => renderSetMenu());
+function renderSetExtra() { renderSetBrief(); renderSetLedRec(); renderSetAlert(); setTimeout(renderSetMenu); stkAlert.loadStatus().then(s => { if (s) renderSetAlert(); }); }
 setTimeout(() => { try { briefPush.run(); stkAlert.run(); } catch (e) {} }, 4000);
 setInterval(() => { if (document.visibilityState === "visible") { try { stkAlert.run(); } catch (e) {} } }, 30 * 60e3);
 

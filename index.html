@@ -3401,7 +3401,7 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
     tip.style.left = Math.min(Math.max(X(i) / W * 100, 18), 82) + "%";
   }
   const xl = el("div", "xlab"); for (let k = 0; k < 5; k++) { const i = Math.round(k / 4 * (sN.length - 1)); xl.append(el("span", "", sN[i][0].length > 5 ? sN[i][0].slice(5) : sN[i][0])); }
-  const lg = el("div", "wllg"); lg.innerHTML = '<span><i class="stk"></i></span><span><i class="idx"></i></span><span><i class="cmp"></i>종합</span><span><i class="hu"></i>종합 양(+) 방향</span><span><i class="hd"></i>종합 음(−) 방향</span>';
+  const lg = el("div", "wllg"); lg.innerHTML = '<span><i class="stk"></i></span><span><i class="idx"></i></span>' + (ov ? '<span><i class="cmp"></i>종합</span>' : '') + '<span><i class="hu"></i>종합 양(+) 방향</span><span><i class="hd"></i>종합 음(−) 방향</span>';
   lg.children[0].append(sname); lg.children[1].append(iname);
   box.append(plot, xl, lg);
   return box;

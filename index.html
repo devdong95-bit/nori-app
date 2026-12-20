@@ -571,7 +571,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #placeSeg{flex:none;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
 #placeSeg button{padding:6px 14px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
 #placeSeg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
-#gmapOpen{flex:none;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:600}
+#gmapOpen{flex:none;margin-left:auto;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:600}
 #favPane{display:none;min-height:0;flex-direction:column;gap:10px;overflow:auto;padding:2px}
 #places[data-mode="fav"] #favPane{display:flex}
 #places[data-mode="fav"] .pday,#places[data-mode="fav"] #placeDays,#places[data-mode="fav"] #placeList,#places[data-mode="fav"] #placeAutoCard{display:none!important}
@@ -593,6 +593,10 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 .fvstar.sel{transform:scale(1.3)}
 #favClear{align-self:flex-start;font-size:12.5px;color:var(--muted)}
 #placeMapWrap{position:relative;min-height:320px}
+/* 곳·이동 거리: 지도 왼쪽 위에 얹는다(확대 단추는 오른쪽 아래) */
+#placeSum{position:absolute;top:10px;left:10px;z-index:500;pointer-events:none}
+#placeSum:empty{display:none}
+#placeSum span{background:var(--sheet);box-shadow:0 2px 10px rgba(0,0,0,.18)}
 #mapStyle{position:absolute;top:10px;right:10px;z-index:500;padding:6px 9px;border:0;border-radius:10px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 #placeMap{position:absolute;inset:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;isolation:isolate;z-index:0;background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.06)}
 #placeMapNote{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;max-width:80%;padding:10px 14px;border-radius:12px;background:var(--sheet);color:var(--muted);font-size:13.5px;text-align:center;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
@@ -637,14 +641,14 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 }
 </style>
 <section id="places" class="sheet" aria-label="위치 기록">
-  <div class="nhead"><h1>위치</h1><div id="placeSeg" hidden></div><a class="btn" id="gmapOpen" href="https://maps.google.com/" target="_blank" rel="noopener">🗺️ 구글 지도 열기</a><div id="placeSum" class="psum" aria-live="polite"></div></div>
+  <div class="nhead"><h1>위치</h1><div id="placeSeg" hidden></div><a class="btn" id="gmapOpen" href="https://maps.google.com/" target="_blank" rel="noopener">🗺️ 구글지도</a></div>
   <div class="pday">
     <div class="pnav"><button type="button" class="btn" id="placePrev" aria-label="이전 날">‹</button><input type="date" id="placeDate" aria-label="볼 날짜"><button type="button" class="btn" id="placeNext" aria-label="다음 날">›</button></div>
     <button type="button" class="btn" id="placeAll" aria-pressed="false">모든 날 이어 보기</button><a class="btn" id="placeGmap" target="_blank" rel="noopener" hidden>🗺️ 구글 지도로 경로 보기</a>
   </div>
   <div id="placeDays" class="catbar" role="group" aria-label="기록한 날" hidden></div>
   <div id="placeBody">
-    <div id="placeMapWrap"><div id="placeMap" aria-label="기록한 위치 지도"></div><select id="mapStyle" aria-label="지도 모양"><option value="osm">기본 지도</option><option value="voyager">산뜻하게</option><option value="light">밝게</option><option value="dark">어둡게</option><option value="sat">위성 사진</option></select><p id="placeMapNote" hidden></p></div>
+    <div id="placeMapWrap"><div id="placeMap" aria-label="기록한 위치 지도"></div><div id="placeSum" class="psum" aria-live="polite"></div><select id="mapStyle" aria-label="지도 모양"><option value="osm">기본 지도</option><option value="voyager">산뜻하게</option><option value="light">밝게</option><option value="dark">어둡게</option><option value="sat">위성 사진</option></select><p id="placeMapNote" hidden></p></div>
     <ol id="placeList" aria-label="기록한 곳"></ol>
     <div id="favPane">
       <div class="fvtool"><input id="favSearch" type="search" placeholder="즐겨찾기 검색" aria-label="즐겨찾기 검색"><button type="button" class="btn primary" id="favImport">불러오기</button><input type="file" id="favFile" accept=".zip,.csv,.json,.geojson,application/zip,text/csv,application/json" multiple hidden></div>
@@ -4434,7 +4438,7 @@ async function drawPlaceMap(list) {
   try { L = await loadLeaflet(); } catch (e) { note.textContent = "지도를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요."; note.hidden = false; return; }
   if (state.view !== "places") return;
   if (!lmap) {
-    lmap = L.map("placeMap");
+    lmap = L.map("placeMap", { zoomControl: false }); L.control.zoom({ position: "bottomright" }).addTo(lmap);
     setMapStyle(LS.get(MAP_KEY, "osm"));
     llayer = L.layerGroup().addTo(lmap);
     lmap.setView([36.4, 127.9], 7);
@@ -4725,7 +4729,7 @@ async function drawFavMap(list) {
   let L;
   try { L = await loadLeaflet(); } catch (e) { note.textContent = "지도를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요."; note.hidden = false; return; }
   if (state.view !== "places" || placeMode !== "fav") return;
-  if (!lmap) { lmap = L.map("placeMap"); setMapStyle(LS.get(MAP_KEY, "osm")); llayer = L.layerGroup().addTo(lmap); lmap.setView([36.4, 127.9], 7); }
+  if (!lmap) { lmap = L.map("placeMap", { zoomControl: false }); L.control.zoom({ position: "bottomright" }).addTo(lmap); setMapStyle(LS.get(MAP_KEY, "osm")); llayer = L.layerGroup().addTo(lmap); lmap.setView([36.4, 127.9], 7); }
   lmap.invalidateSize();
   llayer.clearLayers(); lmarks.clear();
   note.hidden = list.length > 0;

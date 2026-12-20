@@ -7044,8 +7044,8 @@ function buildPrompt(text) {
     "가계부 카테고리와 구분(JSON, 카테고리: [구분]): " + JSON.stringify(LEDGER_CFG.categories),
     "가계부 구분별로 쓴 칸: " + (ledHabits() || "아직 기록 없음"),
     "가계부 최근 기록(최근 20건, JSON): " + JSON.stringify([...ledgers.values()].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt).slice(0, 20).map(slimLed)) + " · 전체 " + ledgers.size + "건",
-    "신년목표(" + goalYear + "년, JSON): " + JSON.stringify(goalsOf(goalYear).map(slimGoal)),
     annivs.size ? "기념일(해마다 반복, 사용자가 일정·기념일 > 기념일에서 직접 관리, JSON): " + JSON.stringify([...annivs.values()].slice(0, 60).map(a => { const n = annivNext(a); return { title: a.title, kind: a.kind, date: a.date, lunar: a.lunar || undefined, next: n ? n.date : undefined, next_nth: n && n.nth || undefined }; })) : "",
+    "신년목표(" + goalYear + "년, JSON): " + JSON.stringify(goalsOf(goalYear).map(slimGoal)),
     hist ? "이전 대화:\n" + hist : "",
     "사용자 요청: " + text
   ].filter(Boolean).join("\n");

@@ -579,6 +579,9 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 .pnum{border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pnum.sel{transform:scale(1.25);box-shadow:0 0 0 4px rgba(255,255,255,.7),0 1px 6px rgba(0,0,0,.5)}
 .ppop b{display:block;font-size:14px}.ppop small{color:#666}.ppop div{margin-top:3px;white-space:pre-wrap}
+.ppop .pga,.pedit .pga{display:inline-block;margin:6px 0 0 6px;padding:4px 10px;border:1px solid #ccc;border-radius:999px;background:#fff;color:#1a73e8;font:600 12px/1.2 var(--body);text-decoration:none}
+.pedit .pga{display:inline-block;margin:0;padding:6px 10px;font-size:12.5px;background:var(--sheet);border-color:var(--line)}
+#placeGmap{text-decoration:none;font-size:13.5px}
 .ppop button{margin-top:6px;padding:4px 10px;border:1px solid #ccc;border-radius:999px;background:#fff;color:#a84a1c;font:600 12px/1.2 var(--body);cursor:pointer}
 .leaflet-container{font:inherit}
 @media (max-width:899px){
@@ -593,7 +596,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
   <div class="nhead"><h1>위치</h1><div id="placeSum" class="psum" aria-live="polite"></div></div>
   <div class="pday">
     <div class="pnav"><button type="button" class="btn" id="placePrev" aria-label="이전 날">‹</button><input type="date" id="placeDate" aria-label="볼 날짜"><button type="button" class="btn" id="placeNext" aria-label="다음 날">›</button></div>
-    <button type="button" class="btn" id="placeAll" aria-pressed="false">모든 날 이어 보기</button>
+    <button type="button" class="btn" id="placeAll" aria-pressed="false">모든 날 이어 보기</button><a class="btn" id="placeGmap" target="_blank" rel="noopener" hidden>🗺️ 구글 지도로 경로 보기</a>
   </div>
   <div id="placeDays" class="catbar" role="group" aria-label="기록한 날" hidden></div>
   <div id="placeBody">
@@ -1201,8 +1204,9 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <fieldset id="evDays" class="days" hidden><legend>반복할 요일</legend></fieldset>
     <div class="f" id="evUntilRow" hidden><label for="evUntil">반복 종료일 (비우면 계속)</label><input id="evUntil" type="date"></div>
     <p class="empty" id="evGNote" hidden></p>
-    <div class="f"><label for="evLoc">장소</label><input id="evLoc" maxlength="200" autocomplete="off"></div>
+    <div class="f"><label for="evLoc">장소</label><input id="evLoc" maxlength="200" autocomplete="off" placeholder="예: 강남역, 서울시청"><div class="gmapl" id="evMap" hidden><a id="evMapView" target="_blank" rel="noopener">🗺️ 구글 지도</a><a id="evMapDir" target="_blank" rel="noopener">🧭 길찾기</a></div></div>
     <div class="f"><label for="evMemo">메모</label><textarea id="evMemo" rows="3" maxlength="2000"></textarea></div>
+    <div class="f lkbox" id="evNotesBox" hidden></div>
     <div id="evGRow" hidden>
       <label class="check" for="evGcal"><input id="evGcal" type="checkbox">Google 캘린더에도 등록</label>
       <p class="empty" id="evGHint" hidden>끄고 저장하면 Google 캘린더에 있는 사본을 지웁니다.</p>
@@ -1226,12 +1230,36 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
 #gvLoc{overflow-wrap:anywhere}
 .gv a.btn{text-decoration:none}
 </style>
+<style>
+.gmapl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gmapl a,.lkadd{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--accent-ink);font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer}
+.gmapl a:hover,.lkadd:hover{background:var(--wash)}
+.lkbox>.lkh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.lkbox>.lkh b{font-size:13px;font-weight:600;color:var(--muted);margin-right:auto}
+.lkl{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.lkl li{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
+.lkl li>button:first-child{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:0;background:none;padding:7px 10px;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.lkl li>button:first-child:hover{background:var(--wash)}
+.lkl .lt{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.lkl .ls{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.lkl .lx{flex:none;width:30px;height:30px;margin-right:4px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:16px;cursor:pointer}
+.lkl .lx:hover{background:var(--wash);color:var(--sun)}
+.lkl .lon{border-color:var(--accent-ink)}
+.lkp{margin-top:8px;padding:9px;border:1px dashed var(--line);border-radius:10px;background:var(--wash);display:flex;flex-direction:column;gap:7px}
+.lkp input[type=search],.lkp .ldate{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);color:var(--ink);font:inherit;font-size:16px}
+.lkp .lkl{max-height:220px;overflow:auto}
+.lkp .empty{font-size:12.5px}
+.lke{font-size:12.5px;color:var(--muted)}
+.ev .meta .nmk{color:var(--c-note-ink);font-weight:700}
+</style>
 <dialog id="gview" aria-labelledby="gvTitle">
   <div class="gv">
     <p class="gv-src">Google 캘린더 일정</p>
     <h2 id="gvTitle"></h2>
     <p id="gvWhen"></p>
     <p id="gvLoc"></p>
+    <div class="gmapl" id="gvMap" hidden><a id="gvMapView" target="_blank" rel="noopener">🗺️ 구글 지도</a><a id="gvMapDir" target="_blank" rel="noopener">🧭 길찾기</a></div>
+    <div class="f lkbox" id="gvNotesBox" hidden></div>
     <p class="empty">초대받은 일정처럼 내가 만들지 않은 Google 일정은 여기서 바꿀 수 없습니다.</p>
     <div class="actions">
       <a class="btn" id="gvLink" target="_blank" rel="noopener">Google 캘린더에서 열기</a>
@@ -1352,6 +1380,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     <div class="f"><label for="noteTitle" class="req">제목</label><input id="noteTitle" required maxlength="200" autocomplete="off"></div>
     <div class="f"><label for="noteCat">카테고리</label><input id="noteCat" maxlength="30" list="noteCatOpts" autocomplete="off"><datalist id="noteCatOpts"></datalist></div>
     <div class="f"><label for="noteBody">내용</label><textarea id="noteBody" rows="10" maxlength="20000"></textarea><div id="noteLinks" aria-label="메모 속 링크" hidden></div></div>
+    <div class="f lkbox" id="noteEvBox"></div>
     <label class="check" for="notePin"><input id="notePin" type="checkbox">위에 고정</label>
     <p id="noteErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
     <div class="actions">
@@ -2453,7 +2482,8 @@ function evRow(ev, lead, onClick) {
   main.append(el("span", "ti", ev.title));
   if (ev.todo) { b.classList.add("todo"); b.classList.toggle("tododone", ev.done); main.firstChild.textContent = (ev.done ? "☑ " : "☐ ") + ev.title; }
   const meta = [lead.meta, ev.todo ? (ev.done ? "할일 · 완료" : "할일") : "", ev.google ? "Google 캘린더" + (ev.rid ? " 반복" : "") : ev.gcalId ? "Google 연동" : "", repeatLabel(ev), ev.remind !== null && ev.remind !== undefined ? "알림 " + remindText(ev.remind, !ev.start) : "", ev.location, ev.memo].filter(Boolean).join(" · ");
-  if (meta) main.append(el("span", "meta", meta));
+  let nc = 0; try { nc = ev.todo ? 0 : notesFor(evKey(ev)).length; } catch (e) {}
+  if (meta || nc) { const m = el("span", "meta", meta); if (nc) { if (meta) m.append(" · "); m.append(el("span", "nmk", "📝 메모 " + nc)); } main.append(m); }
   main.style.display = "flex"; main.style.flexDirection = "column"; main.style.minWidth = "0";
   b.append(t, main);
   b.addEventListener("click", onClick);
@@ -3890,24 +3920,32 @@ function normNote(id, d) {
   if (!d) return null;
   const title = str(d.title, 200).trim(), text = str(d.body, 20000);
   if (!title && !text.trim()) return null;
-  return { id, title, body: text, cat: str(d.cat, 30).trim(), pinned: !!d.pinned, createdAt: Number(d.createdAt) || 0, updatedAt: Number(d.updatedAt) || 0 };
+  return { id, title, body: text, cat: str(d.cat, 30).trim(), pinned: !!d.pinned, ev: normEvRefs(d.ev), createdAt: Number(d.createdAt) || 0, updatedAt: Number(d.updatedAt) || 0 };
+}
+/* 메모에 붙인 일정: { k: 일정 열쇠, t: 제목, d: 날짜, s: 시작 시각 }. 일정을 못 불러와도 보여 줄 수 있게 제목·날짜를 같이 둔다. */
+function normEvRefs(a) {
+  if (!Array.isArray(a)) return [];
+  const out = [], seen = new Set();
+  for (const r of a) { if (!r || typeof r.k !== "string" || !r.k || seen.has(r.k) || !isDate(String(r.d || ""))) continue; seen.add(r.k); out.push({ k: r.k.slice(0, 300), t: str(r.t, 200), d: r.d, s: str(r.s, 5) }); if (out.length >= 30) break; }
+  return out;
 }
 function buildNote(base, f) {
-  const n = Object.assign({ id: "", title: "", body: "", cat: "", pinned: false, createdAt: Date.now(), updatedAt: Date.now() }, base || {});
+  const n = Object.assign({ id: "", title: "", body: "", cat: "", pinned: false, ev: [], createdAt: Date.now(), updatedAt: Date.now() }, base || {});
   if (f.title !== undefined) n.title = String(f.title || "").trim().slice(0, 200);
   if (f.body !== undefined) n.body = String(f.body || "").replace(/\s+$/, "").slice(0, 20000);
   if (f.append) n.body = (n.body ? n.body + "\n" : "") + String(f.append).slice(0, 20000 - n.body.length - 1);
   if (f.pinned !== undefined) n.pinned = !!f.pinned;
   if (f.category !== undefined) n.cat = String(f.category || "").trim().slice(0, 30);
+  if (f.ev !== undefined) n.ev = normEvRefs(f.ev);
   if (!n.title && !n.body.trim()) throw new Error("제목이나 내용을 적어 주세요.");
   n.updatedAt = Date.now();
   if (!n.id) n.id = "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   return n;
 }
-const noteBody = n => ({ title: n.title, body: n.body, cat: n.cat, pinned: n.pinned, createdAt: n.createdAt, updatedAt: n.updatedAt });
+const noteBody = n => ({ title: n.title, body: n.body, cat: n.cat, pinned: n.pinned, ev: n.ev || [], createdAt: n.createdAt, updatedAt: n.updatedAt });
 async function commitNote(n) {
   const prev = notes.get(n.id);
-  notes.set(n.id, n); renderNotes();
+  notes.set(n.id, n); renderNotes(); renderAll();
   const db = await dbP;
   if (!db) return true;
   if (await write(() => db.doc("notes/" + n.id).set(noteBody(n)))) return true;
@@ -3917,7 +3955,7 @@ async function commitNote(n) {
 async function removeNote(id) {
   const prev = notes.get(id);
   if (!prev) return null;
-  notes.delete(id); renderNotes();
+  notes.delete(id); renderNotes(); renderAll();
   const db = await dbP;
   if (db && !(await write(() => db.doc("notes/" + id).delete()))) { notes.set(id, prev); renderNotes(); return null; }
   return prev;
@@ -3978,7 +4016,7 @@ function renderNotes() {
     b.append(el("b", null, (n.pinned ? "📌 " : "") + noteName(n)));
     const rest = n.title ? n.body : n.body.trim().split("\n").slice(1).join("\n");
     if (rest.trim()) { const nb = el("span", "nb"); nb.append(...linkify(rest.trim())); b.append(nb); }
-    b.append(el("small", null, stamp(n.updatedAt)));
+    b.append(el("small", null, stamp(n.updatedAt) + (n.ev && n.ev.length ? " · 📅 " + (n.ev.length === 1 ? n.ev[0].d + " " + n.ev[0].t : "일정 " + n.ev.length + "개") : "")));
     b.addEventListener("click", e => { if (!e.target.closest("a")) openNote(n); });
     li.append(b); ul.append(li);
   }
@@ -3988,11 +4026,13 @@ function renderNotes() {
 $("noteSearch").addEventListener("input", renderNotes);
 const ndlg = $("noteDlg");
 let noteEditing = null;
-function openNote(n) {
+function openNote(n, pre) {
   if (noteLocked()) { setTab("notes"); return; }
   noteEditing = n || null;
+  noteEvDraft = n ? (n.ev || []).slice() : pre && pre.ev ? pre.ev.slice() : [];
+  noteEvPick = false; paintNoteEv();
   $("noteHead").textContent = n ? "메모 수정" : "새 메모";
-  $("noteTitle").value = n ? n.title : ""; $("noteBody").value = n ? n.body : ""; $("notePin").checked = n ? n.pinned : false; $("noteCat").value = n ? n.cat : noteFilter || "";
+  $("noteTitle").value = n ? n.title : pre && pre.title || ""; $("noteBody").value = n ? n.body : ""; $("notePin").checked = n ? n.pinned : false; $("noteCat").value = n ? n.cat : noteFilter || "";
   $("noteErr").hidden = true; $("noteDel").hidden = !n; renderNoteLinks();
   if (ndlg.showModal) ndlg.showModal(); else ndlg.setAttribute("open", "");
   /* 수정으로 열 때는 어느 칸에도 커서를 두지 않는다(휴대폰 키보드가 바로 뜨지 않게). 창 제목에만 포커스를 둔다. */
@@ -4005,7 +4045,7 @@ $("noteForm").addEventListener("submit", async e => {
   e.preventDefault();
   let n;
   if (!$("noteTitle").value.trim()) { $("noteErr").textContent = "제목을 적어 주세요."; $("noteErr").hidden = false; $("noteTitle").focus(); return; }
-  try { n = buildNote(noteEditing, { title: $("noteTitle").value, body: $("noteBody").value, pinned: $("notePin").checked, category: $("noteCat").value }); }
+  try { n = buildNote(noteEditing, { title: $("noteTitle").value, body: $("noteBody").value, pinned: $("notePin").checked, category: $("noteCat").value, ev: noteEvDraft }); }
   catch (x) { $("noteErr").textContent = x.message; $("noteErr").hidden = false; return; }
   closeNote(); await commitNote(n);
 });
@@ -4021,7 +4061,7 @@ dbP.then(db => {
   db.collection("notes").onSnapshot(snap => {
     notes.clear();
     for (const d of snap.docs) { if (!d.exists) continue; const n = normNote(d.id, d.data()); if (n) notes.set(n.id, n); }
-    renderNotes();
+    renderNotes(); renderAll();
   }, () => {});
 });
 
@@ -4195,7 +4235,8 @@ async function drawPlaceMap(list) {
     if (p.memo) pop.append(el("div", null, p.memo));
     const eb = el("button", null, "✎ 장소·메모 입력"); eb.type = "button";
     eb.addEventListener("click", () => { lmap.closePopup(); placeOpenEdit(p.id); });
-    pop.append(eb);
+    const ga = el("a", "pga", "🗺️ 구글 지도"); ga.href = gmapLL(p); ga.target = "_blank"; ga.rel = "noopener";
+    pop.append(eb, ga);
     if (placeEdit === p.id) m.on("add", () => { const e = m.getElement(); if (e) e.querySelector(".pnum").classList.add("sel"); });
     m.bindPopup(pop); m.addTo(llayer); lmarks.set(p.id, m);
   });
@@ -4229,10 +4270,12 @@ function placeEditor(p) {
   del.type = "button"; no.type = "button";
   del.addEventListener("click", async () => { placeEdit = null; placeDraft = null; const r = await removePlace(p.id); if (r) toast("위치 기록을 지웠습니다.", "되돌리기", () => commitPlace(r)); });
   no.addEventListener("click", () => { placeEdit = null; placeDraft = null; renderPlaces(); });
+  const gm = el("a", "pga", "🗺️ 구글 지도에서 보기"); gm.href = gmapLL(p); gm.target = "_blank"; gm.rel = "noopener";
   a.append(del, no, ok);
   f.addEventListener("submit", e => { e.preventDefault(); placeSave(p.id); });
   f.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); no.click(); } });
-  f.append(l1, l2, a);
+  const gr = el("div"); gr.append(gm);
+  f.append(l1, l2, gr, a);
   return f;
 }
 function renderPlaces() {
@@ -4274,6 +4317,7 @@ function renderPlaces() {
   });
   if (keep) { const f = ol.querySelector('.pedit [data-k="' + keep.k + '"]'); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(keep.a, keep.b); } catch (e) {} } }
   placeAutoText(placeBusy ? "위치 찾는 중…" : "");
+  const gr = $("placeGmap"); gr.hidden = list.length < 2; if (list.length >= 2) gr.href = gmapRoute(list);
   drawPlaceMap(list);
 }
 dbP.then(db => {
@@ -4850,7 +4894,8 @@ function openEditor(ev) {
   const now = new Date();
   $("evStart").value = ev ? ev.start : (state.sel === today() && now.getHours() < 23 ? pad(now.getHours() + 1) + ":00" : "09:00");
   $("evEnd").value = ev ? ev.end : "";
-  $("evLoc").value = ev ? ev.location : "";
+  $("evLoc").value = ev ? ev.location : ""; paintMapLinks("ev", $("evLoc").value);
+  evLinkOpen = ev && !ev.todo ? ev : null; evNotePick = false; paintEvNotes("ev");
   $("evMemo").value = ev ? ev.memo : "";
   $("evGcal").checked = ev ? !!ev.gcal : gPref;
   $("evGHint").hidden = !(ev && ev.gcalId);
@@ -4961,7 +5006,8 @@ const gv = $("gview");
 function openGView(ev) {
   $("gvTitle").textContent = ev.title;
   $("gvWhen").textContent = kDate(ev.date) + (ev.endDate ? " ~ " + kDate(ev.endDate) : "") + " · " + timeLabel(ev);
-  $("gvLoc").textContent = ev.location; $("gvLoc").hidden = !ev.location;
+  $("gvLoc").textContent = ev.location; $("gvLoc").hidden = !ev.location; paintMapLinks("gv", ev.location);
+  evLinkOpen = ev; evNotePick = false; paintEvNotes("gv");
   const a = $("gvLink");
   a.hidden = !ev.link;
   if (ev.link) a.href = ev.link; else a.removeAttribute("href");
@@ -4969,6 +5015,140 @@ function openGView(ev) {
 }
 const openEvent = ev => ev.todo ? (todos.get(ev.tid) && openTodo(todos.get(ev.tid))) : ev.google && !(ev.editable && gAvail && mcp) ? openGView(ev) : openEditor(ev);
 $("gvClose").addEventListener("click", () => { if (gv.close) gv.close(); else gv.removeAttribute("open"); });
+
+/* ---------- 구글 지도: 장소 글자나 좌표를 구글 지도(휴대폰은 앱)로 연다 ---------- */
+const gmapQ = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const gmapDir = q => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
+const gmapLL = p => gmapQ(p.lat.toFixed(6) + "," + p.lng.toFixed(6));
+/* 하루 경로: 처음·끝 + 중간 지점 최대 8곳(구글 지도 주소 한도) */
+function gmapRoute(list) {
+  const ll = p => p.lat.toFixed(6) + "," + p.lng.toFixed(6), mid = list.slice(1, -1), step = Math.max(1, Math.ceil(mid.length / 8));
+  const way = mid.filter((_, i) => i % step === 0).slice(0, 8).map(ll);
+  return "https://www.google.com/maps/dir/?api=1&origin=" + ll(list[0]) + "&destination=" + ll(list[list.length - 1]) + (way.length ? "&waypoints=" + encodeURIComponent(way.join("|")) : "");
+}
+function paintMapLinks(pre, loc) {
+  const w = $(pre + "Map"); loc = String(loc || "").trim(); w.hidden = !loc;
+  if (!loc) return;
+  $(pre + "MapView").href = gmapQ(loc); $(pre + "MapDir").href = gmapDir(loc);
+}
+$("evLoc").addEventListener("input", () => paintMapLinks("ev", $("evLoc").value));
+
+/* ---------- 일정 ↔ 메모 연결: 메모가 일정 열쇠를 들고 있고, 일정 쪽은 그 열쇠로 메모를 찾는다 ---------- */
+let evLinkOpen = null, evNotePick = false, noteEvDraft = [], noteEvPick = false, noteEvDay = "";
+/* 반복 일정은 회차마다 따로 연결한다(원본id@그날). Google 일정은 Google id(반복 회차도 회차 id). */
+const evKey = ev => !ev || ev.todo ? "" : ev.google ? ev.id : ev.master ? ev.master + "@" + ev.occ : ev.id;
+const evRef = ev => ({ k: evKey(ev), t: ev.title, d: ev.occ || ev.date, s: ev.start || "" });
+function notesFor(k) {
+  if (!k) return [];
+  try { if (noteLocked()) return []; return [...notes.values()].filter(n => (n.ev || []).some(r => r.k === k)).sort(noteCmp); } catch (e) { return []; }
+}
+function closeEvDlgs() { closeEditor(); if (gv.open) { if (gv.close) gv.close(); else gv.removeAttribute("open"); } }
+const lkHead = (title, ...btns) => { const h = el("div", "lkh"); h.append(el("b", null, title), ...btns); return h; };
+const lkBtn = (text, fn) => { const b = el("button", "lkadd", text); b.type = "button"; b.addEventListener("click", fn); return b; };
+function lkItem(title, sub, onOpen, onDel, delLabel) {
+  const li = el("li"), b = el("button"), x = el("button", "lx", "×");
+  b.type = "button"; x.type = "button"; x.title = delLabel; x.setAttribute("aria-label", delLabel);
+  b.append(el("span", "lt", title)); if (sub) b.append(el("span", "ls", sub));
+  b.addEventListener("click", onOpen); x.addEventListener("click", onDel);
+  li.append(b); if (onDel) li.append(x);
+  return li;
+}
+async function setNoteLink(n, k, ref) {
+  const ev = (n.ev || []).filter(r => r.k !== k);
+  if (ref) ev.push(ref);
+  await commitNote(buildNote(n, { ev }));
+  renderAll();
+}
+function paintEvNotes(w) {
+  const other = $(w === "ev" ? "gvNotesBox" : "evNotesBox"); other.hidden = true; other.textContent = "";
+  const box = $(w + "NotesBox"), ev = evLinkOpen, k = evKey(ev);
+  box.textContent = ""; box.hidden = !k;
+  if (!k) return;
+  if (noteLocked()) {
+    box.append(lkHead("연결된 메모", lkBtn("🔒 메모 열기", () => { closeEvDlgs(); setTab("notes"); })), el("p", "lke", "메모가 잠겨 있어요. 잠금을 풀면 이 일정의 메모가 보여요."));
+    return;
+  }
+  box.append(lkHead("연결된 메모",
+    lkBtn("+ 새 메모", () => { closeEvDlgs(); openNote(null, { title: ev.title, ev: [evRef(ev)] }); }),
+    lkBtn(evNotePick ? "닫기" : "🔗 기존 메모 연결", () => { evNotePick = !evNotePick; paintEvNotes(w); if (evNotePick) { const q = box.querySelector(".lkp input"); if (q) q.focus(); } })));
+  const mine = notesFor(k), ul = el("ul", "lkl");
+  for (const n of mine) ul.append(lkItem("📝 " + noteName(n), (n.title ? n.body : n.body.split("\n").slice(1).join(" ")).replace(/\s+/g, " ").trim().slice(0, 80),
+    () => { closeEvDlgs(); openNote(n); }, async () => { await setNoteLink(n, k, null); paintEvNotes(w); toast("메모 연결을 풀었습니다."); }, "이 메모 연결 풀기"));
+  if (mine.length) box.append(ul); else box.append(el("p", "lke", "아직 연결된 메모가 없어요. 회의록·준비물 등을 메모로 붙여 두세요."));
+  if (!evNotePick) return;
+  const pk = el("div", "lkp"), q = el("input"), list = el("ul", "lkl");
+  q.type = "search"; q.placeholder = "붙일 메모 검색"; q.setAttribute("aria-label", "붙일 메모 검색");
+  const fill = () => {
+    list.textContent = "";
+    const hits = noteHits(q.value).filter(n => !mine.includes(n)).slice(0, 30);
+    for (const n of hits) { const li = lkItem("📝 " + noteName(n), n.cat || stamp(n.updatedAt), async () => { evNotePick = false; await setNoteLink(n, k, evRef(ev)); paintEvNotes(w); toast("메모를 연결했습니다."); }, null, ""); list.append(li); }
+    if (!hits.length) list.append(el("li", "lke", notes.size ? "맞는 메모가 없어요." : "아직 메모가 없어요."));
+  };
+  q.addEventListener("input", fill); fill();
+  pk.append(q, list); box.append(pk);
+}
+/* 그날 일정: 이 앱 일정 + Google 캘린더(아직 안 불러온 달이면 그날만 물어본다) */
+async function loadDayEvents(d) {
+  const out = eventsOn(d).filter(e => !e.todo);
+  if (mcp && gAvail && !gDead) {
+    try {
+      const r = await mcp.callTool(GS, "list_events", { startTime: d + "T00:00:00", endTime: addDays(d, 1) + "T00:00:00", orderBy: "startTime", pageSize: 100 });
+      const linked = new Set(); for (const e of events.values()) if (e.gcalId) linked.add(e.gcalId);
+      for (const g of (r && r.payload && Array.isArray(r.payload.events) ? r.payload.events : [])) {
+        const ev = gNorm(g);
+        if (ev && ev.date <= d && (ev.endDate || ev.date) >= d && !linked.has(ev.gid) && !linked.has(ev.rid) && !out.some(o => o.id === ev.id)) out.push(ev);
+      }
+    } catch (e) {}
+  }
+  return out.sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title, "ko"));
+}
+const refSub = r => kDate(r.d) + (r.s ? " · " + r.s : " · 종일");
+async function jumpToEvent(r) {
+  go(r.d, true);
+  let e = eventsOn(r.d).find(x => evKey(x) === r.k);
+  if (!e && r.k.startsWith("g:")) e = (await loadDayEvents(r.d)).find(x => evKey(x) === r.k);
+  if (e) openEvent(e); else toast("그 일정을 찾지 못했어요. 지워졌거나 날짜가 바뀌었을 수 있어요.");
+}
+function paintNoteEv() {
+  const box = $("noteEvBox"); box.textContent = "";
+  box.append(lkHead("연결된 일정", lkBtn(noteEvPick ? "닫기" : "+ 일정 연결", () => { noteEvPick = !noteEvPick; if (noteEvPick && !noteEvDay) noteEvDay = today(); paintNoteEv(); })));
+  if (noteEvDraft.length) {
+    const ul = el("ul", "lkl");
+    for (const r of noteEvDraft.slice().sort((a, b) => a.d.localeCompare(b.d))) ul.append(lkItem("📅 " + (r.t || "(제목 없음)"), refSub(r), () => {
+      /* 적던 내용은 저장하고 일정으로 간다 */
+      if ($("noteTitle").value.trim()) $("noteForm").requestSubmit(); else closeNote();
+      jumpToEvent(r);
+    }, () => { noteEvDraft = noteEvDraft.filter(x => x.k !== r.k); paintNoteEv(); }, "이 일정 연결 풀기"));
+    box.append(ul);
+  } else if (!noteEvPick) box.append(el("p", "lke", "일정에 붙여 두면 일정에서도 이 메모가 보여요."));
+  if (!noteEvPick) return;
+  const pk = el("div", "lkp"), di = el("input"), list = el("ul", "lkl");
+  di.className = "ldate"; di.inputMode = "numeric"; di.maxLength = 10; di.autocomplete = "off"; di.value = noteEvDay; di.setAttribute("aria-label", "일정 날짜");
+  pk.append(di, list); box.append(pk); ledAttachPicker(di);
+  di.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); fill(); } });
+  let seq = 0;
+  const fill = async () => {
+    const d = ledTodayParse(di.value); if (!isDate(d)) { list.textContent = ""; list.append(el("li", "lke", "날짜를 yyyy-mm-dd로 넣어 주세요.")); return; }
+    noteEvDay = d; const my = ++seq;
+    list.textContent = ""; list.append(el("li", "lke", "일정 불러오는 중…"));
+    const evs = await loadDayEvents(d); if (my !== seq) return;
+    list.textContent = "";
+    for (const ev of evs) {
+      const k = evKey(ev), on = noteEvDraft.some(x => x.k === k);
+      const li = lkItem((on ? "✓ " : "") + ev.title, (ev.start ? ev.start + (ev.end ? "~" + ev.end : "") : "종일") + (ev.location ? " · " + ev.location : "") + (ev.google ? " · Google" : ""), () => {
+        noteEvDraft = on ? noteEvDraft.filter(x => x.k !== k) : noteEvDraft.concat(evRef(ev));
+        if (!on) noteEvPick = false;
+        paintNoteEv();
+      }, null, "");
+      if (on) li.classList.add("lon");
+      list.append(li);
+    }
+    if (!evs.length) list.append(el("li", "lke", "이 날은 일정이 없어요."));
+  };
+  di.addEventListener("change", fill);
+  di.addEventListener("input", () => { if (isDate(ledTodayParse(di.value))) fill(); });
+  fill();
+}
 
 /* ---------- Gmail 예약 메일 가져오기 ---------- */
 const GM = "Gmail", mdlg = $("mailDlg");

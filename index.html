@@ -4006,7 +4006,8 @@ function goalRow(g) {
   const bump = n => commitGoal(Object.assign({}, g, { progress: Math.min(100, Math.max(0, Math.round((g.progress + n) / 10) * 10)) }));
   minus.type = plus.type = "button"; minus.setAttribute("aria-label", "10% 줄이기"); plus.setAttribute("aria-label", "10% 늘리기");
   minus.addEventListener("click", () => bump(-10)); plus.addEventListener("click", () => bump(10));
-  ctl.append(minus, wrap, plus);
+  /* 진행률은 회차 항목으로 자동 계산하므로 −/+ 단추는 뺐다(2026-12-20). 항목 없는 목표는 막대만 남긴다. */
+  ctl.append(wrap);
   li.append(top, ctl);
   if (open) li.append(goalItems(g));
   return li;

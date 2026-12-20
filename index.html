@@ -552,6 +552,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #placeSeg{flex:none;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
 #placeSeg button{padding:6px 14px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
 #placeSeg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+#gmapOpen{flex:none;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:600}
 #favPane{display:none;min-height:0;flex-direction:column;gap:10px;overflow:auto;padding:2px}
 #places[data-mode="fav"] #favPane{display:flex}
 #places[data-mode="fav"] .pday,#places[data-mode="fav"] #placeDays,#places[data-mode="fav"] #placeList,#places[data-mode="fav"] #placeAutoCard{display:none!important}
@@ -617,7 +618,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 }
 </style>
 <section id="places" class="sheet" aria-label="위치 기록">
-  <div class="nhead"><h1>위치</h1><div id="placeSeg" role="tablist" aria-label="기록 / 즐겨찾기"><button type="button" role="tab" data-mode="log" aria-selected="true">기록</button><button type="button" role="tab" data-mode="fav" aria-selected="false">⭐ 즐겨찾기</button></div><div id="placeSum" class="psum" aria-live="polite"></div></div>
+  <div class="nhead"><h1>위치</h1><div id="placeSeg" hidden></div><a class="btn" id="gmapOpen" href="https://maps.google.com/" target="_blank" rel="noopener">🗺️ 구글 지도 열기</a><div id="placeSum" class="psum" aria-live="polite"></div></div>
   <div class="pday">
     <div class="pnav"><button type="button" class="btn" id="placePrev" aria-label="이전 날">‹</button><input type="date" id="placeDate" aria-label="볼 날짜"><button type="button" class="btn" id="placeNext" aria-label="다음 날">›</button></div>
     <button type="button" class="btn" id="placeAll" aria-pressed="false">모든 날 이어 보기</button><a class="btn" id="placeGmap" target="_blank" rel="noopener" hidden>🗺️ 구글 지도로 경로 보기</a>
@@ -4379,7 +4380,8 @@ dbP.then(db => {
 
 /* ---------- 구글 지도 즐겨찾기: Google 테이크아웃 파일(zip·csv·json)을 읽어 favs에 담는다 ---------- */
 const favs = new Map();
-let placeMode = LS.get("nori.placeMode.v1", "log") === "fav" ? "fav" : "log", favFilter = null, favSel = null, favClearArmed = false;
+/* 즐겨찾기 화면은 쓰지 않는다(사용자 요청 2026-12-20: 대신 구글 지도 앱을 여는 버튼). 불러온 favs는 일정 장소 자동완성에만 쓴다. */
+let placeMode = "log", favFilter = null, favSel = null, favClearArmed = false;
 function normFav(id, d) {
   if (!d) return null;
   const name = str(d.name, 200).trim(); if (!name) return null;

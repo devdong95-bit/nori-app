@@ -216,6 +216,7 @@ body[data-solo] .chead{cursor:default}
 .hcard small{font-size:12.5px;color:var(--muted);line-height:1.35}
 #backBtn{align-items:center;gap:6px;padding:4px 10px 4px 4px;border:0;background:none;font:700 19px/1 var(--display);color:var(--ink);cursor:pointer}
 #backBtn span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:var(--on-accent)}
+body[data-tab="chat"] #backBtn{--accent:var(--c-nori);--on-accent:var(--on-pastel)}
 #backBtn svg{display:block}
 </style>
 <section id="home" aria-label="메뉴"><div id="homeGrid"></div></section>
@@ -1306,7 +1307,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 }
 @media (max-width:759px){
   #app{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}
-  body:not([data-tab="chat"]) #chat,body[data-tab="chat"] #plan,body[data-tab="chat"] #notes,body[data-tab="chat"] #todos,body[data-tab="chat"] #places,body[data-tab="chat"] #ledger{display:none!important}
+  body:not([data-tab="chat"]) #chat,body[data-tab="chat"] #plan,body[data-tab="chat"] #notes,body[data-tab="chat"] #todos,body[data-tab="chat"] #places,body[data-tab="chat"] #ledger,body[data-tab="chat"] #econ,body[data-tab="chat"] #settings,body[data-tab="chat"] #car{display:none!important}
   #todos{gap:10px}
   #todoNew,#todoCat,#todoForm #todoDue{font-size:16px}
   #todoScroll{padding:14px 12px}

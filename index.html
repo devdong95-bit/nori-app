@@ -429,15 +429,23 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #todos{display:flex;flex-direction:column;gap:16px;min-height:0}
 #todoAddBox{flex:none;padding:14px 16px 16px;border-top:4px solid var(--accent-ink);background:var(--wash)}
 #todoAddBox h2{margin-bottom:8px;color:var(--accent-ink)}
-#todoForm{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-#todoDueWrap{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+/* 할일 입력: 1줄 카테고리 | 마감일, 2줄 할일(필수) + 추가. 칸 높이는 모두 42px로 맞춘다. */
+#todoForm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;align-items:end}
+#todoForm .tfg{display:flex;flex-direction:column;gap:5px;min-width:0}
+#todoForm .tfw{grid-column:1/-1}
+#todoForm .tfl{display:flex;align-items:center;gap:12px;min-height:20px;font-size:13px;font-weight:600;color:var(--muted)}
+#todoForm .tfl label{color:inherit}
+#todoForm .tfin{display:flex;gap:8px}
+#todoForm .tfin .btn{flex:none;height:42px;padding:0 18px}
+#todoDueWrap{display:block;min-width:0}
+#todoNew,#todoCat,#todoForm #todoDue{box-sizing:border-box;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);color:var(--ink);font-size:15px}
 #todoScroll{padding:16px}
-#todoCat{width:150px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:15px}
+#todoCat{width:100%;min-width:0}
 #todoCats{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
 #todoCats button{padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:none;font-size:13px;font-weight:500;cursor:pointer}
 #todoCats button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
 .td .cat{display:inline-block;margin-right:6px;padding:0 7px;border-radius:999px;background:var(--wash);color:var(--accent-ink);font-size:12px;font-weight:600;text-decoration:none;vertical-align:1px}
-#todoNew{flex:1;min-width:160px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:16px}
+#todoNew{flex:1;min-width:0}
 #todoDue{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);font-size:15px}
 #todoScroll{flex:1;min-height:0;overflow:auto}
 .td{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:start;gap:8px;padding:10px 4px;border-top:1px solid var(--line)}
@@ -497,7 +505,11 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
   </div>
   <div class="sheet" id="todoAddBox">
     <h2>새 할일</h2>
-    <form id="todoForm"><input id="todoNew" maxlength="200" autocomplete="off" placeholder="설명" aria-label="새 할일"><input id="todoCat" maxlength="30" list="todoCatOpts" autocomplete="off" placeholder="카테고리" aria-label="카테고리"><datalist id="todoCatOpts"></datalist><label id="todoDueWrap">마감일<input id="todoDue" type="date" aria-label="마감일"></label><label class="nodue"><input type="checkbox" id="todoNoDue">마감일 없음</label><button class="btn primary">추가</button></form>
+    <form id="todoForm" novalidate>
+      <div class="tfg"><label class="tfl" for="todoCat">카테고리</label><input id="todoCat" maxlength="30" list="todoCatOpts" autocomplete="off" aria-label="카테고리"><datalist id="todoCatOpts"></datalist></div>
+      <div class="tfg"><span class="tfl"><label for="todoDue">마감일</label><label class="nodue"><input type="checkbox" id="todoNoDue">마감일 없음</label></span><span id="todoDueWrap"><input id="todoDue" type="date" aria-label="마감일"></span></div>
+      <div class="tfg tfw"><label class="tfl req" for="todoNew">할일</label><div class="tfin"><input id="todoNew" maxlength="200" autocomplete="off" required aria-required="true" aria-label="할일"><button class="btn primary">추가</button></div></div>
+    </form>
   </div>
   <div class="sheet" id="todoScroll">
     <div class="nhead"><h1>할일</h1><span class="empty" id="todoCount"></span></div>
@@ -559,7 +571,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 .pnav .btn{border:0;background:none;padding:6px 10px;font-size:16px;line-height:1;color:var(--muted)}
 .pnav .btn:hover{color:var(--ink);background:var(--wash)}
 #placeDate{padding:6px 9px;border:0;background:none;font-size:15px;font-weight:600}
-.pday .ldw{width:150px;flex:none}#todoDueWrap .ldw{width:150px}#todoDue{width:100%}
+.pday .ldw{width:150px;flex:none}#todoDueWrap .ldw{width:100%}#todoDue{width:100%}
 #placeAll{border-radius:999px;padding:7px 14px}
 #placeAll[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
 #placeDays{flex:none;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -1194,8 +1206,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   #app{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}
   body:not([data-tab="chat"]) #chat,body[data-tab="chat"] #plan,body[data-tab="chat"] #notes,body[data-tab="chat"] #todos,body[data-tab="chat"] #places,body[data-tab="chat"] #ledger{display:none!important}
   #todos{gap:10px}
-  #todoNew{flex-basis:100%}
-  #todoCat{flex:1 1 100%;width:auto;min-width:0}
+  #todoNew,#todoCat,#todoForm #todoDue{font-size:16px}
   #todoScroll{padding:14px 12px}
   #viewNav{display:none}
   #notes{padding:14px 12px}
@@ -3730,7 +3741,7 @@ $("todoForm").addEventListener("submit", async e => {
   e.preventDefault();
   let t;
   const noDue = $("todoNoDue").checked;
-  if (!$("todoNew").value.trim()) { $("todoNew").focus(); return; }
+  if (!$("todoNew").value.trim()) { toast("할일을 적어 주세요."); $("todoNew").focus(); return; }
   if (!noDue && !isDate($("todoDue").value)) { $("todoDue").setAttribute("data-bad", ""); toast("마감일을 넣거나 '마감일 없음'에 체크해 주세요."); $("todoDue").focus(); return; }
   try { t = buildTodo(null, { title: $("todoNew").value, due: noDue ? "" : $("todoDue").value, category: $("todoCat").value || todoFilter || "" }); } catch (x) { $("todoNew").focus(); return; }
   $("todoNew").value = ""; $("todoDue").value = ""; $("todoCat").value = ""; setNoDue("todoDue", "todoNoDue", false);

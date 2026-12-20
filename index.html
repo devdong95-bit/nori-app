@@ -270,6 +270,7 @@ body[data-solo] .chead{cursor:default}
 .legend i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .legend i.g{background:var(--ext)}
 .legend i.t{border-radius:2px;background:var(--c-todo-ink)}
+#calLegend{flex:none;justify-content:flex-end;flex-wrap:wrap;margin:8px 0 0}
 .chip.g{border-left-color:var(--ext);background:color-mix(in srgb,var(--ext) 14%,transparent)}
 .chip.g.allday{background:var(--ext);color:var(--sheet)}
 /* Google 캘린더 상태·새로고침 기준: 일정 화면 맨 아래 따로 */
@@ -331,9 +332,10 @@ body[data-solo] .chead{cursor:default}
     <div class="dow" aria-hidden="true"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
     <div id="grid"></div>
     <div id="alt"></div>
+    <!-- 범례는 달력 안 아래쪽에 둔다(2026-12-20 사용자 요청): 일정 · 할일 · 캘린더 순서 -->
+    <div class="legend" id="calLegend" aria-hidden="true"><span><i></i>일정</span><span><i class="t"></i>할일</span><span><i class="g"></i>Google 캘린더</span></div>
   </section>
   <footer id="gfoot">
-    <div class="legend" aria-hidden="true"><span><i></i>일정</span><span><i class="g"></i>Google 캘린더</span><span><i class="t"></i>할일</span></div>
     <div id="gbar" data-s="loading" role="status"><span id="gText">Google 캘린더 확인 중</span><button type="button" class="link" id="gBtn" hidden></button></div>
   </footer>
 </div>
@@ -1155,6 +1157,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 #settings .sbox .pauto{border:0;margin:0}
 #settings .sbox .pauto+.pauto,#settings .sbox .prow+.pauto,#settings .sbox .pauto+.prow{border-top:1px solid var(--line);border-radius:0}
 #settings #permList .prow{border-radius:0}
+#settings .prow .setlink{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--accent-ink)}
 #settings .prow select{width:auto;max-width:48%;flex:none;font-size:13px;padding:4px 6px}
 #permWrap{display:none!important}
 /* 설정 메뉴에 있는 항목은 각 화면에서 숨긴다(2026-12-20 사용자 요청). */
@@ -1164,6 +1167,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 <section id="settings" class="sheet" aria-label="설정">
   <div class="nhead"><h1>설정</h1></div>
   <div class="sgrp"><h2>계정 · 동기화 · 앱</h2><div class="sbox" id="setAcct"></div></div>
+  <div class="sgrp"><h2>노리 대화</h2><div class="sbox" id="setAi"></div></div>
   <div class="sgrp"><h2>화면</h2><div class="sbox" id="setView"></div></div>
   <div class="sgrp"><h2>할일</h2><div class="sbox" id="setTodo"></div></div>
   <div class="sgrp"><h2>메모</h2><div class="sbox" id="setNote"></div></div>
@@ -1206,7 +1210,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   </div>
   <div id="aiSetup" hidden>
     <b>Claude API 키를 넣으면 노리와 대화할 수 있습니다</b>
-    <p>노리는 Claude API로 답합니다. <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>에서 키를 만들어 붙여 넣어 주세요. 키는 이 기기에만 저장되고 Google 드라이브로는 동기화하지 않습니다. 사용한 만큼 Console 계정에 요금이 나오니, Console에서 월 사용 한도를 걸어 두면 안전합니다.</p>
+    <p>노리는 Claude API로 답합니다. <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a>에서 키를 만들어 붙여 넣어 주세요. Max 요금제는 매달 받는 API 크레딧으로 쓸 수 있고, 크레딧을 넘으면 Console 계정에 요금이 나오니 월 사용 한도를 걸어 두면 안전합니다. 키는 이 기기에만 저장되고 Google 드라이브로는 동기화하지 않습니다.</p>
     <form id="aiKeyForm"><input id="aiKeyIn" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" aria-label="Claude API 키"><button class="btn primary">저장</button></form>
     <p id="aiKeyMsg" role="status"></p>
   </div>
@@ -2069,8 +2073,7 @@ const ai = {
   setModel(m) { LS.set(AI_MODEL_KEY, m); },
   noFallback: false
 };
-/* 앱 안 API 키 대화는 쓰지 않기로 했다(2026-12-20). 예전에 저장한 키는 이 기기에서 지운다. */
-try { localStorage.removeItem(AI_KEY); } catch (e) {}
+/* 앱 안 API 키 대화: 2026-12-20 한때 뺐다가 같은 날 되살렸다(Max 요금제 월간 API 크레딧으로 쓴다). */
 function aiKeyState() {
   const has = !!ai.key();
   if (has) delete document.body.dataset.nokey; else document.body.dataset.nokey = "1";
@@ -2704,8 +2707,11 @@ $("grid").addEventListener("keydown", e => {
 setInterval(() => { if (today() !== shownToday) { shownToday = today(); renderAll(); } }, 60000);
 
 /* ---------- 화면 전환 ---------- */
-/* 대화하기는 Claude 앱의 노리(구독으로 쓰는 claude.ai 아티팩트)를 연다. 앱 안의 API 키 대화창은 설정에서만 연다. */
-const NORI_URL = "https://claude.ai/artifact/65Gyp6UuLjH7DF6REikQJY";
+/* 대화하기는 설정의 '대화 방식'을 따른다: 앱 안 노리(Claude API 키) 또는 Claude 앱의 노리(claude.ai 아티팩트).
+   정하지 않았으면 키가 있을 때 앱 안, 없을 때 Claude 앱으로 연다. */
+const NORI_URL = "https://claude.ai/artifact/65Gyp6UuLjH7DF6REikQJY", CHAT_MODE = "nori.chatMode.v1";
+const chatMode = () => { const m = LS.get(CHAT_MODE, ""); return m === "app" || m === "claude" ? m : ai.key() ? "app" : "claude"; };
+function openChat() { if (chatMode() === "app") openInAppChat(); else openNori(); }
 function openNori() { const a = document.createElement("a"); a.href = NORI_URL; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); }
 function openInAppChat() { if (phoneMq.matches) setTab("chat"); else setChatOpen(true); }
 function setTab(tab) {
@@ -2723,11 +2729,11 @@ function setTab(tab) {
   if (tab === "car") renderCar();
   if (tab === "settings") { try { renderPerm(); renderSettings(); } catch (e) {} }
 }
-$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.tab === "chat") { openNori(); return; } setTab(b.dataset.tab); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.tab === "chat") { openChat(); return; } setTab(b.dataset.tab); });
 $("viewNav").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   /* PC에서 대화하기는 지금 화면 위에 노리 창을 띄운다(일정을 보면서 대화). */
-  if (b.dataset.tab === "chat") { openNori(); return; }
+  if (b.dataset.tab === "chat") { openChat(); return; }
   setTab(b.dataset.tab);
 });
 
@@ -3664,7 +3670,7 @@ function renderHome() {
     grid.append(b);
   }
 }
-$("homeGrid").addEventListener("click", e => { const b = e.target.closest(".hcard"); if (!b) return; if (b.dataset.tab === "chat") { openNori(); return; } setTab(b.dataset.tab); });
+$("homeGrid").addEventListener("click", e => { const b = e.target.closest(".hcard"); if (!b) return; if (b.dataset.tab === "chat") { openChat(); return; } setTab(b.dataset.tab); });
 function leaveHome(tab) {
   const tb = $("tabs").querySelector('[data-tab="' + tab + '"]');
   $("backTitle").textContent = tb ? tb.textContent.trim() : "";
@@ -5989,6 +5995,26 @@ function renderSettings() {
   if (!$("setAcct").contains($("permList"))) $("setAcct").append($("permList"));
   if (!$("setTodo").contains($("todoPushCard"))) $("setTodo").append($("todoPushCard"));
   if (!$("setPlace").contains($("placeAutoCard"))) $("setPlace").prepend($("placeAutoCard"));
+  /* 노리 대화: 대화 방식 + Claude API 키 + 모델 */
+  const A = $("setAi"); A.textContent = "";
+  const k = ai.key(), cm = chatMode();
+  A.append(setRow("대화 방식", cm === "app" ? "대화하기를 누르면 이 앱 안에서 노리와 대화합니다(Claude API)." : "대화하기를 누르면 Claude 앱의 노리를 엽니다(구독).",
+    setSelect("대화 방식", [["app", "앱 안 노리 (API 키)"], ["claude", "Claude 앱의 노리"]], cm, x => { LS.set(CHAT_MODE, x); renderSettings(); })));
+  {
+    const r = setRow("Claude API 키", k ? "저장됨 · …" + k.slice(-4) + " · 이 기기에만 저장(동기화 안 함)" : "Claude Console에서 만든 키를 넣어 주세요. Max 요금제의 월간 API 크레딧으로 쓸 수 있습니다. 이 기기에만 저장됩니다."), d = r.querySelector("div");
+    if (k) {
+      const out = permBtnEl("키 지우기", () => { if (out.dataset.armed) { ai.setKey(""); renderSettings(); toast("API 키를 지웠습니다."); } else { out.dataset.armed = "1"; out.textContent = "한 번 더 누르면 지움"; } });
+      r.append(out);
+    } else {
+      const i = document.createElement("input"); i.type = "password"; i.placeholder = "sk-ant-…"; i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("aria-label", "Claude API 키");
+      const l = document.createElement("a"); l.href = "https://platform.claude.com/settings/keys"; l.target = "_blank"; l.rel = "noopener"; l.textContent = "Claude Console에서 키 만들기"; l.className = "setlink";
+      d.append(i, l);
+      r.append(permBtnEl("저장", () => { const v = i.value.trim(); if (!/^sk-ant-[\w-]{20,}$/.test(v)) { toast("Claude API 키는 sk-ant- 로 시작합니다."); return; } ai.setKey(v); if (!LS.get(CHAT_MODE, "")) LS.set(CHAT_MODE, "app"); renderSettings(); toast("키를 저장했습니다. 이제 앱 안에서 노리와 대화할 수 있습니다."); }));
+    }
+    A.append(r);
+  }
+  A.append(setRow("노리 모델", "앱 안 노리가 쓰는 Claude 모델입니다.",
+    setSelect("노리가 쓸 모델", AI_MODELS, ai.model(), x => { ai.setModel(x); toast("노리 모델을 바꿨습니다."); })));
   /* 화면 */
   const v = $("setView"); v.textContent = "";
   const t = document.documentElement.dataset.theme || "";
@@ -7131,7 +7157,7 @@ function start(saved) {
   if (typeof saved.draft === "string") { input.value = saved.draft; fit(); }
   if (["notes", "todos", "places", "ledger", "econ", "settings"].includes(saved.view)) state.view = saved.view;
   if (MODES.includes(saved.mode)) state.mode = saved.mode;
-  setTab(["notes", "todos", "places", "ledger", "econ", "settings"].includes(saved.tab) ? saved.tab : state.view);
+  setTab(["notes", "todos", "places", "ledger", "econ", "settings"].includes(saved.tab) || saved.tab === "chat" && chatMode() === "app" ? saved.tab : state.view);
   try { if (localStorage.getItem("hub.chatopen.v1") === "1") setChatOpen(true, true); } catch (e) {}
   renderAll(); renderChat(); renderNotes(); renderTodos();
   /* 휴대폰은 늘 메뉴 카드에서 시작한다. */

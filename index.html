@@ -1171,6 +1171,38 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 #wlBox:not([data-edit]) #wlFind,#wlBox:not([data-edit]) .wlchip .x{display:none}
 .wlEditBtn{margin-left:auto;padding:6px 12px;border:1px dashed var(--line);border-radius:999px;background:none;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
 .wlEditBtn[aria-pressed="true"]{border-style:solid;color:var(--ink)}
+/* 관심종목이 많을 때: 그룹 탭 + 종목 고르기(‹ 이름 ▾ ›) */
+#wlGrps{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;border-bottom:1px solid var(--line);white-space:nowrap}#wlGrps::-webkit-scrollbar{display:none}
+#wlGrps button{flex:none;border:0;background:none;padding:6px 2px 9px;font-weight:700;font-size:14.5px;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1px;cursor:pointer}
+#wlGrps button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+#wlGrps small{font-weight:600;font-size:11.5px;margin-left:3px;color:var(--muted)}
+#wlChips>.wlpick,#wlChips>.wledh,#wlChips>.wledl{flex:1 1 100%;min-width:0}
+.wlpick{display:flex;align-items:center;gap:6px}
+.wlpick .nav{flex:none;width:40px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);color:var(--muted);font-size:18px;cursor:pointer}
+.wlpick .sel{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);font-weight:700;font-size:16px;color:var(--ink);text-align:left;cursor:pointer}
+.wlpick .sel .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wlpick .sel small{flex:none;color:var(--muted);font-weight:600;font-size:12.5px;font-variant-numeric:tabular-nums}
+.wlpick .sel .car{margin-left:auto;flex:none;color:var(--muted);font-size:12.5px;font-weight:600}
+.wlpick .wlEditBtn{margin-left:0;flex:none}
+.wledl{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.wledl .r{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line)}
+.wledl .n{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wledl .n small{margin-left:6px;color:var(--muted);font-weight:500;font-size:12px}
+.wledl input{width:110px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font-size:14px}
+.wledl .x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:14px;cursor:pointer}.wledl .x:hover{background:var(--wash);color:var(--ink)}
+.wledh{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}.wledh .wlEditBtn{margin-left:auto}
+#wlPickDlg{width:min(440px,calc(100vw - 32px))}
+#wlPickDlg .wpk{display:flex;flex-direction:column;padding:10px 16px 16px;max-height:min(640px,calc(100vh - 60px))}
+#wlPickDlg .grab{display:none;width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px}
+.wpkh{display:flex;align-items:center;margin:4px 0 10px}.wpkh h3{margin:0;font-size:17px}.wpkx{margin-left:auto;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:15px;cursor:pointer}
+#wlPickQ{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);font-size:16px;color:var(--ink);margin-bottom:6px}
+#wlPickList{list-style:none;margin:0;padding:0;overflow-y:auto;min-height:0}
+#wlPickList button{display:flex;align-items:center;gap:8px;width:100%;padding:12px 8px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-weight:600;font-size:15px;color:var(--ink);text-align:left;cursor:pointer}
+#wlPickList button:hover{background:var(--wash)}#wlPickList button[aria-current="true"]{background:var(--wash);border-radius:8px}
+#wlPickList small{color:var(--muted);font-weight:500;font-size:12px;font-variant-numeric:tabular-nums}
+#wlPickList .g{padding:1px 7px;border-radius:6px;background:var(--wash);color:var(--accent-ink);font-size:11.5px;font-weight:700}
+#wlPickList .c{margin-left:auto;font-variant-numeric:tabular-nums;font-size:14px}#wlPickList .c.up{color:#e0353b}#wlPickList .c.dn{color:#1f6fe0}#wlPickList .c.fl{color:var(--muted)}
+#wlPickList li.none{padding:12px 8px;color:var(--muted);font-size:14px}
+@media (max-width:759px){#wlPickDlg{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:18px 18px 0 0;border-bottom:0}#wlPickDlg .grab{display:block}#wlPickDlg .wpk{max-height:80vh}}
 .ecplot.wlcomb{height:300px}.ecplot.wlmulti{height:280px}
 .ectip span.ov i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .wllg i.dash{height:0!important;border-top:2px dashed;border-radius:0;vertical-align:3px}
@@ -1197,6 +1229,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <div id="ecSeg2" role="tablist" aria-label="시세 / 관심종목"><button type="button" role="tab" data-mode="market" aria-selected="true">시세</button><button type="button" role="tab" data-mode="watch" aria-selected="false">관심종목</button></div>
   <div id="wlBox">
     <div id="wlFind"><input id="wlQ" type="search" autocomplete="off" placeholder="종목 추가: 회사명 또는 종목코드" aria-label="관심종목 추가 검색" aria-controls="wlHits"><ul id="wlHits" role="listbox" hidden></ul></div>
+    <div id="wlGrps" role="tablist" aria-label="관심종목 그룹" hidden></div>
     <div id="wlChips"></div>
     <div id="wlSub" role="tablist" aria-label="주가 / 재무 / 공시" hidden><button type="button" role="tab" data-sub="px" aria-selected="true">주가</button><button type="button" role="tab" data-sub="fin" aria-selected="false">재무</button><button type="button" role="tab" data-sub="disc" aria-selected="false">공시</button></div>
     <div id="wlCats"></div>
@@ -1209,6 +1242,8 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   </div>
   <div id="ecBar"><div id="ecSeg" role="tablist" aria-label="그래프 기간"><button type="button" role="tab" data-r="1m" aria-selected="true">1개월</button><button type="button" role="tab" data-r="3m" aria-selected="false">3개월</button><button type="button" role="tab" data-r="1y" aria-selected="false">1년</button><button type="button" role="tab" data-r="5y" aria-selected="false">5년</button></div><span id="ecMsg" role="status"></span></div>
   <div id="ecBody"></div>
+  <dialog id="wlPickDlg" aria-label="종목 고르기"><div class="wpk"><div class="grab"></div><div class="wpkh"><h3>종목 고르기</h3><button type="button" class="wpkx" aria-label="닫기">✕</button></div><input id="wlPickQ" type="search" autocomplete="off" placeholder="종목 찾기: 이름 또는 코드" aria-label="관심종목 찾기"><ul id="wlPickList"></ul></div></dialog>
+  <datalist id="wlGrpList"></datalist>
   <p id="ecSrc">카드의 큰 글씨는 고른 기간 동안의 변화(추이)이고, 작은 글씨는 전 거래일 대비입니다. 상승은 빨강, 하락은 파랑입니다. 카드를 누르면 눈금과 이동평균이 있는 큰 그래프가 펼쳐지고, 그래프를 짚으면 그날 값이 나옵니다.<br>자료: Yahoo Finance. 시세는 15~20분 이상 늦을 수 있어 투자 판단용으로는 맞지 않습니다.</p>
 </section>
 
@@ -3486,6 +3521,7 @@ async function addWatch(code) {
   if (watch.has(code)) { wlSel = code; LS.set("nori.wlSel.v1", wlSel); renderWatch(); return; }
   const order = Math.max(0, ...[...watch.values()].map(w => w.order || 0)) + 1;
   const w = { code, name: c.name, corp: c.corp, mkt: c.mkt, order, createdAt: Date.now() };
+  if (wlGrp !== "all" && wlGrp !== "_none") w.grp = wlGrp; /* 그룹을 보고 있으면 그 그룹에 넣는다 */
   if (!watch.size) wlEdit = true;
   watch.set(code, w); wlSel = code; LS.set("nori.wlSel.v1", wlSel); renderWatch();
   const db = await dbP; if (db && !(await write(() => db.doc("watch/" + code).set(w)))) { watch.delete(code); renderWatch(); return; }
@@ -3518,6 +3554,7 @@ function wlCat(r) {
   return /[유코]/.test(r[4] || "") ? "exch" : "etc";
 }
 const WL_CAT_NAME = Object.fromEntries([...WL_CATS.map(c => [c[0], c[1]]), ["etc", "기타"]]);
+let wlGrp = LS.get("nori.wlGrp.v1", "all");
 let wlCatSel = "all", wlSub = LS.get("nori.wlSub.v2", "px"), wlEdit = false, wlPxRange = LS.get("nori.wlPx.v1", "3m");
 async function wlJson(path, ttl) {
   const k = "j:" + path, c = wlCache.get(k); if (c && Date.now() - c.at < (ttl || 5 * 60e3)) return c.rows;
@@ -3556,28 +3593,58 @@ function wlDiscRow(x, showName, sum) {
   f.append(a); card.append(f);
   return card;
 }
+/* 그룹: watch 문서의 grp(글자). 순서는 그 그룹 종목 중 가장 앞 종목 순서. "_none" = 그룹 없음 */
+function wlGroups(ws) { const g = []; for (const w of ws) if (w.grp && !g.includes(w.grp)) g.push(w.grp); return g; }
+const wlInGrp = (w, g) => g === "all" || (g === "_none" ? !w.grp : w.grp === g);
+const wlGrpName = g => g === "all" ? "전체" : g === "_none" ? "그룹 없음" : g;
+let wlView = [];
 async function renderWatch() {
   const chips = $("wlChips"); chips.textContent = "";
-  const ws = wlSorted();
+  const all = wlSorted(), groups = wlGroups(all);
   if (wlSel !== "all" && !watch.has(wlSel)) wlSel = "all";
-  if (ws.length) { const all = el("button", "wlchip all", "전체 비교"); all.type = "button"; all.dataset.code = "all"; all.setAttribute("aria-pressed", String(wlSel === "all")); chips.append(all); }
-  for (const w of ws) {
-    const b = el("button", "wlchip"); b.type = "button"; b.dataset.code = w.code; b.setAttribute("aria-pressed", String(wlSel === w.code));
-    const x = el("span", "x", "✕"); x.dataset.del = w.code; x.setAttribute("role", "button"); x.setAttribute("aria-label", w.name + " 빼기");
-    b.append(el("span", "", w.name), el("small", "", w.code), x); chips.append(b);
+  if (wlGrp !== "all" && !(wlGrp === "_none" ? groups.length && all.some(w => !w.grp) : groups.includes(wlGrp))) wlGrp = "all";
+  /* 고른 종목이 다른 그룹에 있으면(브리핑에서 열기 등) 전체로 */
+  if (wlSel !== "all" && !wlInGrp(watch.get(wlSel), wlGrp)) wlGrp = "all";
+  LS.set("nori.wlGrp.v1", wlGrp);
+  const ws = all.filter(w => wlInGrp(w, wlGrp)); wlView = ws;
+  const gb = $("wlGrps"); gb.textContent = ""; gb.hidden = !groups.length || wlEdit;
+  if (groups.length) {
+    const ids = ["all", ...groups]; if (all.some(w => !w.grp)) ids.push("_none");
+    for (const g of ids) { const b = el("button", "", wlGrpName(g)); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.grp = g; b.setAttribute("aria-selected", String(wlGrp === g)); b.append(el("small", "", String(all.filter(w => wlInGrp(w, g)).length))); gb.append(b); }
   }
-  /* 종목 추가·삭제는 드물게 하므로 '편집'을 눌렀을 때만 검색 칸과 ✕를 보인다 */
-  if (ws.length) { const ed = el("button", "wlEditBtn", wlEdit ? "완료" : "편집"); ed.type = "button"; ed.setAttribute("aria-pressed", String(wlEdit)); chips.append(ed); }
-  $("wlBox").toggleAttribute("data-edit", wlEdit || !ws.length);
+  $("wlGrpList").textContent = ""; for (const g of groups) { const o = document.createElement("option"); o.value = g; $("wlGrpList").append(o); }
+  const ed = el("button", "wlEditBtn", wlEdit ? "완료" : "편집"); ed.type = "button"; ed.setAttribute("aria-pressed", String(wlEdit));
+  if (all.length && wlEdit) {
+    /* 편집: 종목마다 그룹 이름 칸과 빼기(✕) */
+    const h = el("div", "wledh", "그룹 이름을 적으면 위에 그룹 탭이 생깁니다."); h.append(ed);
+    const list = el("div", "wledl");
+    for (const w of all) {
+      const r = el("div", "r"), n = el("span", "n", w.name); n.append(el("small", "", w.code));
+      const gi = document.createElement("input"); gi.type = "text"; gi.maxLength = 20; gi.placeholder = "그룹"; gi.value = w.grp || ""; gi.setAttribute("list", "wlGrpList"); gi.dataset.grpFor = w.code; gi.setAttribute("aria-label", w.name + " 그룹");
+      const x = el("button", "x", "✕"); x.type = "button"; x.dataset.del = w.code; x.setAttribute("aria-label", w.name + " 빼기");
+      r.append(n, gi, x); list.append(r);
+    }
+    chips.append(h, list);
+  } else if (all.length) {
+    const bar = el("div", "wlpick");
+    const pv = el("button", "nav", "‹"); pv.type = "button"; pv.dataset.step = "-1"; pv.setAttribute("aria-label", "이전 종목");
+    const nx = el("button", "nav", "›"); nx.type = "button"; nx.dataset.step = "1"; nx.setAttribute("aria-label", "다음 종목");
+    const sel = el("button", "sel"); sel.type = "button"; sel.setAttribute("aria-haspopup", "dialog");
+    if (wlSel === "all") sel.append(el("span", "nm", wlGrp === "all" ? "전체 비교" : wlGrpName(wlGrp) + " 비교"));
+    else { const w = watch.get(wlSel); sel.append(el("span", "nm", w.name), el("small", "", w.code)); }
+    sel.append(el("span", "car", ws.length + "종목 ▾"));
+    bar.append(pv, sel, nx, ed); chips.append(bar);
+  }
+  $("wlBox").toggleAttribute("data-edit", wlEdit || !all.length);
   /* 하위 메뉴: 주가 / 재무 / 공시. '전체 비교'에서는 종목끼리 나란히 비교한다. */
   const one = wlSel !== "all", sub = wlSub;
-  $("wlSub").hidden = !ws.length;
+  $("wlSub").hidden = !all.length;
   for (const b of $("wlSub").children) b.setAttribute("aria-selected", String(b.dataset.sub === sub));
   $("wlBox").dataset.sub = sub;
   const seq = ++wlRenderSeq;
   for (const id of ["wlCats", "wlList", "wlFin", "wlPx"]) $(id).textContent = "";
   $("wlMore").hidden = true; $("wlMsg").textContent = "";
-  if (!ws.length) { $("wlMsg").textContent = "위 칸에서 회사명이나 종목코드로 관심종목을 추가하면, 그 회사의 공시·재무·주가를 볼 수 있습니다."; return; }
+  if (!all.length) { $("wlMsg").textContent = "위 칸에서 회사명이나 종목코드로 관심종목을 추가하면, 그 회사의 공시·재무·주가를 볼 수 있습니다."; return; }
   if (sub === "fin") return one ? renderWlFin(watch.get(wlSel), seq) : renderWlFinCmp(ws, seq);
   if (sub === "px") return one ? renderWlPx(watch.get(wlSel), seq) : renderWlPxCmp(ws, seq);
   const codes = one ? [wlSel] : ws.map(w => w.code);
@@ -4057,11 +4124,43 @@ function wlCompareChart(sN, iN, sname, iname, ov) {
   box.append(plot, xl, lg);
   return box;
 }
+function wlSelect(code) { wlSel = code; wlShow = 40; wlCatSel = "all"; LS.set("nori.wlSel.v1", wlSel); renderWatch(); }
 $("wlChips").addEventListener("click", e => {
   if (e.target.closest(".wlEditBtn")) { wlEdit = !wlEdit; renderWatch(); if (wlEdit) $("wlQ").focus(); return; }
   const x = e.target.closest("[data-del]"); if (x) { e.stopPropagation(); removeWatch(x.dataset.del); return; }
-  const b = e.target.closest(".wlchip"); if (!b) return;
-  wlSel = b.dataset.code; wlShow = 40; wlCatSel = "all"; LS.set("nori.wlSel.v1", wlSel); renderWatch();
+  const st = e.target.closest("[data-step]");
+  if (st) { const seq = ["all", ...wlView.map(w => w.code)], i = seq.indexOf(wlSel); wlSelect(seq[(i + Number(st.dataset.step) + seq.length) % seq.length]); return; }
+  if (e.target.closest(".wlpick .sel")) openWlPick();
+});
+$("wlChips").addEventListener("change", async e => {
+  const i = e.target.closest("input[data-grp-for]"); if (!i) return;
+  const w = watch.get(i.dataset.grpFor); if (!w) return;
+  const g = i.value.trim().slice(0, 20); if (g === (w.grp || "")) return;
+  const nw = Object.assign({}, w, { grp: g, updatedAt: Date.now() }); watch.set(w.code, nw); renderWatch();
+  const db = await dbP; if (db) write(() => db.doc("watch/" + w.code).set(nw));
+});
+$("wlGrps").addEventListener("click", e => { const b = e.target.closest("button[data-grp]"); if (!b) return; wlGrp = b.dataset.grp; wlCmpSel = null; wlSelect("all"); });
+/* 종목 고르기: 검색칸 + 목록(지금 그룹, 검색하면 모든 관심종목). 등락은 전 거래일 대비. */
+function wlPickRender() {
+  const q = $("wlPickQ").value.trim().toLowerCase(), ul = $("wlPickList"); ul.textContent = "";
+  const add = (code, kids) => { const li = el("li"), b = el("button"); b.type = "button"; b.dataset.pick = code; b.setAttribute("aria-current", String(wlSel === code)); b.append(...kids); li.append(b); ul.append(li); return b; };
+  const list = q ? wlSorted().filter(w => w.name.toLowerCase().includes(q) || w.code.includes(q) || (w.grp || "").toLowerCase().includes(q)) : wlView;
+  if (!q) add("all", [el("span", "", "📊 " + (wlGrp === "all" ? "전체 비교" : wlGrpName(wlGrp) + " 비교")), el("small", "c", wlView.length + "종목")]);
+  for (const w of list) {
+    const c = el("span", "c fl", "");
+    const kids = [el("span", "", w.name), el("small", "", w.code)]; if (w.grp && (q || wlGrp === "all")) kids.push(el("span", "g", w.grp)); kids.push(c);
+    add(w.code, kids);
+    wlJson("prices/" + w.code + ".json", 30 * 60e3).then(px => { if (!Array.isArray(px) || px.length < 2) return; const a = px[px.length - 2][1], b = px[px.length - 1][1]; if (!a) return; const v = (b / a - 1) * 100; c.textContent = (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%"; c.className = "c " + (v > 0 ? "up" : v < 0 ? "dn" : "fl"); }).catch(() => {});
+  }
+  if (q && !list.length) ul.append(el("li", "none", "맞는 관심종목이 없습니다. 새 종목은 '편집'에서 추가합니다."));
+}
+function openWlPick() { $("wlPickQ").value = ""; wlPickRender(); $("wlPickDlg").showModal(); const cur = $("wlPickList").querySelector('[aria-current="true"]'); if (cur) cur.scrollIntoView({ block: "nearest" }); }
+$("wlPickQ").addEventListener("input", wlPickRender);
+$("wlPickDlg").addEventListener("click", e => {
+  if (e.target === $("wlPickDlg") || e.target.closest(".wpkx")) { $("wlPickDlg").close(); return; }
+  const b = e.target.closest("[data-pick]"); if (!b) return;
+  const code = b.dataset.pick; if (code !== "all" && !wlInGrp(watch.get(code), wlGrp)) wlGrp = "all";
+  $("wlPickDlg").close(); wlSelect(code);
 });
 $("wlSub").addEventListener("click", e => { const b = e.target.closest("button[data-sub]"); if (!b) return; wlSub = b.dataset.sub; LS.set("nori.wlSub.v2", wlSub); renderWatch(); });
 $("wlCats").addEventListener("click", e => { const b = e.target.closest("button[data-cat]"); if (!b) return; wlCatSel = b.dataset.cat; wlShow = 40; renderWatch(); });
@@ -4080,7 +4179,7 @@ dbP.then(db => {
   if (!db) return;
   db.collection("watch").onSnapshot(snap => {
     watch.clear();
-    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (v && v.code && v.name) watch.set(d.id, { code: String(v.code), name: String(v.name), corp: String(v.corp || ""), mkt: String(v.mkt || ""), order: Number(v.order) || 0, createdAt: Number(v.createdAt) || 0, wt: v.wt && typeof v.wt === "object" ? v.wt : {}, wtAuto: v.wtAuto && typeof v.wtAuto === "object" ? v.wtAuto : null, alert: v.alert && typeof v.alert === "object" ? { up: Number(v.alert.up) || 0, dn: Number(v.alert.dn) || 0, disc: ["major", "all"].includes(v.alert.disc) ? v.alert.disc : "" } : null }); }
+    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (v && v.code && v.name) watch.set(d.id, { code: String(v.code), name: String(v.name), corp: String(v.corp || ""), mkt: String(v.mkt || ""), order: Number(v.order) || 0, createdAt: Number(v.createdAt) || 0, grp: String(v.grp || "").slice(0, 20), wt: v.wt && typeof v.wt === "object" ? v.wt : {}, wtAuto: v.wtAuto && typeof v.wtAuto === "object" ? v.wtAuto : null, alert: v.alert && typeof v.alert === "object" ? { up: Number(v.alert.up) || 0, dn: Number(v.alert.dn) || 0, disc: ["major", "all"].includes(v.alert.disc) ? v.alert.disc : "" } : null }); }
     if (state.view === "econ" && econMode === "watch") renderWatch();
   }, () => {});
 });

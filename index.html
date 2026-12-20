@@ -499,6 +499,13 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 .giadd input[type=number]{flex:0 0 76px}
 .giadd input[aria-label="회차 단위"]{flex:0 0 96px}
 .giadd .btn{flex:none;height:36px;padding:0 12px;font-size:13px}
+.gieh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gieh .btn{padding:3px 10px;font-size:12.5px;color:var(--sun)}
+#goalItemsEdList{list-style:none;margin:4px 0 0;padding:0;max-height:180px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:2px 8px}
+#goalItemsEdList li{display:flex;align-items:center;gap:4px;font-size:14px;min-width:0}
+#goalItemsEdList li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#goalItemsEdList li.done span{color:var(--muted)}
+#goalItemsEd .hint{font-size:12px;color:var(--muted)}
 .goal .ctl .btn{width:34px;height:30px;padding:0;flex:none;font-weight:700}
 .goal .rng{flex:1;min-width:0;display:flex;align-items:center;padding:8px 0;margin:-8px 0;touch-action:pan-y;cursor:ew-resize}
 .goal .rng.drag input[type=range]::-webkit-slider-thumb{transform:scale(1.2)}
@@ -1397,6 +1404,7 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
       <div class="f"><label for="goalYr" class="req">연도</label><input id="goalYr" required type="number" min="2000" max="2100" step="1" inputmode="numeric"></div>
     </div>
     <div class="f"><label for="goalMemo">메모</label><textarea id="goalMemo" rows="3" maxlength="2000"></textarea></div>
+    <div class="f" id="goalItemsEd" hidden><div class="gieh"><label>회차 항목 정리</label><button type="button" class="btn" id="goalItemsClr">모두 지우기</button></div><ul id="goalItemsEdList"></ul><small class="hint">× 로 뺀 항목은 '저장'을 눌러야 지워집니다.</small></div>
     <p id="goalErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
     <div class="actions">
       <button type="button" class="btn" id="goalDel" style="margin-right:auto;color:var(--sun)">삭제</button>
@@ -3912,13 +3920,12 @@ function goalItems(g) {
   if (items.length) {
     const ul = el("ul", "gilist");
     for (const it of items) {
-      const li = el("li", "gi" + (it.done ? " done" : "")), lab = el("label"), c = el("input"), x = el("button", "gix", "×");
+      const li = el("li", "gi" + (it.done ? " done" : "")), lab = el("label"), c = el("input");
       c.type = "checkbox"; c.checked = it.done;
       c.addEventListener("change", () => save(items.map(y => y.id === it.id ? Object.assign({}, y, { done: c.checked }) : y)));
       lab.append(c, el("span", null, it.t));
-      x.type = "button"; x.setAttribute("aria-label", it.t + " 항목 지우기");
-      x.addEventListener("click", () => save(items.filter(y => y.id !== it.id)));
-      li.append(lab, x); ul.append(li);
+      /* 체크하다 잘못 눌러 지워지지 않게 항목별 × 단추는 두지 않는다(2026-12-20 사용자 요청). */
+      li.append(lab); ul.append(li);
     }
     box.append(ul);
   }
@@ -4006,7 +4013,8 @@ function goalRow(g) {
   const bump = n => commitGoal(Object.assign({}, g, { progress: Math.min(100, Math.max(0, Math.round((g.progress + n) / 10) * 10)) }));
   minus.type = plus.type = "button"; minus.setAttribute("aria-label", "10% 줄이기"); plus.setAttribute("aria-label", "10% 늘리기");
   minus.addEventListener("click", () => bump(-10)); plus.addEventListener("click", () => bump(10));
-  ctl.append(minus, wrap, plus);
+  /* 진행률은 회차 항목으로 자동 계산하므로 −/+ 단추는 뺐다(2026-12-20). 항목 없는 목표는 막대만 남긴다. */
+  ctl.append(wrap);
   li.append(top, ctl);
   if (open) li.append(goalItems(g));
   return li;
@@ -4052,8 +4060,23 @@ function openGoal(g) {
   $("goalTitle").value = g.title; $("goalPct").value = g.progress; $("goalYr").value = g.year; $("goalMemo").value = g.memo; $("goalErr").hidden = true;
   const auto = !!(g.items && g.items.length);
   $("goalPct").disabled = auto; $("goalPct").title = auto ? "회차 항목의 완료율로 자동 계산됩니다." : "";
+  goalEdItems = (g.items || []).slice(); paintGoalItemsEd();
   if (gdlg.showModal) gdlg.showModal(); else gdlg.setAttribute("open", "");
 }
+/* 편집 창에서만 회차 항목을 지운다(실수로 지우지 않게, '저장'해야 반영). */
+let goalEdItems = [];
+function paintGoalItemsEd() {
+  const ul = $("goalItemsEdList"); ul.textContent = "";
+  $("goalItemsEd").hidden = !goalEdItems.length && !(goalEditing && goalEditing.items && goalEditing.items.length);
+  for (const it of goalEdItems) {
+    const li = el("li", it.done ? "done" : ""), x = el("button", "gix", "×");
+    x.type = "button"; x.setAttribute("aria-label", it.t + " 항목 빼기");
+    x.addEventListener("click", () => { goalEdItems = goalEdItems.filter(y => y.id !== it.id); paintGoalItemsEd(); });
+    li.append(el("span", null, (it.done ? "✓ " : "") + it.t), x); ul.append(li);
+  }
+  if (!goalEdItems.length) ul.append(el("li", null, "항목이 모두 빠졌습니다."));
+}
+$("goalItemsClr").addEventListener("click", () => { goalEdItems = []; paintGoalItemsEd(); });
 const closeGoal = () => { if (gdlg.close) gdlg.close(); else gdlg.removeAttribute("open"); };
 $("goalCancel").addEventListener("click", closeGoal);
 $("goalEdit").addEventListener("submit", async e => {
@@ -4062,7 +4085,8 @@ $("goalEdit").addEventListener("submit", async e => {
   const err = !title ? "목표를 적어 주세요." : !(pct >= 0 && pct <= 100) ? "진행률은 0에서 100 사이 숫자로 적어 주세요." : !(Number.isInteger(yr) && yr >= 2000 && yr <= 2100) ? "연도를 확인해 주세요." : "";
   if (err) { $("goalErr").textContent = err; $("goalErr").hidden = false; return; }
   closeGoal();
-  await commitGoal(Object.assign({}, goalEditing, { title, progress: goalEditing.items && goalEditing.items.length ? goalPctOf(goalEditing.items) : Math.round(pct), year: yr, memo: $("goalMemo").value.trim().slice(0, 2000) }));
+  const its = goalEdItems, hadItems = !!(goalEditing.items && goalEditing.items.length);
+  await commitGoal(Object.assign({}, goalEditing, { title, items: its, progress: its.length ? goalPctOf(its) : hadItems ? 0 : Math.round(pct), year: yr, memo: $("goalMemo").value.trim().slice(0, 2000) }));
 });
 $("goalDel").addEventListener("click", async () => {
   closeGoal();

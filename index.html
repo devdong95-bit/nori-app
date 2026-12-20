@@ -378,6 +378,7 @@ body[data-nokey] #ask,body[data-nokey] #examples{display:none!important}
 .note b{font-weight:600;overflow-wrap:anywhere}
 .note .nb{flex:1;color:var(--muted);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .note small{font-size:12px;color:var(--muted)}
+.note small.nev{margin-top:-3px;color:var(--accent-ink);font-weight:600;overflow-wrap:anywhere}
 .nlink{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;cursor:pointer}
 .note .nlink{color:var(--sat)}
 #noteLinks{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--paper);font-size:13.5px}
@@ -413,6 +414,15 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 .catbar button{padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:none;font-size:13px;font-weight:500;cursor:pointer}
 .catbar button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
 .note .cat{align-self:flex-start;padding:0 7px;border-radius:999px;background:var(--wash);color:var(--accent-ink);font-size:12px;font-weight:600}
+/* 카테고리 색(시안 C): 카테고리 이름마다 정해진 색상(--h)으로 카드 윗줄·바탕·이름·칩을 칠한다 */
+.note[data-cc]{background:hsl(var(--h) 80% 96%);border-top:5px solid hsl(var(--h) 58% 45%)}
+.note[data-cc] .cat{padding:0;background:none;color:hsl(var(--h) 60% 36%);font-weight:700}
+.note[data-cc] .cat::before{content:"● "}
+.catbar button[data-cc]{border-color:hsl(var(--h) 50% 55%);color:hsl(var(--h) 60% 36%)}
+.catbar button[data-cc][aria-pressed="true"]{background:hsl(var(--h) 58% 42%);border-color:hsl(var(--h) 58% 42%);color:#fff}
+:root[data-theme="dark"] .note[data-cc]{background:hsl(var(--h) 28% 17%);border-top-color:hsl(var(--h) 55% 58%)}
+:root[data-theme="dark"] .note[data-cc] .cat,:root[data-theme="dark"] .catbar button[data-cc]{color:hsl(var(--h) 70% 74%)}
+:root[data-theme="dark"] .catbar button[data-cc][aria-pressed="true"]{background:hsl(var(--h) 45% 40%);color:#fff}
 </style>
 <style>
 #todos{display:flex;flex-direction:column;gap:16px;min-height:0}
@@ -686,7 +696,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #ledger{--dr:#257de0;--cr:#f47230}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ledger{--dr:#338ced;--cr:#e76624}}
 :root[data-theme="dark"] #ledger{--dr:#338ced;--cr:#e76624}
-.lapre>div{display:flex;gap:6px}.lapre .btn{padding:0 12px}
+.lapre>div{display:flex;flex-wrap:wrap;gap:6px}.lapre .btn{padding:0 12px}
 #ledKpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 #ledKpi div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
 #ledKpi span{display:block;font-size:12.5px;color:var(--muted)}
@@ -719,7 +729,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #ledCats .br{display:flex;align-items:center;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
 #ledCats .bar{height:10px;border-radius:0 4px 4px 0;min-width:2px}
 #ledCats .br.z .bar{display:none}#ledCats .br.z{color:var(--muted)}
-@media (max-width:759px){#ledSeg{align-self:stretch}#ledSeg button{flex:1}#ledKpi{grid-template-columns:repeat(2,minmax(0,1fr))}#ledCats .crow{grid-template-columns:84px minmax(0,1fr)}.lapre{grid-column:1/-1}.lapre>div .btn{flex:1}}
+@media (max-width:759px){#ledSeg{align-self:stretch}#ledSeg button{flex:1}#ledKpi{grid-template-columns:repeat(2,minmax(0,1fr))}#ledCats .crow{grid-template-columns:84px minmax(0,1fr)}.lapre{flex:1 1 100%}.lapre>.lq-blank{display:none}.lapre>div{flex-wrap:nowrap;width:100%}.lapre>div .btn{flex:1 1 auto;padding:0 6px;font-size:13.5px;white-space:nowrap}}
 #ledActs{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
 #ledErr{flex:1 1 240px}
 #ledActs .hint{flex:1 1 280px;font-size:12.5px;color:var(--muted)}
@@ -816,7 +826,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
       <div class="f"><label for="ledAFrom">분석기간</label><input id="ledAFrom" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate" aria-label="분석기간 시작"></div>
       <span class="tilde">~</span>
       <div class="f"><label for="ledATo" class="lq-blank">&nbsp;</label><input id="ledATo" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate" aria-label="분석기간 끝"></div>
-      <div class="f lapre"><label class="lq-blank">&nbsp;</label><div><button type="button" class="btn" data-pre="m">이번 달</button><button type="button" class="btn" data-pre="y">올해</button><button type="button" class="btn" data-pre="12">최근 12개월</button></div></div>
+      <div class="f lapre"><label class="lq-blank">&nbsp;</label><div><button type="button" class="btn" data-pre="d">오늘</button><button type="button" class="btn" data-pre="m">이번달</button><button type="button" class="btn" data-pre="pm">저번달</button><button type="button" class="btn" data-pre="y">올해</button><button type="button" class="btn" data-pre="12">최근 12개월</button></div></div>
       <button class="btn primary">분석</button>
     </form>
     <div id="ledKpi"></div>
@@ -3901,7 +3911,8 @@ $("lkForm").addEventListener("submit", async e => {
 const lkDots = () => { const n = $("lkPin").value.length; [...$("lkDots").children].forEach((d, i) => d.classList.toggle("on", i < n)); };
 $("lkPin").addEventListener("input", () => { const v = $("lkPin").value.replace(/\D/g, "").slice(0, 6); if (v !== $("lkPin").value) $("lkPin").value = v; lkDots(); if (v.length === 6) $("lkForm").requestSubmit(); });
 $("lkPad").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b || b.classList.contains("lk-fn")) return;
+  /* 지우기 버튼도 lk-fn 모양을 쓰므로 모양으로 거르지 않는다(빈 칸은 span이라 버튼이 아니다). */
+  const b = e.target.closest("button"); if (!b) return;
   const i = $("lkPin");
   if (b.hasAttribute("data-del")) i.value = i.value.slice(0, -1); else if (i.value.length < 6) i.value += b.textContent;
   i.dispatchEvent(new Event("input"));
@@ -4039,10 +4050,24 @@ function renderNoteLinks() {
   box.hidden = !box.childElementCount;
 }
 $("noteBody").addEventListener("input", renderNoteLinks);
+/* 카테고리 색: 처음 만든 순서대로 서로 먼 색을 하나씩 준다(새 카테고리는 뒤에 붙어 기존 색이 안 바뀐다). */
+const CAT_HUES = [214, 145, 24, 280, 350, 188, 45, 100, 252, 165];
+let catHueMap = new Map();
+function catHuesFor(cats) {
+  const used = new Set(), m = new Map();
+  const first = c => { let t = Infinity; for (const n of notes.values()) if (n.cat === c && n.createdAt < t) t = n.createdAt; return t; };
+  for (const c of [...cats].sort((a, b) => first(a) - first(b) || a.localeCompare(b, "ko"))) {
+    const i = used.size % CAT_HUES.length; used.add(c); m.set(c, CAT_HUES[i]);
+  }
+  catHueMap = m;
+}
+const catHue = c => catHueMap.has(c) ? catHueMap.get(c) : 214;
+const paintCat = (node, c) => { if (!c) return; node.dataset.cc = ""; node.style.setProperty("--h", catHue(c)); };
 const noteCatList = () => [...new Set([...notes.values()].map(n => n.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
 function renderNotes() {
   if (noteLocked()) { $("noteList").textContent = ""; $("noteCats").textContent = ""; $("noteCatOpts").textContent = ""; return; }
   const cats = noteCatList(), bar = $("noteCats"), opts = $("noteCatOpts");
+  catHuesFor(cats);
   if (noteFilter && !cats.includes(noteFilter)) noteFilter = null;
   const hasNone = [...notes.values()].some(n => !n.cat);
   bar.textContent = ""; opts.textContent = ""; bar.hidden = !cats.length;
@@ -4050,6 +4075,7 @@ function renderNotes() {
     const cnt = [...notes.values()].filter(n => val === null || n.cat === val).length;
     const fb = el("button", null, label + " " + cnt); fb.type = "button"; fb.setAttribute("aria-pressed", String(noteFilter === val));
     fb.addEventListener("click", () => { noteFilter = val; renderNotes(); });
+    if (val) paintCat(fb, val);
     bar.append(fb);
   }
   for (const c of cats) opts.append(new Option(c, c));
@@ -4059,11 +4085,12 @@ function renderNotes() {
     const li = el("li"), b = el("div", "note" + (n.pinned ? " pin" : ""));
     b.tabIndex = 0; b.setAttribute("role", "button");
     b.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === b) { e.preventDefault(); openNote(n); } });
-    if (n.cat) b.append(el("span", "cat", n.cat));
+    if (n.cat) { b.append(el("span", "cat", n.cat)); paintCat(b, n.cat); }
     b.append(el("b", null, (n.pinned ? "📌 " : "") + noteName(n)));
     const rest = n.title ? n.body : n.body.trim().split("\n").slice(1).join("\n");
     if (rest.trim()) { const nb = el("span", "nb"); nb.append(...linkify(rest.trim())); b.append(nb); }
-    b.append(el("small", null, stamp(n.updatedAt) + (n.ev && n.ev.length ? " · 📅 " + (n.ev.length === 1 ? n.ev[0].d + " " + n.ev[0].t : "일정 " + n.ev.length + "개") : "")));
+    b.append(el("small", null, stamp(n.updatedAt)));
+    if (n.ev && n.ev.length) b.append(el("small", "nev", "📅 " + (n.ev.length === 1 ? n.ev[0].d + " " + n.ev[0].t : n.ev.slice().sort((x, y) => x.d.localeCompare(y.d))[0].d + " " + n.ev.slice().sort((x, y) => x.d.localeCompare(y.d))[0].t + " 외 " + (n.ev.length - 1) + "개")));
     b.addEventListener("click", e => { if (!e.target.closest("a")) openNote(n); });
     li.append(b); ul.append(li);
   }
@@ -5008,7 +5035,9 @@ $("ledSeg").addEventListener("click", e => { const b = e.target.closest("button"
 let ledA = { from: today().slice(0, 4) + "-01-01", to: today().slice(0, 4) + "-12-31" };
 function ledAPreset(p) {
   const t = today(), y = t.slice(0, 4), ym = t.slice(0, 7);
-  if (p === "m") ledA = { from: ym + "-01", to: ledMonthEnd(ym) };
+  if (p === "d") ledA = { from: t, to: t };
+  else if (p === "m") ledA = { from: ym + "-01", to: ledMonthEnd(ym) };
+  else if (p === "pm") { const d = parse(t), pm = iso(new Date(d.getFullYear(), d.getMonth() - 1, 1)).slice(0, 7); ledA = { from: pm + "-01", to: ledMonthEnd(pm) }; }
   else if (p === "y") ledA = { from: y + "-01-01", to: y + "-12-31" };
   else { const d = parse(t); const s = new Date(d.getFullYear(), d.getMonth() - 11, 1); ledA = { from: iso(s), to: ledMonthEnd(ym) }; }
   $("ledAFrom").value = ledA.from; $("ledATo").value = ledA.to; renderLedStats();

@@ -30,7 +30,17 @@ async function day(sym) {
   }
   return null;
 }
-for (const s of ["KOSPI", "KOSDAQ"]) { try { const j = await day(s); if (j) writeFileSync(join(OUT, s + ".json"), JSON.stringify(j)); } catch (e) { console.log("지수 실패", s, e.message); } }
+/* 지수는 Yahoo(5분봉, 최근 5일 중 마지막 거래일) */
+async function yday(y) {
+  const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(y)}?range=5d&interval=5m`, { headers: H, signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const res = (await r.json()).chart.result[0], ts = res.timestamp || [], cl = res.indicators.quote[0].close || [];
+  const pts = ts.map((t, i) => [kst(t * 1000), cl[i]]).filter(x => x[1] != null); if (!pts.length) return null;
+  const d = pts.at(-1)[0].toISOString().slice(0, 10);
+  const t = pts.filter(x => x[0].toISOString().slice(0, 10) === d).map(([x, v]) => [x.toISOString().slice(11, 16), Math.round(v * 100) / 100]).filter(x => x[0] >= "09:00" && x[0] <= "15:30");
+  return t.length ? { d, t } : null;
+}
+for (const [s, y] of [["KOSPI", "^KS11"], ["KOSDAQ", "^KQ11"]]) { try { const j = await yday(y); if (j) { writeFileSync(join(OUT, s + ".json"), JSON.stringify(j)); console.log("지수", s, j.d, j.t.length); } else console.log("지수 없음", s); } catch (e) { console.log("지수 실패", s, e.message); } }
 /* 장중에는 1시간 넘은 것부터, 장 밖에서는 마지막 장 마감 뒤에 받은 적 없는 것만 */
 const closeMs = (() => { const d = kst(Date.now()); let back = hm >= 1540 && wd >= 1 && wd <= 5 ? 0 : 1; for (;; back++) { const x = kst(Date.now() - back * 86400e3); if (x.getUTCDay() >= 1 && x.getUTCDay() <= 5) return Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), x.getUTCDate(), 6, 40); } })();
 const todo = codes.sort((a, b) => (meta[a] || 0) - (meta[b] || 0)).filter(c => open ? Date.now() - (meta[c] || 0) > 60 * 60e3 : (meta[c] || 0) < closeMs);

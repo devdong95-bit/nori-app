@@ -1901,6 +1901,19 @@ const bridge = (() => {
     await gapi(val("inbox!A2:F" + (rows.length + 1)) + ":clear", { method: "POST", json: {} });
     return n;
   }
+  /* 휴대폰 위젯(Claude 앱)이 읽는 todos 탭: 남은 할일만, 마감일 순, 100개까지. 없으면 탭을 만든다. */
+  async function pushTodos(d) {
+    const open = Object.entries(d.todos || {}).map(([k, v]) => normTodo(k, v)).filter(t => t && !t.done)
+      .sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999") || a.createdAt - b.createdAt).slice(0, 100);
+    const rows = [["id", "title", "due", "cat"], ...open.map(t => [t.id, t.title, t.due, t.cat])];
+    const put = async () => { await gapi(val("todos!A:D") + ":clear", { method: "POST", json: {} }); await gapi(val("todos!A1") + "?valueInputOption=RAW", { method: "PUT", json: { values: rows } }); };
+    try { await put(); }
+    catch (e) {
+      if (!/Unable to parse range|not found/i.test(String(e.message || ""))) throw e;
+      await gapi(SHEETS + "/" + id + ":batchUpdate", { method: "POST", json: { requests: [{ addSheet: { properties: { title: "todos" } } }] } });
+      await put();
+    }
+  }
   /* 지금 데이터를 data 탭에 적는다(바뀌었을 때만). 위치 기록은 최근 31일만. */
   async function push() {
     const d = store.get(), since = Date.now() - 31 * 864e5, rows = [["col", "id", "updatedAt", "json"]];
@@ -1914,6 +1927,7 @@ const bridge = (() => {
     if (sig === LS.get(SIG, "")) return;
     await gapi(val("data!A:D") + ":clear", { method: "POST", json: {} });
     await gapi(val("data!A1") + "?valueInputOption=RAW", { method: "PUT", json: { values: rows } });
+    await pushTodos(d);
     LS.set(SIG, sig);
   }
   async function run() {

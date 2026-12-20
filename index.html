@@ -903,7 +903,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wlfacts b{font-size:13px}.wlfacts ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
 .wlfacts .k{display:inline-block;min-width:56px;font-weight:700;color:var(--accent-ink)}.wlfacts small{color:var(--muted);font-size:11.5px}
 .wlpxseg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
-.wlpxseg button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
+.wlpxseg button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .wlpxseg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
 #wlPx{--stk:#6a3fd6;--idx:#f08a24}
 :root[data-theme="dark"] #wlPx{--stk:#b49bff;--idx:#ffad5c}
@@ -911,7 +911,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 #wlPx .ecplot .stk{stroke:var(--stk);stroke-width:2.6}#wlPx .ecplot .idx{stroke:var(--idx);stroke-width:2}
 #wlPx .hl{stroke-width:1.6}#wlPx .hl.up{stroke:#e0353b}#wlPx .hl.dn{stroke:#1f6fe0}#wlPx .hz{opacity:.55}
 #wlPx .ectip span{color:var(--ink)}
-@media (max-width:759px){#wlSub{width:auto}#wlSub button{flex:1}.wlkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.wllist a,#wlList a{grid-template-columns:minmax(0,1fr)}.wllist .d,#wlList .d{grid-row:auto}.wlpxseg{display:flex}.wlpxseg button{flex:1}}
+@media (max-width:759px){#wlSub{width:auto}#wlSub button{flex:1}.wlkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.wllist a,#wlList a{grid-template-columns:minmax(0,1fr)}.wllist .d,#wlList .d{grid-row:auto}.wlpxseg{display:flex}.wlpxseg button{flex:1;padding:5px 2px;white-space:nowrap}}
 #wlList{display:flex;flex-direction:column;gap:10px}
 .wldlist{display:flex;flex-direction:column;gap:10px}
 .wldc{padding:12px 14px 10px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
@@ -959,6 +959,9 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wlsig ul{margin:7px 0 4px;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:13.5px}
 .wlsig li i{display:inline-block;width:18px;font-style:normal;font-size:11px}
 .wlsig .up,.wlcmp .up{color:#e0353b}.wlsig .dn,.wlcmp .dn{color:#1f6fe0}.wlsig .flat,.wlcmp .flat{color:var(--muted)}
+.wlcmp tbody tr.on{background:var(--wash)}.wlcmp tbody tr.on th{font-weight:800;background:linear-gradient(var(--wash),var(--wash)),var(--sheet)}
+.wlgo{margin-left:6px;padding:0 7px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-size:13px;line-height:18px;color:var(--muted);cursor:pointer}.wlgo:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+.wllg .pick{cursor:pointer;padding:1px 6px;border-radius:6px}.wllg .pick.on{background:var(--wash);color:var(--ink);font-weight:700}.wllg .idxlg{font-weight:700;color:var(--ink)}
 .wlcmp{margin-top:10px}.wlcmp tbody tr{cursor:pointer}.wlcmp tbody tr:hover{background:var(--wash)}
 .wlcmp tbody th i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
 .wlcmp thead th:first-child,.wlcmp tbody th{position:sticky;left:0;background:var(--sheet);text-align:left}
@@ -3135,8 +3138,9 @@ function wlSignalBox(o) {
   return box;
 }
 /* ---- 전체 비교: 관심종목끼리 나란히 ---- */
-const WL_PAL = ["#6a3fd6", "#e0353b", "#14a37f", "#f08a24", "#2563eb", "#d6409f", "#0891b2", "#a16207", "#65a30d", "#7c2d12"];
+const WL_PAL = ["#6a3fd6", "#e0353b", "#14a37f", "#475569", "#2563eb", "#d6409f", "#0891b2", "#a16207", "#65a30d", "#7c2d12"];
 /* 여러 선을 한 그래프에: lines = [{name, col, vals:[숫자|null], dash, tip:(i)=>문자}], opt = {base, yfmt, H} */
+let wlCmpSel = null;
 function wlMultiChart(axis, lines, opt = {}) {
   const ns = "http://www.w3.org/2000/svg", W = 1000, H = opt.H || 280, box = el("div", "echart");
   const vals = lines.flatMap(l => l.vals).filter(v => v != null); if (!vals.length) return box;
@@ -3148,9 +3152,12 @@ function wlMultiChart(axis, lines, opt = {}) {
   const yf = opt.yfmt || (v => ecFmt(v, 0));
   for (const t of ecNice(lo, hi, 4).ticks) { svg.append(mk("line", { x1: 0, x2: W, y1: Y(t), y2: Y(t), class: "grid", "vector-effect": "non-scaling-stroke" })); const l = el("span", "ylab", yf(t)); l.style.top = (Y(t) / H * 100) + "%"; plot.append(l); }
   if (opt.base != null) svg.append(mk("line", { x1: 0, x2: W, y1: Y(opt.base), y2: Y(opt.base), class: "base", "vector-effect": "non-scaling-stroke" }));
-  for (const l of lines) {
+  /* 지수는 굵고 진하게, 종목은 흐리게. 고른 종목(wlCmpSel)만 진하게 맨 위에. */
+  const order = [...lines].sort((a, b) => (a.code && a.code === wlCmpSel) - (b.code && b.code === wlCmpSel) || (a.idx ? 1 : 0) - (b.idx ? 1 : 0));
+  for (const l of order) {
     const d = l.vals.map((v, i) => v == null ? null : [i, v]).filter(Boolean).map(([i, v], k) => (k ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join("");
-    if (d) svg.append(mk("path", { d, fill: "none", stroke: l.col, "stroke-width": l.dash ? 1.6 : 2.2, "stroke-dasharray": l.dash || "", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+    const on = l.code && l.code === wlCmpSel, sw = l.idx ? 3.2 : on ? 3.4 : 1.8, op = l.idx ? (wlCmpSel ? .75 : 1) : on ? 1 : wlCmpSel ? .16 : .32;
+    if (d) svg.append(mk("path", { d, fill: "none", stroke: l.col, "stroke-width": sw, "stroke-dasharray": l.dash || "", style: "opacity:" + op, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
     if (opt.dots) l.vals.forEach((v, i) => { if (v != null) svg.append(mk("circle", { cx: X(i), cy: Y(v), r: 3.5, fill: l.col, "vector-effect": "non-scaling-stroke" })); });
   }
   const vline = mk("line", { y1: 0, y2: H, class: "vline", "vector-effect": "non-scaling-stroke", visibility: "hidden" }); svg.append(vline);
@@ -3164,14 +3171,14 @@ function wlMultiChart(axis, lines, opt = {}) {
   };
   ecPin(plot, show, () => { vline.setAttribute("visibility", "hidden"); tip.hidden = true; });
   const xl = el("div", "xlab"), nl = Math.min(5, axis.length); for (let k = 0; k < nl; k++) { const i = Math.round(k / (nl - 1 || 1) * (axis.length - 1)); xl.append(el("span", "", opt.xfmt ? opt.xfmt(axis[i]) : axis[i])); }
-  const lg = el("div", "wllg"); for (const l of lines) { const sp = el("span"), i = el("i", l.dash ? "dash" : ""); i.style.background = l.dash ? "none" : l.col; i.style.borderColor = l.col; sp.append(i, l.name); lg.append(sp); }
+  const lg = el("div", "wllg"); for (const l of lines) { const sp = el("span", l.code ? "pick" + (l.code === wlCmpSel ? " on" : "") : "idxlg"), i = el("i", l.dash ? "dash" : ""); i.style.background = l.dash ? "none" : l.col; i.style.borderColor = l.col; if (l.code) sp.dataset.pick = l.code; sp.append(i, l.name); lg.append(sp); }
   box.append(plot, xl, lg); return box;
 }
 const wlPct = v => v == null ? "-" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
 function wlCmpTable(head, rows) {
   const tb = el("table", "wlft wlcmp"), hr = el("tr"); for (const h of head) hr.append(el("th", "", h));
   const th = el("thead"); th.append(hr); tb.append(th); const body = el("tbody");
-  for (const r of rows) { const tr = el("tr"); tr.dataset.go = r.code; tr.tabIndex = 0; tr.title = r.name + " 자세히 보기"; const n = el("th"); const dot = el("i"); dot.style.background = r.col; n.append(dot, r.name); tr.append(n); for (const c of r.cells) tr.append(typeof c === "string" ? el("td", "", c) : (() => { const td = el("td", c[1] || "", c[0]); return td; })()); body.append(tr); }
+  for (const r of rows) { const tr = el("tr", r.code === wlCmpSel ? "on" : ""); tr.dataset.pick = r.code; tr.tabIndex = 0; tr.title = r.name + " 그래프에서 진하게 보기"; const n = el("th"); const dot = el("i"); dot.style.background = r.col; const go = el("button", "wlgo", "›"); go.type = "button"; go.dataset.go = r.code; go.title = r.name + " 자세히 보기"; go.setAttribute("aria-label", r.name + " 자세히 보기"); n.append(dot, r.name, go); tr.append(n); for (const c of r.cells) tr.append(typeof c === "string" ? el("td", "", c) : (() => { const td = el("td", c[1] || "", c[0]); return td; })()); body.append(tr); }
   tb.append(body); const sc = el("div", "wlscroll"); sc.append(tb); return sc;
 }
 async function renderWlPxCmp(ws, seq) {
@@ -3192,15 +3199,15 @@ async function renderWlPxCmp(ws, seq) {
   const norm = hist => { const m = new Map(hist || []); let base = null, last = null; return axis.map(d => { if (m.has(d)) { last = m.get(d); if (base == null) base = last; } return base == null || last == null ? null : last / base * 100; }); };
   const lines = [], rows = [];
   const idxs = [];
-  if (ws.some(w => w.mkt !== "K") && kos) idxs.push(["코스피", kos, "#94a3b8"]);
-  if (ws.some(w => w.mkt === "K") && kq) idxs.push(["코스닥", kq, "#cbd5e1"]);
+  if (ws.some(w => w.mkt !== "K") && kos) idxs.push(["코스피", kos, "#f08a24"]);
+  if (ws.some(w => w.mkt === "K") && kq) idxs.push(["코스닥", kq, "#c2410c"]);
   const idxChg = {};
-  for (const [nm, it, col] of idxs) { const v = norm((it.hist || []).filter(p => p[0] >= cut)); const lv = v.filter(x => x != null).at(-1); idxChg[nm] = lv == null ? null : lv - 100; lines.push({ name: nm, col, vals: v, dash: "5 4", tip: i => nm + " " + wlPct(v[i] == null ? null : v[i] - 100) }); }
+  for (const [nm, it, col] of idxs) { const v = norm((it.hist || []).filter(p => p[0] >= cut)); const lv = v.filter(x => x != null).at(-1); idxChg[nm] = lv == null ? null : lv - 100; lines.push({ name: nm, col, vals: v, idx: true, dash: nm === "코스닥" ? "7 4" : "", tip: i => nm + " " + wlPct(v[i] == null ? null : v[i] - 100) }); }
   ws.forEach((w, k) => {
     const [px, fl, sh] = data[k], col = WL_PAL[k % WL_PAL.length];
     const ph = (px || []).filter(p => p[0] >= cut);
     const v = norm(ph), pm = new Map(ph);
-    if (ph.length) lines.push({ name: w.name, col, vals: v, tip: i => w.name + " " + (pm.has(axis[i]) ? ecFmt(pm.get(axis[i]), 0) + "원 " : "") + wlPct(v[i] == null ? null : v[i] - 100) });
+    if (ph.length) lines.push({ code: w.code, name: w.name, col, vals: v, tip: i => w.name + " " + (pm.has(axis[i]) ? ecFmt(pm.get(axis[i]), 0) + "원 " : "") + wlPct(v[i] == null ? null : v[i] - 100) });
     const chg = ph.length > 1 ? (ph.at(-1)[1] / ph[0][1] - 1) * 100 : null, ic = idxChg[w.mkt === "K" ? "코스닥" : "코스피"];
     const ov = wlOvlData(ph.map(p => p[0]), fl, dep, sh), sg = ph.length ? wlSignals(ov) : [];
     const fsum = ov.inv ? [ov.inv.cum[0].at(-1), ov.inv.cum[1].at(-1)] : [null, null];
@@ -3215,7 +3222,7 @@ async function renderWlPxCmp(ws, seq) {
   box.append(wlMultiChart(axis, lines, { base: 100, xfmt: d => d.slice(5) }));
   rows.sort((a, b) => (b.chg ?? -1e9) - (a.chg ?? -1e9));
   box.append(wlCmpTable(["종목", "종가", "기간 등락", "지수 대비", "외국인 누적", "기관 누적", "공매도 잔고", "수급 신호"], rows));
-  wlFront(box, wlInfo("모든 선은 기간 첫날을 100으로 맞췄습니다(점선은 지수). 표는 기간 등락 순이고, 줄을 누르면 그 종목의 주가·수급을 자세히 봅니다. 수급 신호는 외국인·기관 매매, 공매도 잔고, 고객예탁금을 규칙으로 센 오를 쪽:내릴 쪽 개수(참고용)입니다."));
+  wlFront(box, wlInfo("모든 선은 기간 첫날을 100으로 맞췄습니다(굵은 주황선은 지수, 코스닥은 주황 점선). 표는 기간 등락 순이고, 줄이나 범례를 누르면 그래프에서 그 종목을 진하게 보여 주고(다시 누르면 해제), › 를 누르면 그 종목의 주가·수급을 자세히 봅니다. 수급 신호는 외국인·기관 매매, 공매도 잔고, 고객예탁금을 규칙으로 센 오를 쪽:내릴 쪽 개수(참고용)입니다."));
 }
 async function renderWlFinCmp(ws, seq) {
   const box = $("wlFin"); $("wlMsg").textContent = "재무를 불러오는 중…";
@@ -3231,8 +3238,8 @@ async function renderWlFinCmp(ws, seq) {
     const last = qs.at(-1), prev = qs.find(q => q.y === last.y - 1 && q.q === last.q);
     const g = kk => wlGrowth(last[kk], prev && prev[kk]), mg = last.매출액 ? last.영업이익 / last.매출액 * 100 : null;
     const by = new Map(qs.map(q => [q.label, q]));
-    mLines.push({ name: w.name, col, vals: labels.map(l => { const q = by.get(l); return q && q.매출액 ? q.영업이익 / q.매출액 * 100 : null; }) });
-    gLines.push({ name: w.name, col, vals: labels.map(l => { const q = by.get(l); if (!q) return null; const p = qs.find(x => x.y === q.y - 1 && x.q === q.q); return wlGrowth(q.영업이익, p && p.영업이익); }) });
+    mLines.push({ code: w.code, name: w.name, col, vals: labels.map(l => { const q = by.get(l); return q && q.매출액 ? q.영업이익 / q.매출액 * 100 : null; }) });
+    gLines.push({ code: w.code, name: w.name, col, vals: labels.map(l => { const q = by.get(l); if (!q) return null; const p = qs.find(x => x.y === q.y - 1 && x.q === q.q); return wlGrowth(q.영업이익, p && p.영업이익); }) });
     rows.push({ code: w.code, name: w.name, col, mg, cells: [last.label, eokFmt(eok(last.매출액)), [wlPct(g("매출액")), ecCls(g("매출액"))], eokFmt(eok(last.영업이익)), [wlPct(g("영업이익")), ecCls(g("영업이익"))], mg == null ? "-" : mg.toFixed(1) + "%", eokFmt(eok(last.당기순이익)), last.자본총계 ? Math.round(last.부채총계 / last.자본총계 * 100) + "%" : "-"] });
   });
   const s1 = el("div", "wlsec"); s1.append(el("h3", "", "최근 분기 실적 비교"));
@@ -3244,7 +3251,7 @@ async function renderWlFinCmp(ws, seq) {
     const s3 = el("div", "wlsec"); s3.append(el("h3", "", "영업이익 성장률 (전년 같은 분기 대비)"), wlMultiChart(labels, gLines.map(l => ({ ...l, vals: l.vals.map(v => v == null ? null : Math.max(-200, Math.min(300, v))) })), { base: 0, yfmt: v => v.toFixed(0) + "%", H: 220 }));
     box.append(s2, s3);
   }
-  wlFront(box, wlInfo("표는 영업이익률 순이고, 줄을 누르면 그 종목의 분기 실적·가이던스·컨센서스를 자세히 봅니다. 회사마다 연결/별도 기준이 다를 수 있고, 성장률은 −200%~+300% 사이로 잘라 그렸습니다."));
+  wlFront(box, wlInfo("표는 영업이익률 순이고, 줄이나 범례를 누르면 그래프에서 그 종목을 진하게 보여 주고, › 를 누르면 분기 실적·가이던스·컨센서스를 자세히 봅니다. 회사마다 연결/별도 기준이 다를 수 있고, 성장률은 −200%~+300% 사이로 잘라 그렸습니다."));
 }
 /* ---- 주가: 같은 출발점(100)에서 종목과 거래소 지수를 겹친다 ---- */
 /* ---- 1일: 하루치 5분 간격 주가(전일 종가 = 100) ---- */
@@ -3275,16 +3282,16 @@ async function renderWlPxCmp1d(ws, seq) {
   if (!d) { box.append(el("p", "empty", "하루치(5분 간격) 주가를 아직 받지 못했습니다. 몇 시간 안에 채워집니다.")); return; }
   const axis = [...new Set([kp, kq, ...items.map(x => x[0])].filter(x => x && x.d === d).flatMap(x => x.t.map(t => t[0])))].sort();
   const lines = [], rows = [], idxChg = {};
-  for (const [nm, j, it, col, on] of [["코스피", kp, ecItem("kospi"), "#94a3b8", ws.some(w => w.mkt !== "K")], ["코스닥", kq, ecItem("kosdaq"), "#cbd5e1", ws.some(w => w.mkt === "K")]]) {
+  for (const [nm, j, it, col, on] of [["코스피", kp, ecItem("kospi"), "#f08a24", ws.some(w => w.mkt !== "K")], ["코스닥", kq, ecItem("kosdaq"), "#c2410c", ws.some(w => w.mkt === "K")]]) {
     if (!on || !j || j.d !== d) continue; const m = new Map(j.t), b = wlPrevClose(it && it.hist, d) || j.t[0][1];
     const v = axis.map(t => m.has(t) ? m.get(t) / b * 100 : null); idxChg[nm] = j.t.at(-1)[1] / b * 100 - 100;
-    lines.push({ name: nm, col, vals: v, dash: "5 4", tip: i => nm + " " + wlPct(v[i] == null ? null : v[i] - 100) });
+    lines.push({ name: nm, col, vals: v, idx: true, dash: nm === "코스닥" ? "7 4" : "", tip: i => nm + " " + wlPct(v[i] == null ? null : v[i] - 100) });
   }
   ws.forEach((w, k) => {
     const [s, px] = items[k], col = WL_PAL[k % WL_PAL.length];
     if (!s || s.d !== d) { rows.push({ code: w.code, name: w.name, col, chg: null, cells: ["-", "-", "-"] }); return; }
     const m = new Map(s.t), b = wlPrevClose(px, d) || s.t[0][1], v = axis.map(t => m.has(t) ? m.get(t) / b * 100 : null);
-    lines.push({ name: w.name, col, vals: v, tip: i => w.name + " " + (m.has(axis[i]) ? ecFmt(m.get(axis[i]), 0) + "원 " : "") + wlPct(v[i] == null ? null : v[i] - 100) });
+    lines.push({ code: w.code, name: w.name, col, vals: v, tip: i => w.name + " " + (m.has(axis[i]) ? ecFmt(m.get(axis[i]), 0) + "원 " : "") + wlPct(v[i] == null ? null : v[i] - 100) });
     const chg = s.t.at(-1)[1] / b * 100 - 100, ic = idxChg[w.mkt === "K" ? "코스닥" : "코스피"];
     rows.push({ code: w.code, name: w.name, col, chg, cells: [ecFmt(s.t.at(-1)[1], 0), [wlPct(chg), ecCls(chg)], [ic == null ? "-" : (chg - ic > 0 ? "+" : chg - ic < 0 ? "−" : "") + Math.abs(chg - ic).toFixed(1) + "%p", ecCls(ic == null ? 0 : chg - ic)]] });
   });
@@ -3292,7 +3299,7 @@ async function renderWlPxCmp1d(ws, seq) {
   box.append(wlMultiChart(axis, lines, { base: 100 }));
   rows.sort((a, b) => (b.chg ?? -1e9) - (a.chg ?? -1e9));
   box.append(wlCmpTable(["종목", "현재가", "전일 대비", "지수 대비"], rows));
-  wlFront(box, wlInfo(d + " 하루치를 5분 간격으로 겹쳤습니다(100 = 전일 종가, 점선은 지수). 장중에는 종목마다 약 1시간 간격으로 새로 받아 늦을 수 있습니다. 줄을 누르면 그 종목을 자세히 봅니다."));
+  wlFront(box, wlInfo(d + " 하루치를 5분 간격으로 겹쳤습니다(100 = 전일 종가, 굵은 주황선은 지수). 장중에는 종목마다 약 1시간 간격으로 새로 받아 늦을 수 있습니다. 줄을 누르면 진하게, › 를 누르면 자세히 봅니다."));
 }
 async function renderWlPx(w, seq) {
   const box = $("wlPx"); $("wlMsg").textContent = "주가를 불러오는 중…";
@@ -3423,7 +3430,12 @@ $("wlPx").addEventListener("click", e => { const r = e.target.closest("[data-wt-
 $("wlPx").addEventListener("change", e => { const i = e.target.closest("input[data-wt]"); if (!i) return; const w = watch.get(i.dataset.code); if (!w) return; const v = Math.round(Math.max(0, Math.min(10, Number(i.value))) * 100) / 100; const wt = Object.assign({}, w.wt || {}); if (isNaN(v) || v === 1) delete wt[i.dataset.wt]; else wt[i.dataset.wt] = v; wlSaveWt(w.code, wt); });
 $("wlPx").addEventListener("click", e => { const f = e.target.closest(".wlftg button[data-flow]"); if (f) { wlFlowOn[f.dataset.flow] = !wlOn(f.dataset.flow); LS.set("nori.wlFlow.v1", wlFlowOn); renderWatch(); return; } });
 $("wlPx").addEventListener("click", e => { const b = e.target.closest(".wlpxseg button[data-r]"); if (!b) return; wlPxRange = b.dataset.r; LS.set("nori.wlPx.v1", wlPxRange); renderWatch(); });
-for (const id of ["wlPx", "wlFin"]) { const go = e => { const tr = e.target.closest("tr[data-go]"); if (!tr || (e.type === "keydown" && e.key !== "Enter")) return; wlSel = tr.dataset.go; LS.set("nori.wlSel.v1", wlSel); renderWatch(); $("wlBox").scrollIntoView({ block: "start", behavior: "smooth" }); }; $(id).addEventListener("click", go); $(id).addEventListener("keydown", go); }
+for (const id of ["wlPx", "wlFin"]) { const go = e => {
+  if (e.type === "keydown" && e.key !== "Enter") return;
+  const g = e.target.closest("[data-go]"); if (g) { wlSel = g.dataset.go; wlCmpSel = null; LS.set("nori.wlSel.v1", wlSel); renderWatch(); $("wlBox").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+  const p = e.target.closest("tr[data-pick], .wllg [data-pick]"); if (!p) return;
+  wlCmpSel = wlCmpSel === p.dataset.pick ? null : p.dataset.pick; renderWatch();
+}; $(id).addEventListener("click", go); $(id).addEventListener("keydown", go); }
 $("wlMore").addEventListener("click", () => { wlShow += 60; renderWatch(); });
 dbP.then(db => {
   if (!db) return;

@@ -131,7 +131,7 @@ body[data-solo] .chead{cursor:default}
 #notice{margin:0 16px 10px;padding:8px 12px;border-left:3px solid var(--sun);border-radius:6px;background:var(--sheet);font-size:13.5px}
 </style>
 <claude-header>
-  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span><b id="backTitle"></b></button><img id="brandImg" alt="" width="30" height="30"><div class="brand">노비서</div><span id="homeDate"></span>
+  <button type="button" id="backBtn" aria-label="메뉴로 돌아가기"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></button><b id="backTitle"></b><img id="brandImg" alt="" width="30" height="30"><div class="brand">노비서</div><span id="homeDate"></span>
   <div id="hright">
   <button type="button" class="btn" id="fsBtn" hidden aria-label="전체 화면" title="전체 화면">⛶</button>
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
@@ -195,13 +195,14 @@ body[data-solo] .chead{cursor:default}
 .dd.now{background:var(--accent);color:var(--on-accent)}
 </style>
 <style>
-/* 휴대폰 첫 화면: 메뉴 카드 2열. 카드를 누르면 그 화면으로 들어가고, 왼쪽 위 ‹ 로 돌아온다. */
-#home,#backBtn{display:none}
+/* 휴대폰 첫 화면: 메뉴 카드 2열. 카드를 누르면 그 화면으로 들어가고, 오른쪽 위 ‹ 로 돌아온다. */
+#home,#backBtn,#backTitle{display:none}
 @media (max-width:759px){
   body[data-home] #home{display:block}
   body[data-home] #app,body[data-home] #tabs{display:none!important}
   #tabs{display:none!important}
-  body:not([data-home]) #backBtn{display:flex}
+  body:not([data-home]) #backBtn{display:flex;order:99} /* 뒤로 단추는 머리줄 오른쪽 끝 */
+  body:not([data-home]) #backTitle{display:block}
   #brandImg,.brand{display:none} /* 휴대폰 첫 화면 머리줄은 아이콘·앱 이름 대신 오늘 날짜 */
   body[data-home] #homeDate{display:block}
 }
@@ -214,7 +215,8 @@ body[data-solo] .chead{cursor:default}
 .hcard .hi{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--accent);font-size:24px;line-height:1}
 .hcard b{margin-top:auto;font-size:18px;font-weight:700;color:var(--ink)}
 .hcard small{font-size:12.5px;color:var(--muted);line-height:1.35}
-#backBtn{align-items:center;gap:6px;padding:4px 10px 4px 4px;border:0;background:none;font:700 19px/1 var(--display);color:var(--ink);cursor:pointer}
+#backBtn{flex:none;align-items:center;padding:0;border:0;background:none;cursor:pointer}
+#backTitle{margin:0 0 0 4px;font:700 19px/1.2 var(--display);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #backBtn span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:var(--on-accent)}
 body[data-tab="chat"] #backBtn{--accent:var(--c-nori);--on-accent:var(--on-pastel)}
 #backBtn svg{display:block}
@@ -7133,8 +7135,8 @@ function placeSync() { if (mqPhone.matches) $("hright").prepend($("sync")); else
 mqPhone.addEventListener("change", placeSync); placeSync();
 
 /* 전체 화면: 이 화면이 허락될 때만 버튼을 보여 준다.
-   휴대폰·태블릿은 늘 전체 화면으로 본다: 전체 화면이 풀려 있으면 다음에 화면을 누를 때 다시 켠다.
-   (브라우저는 사람이 누르기 전에는 전체 화면을 허락하지 않는다.) ↙ 버튼으로 끄면 그 기기에서는 다시 켜지 않는다. */
+   휴대폰·태블릿은 자동 전체 화면을 쓰지 않는다(화면을 누를 때마다 한 번 깜박이며 바뀌어서 꺼 달라고 함).
+   PC 브라우저는 ⛶ 버튼으로만 켜고 끈다. */
 (() => {
   const d = document, b = $("fsBtn"), KEY = "hub.fs.v1";
   const req = d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen;
@@ -7148,7 +7150,7 @@ mqPhone.addEventListener("change", placeSync); placeSync();
   const touch = matchMedia("(pointer:coarse)").matches;
   /* 휴대폰·태블릿: 버튼 없이 늘 전체 화면. PC 브라우저: 버튼으로 켜고 끈다. */
   b.hidden = touch;
-  let want = touch;
+  let want = false;
   if (!touch) try { want = localStorage.getItem(KEY) === "1"; } catch (e) {}
   const save = v => { want = v; try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} };
   const enter = () => { try { return Promise.resolve(req.call(d.documentElement, { navigationUI: "hide" })); } catch (e) { return Promise.reject(e); } };
@@ -7166,8 +7168,8 @@ mqPhone.addEventListener("change", placeSync); placeSync();
     /* 스크롤 뒤에 손을 뗀 것은 '누름'으로 치지 않아 거절된다(Permissions check failed). 다음 탭에서 다시 시도한다. */
     enter().catch(() => {});
   };
-  /* click(진짜 탭)과 키 입력에서만 시도한다: 브라우저가 이 둘은 확실히 '사람이 누른 것'으로 인정한다. */
-  for (const ev of ["click", "keydown"]) d.addEventListener(ev, auto, true);
+  /* 자동 전체 화면은 끈다(2026-12-20, 화면 전환 때 깜박임). PC는 ⛶ 버튼으로만 켠다. */
+  void auto;
 })();
 $("brandImg").src = drawIcon();
 deskSetup();

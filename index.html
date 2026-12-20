@@ -1053,9 +1053,11 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wlsec{margin-bottom:22px}
 .wlsec h3{font-size:15px;font-weight:700;margin:0 0 10px}
 .wlsec .empty,.wlnote{font-size:12.5px;color:var(--muted);margin:8px 0 0}
-.wlinfo{margin-right:8px;vertical-align:middle}.wlmsgrow .wlinfo,.wlwtrow .wlinfo{margin-right:0}.wlwtrow .wlinfo{align-self:center}
-.wlinfo{display:inline-grid;place-items:center;width:20px;height:20px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--sheet);font:italic 700 12px/1 Georgia,serif;color:var(--muted);cursor:pointer;flex:none}
-.wlinfo:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+/* 설명 (i): 설명하는 제목·단추 묶음 안에 붙는 작은 색 동그라미 (따로 떠 있지 않게) */
+.wlinfo{display:inline-grid;place-items:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:var(--wash);font:italic 700 11.5px/1 Georgia,serif;color:var(--accent-ink);cursor:pointer;flex:none;vertical-align:-3px;margin-right:6px}
+.wlinfo:hover,.wlinfo:focus-visible{background:var(--accent-ink);color:var(--sheet)}
+.wlmsgrow .wlinfo,.wlwtrow .wlinfo,.wlsig .h .wlinfo{margin-right:0}.wlwtrow .wlinfo{align-self:center}.wlsig .h{align-items:center}.wlsig .h .wlinfo{margin-right:-4px;background:var(--sheet)}.wlsig .h .wlinfo:hover{background:var(--accent-ink)}
+.wlpxseg button.wlinfo{position:relative;align-self:center;width:18px;height:18px;margin:0 13px 0 6px;padding:0;border-radius:50%;background:var(--wash);font:italic 700 11.5px/1 Georgia,serif;color:var(--accent-ink)}.wlpxseg button.wlinfo:hover{background:var(--accent-ink);color:var(--sheet)}.wlpxseg .wlinfo::after{content:"";position:absolute;right:-8px;top:-6px;bottom:-6px;border-right:1px solid var(--line)}
 .wlmsgrow{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-bottom:8px}#wlBox:not([data-sub="disc"]) .wlmsgrow .wlinfo{display:none}.wlmsgrow #wlMsg{margin:0}
 .infopop{white-space:pre-line;position:fixed;z-index:60;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:13px;line-height:1.55;color:var(--ink)}
 .wlkpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
@@ -1093,7 +1095,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 #wlPx .ecplot .stk{stroke:var(--stk);stroke-width:2.6}#wlPx .ecplot .idx{stroke:var(--idx);stroke-width:2}
 #wlPx .hl{stroke-width:1.6}#wlPx .hl.up{stroke:#e0353b}#wlPx .hl.dn{stroke:#1f6fe0}#wlPx .hz{opacity:.55}
 #wlPx .ectip span{color:var(--ink)}
-@media (max-width:759px){#wlSub{width:auto}#wlSub button{flex:1}.wlkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.wllist a,#wlList a{grid-template-columns:minmax(0,1fr)}.wllist .d,#wlList .d{grid-row:auto}.wlpxseg{display:flex}.wlpxseg button{flex:1;padding:5px 2px;white-space:nowrap}}
+@media (max-width:759px){#wlSub{width:auto}#wlSub button{flex:1}.wlkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.wllist a,#wlList a{grid-template-columns:minmax(0,1fr)}.wllist .d,#wlList .d{grid-row:auto}.wlpxseg{display:flex}.wlpxseg button{flex:1;padding:5px 2px;white-space:nowrap}.wlpxseg button.wlinfo{flex:none;padding:0}}
 #wlList{display:flex;flex-direction:column;gap:10px}
 .wldlist{display:flex;flex-direction:column;gap:10px}
 .wldc{padding:12px 14px 10px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
@@ -1117,7 +1119,8 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 .wlftg .wlitem input{width:54px;height:100%;padding:5px 6px;border:1px solid var(--line);border-left:0;border-radius:0 999px 999px 0;background:var(--wash);color:var(--ink);font-size:12.5px;font-variant-numeric:tabular-nums;text-align:center}
 .wlftg .wlitem button[aria-pressed="true"]+input{border-color:var(--fc)}
 .wlftg button.wlwtb{padding:5px 10px;font-weight:600;color:var(--muted);border-style:dashed}.wlftg button.wlwtb::before{display:none}
-.wlftg button.wlinfo{display:inline-grid;place-items:center;width:22px;height:22px;padding:0;border-radius:50%;font:italic 700 12px/1 Georgia,serif;color:var(--muted)}.wlftg button.wlinfo::before{display:none}
+.wlftg .lbx{display:inline-flex;align-items:center;gap:6px;margin-right:4px}.wlftg .lbx .lb{margin:0}
+.wlftg button.wlinfo{display:inline-grid;place-items:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:var(--wash);font:italic 700 11.5px/1 Georgia,serif;color:var(--accent-ink);margin:0}.wlftg button.wlinfo::before{display:none}.wlftg button.wlinfo:hover{background:var(--accent-ink);color:var(--sheet)}
 
 .wlftg button{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
 .wlftg button::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--fc,var(--muted))}
@@ -3481,8 +3484,8 @@ let wlRenderSeq = 0;
 /* 공시 한 건 = 요약 카드: 무엇(제목)·언제·핵심 줄, 원문 링크는 맨 아래 */
 /* 설명은 작은 (i) 아이콘으로: 누르면 팝업 */
 function wlInfo(text) { const b = el("button", "wlinfo", "i"); b.type = "button"; b.dataset.info = text; b.setAttribute("aria-label", "설명 보기"); return b; }
-/* 설명 아이콘은 그 자리의 맨 앞(기간 단추·제목 앞)에 붙인다 */
-function wlFront(box, btn) { const t = box.querySelector(".wlpxseg, h3, .h, .wlwtrow"); if (!t) box.prepend(btn); else if (t.classList.contains("wlpxseg")) t.before(btn); else t.prepend(btn); }
+/* 설명 아이콘은 그 자리의 맨 앞에, 설명하는 묶음 안으로 넣는다(기간 단추 상자 첫 칸, 제목 글자 앞) */
+function wlFront(box, btn) { const t = box.querySelector(".wlpxseg, h3, .h, .wlwtrow"); if (!t) box.prepend(btn); else t.prepend(btn); }
 function wlShowInfo(btn) {
   let pop = $("infoPop"); if (!pop) { pop = el("div", "infopop"); pop.id = "infoPop"; pop.setAttribute("role", "dialog"); document.body.append(pop); }
   if (!pop.hidden && pop._for === btn) { pop.hidden = true; pop._for = null; return; }
@@ -3681,8 +3684,8 @@ async function wlSaveWt(code, wt) {
 }
 function wlOvlBar(sname, iname, only, w) {
   const bar = el("div", "wlftg");
-  if (w) bar.append(wlInfo(wlWtInfo(w, iname)));
-  bar.append(el("span", "lb", "겹쳐 보기"));
+  const lbx = el("span", "lbx"); if (w) lbx.append(wlInfo(wlWtInfo(w, iname)));
+  lbx.append(el("span", "lb", "겹쳐 보기")); bar.append(lbx);
   for (const [id, name, col] of only ? [["stk", sname || "주가", "#6a3fd6"], ["idx", iname || "지수", "#f08a24"]] : [["comp", "종합", "#111827"], ["stk", sname || "주가", "#6a3fd6"], ["idx", iname || "지수", "#f08a24"], ...WL_OVL]) {
     const it = el("span", "wlitem"); it.style.setProperty("--fc", col);
     const b = el("button", "", name); b.type = "button"; b.dataset.flow = id; b.style.setProperty("--fc", col); b.setAttribute("aria-pressed", String(wlOn(id))); it.append(b);

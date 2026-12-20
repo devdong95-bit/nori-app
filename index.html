@@ -219,6 +219,18 @@ body[data-solo] .chead{cursor:default}
 #homeGrid.sorting .hcard:not(.lift){animation:hwig .3s ease-in-out infinite alternate}
 @keyframes hwig{from{rotate:-.6deg}to{rotate:.6deg}}
 @media (prefers-reduced-motion:reduce){#homeGrid.sorting .hcard:not(.lift){animation:none}}
+/* 아침 브리핑은 맨 위 한 줄 전체(옮기지 않음), 대화하기는 오른쪽 아래 떠 있는 단추 (2026-12-20 사용자 요청) */
+#homeGrid .hcard.wide{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:4px;align-items:center}
+#homeGrid .hcard.wide .hi{grid-row:span 2}
+#homeGrid .hcard.wide b{margin-top:0;align-self:end}
+#homeGrid .hcard.wide small{align-self:start}
+#homeGrid.sorting .hcard.wide{animation:none}
+#homeTalk{display:none}
+@media (max-width:759px){body[data-home] #homeTalk{display:grid}}
+#homeTalk{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:20px;background:var(--c-nori);box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+#homeTalk:active{transform:scale(.95)}
+#homeTalk img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
+#home{padding-bottom:96px}
 #homeHint{display:none;margin:12px 4px 0;font-size:12.5px;color:var(--muted);text-align:center}
 #homeGrid.sorting+#homeHint{display:block}
 .hcard .hi{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--accent);font-size:24px;line-height:1}
@@ -229,7 +241,7 @@ body[data-solo] .chead{cursor:default}
 body[data-tab="chat"] #backBtn{--accent:var(--c-nori);--on-accent:var(--on-pastel)}
 #backBtn svg{display:block}
 </style>
-<section id="home" aria-label="메뉴"><div id="homeGrid"></div><p id="homeHint">원하는 자리로 끌어다 놓으세요</p></section>
+<section id="home" aria-label="메뉴"><div id="homeGrid"></div><p id="homeHint">원하는 자리로 끌어다 놓으세요</p><button type="button" id="homeTalk" aria-label="노리랑 대화하기" title="노리랑 대화하기"><img alt=""></button></section>
 <main id="app">
 <div id="plan">
   <div id="side" data-mode="events">
@@ -4054,6 +4066,7 @@ setEconMode(econMode);
 const phoneMq = matchMedia("(max-width:759px)");
 /* 첫 화면에서 뺀 메뉴(2026-12-20 사용자 요청: 차량 카드 지움). PC 메뉴에는 남는다. */
 const HOME_HIDE = ["car"];
+const HOME_TOP = "brief"; /* 맨 위 한 줄 전체 카드 */
 const HOME_ICON = { brief: "☀️", schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗", settings: "⚙️" };
 let homePushed = false;
 function homeSub(tab) {
@@ -4081,11 +4094,13 @@ function renderHome() {
      사용자가 길게 눌러 바꾼 순서(HOME_ORDER_KEY)가 있으면 그 순서대로, 새 메뉴는 끝에 붙는다. */
   const ord = homeOrder(), btns = [...$("tabs").querySelectorAll("button[data-tab]")];
   const rank = b => { const i = ord.indexOf(b.dataset.tab); return i < 0 ? 1000 + btns.indexOf(b) : i; };
-  for (const tb of btns.sort((a, b) => rank(a) - rank(b))) {
+  const top = btns.filter(b => b.dataset.tab === HOME_TOP);
+  $("homeTalk").querySelector("img").src = $("brandImg").src || drawIcon();
+  for (const tb of top.concat(btns.filter(b => b.dataset.tab !== HOME_TOP).sort((a, b) => rank(a) - rank(b)))) {
     const tab = tb.dataset.tab, cs = getComputedStyle(tb), name = tb.dataset.homeName || tb.textContent.trim();
-    if (HOME_HIDE.includes(tab)) continue;
+    if (HOME_HIDE.includes(tab) || tab === "chat") continue; /* 대화하기는 떠 있는 단추 #homeTalk */
     const b = document.createElement("button");
-    b.type = "button"; b.className = "hcard"; b.dataset.tab = tab;
+    b.type = "button"; b.className = tab === HOME_TOP ? "hcard wide" : "hcard"; b.dataset.tab = tab;
     for (const v of ["--accent", "--accent-ink", "--wash", "--on-accent"]) { const x = cs.getPropertyValue(v).trim(); if (x) b.style.setProperty(v, x); }
     const ic = document.createElement("span"); ic.className = "hi"; ic.setAttribute("aria-hidden", "true");
     if (tab === "chat") { const im = document.createElement("img"); im.alt = ""; im.src = $("brandImg").src || drawIcon(); ic.append(im); ic.style.background = "none"; }
@@ -4114,7 +4129,7 @@ function homeOrder() { try { const a = JSON.parse(localStorage.getItem(HOME_ORDE
   const reorder = () => {
     const d = homeDrag; if (!d) return;
     const el = document.elementFromPoint(d.x, d.y), over = el && el.closest && el.closest("#homeGrid .hcard");
-    if (!over || over === d.card) return;
+    if (!over || over === d.card || over.classList.contains("wide")) return;
     const cards = [...grid.children], from = cards.indexOf(d.card), to = cards.indexOf(over);
     grid.insertBefore(d.card, from < to ? over.nextSibling : over);
     place();
@@ -4146,7 +4161,7 @@ function homeOrder() { try { const a = JSON.parse(localStorage.getItem(HOME_ORDE
   };
   grid.addEventListener("pointerdown", e => {
     if (homeDrag || (e.pointerType === "mouse" && e.button !== 0)) return;
-    const card = e.target.closest(".hcard"); if (!card) return;
+    const card = e.target.closest(".hcard"); if (!card || card.classList.contains("wide")) return;
     cancelPress();
     press = { card, id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: setTimeout(start, 450) };
   });
@@ -4163,6 +4178,7 @@ function homeOrder() { try { const a = JSON.parse(localStorage.getItem(HOME_ORDE
   addEventListener("pointercancel", e => { cancelPress(); if (homeDrag && e.pointerId === homeDrag.id) finish(); });
   /* 옮기는 동안 화면이 같이 스크롤되지 않게 */
   addEventListener("touchmove", e => { if (homeDrag) e.preventDefault(); }, { passive: false });
+  $("homeTalk").addEventListener("click", () => openChat());
   grid.addEventListener("contextmenu", e => { if (e.target.closest(".hcard")) e.preventDefault(); });
 })();
 function leaveHome(tab) {

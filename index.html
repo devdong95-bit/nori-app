@@ -512,6 +512,7 @@ body[data-nokey] #ask,body[data-nokey] #examples{display:none!important}
 #lkPad .lk-fn{display:grid;place-items:center;background:none;box-shadow:none;font-size:22px;color:var(--muted)}
 #lkPad .lk-fn[hidden]{display:block;visibility:hidden}
 #lkForgot{margin-top:6px;font-size:12.5px;color:var(--muted)}
+body[data-llock] #ledger>:not(.nhead):not(#noteLock),body[data-llock] #ledger .nhead .btn{display:none!important}
 body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLockBtn,body[data-nlock] #noteCats,body[data-nlock] #noteList,body[data-nlock] #noteEmpty{display:none!important}
 .catbar{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
 .catbar button{padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:none;font-size:13px;font-weight:500;cursor:pointer}
@@ -1357,7 +1358,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <div class="sgrp" data-sec="brief"><h2>아침 브리핑</h2><div class="sbox" id="setBrief"></div></div>
   <div class="sgrp" data-sec="led"><h2>가계부</h2><div class="sbox" id="setLedRec"></div></div>
   <div class="sgrp" data-sec="alert"><h2>관심종목 알림</h2><div class="sbox" id="setAlert"></div></div>
-  <div class="sgrp" data-sec="note"><h2>메모</h2><div class="sbox" id="setNote"></div></div>
+  <div class="sgrp" data-sec="note"><h2>잠금</h2><div class="sbox" id="setNote"></div></div>
   <div class="sgrp" data-sec="place"><h2>위치</h2><div class="sbox" id="setPlace"></div></div>
   <div class="sgrp" data-sec="api"><h2>연동한 API</h2><div class="sbox" id="setApi"></div></div>
 </section>
@@ -1832,11 +1833,12 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
 </dialog>
 <dialog id="lockDlg" aria-labelledby="lockHead">
   <form id="lockForm" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
-    <h2 id="lockHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">메모 잠금</h2>
+    <h2 id="lockHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">메모 · 가계부 잠금</h2>
     <p class="empty" id="lockAbout"></p>
     <div class="f" id="lockCurF"><label for="lockCur" class="req">지금 PIN</label><input id="lockCur" required type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
     <div class="f" id="lockNewF"><label for="lockNew" class="req" id="lockNewL">새 PIN (숫자 6자리)</label><input id="lockNew" required type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
     <div class="f" id="lockNew2F"><label for="lockNew2" class="req">새 PIN 한 번 더</label><input id="lockNew2" required type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" placeholder="숫자 6자리"></div>
+    <label id="lockLedF" style="display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink);cursor:pointer"><input type="checkbox" id="lockLed" style="width:18px;height:18px"> 가계부도 같은 PIN으로 잠그기</label>
     <p id="lockErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
     <div class="actions" style="flex-wrap:wrap">
       <button type="button" class="btn" id="lockOff" style="margin-right:auto;color:var(--sun)">잠금 끄기</button>
@@ -3207,13 +3209,18 @@ function setTab(tab) {
   const wasView = document.body.hasAttribute("data-home") ? "" : state.view;
   leaveHome(tab);
   const wasNotes = state.tab === "notes";
-  if (tab !== "notes" && wasNotes) lockNotes();
+  if (tab !== "notes" && wasNotes) lockNotes("notes");
+  if (tab !== "ledger" && state.tab === "ledger") lockNotes("ledger");
   if (tab !== "chat") state.view = tab;
   state.tab = tab; document.body.dataset.tab = tab; document.body.dataset.view = state.view;
   for (const b of $("tabs").children) b.setAttribute("aria-current", String(b.dataset.tab === tab));
   for (const b of $("viewNav").children) if (b.dataset.tab !== "chat") b.setAttribute("aria-current", String(b.dataset.tab === state.view));
   if (tab === "places") renderPlaces();
-  if (tab === "notes" && !wasNotes && noteLocked()) setTimeout(lkFocus, 0);
+  if ((tab === "notes" || tab === "ledger") && typeof applyLock === "function") {
+    if (tab !== wasView && (tab === "notes" ? noteLocked() : ledLocked())) { $("lkPin").value = ""; lkDots(); $("lkErr").hidden = true; lkShuffle(); }
+    applyLock();
+    if (tab === "notes" ? noteLocked() : ledLocked()) setTimeout(lkFocus, 0);
+  }
   if (tab === "ledger") renderLedger();
   if (tab === "econ") econEnter();
   if (tab === "car") renderCar();
@@ -4315,7 +4322,7 @@ function leaveHome(tab) {
 }
 function goHome() {
   if (document.body.hasAttribute("data-home")) return;
-  if (state.view === "notes" && typeof lockNotes === "function") lockNotes();
+  if ((state.view === "notes" || state.view === "ledger") && typeof lockNotes === "function") lockNotes(state.view);
   document.body.dataset.home = "";
   renderHome();
   $("home").scrollTop = 0;
@@ -4852,10 +4859,14 @@ dbP.then(db => {
    메모 화면을 떠나거나 앱이 뒤로 가면 다시 잠긴다. */
 const LOCK_K = "nori.noteLock.v1";
 let lock = LS.get(LOCK_K, null);              // { hash, salt, email, fails, until }
-let noteOpen = false, lockBusy = false, noteDraft = null;
+/* 열린(잠금을 푼) 화면. 가계부는 lock.led가 켜져 있을 때만 잠근다(같은 PIN, 2026-12-20). */
+const lkOpen = { notes: false, ledger: false };
+let lockBusy = false, noteDraft = null;
 if (lock && lock.bio) { delete lock.bio; LS.set(LOCK_K, lock); }
 const lockOn = () => !!(lock && lock.hash && lock.salt);
-const noteLocked = () => lockOn() && !noteOpen;
+const noteLocked = () => lockOn() && !lkOpen.notes;
+const ledLockOn = () => lockOn() && !!lock.led;
+const ledLocked = () => ledLockOn() && !lkOpen.ledger;
 const saveLock = () => { if (lock) LS.set(LOCK_K, lock); else LS.del(LOCK_K); };
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unb64u = t => Uint8Array.from(atob(String(t).replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
@@ -4872,22 +4883,43 @@ async function pinMatches(pin) {
   return d === 0;
 }
 function applyLock() {
-  const locked = noteLocked();
-  if (locked) document.body.dataset.nlock = "1"; else delete document.body.dataset.nlock;
-  $("noteLock").hidden = !locked;
+  const nl = noteLocked(), ll = ledLocked();
+  if (nl) document.body.dataset.nlock = "1"; else delete document.body.dataset.nlock;
+  if (ll) document.body.dataset.llock = "1"; else delete document.body.dataset.llock;
+  /* 잠금 화면은 하나를 두고 지금 보는 화면(메모·가계부) 안으로 옮겨 쓴다. */
+  const scope = state.tab === "ledger" ? "ledger" : "notes", box = $("noteLock"), host = $(scope);
+  if (box.parentNode !== host) host.querySelector(".nhead").after(box);
+  box.dataset.scope = scope;
+  box.hidden = !(scope === "ledger" ? ll : nl);
+  box.querySelector("h2").textContent = scope === "ledger" ? "가계부가 잠겨 있어요" : "메모가 잠겨 있어요";
   $("lkHint").textContent = "PIN 6자리를 넣어 주세요.";
   $("noteLockBtn").textContent = lockOn() ? "🔒" : "🔓";
   $("noteLockBtn").title = lockOn() ? "메모 잠금 설정 · 지금 잠그기" : "메모 잠금 켜기";
   renderNotes();
 }
-function lockNotes() {
-  if (!lockOn() || !noteOpen) return;
-  if (ndlg.open) { noteDraft = { editing: noteEditing, title: $("noteTitle").value, body: $("noteBody").value, pin: $("notePin").checked, cat: $("noteCat").value }; closeNote(); }
+/* 숫자 패드 배열을 섞는다. 잠금 화면이 새로 뜰 때와 PIN이 틀렸을 때마다 바꿔 어깨너머로 손 위치를 외우기 어렵게 한다. */
+function lkShuffle() {
+  const d = [..."0123456789"];
+  for (let i = d.length - 1; i > 0; i--) { const r = new Uint32Array(1); crypto.getRandomValues(r); const j = r[0] % (i + 1); [d[i], d[j]] = [d[j], d[i]]; }
+  [...$("lkPad").querySelectorAll("button:not([data-del])")].forEach((b, i) => { b.textContent = d[i]; });
+}
+/* which: "notes" | "ledger" | 없으면 둘 다 */
+function lockNotes(which) {
+  if (!lockOn()) return;
+  let ch = false;
+  if ((!which || which === "notes") && lkOpen.notes) {
+    if (ndlg.open) { noteDraft = { editing: noteEditing, title: $("noteTitle").value, body: $("noteBody").value, pin: $("notePin").checked, cat: $("noteCat").value }; closeNote(); }
+    lkOpen.notes = false; ch = true;
+  }
+  if ((!which || which === "ledger") && lkOpen.ledger) { lkOpen.ledger = false; ch = true; }
+  if (!ch) return;
   if ($("lockDlg").open) $("lockDlg").close();
-  noteOpen = false; $("lkPin").value = ""; lkDots(); $("lkErr").hidden = true; applyLock();
+  $("lkPin").value = ""; lkDots(); $("lkErr").hidden = true; lkShuffle(); applyLock();
 }
 function unlockNotes() {
-  noteOpen = true; lock.fails = 0; lock.until = 0; saveLock(); applyLock();
+  const scope = $("noteLock").dataset.scope === "ledger" ? "ledger" : "notes";
+  lkOpen[scope] = true; lock.fails = 0; lock.until = 0; saveLock(); applyLock();
+  if (scope === "ledger") { try { renderLedger(); } catch (e) {} return; }
   if (noteDraft) {
     const d = noteDraft; noteDraft = null;
     openNote(d.editing && notes.get(d.editing.id) || d.editing);
@@ -4904,7 +4936,7 @@ $("lkForm").addEventListener("submit", async e => {
   if (await pinMatches(pin)) { unlockNotes(); return; }
   lock.fails = (lock.fails || 0) + 1;
   if (lock.fails % 5 === 0) lock.until = Date.now() + 30000 * Math.pow(2, lock.fails / 5 - 1);
-  saveLock(); $("lkPin").value = ""; lkDots();
+  saveLock(); $("lkPin").value = ""; lkDots(); lkShuffle();
   $("lkForm").classList.remove("shake"); void $("lkForm").offsetWidth; $("lkForm").classList.add("shake");
   lkErr(lock.fails % 5 === 0 ? "PIN이 " + lock.fails + "번 틀렸습니다. " + Math.round((lock.until - Date.now()) / 1000) + "초 뒤에 다시 해 주세요." : "PIN이 맞지 않습니다.");
   lkFocus();
@@ -4928,8 +4960,8 @@ $("lkForgot").addEventListener("click", async () => {
     const t = await auth.connect(true);
     const u = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + t } }).then(x => x.json());
     if (lock.email && (!u || u.email !== lock.email)) { lkErr("잠금을 켤 때 쓰던 Google 계정(" + lock.email + ")으로 로그인해야 합니다."); return; }
-    lock = null; saveLock(); noteOpen = false; applyLock();
-    toast("메모 잠금을 껐습니다. 🔒 버튼에서 새 PIN을 정할 수 있습니다.");
+    lock = null; saveLock(); lkOpen.notes = lkOpen.ledger = false; applyLock();
+    toast("잠금을 껐습니다. 설정 > 잠금에서 새 PIN을 정할 수 있습니다.");
   } catch (e) {
     lkErr(e && e.code === "no_client_id" ? "Google 연결이 설정되지 않아 이 방법을 쓸 수 없습니다." : "Google 로그인을 마치지 못했습니다.");
   } finally { lockBusy = false; }
@@ -4943,12 +4975,13 @@ async function openLockDlg() {
   for (const id of ["lockCur", "lockNew", "lockNew2"]) $(id).value = "";
   lockErrMsg("");
   $("lockAbout").textContent = on
-    ? "잠금이 켜져 있습니다. 메모 화면을 떠나거나 앱을 내리면 다시 잠깁니다. PIN을 바꾸거나 잠금을 끄려면 지금 PIN을 넣어 주세요."
-    : "메모 화면에 들어갈 때 PIN 6자리를 묻습니다. 이 기기에만 적용되며, 다른 기기는 따로 켜야 합니다.";
+    ? "잠금이 켜져 있습니다. 잠근 화면(메모, 가계부)을 떠나거나 앱을 내리면 다시 잠깁니다. PIN을 바꾸거나, 가계부 잠금을 바꾸거나, 잠금을 끄려면 지금 PIN을 넣어 주세요."
+    : "메모 화면에 들어갈 때 PIN 6자리를 묻습니다. 아래를 켜면 가계부도 같은 PIN으로 잠급니다. 이 기기에만 적용되며, 다른 기기는 따로 켜야 합니다.";
   $("lockCurF").hidden = !on; $("lockOff").hidden = !on; $("lockNow").hidden = !on;
   $("lockNewL").textContent = on ? "새 PIN (바꿀 때만, 숫자 6자리)" : "PIN (숫자 6자리)";
   $("lockNew2F").querySelector("label").textContent = on ? "새 PIN 한 번 더" : "PIN 한 번 더";
   $("lockSave").textContent = on ? "저장" : "잠금 켜기";
+  $("lockLed").checked = !!(lock && lock.led);
   ldlg.showModal();
   (on ? $("lockCur") : $("lockNew")).focus();
 }
@@ -4957,7 +4990,7 @@ $("lockCancel").addEventListener("click", () => ldlg.close());
 $("lockNow").addEventListener("click", () => { ldlg.close(); lockNotes(); });
 $("lockOff").addEventListener("click", async () => {
   if (!(await pinMatches($("lockCur").value.trim()))) { lockErrMsg("지금 PIN이 맞지 않습니다."); return; }
-  lock = null; saveLock(); ldlg.close(); applyLock(); toast("메모 잠금을 껐습니다.");
+  lock = null; saveLock(); ldlg.close(); applyLock(); toast("메모 · 가계부 잠금을 껐습니다.");
 });
 $("lockForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -4969,8 +5002,11 @@ $("lockForm").addEventListener("submit", async e => {
   }
   const next = Object.assign({ email: auth.email() || "", fails: 0, until: 0 }, lock || {});
   if (p1) { next.salt = b64u(rnd(16)); next.hash = await pinHash(p1, next.salt); next.len = 6; }
-  lock = next; saveLock(); noteOpen = true; ldlg.close(); applyLock();
-  toast(on ? "메모 잠금 설정을 바꿨습니다." : "메모 잠금을 켰습니다. 메모 화면을 떠나면 잠깁니다.");
+  next.led = $("lockLed").checked;
+  /* 방금 PIN을 넣었으니 지금 보고 있는 화면만 열어 둔다. 다른 화면은 들어갈 때 묻는다. */
+  lock = next; saveLock(); lkOpen.notes = state.tab === "notes"; lkOpen.ledger = state.tab === "ledger"; ldlg.close(); applyLock();
+  toast(on ? "잠금 설정을 바꿨습니다." : (next.led ? "메모 · 가계부 잠금을 켰습니다. 화면을 떠나면 잠깁니다." : "메모 잠금을 켰습니다. 메모 화면을 떠나면 잠깁니다."));
+  try { renderSettings(); } catch (e) {}
 });
 
 /* ---------- 메모 ---------- */
@@ -5130,7 +5166,7 @@ $("noteDel").addEventListener("click", async () => {
   const r = await removeNote(noteEditing.id);
   if (r) toast("메모를 삭제했습니다.", "되돌리기", () => commitNote(r));
 });
-applyLock();
+lkShuffle(); applyLock();
 dbP.then(db => {
   if (!db) return;
   db.collection("notes").onSnapshot(snap => {
@@ -6673,7 +6709,7 @@ function renderSetLedRec() {
   L.append(setRow("정기 지출", n ? "켜진 정기 지출 " + n + "건 · 매달 정한 날 가계부에 저절로 들어갑니다." : "월세·구독료처럼 매달 나가는 돈을 한 번 등록하면 매달 저절로 가계부에 들어갑니다.",
     permBtnEl("가계부에서 관리", () => { setTab("ledger"); setLedMode("recur"); })));
 }
-const SET_ICON = { acct: "👤", ai: "😈", view: "🎨", todo: "✅", brief: "☀️", led: "💰", alert: "🔔", note: "📝", place: "📍", api: "🔌" };
+const SET_ICON = { acct: "👤", ai: "😈", view: "🎨", todo: "✅", brief: "☀️", led: "💰", alert: "🔔", note: "🔒", place: "📍", api: "🔌" };
 let setSec = "";
 function setSecSum(k) {
   try {
@@ -6684,7 +6720,7 @@ function setSecSum(k) {
     if (k === "brief") return "매일 " + briefAt() + (briefPush.on() ? " · 알림 켜짐" : "") + (LS.get(BRIEF_AUTO, true) ? " · 자동으로 열기" : "");
     if (k === "led") { const n = [...recurs.values()].filter(r => !r.off).length; return n ? "정기 지출 " + n + "건" : "정기 지출 없음"; }
     if (k === "alert") { const n = wlSorted().filter(w => w.alert).length; return (stkAlert.on() ? "알림 켜짐" : "알림 꺼짐") + (n ? " · 종목 " + n + "개" : ""); }
-    if (k === "note") return lockOn() ? "메모 잠금 켜짐" : "메모 잠금 꺼짐";
+    if (k === "note") return lockOn() ? (lock.led ? "메모 · 가계부 잠금 켜짐" : "메모 잠금 켜짐") : "잠금 꺼짐";
     if (k === "place") return (LS.get("nori.placeAuto.v1", false) ? "자동 기록 켜짐" : "자동 기록 꺼짐") + " · 지도 모양";
     if (k === "api") return "공휴일 · 날씨 · 음력 · 이동 시간 · 환율 등";
   } catch (e) {}
@@ -7336,7 +7372,7 @@ function renderSettings() {
   /* 메모 잠금 */
   const n = $("setNote"); n.textContent = "";
   let on = false; try { on = lockOn(); } catch (e) {}
-  n.append(setRow("메모 잠금", on ? "켜짐 · PIN 6자리 · 메모 탭을 떠나거나 앱을 닫으면 다시 잠깁니다." : "꺼짐 · 켜면 메모를 볼 때 PIN 6자리를 묻습니다.",
+  n.append(setRow("메모 · 가계부 잠금", on ? "켜짐 · PIN 6자리 · 잠그는 화면: 메모" + (lock.led ? ", 가계부" : "") + " · 화면을 떠나거나 앱을 닫으면 다시 잠깁니다. 숫자 패드는 열 때마다 섞입니다." : "꺼짐 · 켜면 메모(원하면 가계부도)를 볼 때 PIN 6자리를 묻습니다.",
     permBtnEl(on ? "잠금 설정" : "잠금 켜기", () => openLockDlg())));
   /* 지도 모양 */
   const old = $("setPlace").querySelector(".prow"); if (old) old.remove();
@@ -8302,7 +8338,7 @@ function buildSystem() {
     "메모(최근 30개, 본문 앞부분만, JSON): " + JSON.stringify((noteLocked() ? [] : [...notes.values()]).sort(noteCmp).slice(0, 30).map(n => slimNote(n, 160))),
     "가계부 카테고리와 구분(JSON, 카테고리: [구분]): " + JSON.stringify(LEDGER_CFG.categories),
     "가계부 구분별로 쓴 칸: " + (ledHabits() || "아직 기록 없음"),
-    "가계부 최근 기록(최근 20건, JSON): " + JSON.stringify([...ledgers.values()].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt).slice(0, 20).map(slimLed)) + " · 전체 " + ledgers.size + "건",
+    ledLocked() ? "가계부: 잠겨 있어 볼 수 없음(가계부 화면에서 잠금을 풀어야 함)" : "가계부 최근 기록(최근 20건, JSON): " + JSON.stringify([...ledgers.values()].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt).slice(0, 20).map(slimLed)) + " · 전체 " + ledgers.size + "건",
     annivs.size ? "기념일(해마다 반복, 사용자가 일정·기념일 > 기념일에서 직접 관리, JSON): " + JSON.stringify([...annivs.values()].slice(0, 60).map(a => { const n = annivNext(a); return { title: a.title, kind: a.kind, date: a.date, lunar: a.lunar || undefined, next: n ? n.date : undefined, next_nth: n && n.nth || undefined }; })) : "",
     "신년목표(" + goalYear + "년, JSON): " + JSON.stringify(goalsOf(goalYear).map(slimGoal)),
   ].filter(Boolean).join("\n");
@@ -8515,6 +8551,7 @@ function makeTools(msg) {
         group_by: { type: "string", enum: ["none", "category", "kind", "month", "weekday"] },
         include_items: { type: "boolean", description: "기록 목록도 받을지(최대 200건). 합계만 필요하면 false" } } },
       execute: async i => {
+        if (ledLocked()) return { error: "가계부가 잠겨 있습니다. 가계부 화면에서 잠금을 먼저 풀어 달라고 안내한다." };
         i = i || {};
         const list = ledFilter(i), o = { count: list.length, debit_total: 0, credit_total: 0 };
         for (const x of list) { o.debit_total += x.debit; o.credit_total += x.credit; }

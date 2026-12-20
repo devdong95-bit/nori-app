@@ -211,6 +211,28 @@ body[data-solo] .chead{cursor:default}
 #homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .hcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:16px 14px 14px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:18px;background:var(--wash);text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .hcard:active{transform:scale(.98)}
+/* 카드를 길게 누르면 들어 올려 옮길 수 있다(순서는 이 기기에 저장). */
+#homeGrid .hcard{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#homeGrid.sorting .hcard{transition:transform .15s}
+#homeGrid .hcard.lift{position:relative;z-index:5;transition:none;box-shadow:0 10px 24px rgba(0,0,0,.22);opacity:.95;pointer-events:none}
+#homeGrid .hcard.lift:active{transform:none}
+#homeGrid.sorting .hcard:not(.lift){animation:hwig .3s ease-in-out infinite alternate}
+@keyframes hwig{from{rotate:-.6deg}to{rotate:.6deg}}
+@media (prefers-reduced-motion:reduce){#homeGrid.sorting .hcard:not(.lift){animation:none}}
+/* 아침 브리핑은 맨 위 한 줄 전체(옮기지 않음), 대화하기는 오른쪽 아래 떠 있는 단추 (2026-12-20 사용자 요청) */
+#homeGrid .hcard.wide{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:4px;align-items:center}
+#homeGrid .hcard.wide .hi{grid-row:span 2}
+#homeGrid .hcard.wide b{margin-top:0;align-self:end}
+#homeGrid .hcard.wide small{align-self:start}
+#homeGrid.sorting .hcard.wide{animation:none}
+#homeTalk{display:none}
+@media (max-width:759px){body[data-home] #homeTalk{display:grid}}
+#homeTalk{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;place-items:center;width:64px;height:64px;padding:0;border:0;border-radius:20px;background:var(--c-nori);box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+#homeTalk:active{transform:scale(.95)}
+#homeTalk img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
+#home{padding-bottom:96px}
+#homeHint{display:none;margin:12px 4px 0;font-size:12.5px;color:var(--muted);text-align:center}
+#homeGrid.sorting+#homeHint{display:block}
 .hcard .hi{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--accent);font-size:24px;line-height:1}
 .hcard b{margin-top:auto;font-size:18px;font-weight:700;color:var(--ink)}
 .hcard small{font-size:12.5px;color:var(--muted);line-height:1.35}
@@ -219,7 +241,7 @@ body[data-solo] .chead{cursor:default}
 body[data-tab="chat"] #backBtn{--accent:var(--c-nori);--on-accent:var(--on-pastel)}
 #backBtn svg{display:block}
 </style>
-<section id="home" aria-label="메뉴"><div id="homeGrid"></div></section>
+<section id="home" aria-label="메뉴"><div id="homeGrid"></div><p id="homeHint">원하는 자리로 끌어다 놓으세요</p><button type="button" id="homeTalk" aria-label="노리랑 대화하기" title="노리랑 대화하기"><img alt=""></button></section>
 <main id="app">
 <div id="plan">
   <div id="side" data-mode="events">
@@ -4044,6 +4066,7 @@ setEconMode(econMode);
 const phoneMq = matchMedia("(max-width:759px)");
 /* 첫 화면에서 뺀 메뉴(2026-12-20 사용자 요청: 차량 카드 지움). PC 메뉴에는 남는다. */
 const HOME_HIDE = ["car"];
+const HOME_TOP = "brief"; /* 맨 위 한 줄 전체 카드 */
 const HOME_ICON = { brief: "☀️", schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗", settings: "⚙️" };
 let homePushed = false;
 function homeSub(tab) {
@@ -4065,13 +4088,19 @@ function renderHome() {
   const d = new Date();
   $("homeDate").textContent = kDate(iso(d));
   try { pubHome(); } catch (e) {}
+  if (homeDrag) return; /* 옮기는 중에는 다시 그리지 않는다 */
   grid.textContent = "";
-  /* 아래 화면 전환 단추(#tabs)를 그대로 카드로 옮긴다. 메뉴가 늘면 카드도 저절로 는다. */
-  for (const tb of $("tabs").querySelectorAll("button[data-tab]")) {
+  /* 아래 화면 전환 단추(#tabs)를 그대로 카드로 옮긴다. 메뉴가 늘면 카드도 저절로 는다.
+     사용자가 길게 눌러 바꾼 순서(HOME_ORDER_KEY)가 있으면 그 순서대로, 새 메뉴는 끝에 붙는다. */
+  const ord = homeOrder(), btns = [...$("tabs").querySelectorAll("button[data-tab]")];
+  const rank = b => { const i = ord.indexOf(b.dataset.tab); return i < 0 ? 1000 + btns.indexOf(b) : i; };
+  const top = btns.filter(b => b.dataset.tab === HOME_TOP);
+  $("homeTalk").querySelector("img").src = $("brandImg").src || drawIcon();
+  for (const tb of top.concat(btns.filter(b => b.dataset.tab !== HOME_TOP).sort((a, b) => rank(a) - rank(b)))) {
     const tab = tb.dataset.tab, cs = getComputedStyle(tb), name = tb.dataset.homeName || tb.textContent.trim();
-    if (HOME_HIDE.includes(tab)) continue;
+    if (HOME_HIDE.includes(tab) || tab === "chat") continue; /* 대화하기는 떠 있는 단추 #homeTalk */
     const b = document.createElement("button");
-    b.type = "button"; b.className = "hcard"; b.dataset.tab = tab;
+    b.type = "button"; b.className = tab === HOME_TOP ? "hcard wide" : "hcard"; b.dataset.tab = tab;
     for (const v of ["--accent", "--accent-ink", "--wash", "--on-accent"]) { const x = cs.getPropertyValue(v).trim(); if (x) b.style.setProperty(v, x); }
     const ic = document.createElement("span"); ic.className = "hi"; ic.setAttribute("aria-hidden", "true");
     if (tab === "chat") { const im = document.createElement("img"); im.alt = ""; im.src = $("brandImg").src || drawIcon(); ic.append(im); ic.style.background = "none"; }
@@ -4082,7 +4111,76 @@ function renderHome() {
     grid.append(b);
   }
 }
-$("homeGrid").addEventListener("click", e => { const b = e.target.closest(".hcard"); if (!b) return; if (b.dataset.tab === "chat") { openChat(); return; } setTab(b.dataset.tab); });
+$("homeGrid").addEventListener("click", e => { if (homeNoClick) { homeNoClick = false; e.preventDefault(); return; } const b = e.target.closest(".hcard"); if (!b) return; if (b.dataset.tab === "chat") { openChat(); return; } setTab(b.dataset.tab); });
+
+/* 카드 길게 누르기(0.45초) → 들어 올려 끌어다 놓기로 순서 바꾸기. 순서는 이 기기에 저장한다. */
+var HOME_ORDER_KEY = "nori.homeOrder.v1";
+var homeDrag = null, homeNoClick = false;
+function homeOrder() { try { const a = JSON.parse(localStorage.getItem(HOME_ORDER_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+(() => {
+  const grid = $("homeGrid"), home = $("home");
+  let press = null, scrollT = 0;
+  const cancelPress = () => { if (press) { clearTimeout(press.t); press = null; } };
+  const place = () => {
+    const d = homeDrag; if (!d) return;
+    const g = grid.getBoundingClientRect();
+    d.card.style.transform = "translate(" + (d.x - g.left - d.ox - d.card.offsetLeft) + "px," + (d.y - g.top - d.oy - d.card.offsetTop) + "px) scale(1.04)";
+  };
+  const reorder = () => {
+    const d = homeDrag; if (!d) return;
+    const el = document.elementFromPoint(d.x, d.y), over = el && el.closest && el.closest("#homeGrid .hcard");
+    if (!over || over === d.card || over.classList.contains("wide")) return;
+    const cards = [...grid.children], from = cards.indexOf(d.card), to = cards.indexOf(over);
+    grid.insertBefore(d.card, from < to ? over.nextSibling : over);
+    place();
+  };
+  const autoScroll = () => {
+    cancelAnimationFrame(scrollT);
+    const d = homeDrag; if (!d) return;
+    const r = home.getBoundingClientRect(), edge = 70;
+    const v = d.y < r.top + edge ? -Math.ceil((r.top + edge - d.y) / 8) : d.y > r.bottom - edge ? Math.ceil((d.y - r.bottom + edge) / 8) : 0;
+    if (v) { home.scrollTop += v; place(); reorder(); scrollT = requestAnimationFrame(autoScroll); }
+  };
+  const start = () => {
+    const p = press; press = null; if (!p) return;
+    const r = p.card.getBoundingClientRect();
+    homeDrag = { card: p.card, id: p.id, x: p.x, y: p.y, ox: p.x - r.left, oy: p.y - r.top };
+    grid.classList.add("sorting"); p.card.classList.add("lift");
+    try { navigator.vibrate && navigator.vibrate(15); } catch (e) {}
+    place();
+  };
+  const finish = () => {
+    cancelAnimationFrame(scrollT);
+    const d = homeDrag; if (!d) return;
+    homeDrag = null; homeNoClick = true; setTimeout(() => { homeNoClick = false; }, 400);
+    d.card.classList.remove("lift"); d.card.style.transform = ""; grid.classList.remove("sorting");
+    const shown = [...grid.children].map(c => c.dataset.tab);
+    /* 첫 화면에 없는 메뉴(차량 등)도 순서 목록에 남겨 둔다. */
+    const rest = [...$("tabs").querySelectorAll("button[data-tab]")].map(b => b.dataset.tab).filter(t => !shown.includes(t));
+    try { localStorage.setItem(HOME_ORDER_KEY, JSON.stringify(shown.concat(rest))); } catch (e) {}
+  };
+  grid.addEventListener("pointerdown", e => {
+    if (homeDrag || (e.pointerType === "mouse" && e.button !== 0)) return;
+    const card = e.target.closest(".hcard"); if (!card || card.classList.contains("wide")) return;
+    cancelPress();
+    press = { card, id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: setTimeout(start, 450) };
+  });
+  addEventListener("pointermove", e => {
+    if (press && e.pointerId === press.id) {
+      press.x = e.clientX; press.y = e.clientY;
+      if (Math.hypot(e.clientX - press.sx, e.clientY - press.sy) > 10) cancelPress(); /* 스크롤하려는 손가락 */
+      return;
+    }
+    const d = homeDrag; if (!d || e.pointerId !== d.id) return;
+    d.x = e.clientX; d.y = e.clientY; place(); reorder(); autoScroll();
+  });
+  addEventListener("pointerup", e => { cancelPress(); if (homeDrag && e.pointerId === homeDrag.id) finish(); });
+  addEventListener("pointercancel", e => { cancelPress(); if (homeDrag && e.pointerId === homeDrag.id) finish(); });
+  /* 옮기는 동안 화면이 같이 스크롤되지 않게 */
+  addEventListener("touchmove", e => { if (homeDrag) e.preventDefault(); }, { passive: false });
+  $("homeTalk").addEventListener("click", () => openChat());
+  grid.addEventListener("contextmenu", e => { if (e.target.closest(".hcard")) e.preventDefault(); });
+})();
 function leaveHome(tab) {
   const tb = $("tabs").querySelector('[data-tab="' + tab + '"]');
   $("backTitle").textContent = tb ? tb.textContent.trim() : "";

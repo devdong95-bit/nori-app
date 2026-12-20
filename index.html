@@ -137,7 +137,7 @@ body[data-solo] .chead{cursor:default}
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
   <div id="permWrap"><button type="button" class="btn" id="permBtn" aria-expanded="false" aria-controls="permPop" aria-label="설정" title="설정">⚙<span class="lbl"> 설정</span></button>
     <div id="permPop" role="dialog" aria-label="설정" hidden><div id="permList"></div></div></div>
-  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="schedule" aria-current="true">일정 · 기념일</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="econ" aria-current="false">경제</button><button type="button" data-tab="chat" aria-current="false">대화하기</button><button type="button" data-tab="settings" aria-current="false">설정</button></nav>
+  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="brief" aria-current="false">브리핑</button><button type="button" data-tab="schedule" aria-current="true">일정 · 기념일</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="econ" aria-current="false">경제</button><button type="button" data-tab="chat" aria-current="false">대화하기</button><button type="button" data-tab="settings" aria-current="false">설정</button></nav>
   <button type="button" class="btn primary" id="talkBtn" aria-expanded="false">노리랑 대화하기</button>
   </div>
 </claude-header>
@@ -806,8 +806,8 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #ledSeg{flex:none;display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);align-self:flex-start}
 #ledSeg button{padding:7px 18px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
 #ledSeg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
-#ledger:not([data-mode="input"]) #ledSheetBox,#ledger:not([data-mode="input"]) .ledIn,#ledger:not([data-mode="query"]) #ledViewQ,#ledger:not([data-mode="stats"]) #ledViewA{display:none!important}
-#ledViewQ,#ledViewA{display:flex;flex-direction:column;gap:12px}
+#ledger:not([data-mode="input"]) #ledSheetBox,#ledger:not([data-mode="input"]) .ledIn,#ledger:not([data-mode="query"]) #ledViewQ,#ledger:not([data-mode="stats"]) #ledViewA,#ledger:not([data-mode="recur"]) #ledViewR{display:none!important}
+#ledViewQ,#ledViewA,#ledViewR{display:flex;flex-direction:column;gap:12px}
 #ledger{--dr:#257de0;--cr:#f47230}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ledger{--dr:#338ced;--cr:#e76624}}
 :root[data-theme="dark"] #ledger{--dr:#338ced;--cr:#e76624}
@@ -913,7 +913,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 </style>
 <section id="ledger" class="sheet" aria-label="가계부">
   <div class="nhead" style="margin-bottom:0"><h1>가계부</h1><button type="button" class="btn ledIn" id="ledClear" hidden>비우기</button><button type="button" class="btn primary ledIn" id="ledSaveAll">모두 저장</button></div>
-  <div id="ledSeg" role="tablist" aria-label="가계부 입력 / 조회 / 분석"><button type="button" role="tab" data-mode="input" aria-selected="true">입력</button><button type="button" role="tab" data-mode="query" aria-selected="false">조회</button><button type="button" role="tab" data-mode="stats" aria-selected="false">분석</button></div>
+  <div id="ledSeg" role="tablist" aria-label="가계부 입력 / 조회 / 분석 / 정기"><button type="button" role="tab" data-mode="input" aria-selected="true">입력</button><button type="button" role="tab" data-mode="query" aria-selected="false">조회</button><button type="button" role="tab" data-mode="stats" aria-selected="false">분석</button><button type="button" role="tab" data-mode="recur" aria-selected="false">정기</button></div>
   <div id="ledSheetBox">
     <div id="ledDateBar"><label for="ledDate" class="req" title="필수 입력">일자</label><input id="ledDate" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate" aria-label="일자 (아래 모든 줄에 적용)"><span id="ledDateInfo"></span></div>
     <div id="ledSheetWrap"><table id="ledSheet"><thead><tr id="ledSheetHead"></tr></thead><tbody id="ledSheetBody"></tbody></table></div>
@@ -949,6 +949,23 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
       <details><summary>표로 보기</summary><table class="ltbl" id="ledMTbl"></table></details></div>
     <div class="lacard"><div class="lahead"><h3>카테고리별</h3><span class="lalg"><i class="dr"></i>차변<i class="cr"></i>대변</span></div><p class="lanote">카테고리를 누르면 구분별로 펼쳐집니다.</p><div id="ledCats"></div></div>
     <p class="empty" id="ledAEmpty" hidden>이 기간에는 가계부 내역이 없습니다.</p>
+  </div>
+  <div id="ledViewR">
+    <form id="rcForm" class="rcform" autocomplete="off">
+      <div class="f"><label for="rcDay" class="req">매달</label><select id="rcDay"></select></div>
+      <div class="f"><label for="rcCat">카테고리</label><select id="rcCat"></select></div>
+      <div class="f"><label for="rcKind" class="req">구분</label><input id="rcKind" list="rcKinds" maxlength="40"><datalist id="rcKinds"></datalist></div>
+      <div class="f"><label for="rcDr">차변</label><input id="rcDr" inputmode="numeric" maxlength="20"></div>
+      <div class="f"><label for="rcCr">대변</label><input id="rcCr" inputmode="numeric" maxlength="20"></div>
+      <div class="f rcmemo"><label for="rcMemo">비고</label><input id="rcMemo" maxlength="500"></div>
+      <div class="f"><label for="rcStart" class="req">첫 달</label><input id="rcStart" inputmode="numeric" maxlength="7" placeholder="yyyy-mm"></div>
+      <div class="f"><label for="rcEnd">마지막 달</label><input id="rcEnd" inputmode="numeric" maxlength="7" placeholder="계속"></div>
+      <div class="rcbtns"><button type="button" class="btn" id="rcCancel" hidden>취소</button><button class="btn primary" id="rcSave">+ 등록</button></div>
+      <span id="rcErr" role="alert"></span>
+    </form>
+    <div id="rcSum"></div>
+    <div id="rcList"></div>
+    <p class="empty" id="rcEmpty">등록된 정기 지출이 없습니다. 월세·구독료처럼 매달 같은 날 나가는 돈을 등록하면 그날 가계부에 저절로 들어갑니다.</p>
   </div>
 </section>
 <style>
@@ -1235,9 +1252,66 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <div class="sgrp"><h2>노리 대화</h2><div class="sbox" id="setAi"></div></div>
   <div class="sgrp"><h2>화면</h2><div class="sbox" id="setView"></div></div>
   <div class="sgrp"><h2>할일</h2><div class="sbox" id="setTodo"></div></div>
+  <div class="sgrp"><h2>아침 브리핑</h2><div class="sbox" id="setBrief"></div></div>
+  <div class="sgrp"><h2>가계부</h2><div class="sbox" id="setLedRec"></div></div>
+  <div class="sgrp"><h2>관심종목 알림</h2><div class="sbox" id="setAlert"></div></div>
   <div class="sgrp"><h2>메모</h2><div class="sbox" id="setNote"></div></div>
   <div class="sgrp"><h2>위치</h2><div class="sbox" id="setPlace"></div></div>
 </section>
+<dialog id="briefDlg" aria-labelledby="bfTitle">
+  <div class="bfhead"><div><h2 id="bfTitle">☀️ 아침 브리핑</h2><small id="bfDate"></small></div><button type="button" class="link" id="bfClose" aria-label="브리핑 닫기">닫기 ✕</button></div>
+  <div id="bfBody"></div>
+  <div class="bffoot"><button type="button" class="btn" id="bfRe">다시 정리</button><button type="button" class="btn primary" id="bfAsk">노리에게 더 묻기</button></div>
+</dialog>
+<style>
+#viewNav [data-tab="brief"],#tabs [data-tab="brief"],#briefDlg{--accent:#ffd59e;--accent-ink:#9a5b00;--wash:#fff4e0;--on-accent:var(--on-pastel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#viewNav [data-tab="brief"],#tabs [data-tab="brief"],#briefDlg){--accent-ink:#ffd59e;--wash:#3a2d1a}}
+:root[data-theme="dark"] :is(#viewNav [data-tab="brief"],#tabs [data-tab="brief"],#briefDlg){--accent-ink:#ffd59e;--wash:#3a2d1a}
+#briefDlg{width:min(560px,calc(100vw - 24px))}
+#briefDlg[open]{display:flex;flex-direction:column}
+.bfhead{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 10px;background:var(--wash);border-bottom:1px solid var(--line)}
+.bfhead>div{flex:1}.bfhead h2{margin:0;font:700 19px/1.25 var(--display)}.bfhead small{color:var(--muted);font-size:13px}
+#bfBody{overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px;min-height:120px}
+.bfsay{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--wash)}
+.bfsay img{width:34px;height:34px;border-radius:50%;flex:none;object-fit:cover}
+.bftext{flex:1;min-width:0;font-size:15px;line-height:1.6}.bftext p{margin:0}.bftext p+p{margin-top:6px}
+.bfsec h3{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.bfsec ul{margin:0;padding:0;list-style:none}.bfsec li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:14.5px}
+.bfsec li:first-child{border-top:0}
+.bft{flex:none;min-width:44px;font-size:12.5px;font-weight:600;color:var(--accent-ink)}.bft.late{color:#e0353b}.bft.now{color:var(--c-todo-ink)}
+.bfempty{margin:0;color:var(--muted);font-size:14px}.bfwx{margin:0;font-size:15px}
+.bfstk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.bfst{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px}
+.bfst[data-code]{cursor:pointer}.bfst b{grid-column:1/-1;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bfst i{font-style:normal;font-weight:700}
+.bfst.ix{background:var(--wash)}
+.bffoot{display:flex;justify-content:flex-end;gap:8px;padding:10px 18px 16px;border-top:1px solid var(--line)}
+/* 가계부 정기 */
+.rcform{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:12px}
+.rcform select,.rcform input{height:40px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);font-size:15px;width:100%}
+.rcform .rcmemo{grid-column:span 2}
+.rcbtns{display:flex;gap:6px;justify-content:flex-end}.rcbtns .btn{height:38px}
+#rcErr{grid-column:1/-1;color:#e0353b;font-size:13px}#rcErr:empty{display:none}
+#rcSum{font-size:13px;color:var(--muted)}#rcSum:empty{display:none}
+#rcList{display:flex;flex-direction:column;gap:8px}
+.rcrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+.rcrow.off{opacity:.55}
+.rcday{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:9px;background:var(--wash)}.rcday small{font-size:11px;color:var(--muted)}.rcday b{font-size:16px}
+.rct{display:flex;gap:6px;align-items:baseline}.rct small{color:var(--muted)}
+.rca{display:flex;gap:10px;font-size:14px;font-weight:600}.rca .rdr{color:var(--dr)}.rca .rcr{color:var(--cr)}
+.rcs{color:var(--muted);font-size:12.5px}
+.rcacts{display:flex;gap:6px}.rcacts .btn{padding:5px 10px;font-size:13px}.rcacts .danger{color:#e0353b;border-color:#e0353b}
+@media (max-width:759px){.rcrow{grid-template-columns:48px minmax(0,1fr)}.rcacts{grid-column:1/-1;justify-content:flex-end}.rcform{grid-template-columns:repeat(2,minmax(0,1fr))}.rcbtns{grid-column:1/-1}}
+/* 설정 · 관심종목 알림 */
+.alist{display:flex;flex-direction:column;padding:4px 10px 8px;border-top:1px solid var(--line)}
+.arow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 108px;gap:8px;align-items:center;padding:6px 0}
+.arow+.arow{border-top:1px solid var(--line)}
+.arow.ahead{font-size:12px;color:var(--muted);font-weight:600;padding-bottom:2px}
+.arow input,.arow select{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);font-size:14px;text-align:right}
+.arow select{text-align:left}
+.anm{display:flex;flex-direction:column;min-width:0}.anm b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.anm small{font-size:11.5px;color:var(--muted)}
+.anote{margin:4px 10px 8px;font-size:12px;color:var(--muted)}
+@media (max-width:759px){.arow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.arow.ahead{display:none}.arow .anm{grid-column:1/-1}.arow select{grid-column:1/-1}.arow input::placeholder{font-size:12px}}
+</style>
 <section id="car" class="sheet" aria-label="차량">
   <div class="nhead"><h1>차량</h1><span style="margin-left:auto"></span><button type="button" class="btn primary" id="carAdd">+ 기록</button></div>
   <div id="carBar"><div id="carChips" role="tablist" aria-label="차량 고르기"></div><button type="button" class="btn" id="carNew">+ 차량 등록</button></div>
@@ -1334,6 +1408,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 }
 </style>
 <nav id="tabs" aria-label="화면 전환">
+  <button type="button" data-tab="brief" data-home-name="아침 브리핑" aria-current="false">브리핑</button>
   <button type="button" data-tab="schedule" aria-current="true">일정 · 기념일</button>
   <button type="button" data-tab="todos" data-home-name="할일 · 목표" aria-current="false">할일</button>
   <button type="button" data-tab="notes" aria-current="false">메모</button>
@@ -1947,7 +2022,7 @@ async function gapi(url, opt) {
 /* 데이터 한 덩어리: { events:{id:doc}, todos:{}, notes:{}, brain:{}, tomb:{"todos/id": 지운 시각} }
    기기마다 같은 덩어리를 드라이브의 앱 전용 폴더(사용자에게는 안 보이는 곳)에 한 파일로 두고,
    항목마다 updatedAt이 늦은 쪽이 이긴다. 지운 항목은 tomb에 남겨 다른 기기에서도 지워지게 한다. */
-const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger", "watch", "cars", "carLog", "carPlan", "favs", "annivs"];
+const COLS = ["events", "todos", "notes", "brain", "places", "goals", "ledger", "watch", "cars", "carLog", "carPlan", "favs", "annivs", "recur"];
 const DATA_KEY = "nori.data.v1";
 const store = (() => {
   let data = LS.get(DATA_KEY, null);
@@ -2509,7 +2584,7 @@ function plain(html) {
 function gNorm(g) {
   if (!g || typeof g.id !== "string" || g.status === "cancelled") return null;
   /* 할일 알림용으로 보낸 일정은 앱 달력에 할일로 이미 보이므로 숨긴다. */
-  if (g.extendedProperties && g.extendedProperties.private && g.extendedProperties.private.noriKind === "todo") return null;
+  if (g.extendedProperties && g.extendedProperties.private && ["todo", "brief"].includes(g.extendedProperties.private.noriKind)) return null;
   const s = g.start || {}, e = g.end || {};
   let date = "", endDate = "", start = "", end = "";
   if (typeof s.date === "string") {
@@ -2961,6 +3036,7 @@ setInterval(() => { if (today() !== shownToday) { shownToday = today(); renderAl
 function openChat() { openInAppChat(); }
 function openInAppChat() { if (phoneMq.matches) setTab("chat"); else setChatOpen(true); }
 function setTab(tab) {
+  if (tab === "brief") { openBrief(); return; }
   leaveHome(tab);
   const wasNotes = state.tab === "notes";
   if (tab !== "notes" && wasNotes) lockNotes();
@@ -3870,7 +3946,7 @@ dbP.then(db => {
   if (!db) return;
   db.collection("watch").onSnapshot(snap => {
     watch.clear();
-    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (v && v.code && v.name) watch.set(d.id, { code: String(v.code), name: String(v.name), corp: String(v.corp || ""), mkt: String(v.mkt || ""), order: Number(v.order) || 0, createdAt: Number(v.createdAt) || 0, wt: v.wt && typeof v.wt === "object" ? v.wt : {}, wtAuto: v.wtAuto && typeof v.wtAuto === "object" ? v.wtAuto : null }); }
+    for (const d of snap.docs) { if (!d.exists) continue; const v = d.data(); if (v && v.code && v.name) watch.set(d.id, { code: String(v.code), name: String(v.name), corp: String(v.corp || ""), mkt: String(v.mkt || ""), order: Number(v.order) || 0, createdAt: Number(v.createdAt) || 0, wt: v.wt && typeof v.wt === "object" ? v.wt : {}, wtAuto: v.wtAuto && typeof v.wtAuto === "object" ? v.wtAuto : null, alert: v.alert && typeof v.alert === "object" ? { up: Number(v.alert.up) || 0, dn: Number(v.alert.dn) || 0, disc: ["major", "all"].includes(v.alert.disc) ? v.alert.disc : "" } : null }); }
     if (state.view === "econ" && econMode === "watch") renderWatch();
   }, () => {});
 });
@@ -3880,10 +3956,11 @@ setEconMode(econMode);
 const phoneMq = matchMedia("(max-width:759px)");
 /* 첫 화면에서 뺀 메뉴(2026-12-20 사용자 요청: 차량 카드 지움). PC 메뉴에는 남는다. */
 const HOME_HIDE = ["car"];
-const HOME_ICON = { schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗", settings: "⚙️" };
+const HOME_ICON = { brief: "☀️", schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗", settings: "⚙️" };
 let homePushed = false;
 function homeSub(tab) {
   try {
+    if (tab === "brief") { const w = typeof wxBrief === "function" ? wxBrief() : ""; return w || "일정 · 할일 · 종목 한눈에"; }
     if (tab === "schedule") { const l = eventsOn(today()), n = l.filter(e => !e.todo && !e.anniv).length, a = l.find(e => e.anniv); return (n ? "오늘 일정 " + n + "개" : "오늘 일정 없음") + (a ? " · " + (ANNIV_KINDS[a.kind] || "⭐") + " " + a.title : ""); }
     if (tab === "todos") { const n = [...todos.values()].filter(t => !t.done).length; return n ? "남은 할일 " + n + "개" : "남은 할일 없음"; }
     if (tab === "notes") return "메모 " + notes.size + "개";
@@ -5640,10 +5717,11 @@ function renderLedger() {
 }
 /* ---------- 가계부 탭: 입력 / 조회 / 분석 ---------- */
 function setLedMode(m) {
-  if (!["input", "query", "stats"].includes(m)) m = "input";
+  if (!["input", "query", "stats", "recur"].includes(m)) m = "input";
   $("ledger").dataset.mode = m; LS.set("nori.ledMode.v1", m);
   for (const b of $("ledSeg").children) b.setAttribute("aria-selected", String(b.dataset.mode === m));
   if (m === "stats") renderLedStats();
+  if (m === "recur") { try { renderRecur(); } catch (e) {} }
 }
 $("ledSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLedMode(b.dataset.mode); });
 let ledA = { from: today().slice(0, 4) + "-01-01", to: today().slice(0, 4) + "-12-31" };
@@ -5758,6 +5836,534 @@ dbP.then(db => {
     ledEnsureBlank(); renderLedger();
   }, () => {});
 });
+
+/* ================= 가계부 정기 지출 · 노리 아침 브리핑 · 관심종목 알림 (2026-12-20) ================= */
+const APP_URL = location.origin + location.pathname;
+const ymNext = ym => { const [y, m] = ym.split("-").map(Number); return m === 12 ? (y + 1) + "-01" : y + "-" + pad(m + 1); };
+const prevYm = ym => { const [y, m] = ym.split("-").map(Number); return m === 1 ? (y - 1) + "-12" : y + "-" + pad(m - 1); };
+const isYm = s => typeof s === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(s);
+const sigHash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 2147483647; return h; };
+
+/* ---------- 가계부 정기 지출: 매달 같은 날 자동으로 가계부에 들어간다 ----------
+   store 컬렉션 "recur" {day(1~31, 0=말일), cat, kind, debit, credit, memo, start(yyyy-mm), end, last(마지막으로 넣은 달), off}
+   넣은 내역의 id는 "rc"+규칙id+yyyymm 으로 정해져 있어 기기 둘이 같이 넣어도 겹치지 않는다.
+   사용자가 자동으로 들어간 내역을 지우면 last가 이미 지나 있어 다시 넣지 않는다. */
+const recurs = new Map();
+let recurLoaded = false, ledLoadedR = false, recurEdit = null, recurDelArm = "";
+function normRecur(id, d) {
+  if (!d || typeof d !== "object") return null;
+  const day = Math.round(Number(d.day));
+  if (!(day >= 0 && day <= 31) || !isYm(d.start)) return null;
+  return { id, day, cat: str(d.cat, 40), kind: str(d.kind, 40), debit: amt(d.debit), credit: amt(d.credit), memo: str(d.memo, 500),
+    start: d.start, end: isYm(d.end) ? d.end : "", last: isYm(d.last) ? d.last : "", off: !!d.off, createdAt: Number(d.createdAt) || 0 };
+}
+const recurBody = r => ({ day: r.day, cat: r.cat, kind: r.kind, debit: r.debit, credit: r.credit, memo: r.memo, start: r.start, end: r.end, last: r.last, off: r.off, createdAt: r.createdAt });
+const recurDate = (ym, day) => { const end = Number(ledMonthEnd(ym).slice(8)); return ym + "-" + pad(day === 0 ? end : Math.min(day, end)); };
+const recurDayTxt = day => day === 0 ? "말일" : day + "일";
+function recurNext(r) {
+  if (r.off) return "";
+  let m = r.last ? ymNext(r.last) : r.start;
+  if (r.end && m > r.end) return "";
+  return recurDate(m, r.day);
+}
+async function recurRun() {
+  if (!recurLoaded || !ledLoadedR) return;
+  const db = await dbP; if (!db || !db.setMany) return;
+  const t = today(), ym = t.slice(0, 7), tomb = store.get().tomb || {}, add = {}, upd = {};
+  let n = 0;
+  for (const r of recurs.values()) {
+    if (r.off) continue;
+    let m = r.last ? ymNext(r.last) : r.start, last = r.last;
+    for (let i = 0; i < 24 && m <= ym; i++, m = ymNext(m)) {
+      if (r.end && m > r.end) break;
+      const date = recurDate(m, r.day); if (date > t) break;
+      const id = "rc" + r.id + m.replace("-", "");
+      if (!ledgers.has(id) && !tomb["ledger/" + id]) { add[id] = { date, cat: r.cat, kind: r.kind, debit: r.debit, credit: r.credit, memo: r.memo, extra: {}, createdAt: Date.now() }; n++; }
+      last = m;
+    }
+    if (last !== r.last) upd[r.id] = Object.assign(recurBody(r), { last });
+  }
+  /* 이 기기에서 쓴 것은 구독자에게 다시 알리지 않으므로 화면 목록도 직접 고친다. */
+  if (n && await write(() => db.setMany("ledger", add))) { for (const [id, v] of Object.entries(add)) { const x = normLedger(id, v); if (x) ledgers.set(id, x); } renderLedger(); }
+  if (Object.keys(upd).length && await write(() => db.setMany("recur", upd))) { for (const [id, v] of Object.entries(upd)) { const r = normRecur(id, v); if (r) recurs.set(id, r); } renderRecur(); }
+  if (n) toast("정기 지출 " + n + "건을 가계부에 넣었어요.");
+}
+function recurFormFill(r) {
+  recurEdit = r ? r.id : null;
+  $("rcDay").value = r ? String(r.day) : String(Math.min(Number(today().slice(8)), 28));
+  recurCatOpts(r ? r.cat : "");
+  $("rcKind").value = r ? r.kind : "";
+  $("rcDr").value = r && r.debit ? won(r.debit) : ""; $("rcCr").value = r && r.credit ? won(r.credit) : "";
+  $("rcMemo").value = r ? r.memo : "";
+  const t = today(), d = Number(t.slice(8));
+  $("rcStart").value = r ? r.start : (Number($("rcDay").value) >= d ? t.slice(0, 7) : ymNext(t.slice(0, 7)));
+  $("rcEnd").value = r ? r.end : "";
+  $("rcSave").textContent = r ? "고치기" : "+ 등록"; $("rcCancel").hidden = !r; $("rcErr").textContent = "";
+}
+function recurCatOpts(cat) {
+  const s = $("rcCat"); s.textContent = "";
+  s.append(new Option("카테고리", ""));
+  for (const c of ledCats()) s.append(new Option(c, c));
+  s.value = cat || "";
+  const dl = $("rcKinds"); dl.textContent = "";
+  for (const k of ledKindsOf(s.value)) dl.append(new Option(k, k));
+}
+async function recurSave() {
+  const err = $("rcErr"); err.textContent = "";
+  const kind = $("rcKind").value.trim(), cat = $("rcCat").value || ledCatOfKind(kind), dr = amt($("rcDr").value), cr = amt($("rcCr").value);
+  const start = $("rcStart").value.trim(), end = $("rcEnd").value.trim();
+  if (!kind) { err.textContent = "구분을 적어 주세요."; $("rcKind").focus(); return; }
+  if (!dr && !cr) { err.textContent = "차변이나 대변 금액을 적어 주세요."; $("rcDr").focus(); return; }
+  if (!isYm(start)) { err.textContent = "첫 달은 yyyy-mm 꼴로 적어 주세요."; $("rcStart").focus(); return; }
+  if (end && (!isYm(end) || end < start)) { err.textContent = "마지막 달이 첫 달보다 앞이거나 꼴이 틀렸습니다."; $("rcEnd").focus(); return; }
+  const prev = recurEdit ? recurs.get(recurEdit) : null;
+  const r = { id: prev ? prev.id : "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), day: Number($("rcDay").value), cat, kind, debit: dr, credit: cr,
+    memo: $("rcMemo").value.trim().slice(0, 500), start, end, last: prev && prev.start === start ? prev.last : "", off: prev ? prev.off : false, createdAt: prev ? prev.createdAt : Date.now() };
+  /* 첫 달을 앞당기면 그 사이 달은 다시 넣지 않도록, 이미 넣은 달(last)은 첫 달이 같을 때만 이어 받는다. */
+  if (prev && prev.start !== start && prev.last && prev.last >= start) r.last = prev.last;
+  const db = await dbP; if (!db) return;
+  recurs.set(r.id, r);
+  if (!(await write(() => db.doc("recur/" + r.id).set(recurBody(r))))) return;
+  toast(prev ? "정기 지출을 고쳤어요." : "정기 지출을 등록했어요. " + recurDayTxt(r.day) + "마다 가계부에 들어갑니다.");
+  recurFormFill(null); renderRecur(); recurRun();
+}
+function renderRecur() {
+  const box = $("rcList"); if (!box) return;
+  box.textContent = "";
+  const list = [...recurs.values()].sort((a, b) => (a.off - b.off) || ((a.day || 32) - (b.day || 32)) || a.kind.localeCompare(b.kind, "ko"));
+  $("rcEmpty").hidden = !!list.length;
+  let mDr = 0, mCr = 0;
+  for (const r of list) {
+    if (!r.off) { mDr += r.debit; mCr += r.credit; }
+    const row = el("div", "rcrow" + (r.off ? " off" : "")); row.dataset.id = r.id;
+    const d = el("div", "rcday"); d.append(el("small", null, "매달"), el("b", null, recurDayTxt(r.day)));
+    const main = el("div", "rcmain");
+    const t = el("div", "rct"); t.append(el("b", null, r.kind), el("small", null, r.cat));
+    const a = el("div", "rca");
+    if (r.debit) a.append(el("span", "rdr", "차변 " + won(r.debit) + "원"));
+    if (r.credit) a.append(el("span", "rcr", "대변 " + won(r.credit) + "원"));
+    const nx = recurNext(r);
+    const s = el("small", "rcs", (r.memo ? r.memo + " · " : "") + (r.off ? "멈춤" : nx ? "다음 " + nx : "끝남") + (r.end ? " · " + r.end + "까지" : ""));
+    main.append(t, a, s);
+    const acts = el("div", "rcacts");
+    const tg = el("button", "btn", r.off ? "다시 켜기" : "멈추기"); tg.type = "button"; tg.dataset.act = "toggle";
+    const ed = el("button", "btn", "수정"); ed.type = "button"; ed.dataset.act = "edit";
+    const del = el("button", "btn" + (recurDelArm === r.id ? " danger" : ""), recurDelArm === r.id ? "한 번 더 누르면 삭제" : "삭제"); del.type = "button"; del.dataset.act = "del";
+    acts.append(tg, ed, del);
+    row.append(d, main, acts); box.append(row);
+  }
+  $("rcSum").textContent = list.length ? "켜진 정기 지출 매달 합계 · 차변 " + (won(mDr) || "0") + "원 · 대변 " + (won(mCr) || "0") + "원" : "";
+}
+$("rcList").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const r = recurs.get(b.closest(".rcrow").dataset.id); if (!r) return;
+  const db = await dbP; if (!db) return;
+  if (b.dataset.act === "edit") { recurDelArm = ""; recurFormFill(r); renderRecur(); $("rcForm").scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+  if (b.dataset.act === "toggle") {
+    const n = Object.assign({}, r, { off: !r.off });
+    /* 멈췄다 다시 켜면 멈춘 동안의 달은 넣지 않는다. */
+    if (r.off) { const t = today(), cm = t.slice(0, 7); let L = recurDate(cm, r.day) <= t ? cm : prevYm(cm); if (L < r.start || (r.last && L < r.last)) L = r.last; n.last = L; }
+    recurs.set(r.id, n); await write(() => db.doc("recur/" + r.id).set(recurBody(n))); renderRecur(); recurRun(); return;
+  }
+  if (b.dataset.act === "del") {
+    if (recurDelArm !== r.id) { recurDelArm = r.id; renderRecur(); setTimeout(() => { if (recurDelArm === r.id) { recurDelArm = ""; renderRecur(); } }, 4000); return; }
+    recurDelArm = ""; recurs.delete(r.id);
+    await write(() => db.doc("recur/" + r.id).delete()); renderRecur();
+    toast("정기 지출을 지웠어요. 이미 들어간 가계부 내역은 그대로 둡니다.", "되돌리기", async () => { recurs.set(r.id, r); const d2 = await dbP; await write(() => d2.doc("recur/" + r.id).set(recurBody(r))); renderRecur(); });
+  }
+});
+{
+  const ds = $("rcDay");
+  for (let i = 1; i <= 31; i++) ds.append(new Option(i + "일", String(i)));
+  ds.append(new Option("말일", "0"));
+  $("rcCat").addEventListener("change", () => { recurCatOpts($("rcCat").value); });
+  $("rcKind").addEventListener("change", () => { const c = ledCatOfKind($("rcKind").value.trim()); if (c && !$("rcCat").value) { recurCatOpts(c); } });
+  for (const id of ["rcDr", "rcCr"]) $(id).addEventListener("blur", e => { const v = amt(e.target.value); e.target.value = v ? won(v) : ""; });
+  $("rcForm").addEventListener("submit", e => { e.preventDefault(); recurSave(); });
+  $("rcCancel").addEventListener("click", () => recurFormFill(null));
+  recurFormFill(null);
+}
+dbP.then(db => {
+  if (!db) return;
+  db.collection("recur").onSnapshot(snap => {
+    recurs.clear();
+    for (const d of snap.docs) { if (!d.exists) continue; const r = normRecur(d.id, d.data()); if (r) recurs.set(r.id, r); }
+    recurLoaded = true; renderRecur(); setTimeout(recurRun, 1500);
+  }, () => {});
+  db.collection("ledger").onSnapshot(() => { if (!ledLoadedR) { ledLoadedR = true; setTimeout(recurRun, 1500); } }, () => {});
+});
+setInterval(() => { if (document.visibilityState === "visible") recurRun(); }, 60 * 60e3);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(recurRun, 3000); });
+
+/* ---------- 노리 아침 브리핑 ----------
+   오늘 일정·기념일, 마감 할일, 날씨(공공 API 블록의 wxBrief), 관심종목 등락, 오늘 들어간 정기 지출을 한 화면에 모은다.
+   API 키가 있으면 노리(Claude)가 서너 문장으로 정리해 준다(하루 한 번, 이 기기에 저장). 없으면 목록만 보인다.
+   아침 알림을 켜면 매일 그 시각에 Google 캘린더 반복 일정(noriKind=brief)으로 휴대폰 알림이 온다. */
+const BRIEF_AT = "nori.briefAt.v1", BRIEF_AUTO = "nori.briefAuto.v1", BRIEF_PUSH = "nori.briefPush.v1", BRIEF_SEEN = "nori.briefSeen.v1", BRIEF_TXT = "nori.brief.v1";
+const briefAt = () => { const v = LS.get(BRIEF_AT, "07:30"); return /^\d\d:\d\d$/.test(v) ? v : "07:30"; };
+const nowHm = () => { const d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+let briefBusy = null, briefLast = null;
+async function briefData() {
+  const d = today(), tm = addDays(d, 1);
+  let ev = [];
+  try { ev = await loadDayEvents(d); } catch (e) { ev = eventsOn(d).filter(e => !e.todo && !e.anniv); }
+  const an = eventsOn(d).filter(e => e.anniv);
+  const open = [...todos.values()].filter(t => !t.done);
+  const td = { over: open.filter(t => t.due && t.due < d).sort((a, b) => a.due.localeCompare(b.due)), today: open.filter(t => t.due === d), tomorrow: open.filter(t => t.due === tm) };
+  const stocks = [];
+  for (const w of wlSorted().slice(0, 15)) {
+    try {
+      const [px, it] = await Promise.all([wlJson("prices/" + w.code + ".json", 30 * 60e3).catch(() => null), wlJson("intraday/" + w.code + ".json", 10 * 60e3).catch(() => null)]);
+      if (!Array.isArray(px) || px.length < 2) continue;
+      let last = px[px.length - 1], prev = px[px.length - 2];
+      if (it && it.d && Array.isArray(it.t) && it.t.length && it.d > last[0]) { prev = last; last = [it.d, it.t[it.t.length - 1][1]]; }
+      stocks.push({ code: w.code, name: w.name, date: last[0], close: last[1], pct: prev[1] ? (last[1] - prev[1]) / prev[1] * 100 : 0 });
+    } catch (e) {}
+  }
+  stocks.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
+  const idx = [];
+  try { for (const [id, nm] of [["kospi", "코스피"], ["kosdaq", "코스닥"], ["usdkrw", "원/달러"]]) { const x = ecItem(id), dd = ecDelta(x); if (x && dd) idx.push({ name: nm, price: x.price, pct: dd.p }); } } catch (e) {}
+  const rec = [...ledgers.values()].filter(x => x.id.startsWith("rc") && x.date === d);
+  const wx = typeof wxBrief === "function" ? (() => { try { return wxBrief() || ""; } catch (e) { return ""; } })() : "";
+  const hol = typeof holidayName === "function" ? (() => { try { return holidayName(d) || ""; } catch (e) { return ""; } })() : "";
+  return { d, hol, wx, ev, an, td, stocks, idx, rec };
+}
+function briefFacts(b) {
+  const L = [];
+  L.push("날짜: " + kDate(b.d) + (b.hol ? " · 공휴일 " + b.hol : ""));
+  L.push("날씨: " + (b.wx || "자료 없음"));
+  L.push("오늘 일정: " + (b.ev.length ? b.ev.map(e => (e.start ? e.start : "종일") + " " + e.title + (e.location ? " @" + e.location : "")).join(" / ") : "없음"));
+  if (b.an.length) L.push("오늘 기념일: " + b.an.map(e => e.title).join(", "));
+  L.push("마감 지난 할일: " + (b.td.over.length ? b.td.over.slice(0, 8).map(t => t.title + "(" + t.due + ")").join(", ") : "없음"));
+  L.push("오늘 마감 할일: " + (b.td.today.length ? b.td.today.map(t => t.title).join(", ") : "없음"));
+  L.push("내일 마감 할일: " + (b.td.tomorrow.length ? b.td.tomorrow.map(t => t.title).join(", ") : "없음"));
+  if (b.idx.length) L.push("시장: " + b.idx.map(x => x.name + " " + ecFmt(x.price, 2) + " (" + (x.pct >= 0 ? "+" : "") + x.pct.toFixed(2) + "%)").join(", "));
+  L.push("관심종목(" + (b.stocks[0] ? b.stocks[0].date : "") + " 종가 기준 전일 대비): " + (b.stocks.length ? b.stocks.map(s => s.name + " " + (s.pct >= 0 ? "+" : "") + s.pct.toFixed(2) + "%").join(", ") : "없음"));
+  if (b.rec.length) L.push("오늘 가계부에 자동으로 들어간 정기 지출: " + b.rec.map(x => x.kind + " " + won(x.debit || x.credit) + "원").join(", "));
+  return L.join("\n");
+}
+async function briefAsk(b, force) {
+  const facts = briefFacts(b), sig = sigHash(facts);
+  const c = LS.get(BRIEF_TXT, null);
+  if (!force && c && c.d === b.d && c.sig === sig && c.text) return c.text;
+  if (!force && c && c.d === b.d && c.text && Date.now() - c.at < 3 * 3600e3) return c.text;
+  if (!ai.key()) return "";
+  const r = await claudeRun({
+    system: "너는 '노비서' 앱의 비서 '노리'다. 사용자의 아침 브리핑을 한국어 존댓말로 3~5문장 짧게 정리한다. 가장 챙길 것부터: 마감 지난 할일, 오늘 첫 일정 시각과 준비할 것, 날씨에 맞는 옷차림·우산, 관심종목 중 크게 움직인 종목. 주어진 자료에 없는 사실은 지어내지 말고, 자료가 '없음'인 항목은 굳이 말하지 않는다. 제목·목록·표 없이 문단 하나로, 이모지는 1~2개만.",
+    messages: [{ role: "user", content: "오늘 자료:\n" + facts }], effort: "low"
+  });
+  const text = (r && r.text || "").trim();
+  if (text) LS.set(BRIEF_TXT, { d: b.d, sig, text, at: Date.now() });
+  return text;
+}
+function briefList(title, items, empty) {
+  const s = el("section", "bfsec"); s.append(el("h3", null, title));
+  if (!items.length) { s.append(el("p", "bfempty", empty)); return s; }
+  const ul = el("ul"); for (const it of items) { const li = el("li"); if (typeof it === "string") li.textContent = it; else li.append(...it); ul.append(li); } s.append(ul);
+  return s;
+}
+function renderBrief(b, text, state) {
+  const box = $("bfBody"); box.textContent = "";
+  $("bfDate").textContent = kDate(b.d) + (b.hol ? " · " + b.hol : "");
+  const say = el("div", "bfsay");
+  const im = el("img"); im.alt = ""; im.src = $("brandImg").src || ""; say.append(im);
+  const tx = el("div", "bftext");
+  if (state === "loading") tx.append(el("p", "bfempty", "노리가 오늘 일을 정리하고 있어요…"));
+  else if (text) tx.innerHTML = md(text);
+  else if (state === "err") tx.append(el("p", "bfempty", "노리가 정리하지 못했어요. 아래 목록을 봐 주세요."));
+  else tx.append(el("p", "bfempty", "설정 › 노리 대화에서 API 키를 넣으면 노리가 한마디로 정리해 드려요."));
+  say.append(tx); box.append(say);
+  if (b.wx) { const s = el("section", "bfsec"); s.append(el("h3", null, "날씨"), el("p", "bfwx", b.wx)); box.append(s); }
+  const ev = b.ev.map(e => { const t = el("span", "bft", e.start || "종일"); return [t, document.createTextNode(e.title + (e.location ? " · " + e.location : ""))]; });
+  for (const a of b.an) ev.unshift([el("span", "bft", ANNIV_KINDS[a.kind] || "⭐"), document.createTextNode(a.title + (a.nth ? " · " + a.nth : ""))]);
+  box.append(briefList("오늘 일정", ev, "오늘은 일정이 없어요."));
+  const tdi = [];
+  for (const t of b.td.over) tdi.push([el("span", "bft late", "지남 " + t.due.slice(5)), document.createTextNode(t.title)]);
+  for (const t of b.td.today) tdi.push([el("span", "bft now", "오늘"), document.createTextNode(t.title)]);
+  for (const t of b.td.tomorrow) tdi.push([el("span", "bft", "내일"), document.createTextNode(t.title)]);
+  box.append(briefList("할일", tdi, "마감이 가까운 할일이 없어요."));
+  if (b.stocks.length || b.idx.length) {
+    const s = el("section", "bfsec"); s.append(el("h3", null, "관심종목" + (b.stocks[0] ? " · " + b.stocks[0].date + " 기준" : "")));
+    const g = el("div", "bfstk");
+    for (const x of [...b.idx.slice(0, 2), ...b.stocks]) {
+      const c = el("div", "bfst" + (x.code ? "" : " ix")); if (x.code) c.dataset.code = x.code;
+      c.append(el("b", null, x.name), el("span", null, x.code ? won(x.close) + "원" : ecFmt(x.price, 2)), el("i", x.pct > 0.005 ? "up" : x.pct < -0.005 ? "dn" : "flat", (x.pct >= 0 ? "+" : "") + x.pct.toFixed(2) + "%"));
+      g.append(c);
+    }
+    s.append(g); box.append(s);
+  }
+  if (b.rec.length) box.append(briefList("오늘 들어간 정기 지출", b.rec.map(x => x.cat + " › " + x.kind + " · " + won(x.debit || x.credit) + "원"), ""));
+}
+async function openBrief(force) {
+  const dlgB = $("briefDlg");
+  if (!dlgB.open) { try { dlgB.showModal(); } catch (e) { dlgB.setAttribute("open", ""); } }
+  LS.set(BRIEF_SEEN, today());
+  if (briefBusy) return briefBusy;
+  briefBusy = (async () => {
+    $("bfRe").disabled = true;
+    try {
+      const b = await briefData(); briefLast = b;
+      const c = LS.get(BRIEF_TXT, null), has = !force && c && c.d === b.d && c.text;
+      renderBrief(b, has ? c.text : "", has ? "" : ai.key() ? "loading" : "");
+      if (ai.key()) {
+        try { const t = await briefAsk(b, force); renderBrief(b, t, t ? "" : "err"); }
+        catch (e) { console.warn("brief", e); renderBrief(b, has ? c.text : "", has ? "" : "err"); }
+      }
+    } finally { briefBusy = null; $("bfRe").disabled = false; }
+  })();
+  return briefBusy;
+}
+$("bfClose").addEventListener("click", () => $("briefDlg").close());
+$("bfRe").addEventListener("click", () => openBrief(true));
+$("bfAsk").addEventListener("click", () => {
+  $("briefDlg").close(); openChat();
+  setTimeout(() => { const i = $("askInput"); if (i) { i.value = "오늘 아침 브리핑을 바탕으로 "; i.focus(); i.dispatchEvent(new Event("input")); } }, 200);
+});
+$("bfBody").addEventListener("click", e => { const s = e.target.closest(".bfst[data-code]"); if (!s) return; $("briefDlg").close(); openStock(s.dataset.code); });
+function openStock(code, sub) {
+  setTab("econ"); setEconMode("watch");
+  if (watch.has(code)) { wlSel = code; LS.set("nori.wlSel.v1", wlSel); }
+  if (sub) { wlSub = sub; LS.set("nori.wlSub.v2", wlSub); }
+  renderWatch();
+}
+/* 아침 브리핑 시각이 지난 뒤 그날 처음 앱을 열면 브리핑을 먼저 보여 준다(설정에서 끌 수 있다). */
+function briefAutoCheck() {
+  if (document.visibilityState !== "visible" || !LS.get(BRIEF_AUTO, true)) return;
+  if (LS.get(BRIEF_SEEN, "") === today() || nowHm() < briefAt() || nowHm() >= "12:00") return;
+  if (document.querySelector("dialog[open]")) return;
+  openBrief();
+}
+/* 알림·링크로 열렸을 때: ?brief=1 → 브리핑, ?wl=종목코드[&sub=disc] → 그 종목, ?go=settings → 설정 */
+function openFromUrl(href) {
+  let u; try { u = new URL(href, location.href); } catch (e) { return false; }
+  const p = u.searchParams; let hit = false;
+  if (p.get("brief")) { openBrief(); hit = true; }
+  else if (/^[0-9A-Z]{6}$/.test(p.get("wl") || "")) { openStock(p.get("wl"), p.get("sub") === "disc" ? "disc" : ""); hit = true; }
+  else if (p.get("go") === "settings") { setTab("settings"); hit = true; }
+  return hit;
+}
+setTimeout(() => {
+  if (openFromUrl(location.href)) { try { history.replaceState(history.state, "", location.pathname); } catch (e) {} }
+  else briefAutoCheck();
+}, 1800);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(briefAutoCheck, 1200); });
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.nori === "open") openFromUrl(e.data.url); });
+
+/* 아침 알림: 매일 briefAt에 울리는 Google 캘린더 반복 일정 하나. 어느 기기에서 맞춰도 하나만 남긴다. */
+const briefPush = (() => {
+  let busy = false, lastErr = null;
+  const on = () => LS.get(BRIEF_PUSH, false) === true;
+  function body() {
+    const at = briefAt(), [h, m] = at.split(":").map(Number), end = Math.min(h * 60 + m + 10, 23 * 60 + 59);
+    return {
+      summary: "☀️ 노리 아침 브리핑",
+      description: "오늘 일정·할일·날씨·관심종목을 노리가 정리해 두었어요.\n" + APP_URL + "?brief=1",
+      start: { dateTime: today() + "T" + at + ":00", timeZone: TZ }, end: { dateTime: today() + "T" + pad(Math.floor(end / 60)) + ":" + pad(end % 60) + ":00", timeZone: TZ },
+      recurrence: ["RRULE:FREQ=DAILY"], reminders: { useDefault: false, overrides: [{ method: "popup", minutes: 0 }] },
+      colorId: "5", transparency: "transparent",
+      extendedProperties: { private: { noriKind: "brief", noriSig: at } }
+    };
+  }
+  async function run() {
+    if (!auth.valid() || busy) return;
+    const was = LS.get("nori.briefPushWas.v1", false);
+    if (!on() && !was) return;
+    busy = true; lastErr = null;
+    try {
+      const r = await gapi(CAL + "?" + new URLSearchParams({ privateExtendedProperty: "noriKind=brief", maxResults: "50" }));
+      const mine = ((r && r.items) || []).filter(g => g.status !== "cancelled");
+      const del = g => gapi(CAL + "/" + encodeURIComponent(g.id) + "?sendUpdates=none", { method: "DELETE" }).catch(e => { if (e.code !== "not_found") throw e; });
+      if (!on()) { for (const g of mine) await del(g); LS.set("nori.briefPushWas.v1", false); }
+      else {
+        const [keep, ...rest] = mine;
+        for (const g of rest) await del(g);
+        if (!keep) await gapi(CAL + "?sendUpdates=none", { method: "POST", json: body() });
+        else if (((keep.extendedProperties || {}).private || {}).noriSig !== briefAt()) await gapi(CAL + "/" + encodeURIComponent(keep.id) + "?sendUpdates=none", { method: "PATCH", json: body() });
+        LS.set("nori.briefPushWas.v1", true);
+      }
+    } catch (e) { lastErr = e; console.warn("briefPush", e); }
+    finally { busy = false; try { renderSetBrief(); } catch (e) {} }
+  }
+  return { on, run, err: () => lastErr, set(v) { LS.set(BRIEF_PUSH, !!v); run(); } };
+})();
+function renderSetBrief() {
+  const B = $("setBrief"); if (!B) return; B.textContent = "";
+  const times = []; for (let h = 5; h <= 11; h++) for (const m of [0, 30]) times.push([pad(h) + ":" + pad(m), "오전 " + h + (m ? ":30" : "시")]);
+  B.append(setRow("아침 브리핑", "오늘 일정·할일·날씨·관심종목을 노리가 한 화면에 정리합니다. 첫 화면의 '아침 브리핑' 카드로 언제든 볼 수 있어요.", permBtnEl("지금 보기", () => openBrief())));
+  B.append(setRow("브리핑 시각", "이 시각이 지난 뒤(정오 전) 그날 처음 앱을 열면 브리핑을 먼저 보여 줍니다.",
+    setSelect("브리핑 시각", times, briefAt(), x => { LS.set(BRIEF_AT, x); briefPush.run(); renderSetBrief(); })));
+  B.append(setRow("앱 열 때 먼저 보기", LS.get(BRIEF_AUTO, true) ? "켜짐 · 하루 한 번 자동으로 열립니다." : "꺼짐 · 카드를 눌러야 열립니다.",
+    setSelect("앱 열 때 먼저 보기", [["1", "켜기"], ["0", "끄기"]], LS.get(BRIEF_AUTO, true) ? "1" : "0", x => { LS.set(BRIEF_AUTO, x === "1"); renderSetBrief(); })));
+  const e = briefPush.err(), em = String((e && e.message) || "");
+  B.append(setRow("아침 휴대폰 알림", !briefPush.on() ? "꺼짐 · 켜면 매일 브리핑 시각에 Google 캘린더 알림이 옵니다(앱을 닫아 두어도 와요)."
+    : !auth.connected() ? "Google을 연결하면 알림 일정을 만듭니다."
+    : /scope|insufficient|permission/i.test(em) ? "Google 캘린더 권한이 없습니다. 위에서 '권한 다시 받기'를 눌러 주세요."
+    : e ? "알림 일정을 만들지 못했습니다. 잠시 뒤 다시 시도합니다."
+    : "켜짐 · 매일 " + briefAt() + " Google 캘린더 알림 · 누르면 브리핑이 열립니다.",
+    setSelect("아침 휴대폰 알림", [["1", "켜기"], ["0", "끄기"]], briefPush.on() ? "1" : "0", x => {
+      if (x === "1" && !auth.connected()) { toast("먼저 Google을 연결해 주세요."); renderSetBrief(); return; }
+      briefPush.set(x === "1"); renderSetBrief();
+    })));
+}
+
+/* ---------- 관심종목 알림: 정한 가격을 넘거나(이상·이하) 공시가 뜨면 휴대폰 알림 ----------
+   웹앱은 닫혀 있으면 아무것도 못 하므로, 이미 20분마다(장중) 도는 GitHub Actions(tools/alerts.mjs)가 확인하고 웹 푸시로 보낸다.
+   설정(종목별 기준·푸시 주소·VAPID 키)은 앱이 만든 Google 시트 '노비서 종목 알림' config!A1 한 칸에 JSON으로 적고,
+   그 시트는 '링크가 있는 사람 보기'로 공유한다(Actions가 로그인 없이 읽도록). 시트 id는 저장소 Secret ALERT_SHEET에 한 번 넣는다.
+   종목별 기준은 watch 문서의 alert {up, dn, disc} 로 기기 간 동기화된다. 푸시 켜기는 기기마다. */
+const ALERT_SHEET_K = "nori.alertSheet.v1", ALERT_PUSH = "nori.alertPush.v1", ALERT_DEV = "nori.alertDev.v1", ALERT_SIG = "nori.alertSig.v1";
+const stkAlert = (() => {
+  const TITLE = "노비서 종목 알림", SHEETS = "https://sheets.googleapis.com/v4/spreadsheets";
+  let id = LS.get(ALERT_SHEET_K, ""), busy = false, again = false, lastErr = null, lastOk = 0, status = null, myHash = "";
+  const dev = () => { let d = LS.get(ALERT_DEV, ""); if (!d) { d = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); LS.set(ALERT_DEV, d); } return d; };
+  const on = () => LS.get(ALERT_PUSH, false) === true;
+  const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const unb64u = s => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+  const wants = () => wlSorted().filter(w => w.alert && (w.alert.up || w.alert.dn || w.alert.disc)).map(w => ({ c: w.code, n: w.name, up: w.alert.up || 0, dn: w.alert.dn || 0, disc: w.alert.disc || "" }));
+  async function find() {
+    const q = encodeURIComponent("name='" + TITLE + "' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false");
+    const r = await gapi("https://www.googleapis.com/drive/v3/files?fields=files(id)&orderBy=createdTime&q=" + q);
+    return (r && r.files && r.files[0] && r.files[0].id) || "";
+  }
+  async function create() {
+    const r = await gapi(SHEETS, { method: "POST", json: { properties: { title: TITLE }, sheets: [{ properties: { title: "config", sheetId: 0 } }] } });
+    await gapi("https://www.googleapis.com/drive/v3/files/" + r.spreadsheetId + "/permissions", { method: "POST", json: { role: "reader", type: "anyone" } });
+    return r.spreadsheetId;
+  }
+  async function readCfg() {
+    const r = await gapi(SHEETS + "/" + id + "/values/" + encodeURIComponent("config!A1"));
+    try { const v = r && r.values && r.values[0] && r.values[0][0]; return v ? JSON.parse(v) : {}; } catch (e) { return {}; }
+  }
+  async function vapidNew() {
+    const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    const j = await crypto.subtle.exportKey("jwk", k.privateKey);
+    const pub = new Uint8Array(65); pub[0] = 4; pub.set(unb64u(j.x), 1); pub.set(unb64u(j.y), 33);
+    return { pub: b64u(pub), priv: j.d };
+  }
+  async function subscribe(pub) {
+    const reg = await navigator.serviceWorker.ready;
+    let s = await reg.pushManager.getSubscription();
+    if (s && s.options && s.options.applicationServerKey && b64u(s.options.applicationServerKey) !== pub) { await s.unsubscribe(); s = null; }
+    if (!s) s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(pub) });
+    const j = s.toJSON(); return { endpoint: j.endpoint, keys: j.keys };
+  }
+  async function run(force) {
+    if (!auth.valid() || auth.missing().includes("bridge")) return;
+    if (busy) { again = true; return; }
+    const stocks = wants(), here = on();
+    let sub = null;
+    if (here) { try { const reg = await navigator.serviceWorker.getRegistration(); const s = reg && await reg.pushManager.getSubscription(); sub = s ? s.endpoint : null; } catch (e) {} }
+    const sig = JSON.stringify([stocks, here, sub]);
+    const prev = LS.get(ALERT_SIG, null);
+    if (!force && prev && prev.sig === sig && Date.now() - prev.at < 12 * 3600e3) return;
+    if (!id && !here && !stocks.length) return;
+    busy = true; lastErr = null;
+    try {
+      if (!id) { id = await find(); if (!id && here) id = await create(); if (!id) return; LS.set(ALERT_SHEET_K, id); }
+      let cfg;
+      try { cfg = await readCfg(); }
+      catch (e) { if (e.code !== "not_found" && e.code !== "forbidden") throw e; id = ""; LS.del(ALERT_SHEET_K); if (!here) return; id = await find() || await create(); LS.set(ALERT_SHEET_K, id); cfg = {}; }
+      const before = JSON.stringify(cfg);
+      cfg.v = 1;
+      if (!cfg.vapid || !cfg.vapid.pub) cfg.vapid = await vapidNew();
+      let subs = (Array.isArray(cfg.subs) ? cfg.subs : []).filter(s => s && s.id && s.id !== dev() && Date.now() - (s.at || 0) < 180 * 86400e3);
+      if (here) subs.push({ id: dev(), ep: await subscribe(cfg.vapid.pub), at: Date.now(), ua: /Android/i.test(navigator.userAgent) ? "Android" : /iPhone|iPad/i.test(navigator.userAgent) ? "iOS" : "PC" });
+      cfg.subs = subs; cfg.stocks = stocks;
+      const keep = Object.assign({}, cfg); delete keep.at;
+      const bk = (() => { try { const o = JSON.parse(before); delete o.at; return JSON.stringify(o); } catch (e) { return ""; } })();
+      if (JSON.stringify(keep) !== bk || (here && !subs.length)) {
+        cfg.at = Date.now();
+        await gapi(SHEETS + "/" + id + "/values/" + encodeURIComponent("config!A1") + "?valueInputOption=RAW", { method: "PUT", json: { values: [[JSON.stringify(cfg)]] } });
+      }
+      LS.set(ALERT_SIG, { sig, at: Date.now() }); lastOk = Date.now();
+    } catch (e) { lastErr = e; console.warn("stkAlert", e); }
+    finally { busy = false; try { renderSetAlert(); } catch (e) {} if (again) { again = false; setTimeout(() => run(true), 500); } }
+  }
+  async function loadStatus() {
+    if (!id) return null;
+    try {
+      if (!myHash) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("nori-alert:" + id)); myHash = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 12); }
+      const s = await wlJson("alerts/status.json", 5 * 60e3).catch(() => null);
+      status = s && s.sheet === myHash ? s : (s ? { other: true, at: s.at } : null);
+    } catch (e) {}
+    return status;
+  }
+  return { on, run, id: () => id, err: () => lastErr, ok: () => lastOk, status: () => status, loadStatus,
+    async set(v) {
+      if (v) {
+        if (!("serviceWorker" in navigator) || !("PushManager" in window)) { toast("이 브라우저는 앱 알림(웹 푸시)을 지원하지 않습니다. 휴대폰에서는 앱을 홈 화면에 설치해 주세요."); return false; }
+        let p = "default"; try { p = await Notification.requestPermission(); } catch (e) {}
+        if (p !== "granted") { toast("알림 권한을 허용해야 휴대폰 알림을 받을 수 있어요."); return false; }
+      }
+      LS.set(ALERT_PUSH, !!v);
+      if (!v) { try { const reg = await navigator.serviceWorker.getRegistration(); const s = reg && await reg.pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (e) {} }
+      await run(true); return true;
+    } };
+})();
+async function saveWatchAlert(code, a) {
+  const w = watch.get(code); if (!w) return;
+  const al = { up: amt(a.up), dn: amt(a.dn), disc: ["major", "all"].includes(a.disc) ? a.disc : "" };
+  const nw = Object.assign({}, w, { alert: al.up || al.dn || al.disc ? al : null, updatedAt: Date.now() });
+  watch.set(code, nw);
+  const db = await dbP; if (db) await write(() => db.doc("watch/" + code).set(nw));
+  stkAlert.run(true);
+}
+function renderSetAlert() {
+  const A = $("setAlert"); if (!A) return;
+  const focus = document.activeElement && A.contains(document.activeElement) ? document.activeElement.dataset.k : "";
+  A.textContent = "";
+  const e = stkAlert.err(), em = String((e && e.message) || ""), st = stkAlert.status();
+  const pushOk = "PushManager" in window;
+  A.append(setRow("이 기기로 알림 받기", !pushOk ? "이 브라우저는 앱 알림을 지원하지 않습니다. 휴대폰에서는 노비서를 홈 화면에 설치해 열어 주세요."
+    : !stkAlert.on() ? "꺼짐 · 켜면 아래 종목이 정한 가격에 닿거나 공시가 뜰 때 앱을 닫아 두어도 알림이 옵니다."
+    : !auth.connected() ? "Google을 연결하면 알림 설정을 저장합니다."
+    : auth.missing().includes("bridge") ? "Google 드라이브 파일 권한이 필요합니다. 위에서 '권한 다시 받기'를 눌러 주세요."
+    : e ? "알림 설정을 저장하지 못했습니다(" + em.slice(0, 60) + "). 잠시 뒤 다시 시도합니다."
+    : "켜짐 · 장중 20분마다, 그 밖에는 2시간마다 확인합니다.",
+    setSelect("이 기기로 알림 받기", [["1", "켜기"], ["0", "끄기"]], stkAlert.on() ? "1" : "0", async x => {
+      if (x === "1" && !auth.connected()) { toast("먼저 Google을 연결해 주세요."); renderSetAlert(); return; }
+      await stkAlert.set(x === "1"); renderSetAlert();
+    })));
+  if (stkAlert.id()) {
+    const linked = st && !st.other && st.ok;
+    const note = linked ? "연결됨 · GitHub가 " + ago(st.at) + " 확인 · 종목 " + st.stocks + "개 · 기기 " + st.subs + "대" + (st.dead && st.dead.length ? " · 끊긴 기기 " + st.dead.length + "대(그 기기에서 앱을 한 번 열면 다시 이어집니다)" : "")
+      : st && !st.other && st.err ? "GitHub가 설정을 읽지 못했습니다: " + st.err
+      : "처음 한 번만: 아래 '코드 복사'를 누르고 GitHub 저장소 설정 › Secrets › Actions에서 이름 ALERT_SHEET, 값에 붙여 넣어 저장해 주세요. 그 뒤로는 저절로 확인합니다.";
+    const cp = permBtnEl("코드 복사", async () => { try { await navigator.clipboard.writeText(stkAlert.id()); toast("연결 코드를 복사했어요. GitHub의 ALERT_SHEET 값에 붙여 넣어 주세요."); } catch (x) { prompt("연결 코드", stkAlert.id()); } });
+    const gl = el("a", "setlink", "GitHub 열기"); gl.href = "https://github.com/devdong95-bit/nori-app/settings/secrets/actions/new"; gl.target = "_blank"; gl.rel = "noopener";
+    const r = setRow("GitHub 연결", note, linked ? null : cp); if (!linked) r.querySelector("div").append(gl);
+    A.append(r);
+  }
+  const ws = wlSorted();
+  if (!ws.length) { A.append(setRow("알림 종목", "경제 › 관심종목에 종목을 넣으면 여기서 종목마다 알림 기준을 정할 수 있어요.")); return; }
+  const box = el("div", "alist");
+  const hd = el("div", "arow ahead"); hd.append(el("span", null, "종목"), el("span", null, "이 가격 이상"), el("span", null, "이 가격 이하"), el("span", null, "공시")); box.append(hd);
+  for (const w of ws) {
+    const a = w.alert || {}, row = el("div", "arow"); row.dataset.code = w.code;
+    const nm = el("span", "anm"); nm.append(el("b", null, w.name), el("small", "aprice", "")); row.append(nm);
+    for (const k of ["up", "dn"]) {
+      const i = el("input"); i.inputMode = "numeric"; i.placeholder = k === "up" ? "이 가격 이상" : "이 가격 이하"; i.dataset.k = w.code + k; i.value = a[k] ? won(a[k]) : "";
+      i.setAttribute("aria-label", w.name + (k === "up" ? " 이상 가격" : " 이하 가격"));
+      i.addEventListener("change", () => { const v = amt(i.value); i.value = v ? won(v) : ""; const cur = watch.get(w.code).alert || {}; saveWatchAlert(w.code, Object.assign({}, cur, { [k]: v })); });
+      row.append(i);
+    }
+    const s = setSelect(w.name + " 공시 알림", [["", "없음"], ["major", "주요 공시"], ["all", "모든 공시"]], a.disc || "", v => { const cur = watch.get(w.code).alert || {}; saveWatchAlert(w.code, Object.assign({}, cur, { disc: v })); });
+    row.append(s); box.append(row);
+    wlJson("prices/" + w.code + ".json", 30 * 60e3).then(px => { if (Array.isArray(px) && px.length) { const x = row.querySelector(".aprice"); if (x) x.textContent = "최근 " + won(px[px.length - 1][1]) + "원"; } }).catch(() => {});
+  }
+  A.append(box);
+  A.append(el("p", "anote", "가격은 장중 20분마다 확인해 그날 한 번만 알려 드립니다. '주요 공시'는 유상증자·합병·실적·최대주주 변경처럼 주가에 크게 영향을 주는 공시만 고릅니다."));
+  if (focus) { const f = A.querySelector('[data-k="' + focus + '"]'); if (f) f.focus(); }
+}
+function renderSetLedRec() {
+  const L = $("setLedRec"); if (!L) return; L.textContent = "";
+  const n = [...recurs.values()].filter(r => !r.off).length;
+  L.append(setRow("정기 지출", n ? "켜진 정기 지출 " + n + "건 · 매달 정한 날 가계부에 저절로 들어갑니다." : "월세·구독료처럼 매달 나가는 돈을 한 번 등록하면 매달 저절로 가계부에 들어갑니다.",
+    permBtnEl("가계부에서 관리", () => { setTab("ledger"); setLedMode("recur"); })));
+}
+function renderSetExtra() { renderSetBrief(); renderSetLedRec(); renderSetAlert(); stkAlert.loadStatus().then(s => { if (s) renderSetAlert(); }); }
+setTimeout(() => { try { briefPush.run(); stkAlert.run(); } catch (e) {} }, 4000);
+setInterval(() => { if (document.visibilityState === "visible") { try { stkAlert.run(); } catch (e) {} } }, 30 * 60e3);
 
 /* ---------- 일정 편집 ---------- */
 const dlg = $("editor");
@@ -6348,6 +6954,7 @@ function renderSettings() {
   if (!$("setAcct").contains($("permList"))) $("setAcct").append($("permList"));
   if (!$("setTodo").contains($("todoPushCard"))) $("setTodo").append($("todoPushCard"));
   if (!$("setPlace").contains($("placeAutoCard"))) $("setPlace").prepend($("placeAutoCard"));
+  try { renderSetExtra(); } catch (e) { console.warn(e); }
   /* 노리 대화: 대화 방식 + Claude API 키 + 모델 */
   const A = $("setAi"); A.textContent = "";
   const k = ai.key();

@@ -1237,7 +1237,56 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <div class="sgrp"><h2>할일</h2><div class="sbox" id="setTodo"></div></div>
   <div class="sgrp"><h2>메모</h2><div class="sbox" id="setNote"></div></div>
   <div class="sgrp"><h2>위치</h2><div class="sbox" id="setPlace"></div></div>
+  <div class="sgrp"><h2>연동한 API</h2><div class="sbox" id="setApi"></div></div>
 </section>
+<style>
+/* 공공 API 연동: 공휴일(빨간 날), 날씨, 음력, 이동 시간, 수출입은행 환율, 설정 API 목록 */
+.day{position:relative}
+.day.hol .num{color:var(--sun)}
+.day .hname{margin-top:-2px;font-size:10.5px;font-weight:600;line-height:1.2;color:var(--sun);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.day .wxd{position:absolute;top:5px;right:6px;display:flex;align-items:center;gap:2px;font-size:13px;line-height:1;pointer-events:none}
+.day .wxd b{font-size:11px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.yd.hol{color:var(--sun);font-weight:700}
+#leafPub{display:flex;flex-direction:column;gap:6px;padding:8px 18px 10px;border-bottom:1px solid var(--line);font-size:13px}
+#leafPub .lp1{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;color:var(--muted)}
+#leafPub .lph{color:var(--sun)}
+#leafPub .lp2{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+#leafPub .lp2 small,#leafPub .lp3 small{color:var(--muted);font-size:11.5px}
+#leafPub .lp3{color:var(--ink);line-height:1.45}
+.pm{padding:0 6px;border-radius:999px;font-size:12px;font-weight:600;font-style:normal}
+.pm.good{background:#dbeafe;color:#1d4ed8}.pm.ok{background:#dcfce7;color:#15803d}.pm.bad{background:#fef3c7;color:#b45309}.pm.worst{background:#fee2e2;color:#b91c1c}
+:root[data-theme="dark"] .pm{filter:brightness(.85) saturate(1.2)}
+#homeDate .hwx{margin-left:8px;font-size:15px;font-weight:600;color:var(--muted)}
+#homeDate .hwx .pm{margin-left:6px;font-size:11.5px;vertical-align:2px}
+.trv{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:13px}
+.trv .btn{padding:4px 10px;font-size:12.5px}
+.trv .trvout small{color:var(--muted)}
+.fxbox{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+.fxh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px}
+.fxh small{color:var(--muted);font-size:12px}
+.fxsw{overflow-x:auto}
+.fxt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.fxt th{padding:4px 6px;font-size:12px;font-weight:600;color:var(--muted);text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.fxt th:first-child,.fxt td:first-child{text-align:left}
+.fxt td{padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.fxt td small{margin-left:4px;color:var(--muted);font-size:11px}
+.fxt td.n{text-align:right}
+.fxmore{margin-top:8px;padding:4px 10px;font-size:12.5px}
+#setApi .apih{margin:10px 10px 2px;font-size:12.5px;font-weight:700;color:var(--muted)}
+#setApi .apih:first-child{margin-top:6px}
+#setApi .prow.api{align-items:flex-start}
+#setApi .apist{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;font-style:normal;vertical-align:1px;background:var(--paper);color:var(--muted)}
+#setApi .apist.on{background:#dcfce7;color:#15803d}
+#setApi .apist.key{background:#fef3c7;color:#b45309}
+#setApi .apist.err{background:#fee2e2;color:#b91c1c}
+#setApi .apiuse{color:var(--ink);opacity:.8}
+@media (max-width:759px){
+  .day .hname{display:none}
+  .day .wxd{top:2px;right:2px;font-size:10px}
+  .day .wxd b{display:none}
+  #homeDate .hwx{font-size:14px}
+}
+</style>
 <section id="car" class="sheet" aria-label="차량">
   <div class="nhead"><h1>차량</h1><span style="margin-left:auto"></span><button type="button" class="btn primary" id="carAdd">+ 기록</button></div>
   <div id="carBar"><div id="carChips" role="tablist" aria-label="차량 고르기"></div><button type="button" class="btn" id="carNew">+ 차량 등록</button></div>
@@ -1800,7 +1849,9 @@ function lunarYearMap(y) {
   lunarCache.set(y, m);
   return m;
 }
-function lunarToSolar(ly, lm, ld) {
+function lunarToSolar(ly, lm, ld, leap) {
+  /* 한국천문연구원 음양력 표(공공 API 연동)가 있으면 그것을 쓴다 */
+  try { const k = kasiLunarToSolar(ly, lm, ld, leap); if (k) return k; } catch (e) {}
   for (const y of [ly, ly + 1]) { const v = lunarYearMap(y).get(ly + "-" + lm + "-" + ld); if (v) return v; }
   return ld >= 30 ? lunarToSolar(ly, lm, 29) : "";
 }
@@ -2769,6 +2820,7 @@ function renderYear(box) {
     for (let d = 1; d <= days; d++) {
       const ds = ym + "-" + pad(d), n = counts.get(ds) || 0, b = el("button", "yd" + (n ? " has" : "") + (n > 2 ? " many" : "") + (ds === t ? " today" : "") + (ds === state.sel ? " sel" : ""), String(d));
       b.type = "button"; b.setAttribute("aria-label", kDate(ds) + (n ? ", 일정 " + n + "개" : ""));
+      try { const hn = holidayName(ds); if (hn) { b.classList.add("hol"); b.title = hn; } } catch (e) {}
       b.addEventListener("click", () => { state.sel = ds; state.ym = ym; setMode("month"); });
       g.append(b);
     }
@@ -2866,6 +2918,7 @@ function renderMonthGrid() {
       b.append(chips);
     }
     b.setAttribute("aria-label", kDate(ds) + (ds === t ? ", 오늘" : "") + (list.length ? ", 일정 " + list.length + "개" : ""));
+    try { pubDayDeco(b, ds); } catch (e) {}
     grid.append(b);
   }
   if (focused) { const f = grid.querySelector('[data-date="' + focused + '"]'); if (f) f.focus(); }
@@ -2904,6 +2957,7 @@ function renderDay() {
     ul.append(evRow(ev, { cls: "t", text: ev.anniv ? "기념일" : ev.start || "종일", sub: ev.end ? "~" + ev.end : "", meta: span }, () => openEvent(ev)));
   }
   $("agendaEmpty").hidden = list.length > 0;
+  try { pubLeaf(); } catch (e) {}
 }
 function renderUpcoming() {
   const t = today(), ul = $("upList");
@@ -3162,6 +3216,7 @@ function renderEcon() {
     }
     sec.append(h, grid); body.append(sec);
   }
+  try { pubFx(); } catch (e) {}
 }
 function ecToggle(c) { econOpen = econOpen === c.dataset.id ? null : c.dataset.id; renderEcon(); const n = $("ecBody").querySelector('.ecard[data-id="' + c.dataset.id + '"]'); if (n) { n.focus({ preventScroll: true }); if (econOpen) n.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
 $("ecBody").addEventListener("click", e => { const c = e.target.closest(".ecard"); if (c) ecToggle(c); });
@@ -3891,7 +3946,7 @@ function homeSub(tab) {
     if (tab === "econ") return econSub();
     if (tab === "car") return carSub();
     if (tab === "chat") return "웹 검색 · 사진 · 분석";
-    if (tab === "settings") return "연결 · 알림 · 잠금";
+    if (tab === "settings") return "연결 · 알림 · 잠금 · API";
   } catch (e) {}
   return "";
 }
@@ -3899,6 +3954,7 @@ function renderHome() {
   const grid = $("homeGrid"); if (!grid) return;
   const d = new Date();
   $("homeDate").textContent = kDate(iso(d));
+  try { pubHome(); } catch (e) {}
   grid.textContent = "";
   /* 아래 화면 전환 단추(#tabs)를 그대로 카드로 옮긴다. 메뉴가 늘면 카드도 저절로 는다. */
   for (const tb of $("tabs").querySelectorAll("button[data-tab]")) {
@@ -6384,6 +6440,7 @@ function renderSettings() {
   const old = $("setPlace").querySelector(".prow"); if (old) old.remove();
   $("setPlace").append(setRow("지도 모양", "위치 화면 지도의 모양입니다.",
     setSelect("지도 모양", [...$("mapStyle").options].map(o => [o.value, o.textContent]), $("mapStyle").value, x => setMapStyle(x))));
+  try { renderApiList(); } catch (e) {}
 }
 renderSettings();
 $("mapStyle").hidden = true;
@@ -7761,6 +7818,480 @@ function start(saved) {
   /* 휴대폰은 늘 메뉴 카드에서 시작한다. */
   if (phoneMq.matches) goHome();
 }
+/* =====================================================================
+   공공 API 연동 (2026-12-20): 공휴일·대체공휴일, 날씨·미세먼지, 음양력, 이동 시간, 환율.
+   키가 필요한 공공 API(공공데이터포털·수출입은행)는 GitHub Actions(tools/pub/*.mjs)가 저장소 Secret으로 받아
+   pub-data 가지에 올리고, 앱은 그 파일만 읽는다(공공 API는 브라우저에서 바로 부를 수 없고, 키를 앱에 넣을 수도 없다).
+   키가 없거나 자료가 오래됐으면 키 없이 쓰는 대체 수단을 쓴다:
+   공휴일 → 앱 계산, 음양력 → 브라우저 달력 계산, 날씨·미세먼지 → Open-Meteo, 길찾기 → OSRM·OpenStreetMap, 환율 → Yahoo.
+   카카오 키는 사람마다 다르고 브라우저에서 불러야 해서 설정에서 기기마다 넣는다(동기화 안 함).
+   다른 기능(아침 브리핑 등)이 쓰는 전역 함수: wxBrief(), holidayName(ds), solarToLunarText(ds)
+   ===================================================================== */
+var PUB_BASE = "https://raw.githubusercontent.com/devdong95-bit/nori-app/pub-data/";
+var PUB = LS.get("nori.pub.v1", null) || {};
+var pubBusy = null, wxOM = LS.get("nori.om.v1", null), wxOMBusy = null, trvCache = new Map();
+var PUB_FILES = { status: "status.json", hol: "holidays.json", lunar: "lunar.json", wx: "weather.json", air: "air.json", fx: "fx.json" };
+const pubFresh = (x, h) => !!(x && x.updated && Date.now() - Date.parse(x.updated) < h * 3600e3);
+async function pubLoad(force) {
+  if (pubBusy) return pubBusy;
+  if (!force && PUB.got && Date.now() - PUB.got < 20 * 60e3) return;
+  pubBusy = (async () => {
+    const t = Math.floor(Date.now() / 60e3), next = Object.assign({}, PUB);
+    let any = false;
+    await Promise.all(Object.entries(PUB_FILES).map(async ([k, f]) => {
+      try {
+        const r = await fetch(PUB_BASE + f + "?t=" + t, { cache: "no-store" });
+        if (!r.ok) return;
+        const j = await r.json();
+        if (k === "air" && j) delete j.st; /* 측정소별 값은 크고 앱에서 쓰지 않는다 */
+        next[k] = j; any = true;
+      } catch (e) {}
+    }));
+    next.got = Date.now(); next.ok = any || next.ok || false;
+    const lunarChanged = JSON.stringify((next.lunar || {}).updated) !== JSON.stringify((PUB.lunar || {}).updated);
+    PUB = next; LS.set("nori.pub.v1", PUB);
+    if (lunarChanged) { try { lunarCache.clear(); } catch (e) {} holCache.clear(); }
+    pubRefresh();
+  })().finally(() => { pubBusy = null; });
+  return pubBusy;
+}
+function pubRefresh() {
+  try { renderAll(); } catch (e) {}
+  try { if (state.view === "econ" && typeof econMode !== "undefined" && econMode !== "watch") renderEcon(); } catch (e) {}
+  try { if (state.view === "settings") renderSettings(); } catch (e) {}
+}
+
+/* ---------- 음양력: 한국천문연구원 표가 있으면 그것으로, 없으면 브라우저 계산 ---------- */
+function kasiLunarRows(y) { const m = PUB.lunar && PUB.lunar.months; return m && m[y] ? m[y] : null; }
+/* 음력 → 양력. 없으면 null(브라우저 계산으로 넘어간다) */
+function kasiLunarToSolar(ly, lm, ld, leap) {
+  const rows = kasiLunarRows(ly); if (!rows) return null;
+  const row = rows.find(r => r[0] === lm && r[1] === (leap ? 1 : 0)) || rows.find(r => r[0] === lm && !r[1]);
+  if (!row) return null;
+  return addDays(row[2], Math.min(ld, row[3]) - 1);
+}
+/* 양력 → 음력 { y, m, d, leap } */
+function solarToLunar(ds) {
+  const y = Number(ds.slice(0, 4));
+  for (const ly of [y, y - 1]) {
+    const rows = kasiLunarRows(ly); if (!rows) continue;
+    for (const r of rows) if (ds >= r[2] && ds < addDays(r[2], r[3])) return { y: ly, m: r[0], d: Math.round((parse(ds) - parse(r[2])) / 864e5) + 1, leap: !!r[1], kasi: true };
+  }
+  if (!LUNAR_FMT) return null;
+  const p = {}; for (const x of LUNAR_FMT.formatToParts(new Date(ds + "T00:00:00Z"))) p[x.type] = x.value;
+  const mm = String(p.month || ""), m = parseInt(mm.replace(/\D/g, ""), 10); if (!m) return null;
+  return { y: Number(p.relatedYear || p.year), m, d: Number(p.day), leap: !/^\d+$/.test(mm) };
+}
+function solarToLunarText(ds) { const l = solarToLunar(ds); return l ? "음력 " + (l.leap ? "윤" : "") + l.m + "월 " + l.d + "일" : ""; }
+
+/* ---------- 공휴일: 한국천문연구원 특일 정보가 있는 해는 그것으로, 없으면 규칙으로 계산 ---------- */
+var holCache = new Map();
+/* 선거일·임시공휴일처럼 규칙으로 알 수 없는 날(알려진 것만) */
+const HOL_EXTRA = { "2024-04-10": "국회의원선거일", "2024-10-01": "국군의 날(임시)", "2025-01-27": "임시공휴일", "2025-06-03": "대통령선거일", "2026-06-03": "전국동시지방선거일", "2028-04-12": "국회의원선거일", "2030-06-12": "전국동시지방선거일" };
+function holCompute(y) {
+  if (holCache.has(y)) return holCache.get(y);
+  const m = new Map(), add = (ds, n) => { if (ds) m.set(ds, m.has(ds) ? m.get(ds) + " · " + n : n); }, P = s => y + "-" + s;
+  const fixed = [["01-01", "1월1일"], ["03-01", "삼일절"], ["05-05", "어린이날"], ["06-06", "현충일"], ["08-15", "광복절"], ["10-03", "개천절"], ["10-09", "한글날"], ["12-25", "기독탄신일"]];
+  if (y >= 2026) fixed.push(["05-01", "노동절"], ["07-17", "제헌절"]);
+  for (const [d, n] of fixed) add(P(d), n);
+  const sol = (mm, dd) => { try { return lunarToSolar(y, mm, dd) || ""; } catch (e) { return ""; } };
+  const seol = sol(1, 1), bud = sol(4, 8), chu = sol(8, 15);
+  if (seol) { add(addDays(seol, -1), "설날"); add(seol, "설날"); add(addDays(seol, 1), "설날"); }
+  if (bud) add(bud, "부처님오신날");
+  if (chu) { add(addDays(chu, -1), "추석"); add(chu, "추석"); add(addDays(chu, 1), "추석"); }
+  for (const [d, n] of Object.entries(HOL_EXTRA)) if (d.startsWith(y + "-")) add(d, n);
+  /* 대체공휴일 */
+  const dow = ds => parse(ds).getDay(), base = new Map(m);
+  const free = ds => !m.has(ds) && dow(ds) !== 0 && dow(ds) !== 6;
+  const covered = new Set();
+  const sub = (from, n) => { let d = addDays(from, 1); while (!free(d)) d = addDays(d, 1); add(d, "대체공휴일(" + n + ")"); };
+  const overl = ds => (base.get(ds) || "").includes(" · ");
+  for (const [c, n] of [[seol, "설날"], [chu, "추석"]]) {
+    if (!c || y < 2014) continue;
+    const days = [addDays(c, -1), c, addDays(c, 1)];
+    if (days.some(d => dow(d) === 0 || overl(d))) { sub(days[2], n); days.forEach(d => covered.add(d)); }
+  }
+  const weekendRule = [["05-05", "어린이날", 2014], ["03-01", "삼일절", 2022], ["08-15", "광복절", 2021], ["10-03", "개천절", 2021], ["10-09", "한글날", 2021], ["12-25", "기독탄신일", 2023]];
+  /* 두 공휴일이 겹쳐도 대체공휴일은 하루 */
+  const one = (ds, n) => { if (covered.has(ds)) return; covered.add(ds); sub(ds, n); };
+  for (const [d, n, from] of weekendRule) if (y >= from) { const ds = P(d); if (dow(ds) === 0 || dow(ds) === 6 || overl(ds)) one(ds, n); }
+  if (bud && y >= 2023 && (dow(bud) === 0 || dow(bud) === 6 || overl(bud))) one(bud, "부처님오신날");
+  holCache.set(y, m);
+  return m;
+}
+function holidayName(ds) {
+  if (!ds) return "";
+  const y = Number(ds.slice(0, 4)), h = PUB.hol;
+  if (h && h.days && Array.isArray(h.years) && h.years.includes(y)) return h.days[ds] || "";
+  return holCompute(y).get(ds) || "";
+}
+
+/* ---------- 날씨·미세먼지 ---------- */
+const WX_SEOUL = { lat: 37.5665, lng: 126.978, src: "서울(기본)" };
+function wxLoc() {
+  let best = null;
+  try { for (const p of places.values()) if (!best || p.at > best.at) best = p; } catch (e) {}
+  const c = LS.get("nori.wxPos.v1", null);
+  if (best && Date.now() - best.at < 6 * 3600e3 && !(c && c.at > best.at)) return { lat: best.lat, lng: best.lng, src: "위치 기록" };
+  if (c) return c;
+  if (best) return { lat: best.lat, lng: best.lng, src: "위치 기록" };
+  return WX_SEOUL;
+}
+/* 위치 권한이 이미 허락된 기기에서만 조용히 현재 위치를 갱신한다(묻는 창을 띄우지 않는다). */
+async function wxPosRefresh() {
+  try {
+    if (!navigator.permissions || !navigator.geolocation) return;
+    const p = await navigator.permissions.query({ name: "geolocation" });
+    if (p.state !== "granted") return;
+    const c = LS.get("nori.wxPos.v1", null); if (c && Date.now() - c.at < 20 * 60e3) return;
+    navigator.geolocation.getCurrentPosition(x => {
+      LS.set("nori.wxPos.v1", { lat: x.coords.latitude, lng: x.coords.longitude, src: "현재 위치", at: Date.now() });
+      wxOMLoad().then(() => pubRefresh());
+    }, () => {}, { enableHighAccuracy: false, maximumAge: 30 * 60e3, timeout: 15000 });
+  } catch (e) {}
+}
+const KMA_SKY = { 1: ["☀️", "맑음"], 3: ["⛅", "구름많음"], 4: ["☁️", "흐림"] };
+const KMA_PTY = { 1: ["🌧️", "비"], 2: ["🌨️", "비/눈"], 3: ["❄️", "눈"], 4: ["🌦️", "소나기"], 5: ["🌧️", "빗방울"], 6: ["🌨️", "빗방울·눈날림"], 7: ["❄️", "눈날림"] };
+const kmaIc = (sky, pty) => pty > 0 && KMA_PTY[pty] ? KMA_PTY[pty] : KMA_SKY[sky] || ["🌡️", ""];
+function wmoIc(c) {
+  if (c === 0) return ["☀️", "맑음"]; if (c === 1) return ["🌤️", "대체로 맑음"]; if (c === 2) return ["⛅", "구름많음"]; if (c === 3) return ["☁️", "흐림"];
+  if (c === 45 || c === 48) return ["🌫️", "안개"]; if (c >= 51 && c <= 57) return ["🌦️", "이슬비"]; if (c >= 61 && c <= 67) return ["🌧️", "비"];
+  if (c >= 71 && c <= 77) return ["❄️", "눈"]; if (c >= 80 && c <= 82) return ["🌦️", "소나기"]; if (c === 85 || c === 86) return ["🌨️", "눈"]; if (c >= 95) return ["⛈️", "뇌우"];
+  return ["🌡️", ""];
+}
+async function wxOMLoad(force) {
+  if (wxOMBusy) return wxOMBusy;
+  const L = wxLoc();
+  if (!force && wxOM && Date.now() - wxOM.at < 30 * 60e3 && distM(wxOM, L) < 5000) return;
+  wxOMBusy = (async () => {
+    try {
+      const q = "latitude=" + L.lat.toFixed(3) + "&longitude=" + L.lng.toFixed(3) + "&timezone=Asia%2FSeoul";
+      const [f, a] = await Promise.all([
+        fetch("https://api.open-meteo.com/v1/forecast?" + q + "&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=14").then(r => r.ok ? r.json() : null),
+        fetch("https://air-quality-api.open-meteo.com/v1/air-quality?" + q + "&current=pm10,pm2_5").then(r => r.ok ? r.json() : null).catch(() => null)
+      ]);
+      if (f && f.daily) { wxOM = { at: Date.now(), lat: L.lat, lng: L.lng, src: L.src, f, a }; LS.set("nori.om.v1", wxOM); }
+    } catch (e) {}
+  })().finally(() => { wxOMBusy = null; });
+  return wxOMBusy;
+}
+/* 쓸 수 있는 날씨 자료를 한 모양으로: { src, where, now:{t,ic,tx}, days:{날짜:{mn,mx,ic,tx,pop}}, sido } */
+function wxModel() {
+  const L = wxLoc(), W = PUB.wx;
+  if (pubFresh(W, 8) && W.spots && W.spots.length) {
+    let sp = null, dm = Infinity;
+    for (const s of W.spots) { const d = distM(L, { lat: s.lat, lng: s.lon }); if (d < dm) { dm = d; sp = s; } }
+    if (sp && dm < 80000) {
+      const days = {};
+      for (const [d, x] of Object.entries(sp.d || {})) { const ic = kmaIc(x.sky, x.pty); days[d] = { mn: x.mn, mx: x.mx, ic: ic[0], tx: ic[1], pop: x.pop }; }
+      let now = null;
+      if (sp.now && sp.now.t != null) {
+        const hk = iso(new Date()) + "T" + pad(new Date().getHours()), hr = (sp.h || []).find(r => r[0] >= hk) || [];
+        const ic = kmaIc(hr[2], sp.now.pty || 0); now = { t: sp.now.t, ic: ic[0], tx: ic[1] };
+      }
+      return { src: "기상청", where: sp.n, sido: sp.sido, now, days };
+    }
+  }
+  if (wxOM && wxOM.f && wxOM.f.daily) {
+    const D = wxOM.f.daily, days = {};
+    D.time.forEach((d, i) => { const ic = wmoIc(D.weather_code[i]); days[d] = { mn: Math.round(D.temperature_2m_min[i]), mx: Math.round(D.temperature_2m_max[i]), ic: ic[0], tx: ic[1], pop: D.precipitation_probability_max ? D.precipitation_probability_max[i] : null }; });
+    const C = wxOM.f.current, ic = C ? wmoIc(C.weather_code) : null;
+    return { src: "Open-Meteo", where: wxOM.src === "서울(기본)" ? "서울" : "내 위치", now: C ? { t: Math.round(C.temperature_2m * 10) / 10, ic: ic[0], tx: ic[1] } : null, days };
+  }
+  return null;
+}
+const PM_G = [["좋음", "good"], ["보통", "ok"], ["나쁨", "bad"], ["매우나쁨", "worst"]];
+const pmGrade = (v, k) => v == null ? null : PM_G[v <= (k ? 15 : 30) ? 0 : v <= (k ? 35 : 80) ? 1 : v <= (k ? 75 : 150) ? 2 : 3];
+function airModel(sido) {
+  const A = PUB.air;
+  if (sido && pubFresh(A, 6) && A.sido && A.sido[sido] && (A.sido[sido].pm10 != null || A.sido[sido].pm25 != null)) return { pm10: A.sido[sido].pm10, pm25: A.sido[sido].pm25, src: "에어코리아", where: sido + " 평균" };
+  const c = wxOM && wxOM.a && wxOM.a.current;
+  if (c && (c.pm10 != null || c.pm2_5 != null)) return { pm10: c.pm10 == null ? null : Math.round(c.pm10), pm25: c.pm2_5 == null ? null : Math.round(c.pm2_5), src: "Open-Meteo", where: "" };
+  return null;
+}
+const tC = v => v == null || isNaN(v) ? "-" : Math.round(v) + "°";
+/* 아침 브리핑 등에서 쓰는 한 줄 요약 */
+function wxBrief(ds) {
+  try {
+    const W = wxModel(); if (!W) return "";
+    const d = ds || today(), x = W.days[d], parts = [];
+    if (x) parts.push(x.ic + " " + x.tx + (x.mn != null || x.mx != null ? " " + tC(x.mx) + "/" + tC(x.mn) : "") + (x.pop ? " · 강수 " + x.pop + "%" : ""));
+    if (d === today() && W.now) parts.unshift("지금 " + tC(W.now.t));
+    if (d === today()) { const a = airModel(W.sido); if (a) { const g = pmGrade(a.pm10, 0), g2 = pmGrade(a.pm25, 1); parts.push("미세먼지 " + (g ? g[0] : "-") + " · 초미세 " + (g2 ? g2[0] : "-")); } }
+    return parts.length ? parts.join(" · ") + " (" + W.where + ")" : "";
+  } catch (e) { return ""; }
+}
+
+/* ---------- 달력·날짜 카드·첫 화면에 붙이기 ---------- */
+function pubDayDeco(b, ds) {
+  const h = holidayName(ds);
+  if (h) { b.classList.add("hol"); const s = el("span", "hname", h.replace(/대체공휴일\(.*?\)/, "대체공휴일")); s.title = h; b.querySelector(".num").after(s); }
+  const W = wxModel(), x = W && W.days[ds];
+  if (x && ds >= today()) { const w = el("span", "wxd", x.ic); if (x.mx != null) w.append(el("b", null, tC(x.mx))); w.title = x.tx + " " + tC(x.mx) + "/" + tC(x.mn) + (x.pop != null ? " · 강수 " + x.pop + "%" : ""); b.append(w); }
+  if (h || x) b.setAttribute("aria-label", b.getAttribute("aria-label") + (h ? ", " + h : "") + (x && ds >= today() ? ", " + x.tx + " 최고 " + tC(x.mx) : ""));
+}
+function pubLeaf() {
+  let box = $("leafPub");
+  if (!box) { box = el("div"); box.id = "leafPub"; $("leafMain").after(box); }
+  box.textContent = "";
+  const ds = state.sel, h = holidayName(ds), lt = solarToLunarText(ds);
+  const top = el("div", "lp1");
+  if (h) top.append(el("b", "lph", "🎌 " + h));
+  if (lt) top.append(el("span", null, lt));
+  if (top.childNodes.length) box.append(top);
+  const W = wxModel(), x = W && W.days[ds];
+  if (x || (ds === today() && W && W.now)) {
+    const r = el("div", "lp2");
+    if (ds === today() && W.now) r.append(el("b", null, W.now.ic + " 지금 " + tC(W.now.t)));
+    if (x) r.append(el("span", null, x.ic + " " + x.tx + " · 최고 " + tC(x.mx) + " / 최저 " + tC(x.mn) + (x.pop != null ? " · 강수 " + x.pop + "%" : "")));
+    if (ds === today()) {
+      const a = airModel(W.sido);
+      if (a) for (const [k, v, n] of [[0, a.pm10, "미세먼지"], [1, a.pm25, "초미세"]]) { const g = pmGrade(v, k); if (g) r.append(el("span", "pm " + g[1], n + " " + g[0] + " " + v)); }
+    }
+    r.append(el("small", null, W.where + " · " + W.src));
+    box.append(r);
+  }
+  if (ds === today()) trvNext(box);
+  box.hidden = !box.childNodes.length;
+}
+function pubHome() {
+  const d = $("homeDate"); if (!d) return;
+  const W = wxModel(); if (!W) return;
+  const x = W.days[today()], ic = W.now ? W.now.ic : x ? x.ic : "", t = W.now ? W.now.t : x ? x.mx : null;
+  if (!ic) return;
+  const s = el("span", "hwx", " " + ic + " " + tC(t));
+  const a = airModel(W.sido), g = a && pmGrade(a.pm10, 0); if (g) s.append(el("i", "pm " + g[1], "미세 " + g[0]));
+  s.title = wxBrief(); d.append(s);
+}
+
+/* ---------- 이동 시간: 카카오(키가 있으면) → 없으면 OpenStreetMap(Nominatim) + OSRM ---------- */
+const KAKAO_KEY = "nori.kakaoKey.v1";
+const kakaoKey = () => String(LS.get(KAKAO_KEY, "") || "");
+async function kakaoGet(url) {
+  const r = await fetch(url, { headers: { Authorization: "KakaoAK " + kakaoKey() } });
+  if (!r.ok) throw new Error("카카오 HTTP " + r.status);
+  return r.json();
+}
+async function geocode(q, near) {
+  q = String(q || "").trim(); if (!q) return null;
+  try { const f = favByName(q); if (f && f.lat != null) return { lat: f.lat, lng: f.lng, src: "즐겨찾기" }; } catch (e) {}
+  for (const p of places.values()) if (p.place && p.place === q) return { lat: p.lat, lng: p.lng, src: "위치 기록" };
+  const cache = LS.get("nori.geo.v1", {}), c = cache[q]; if (c && Date.now() - c.at < 30 * 86400e3) return c;
+  let out = null;
+  if (kakaoKey()) {
+    try {
+      const nx = near ? "&x=" + near.lng + "&y=" + near.lat : "";
+      let j = await kakaoGet("https://dapi.kakao.com/v2/local/search/keyword.json?size=1&query=" + encodeURIComponent(q) + nx);
+      let d = j.documents && j.documents[0];
+      if (!d) { j = await kakaoGet("https://dapi.kakao.com/v2/local/search/address.json?size=1&query=" + encodeURIComponent(q)); d = j.documents && j.documents[0]; }
+      if (d) out = { lat: Number(d.y), lng: Number(d.x), name: d.place_name || d.address_name || q, src: "카카오 로컬" };
+      pubMark("kakao", true);
+    } catch (e) { pubMark("kakao", false, e.message); }
+  }
+  if (!out) {
+    try {
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kr&accept-language=ko&q=" + encodeURIComponent(q));
+      const j = r.ok ? await r.json() : []; if (j[0]) out = { lat: Number(j[0].lat), lng: Number(j[0].lon), name: q, src: "OpenStreetMap" };
+    } catch (e) {}
+  }
+  if (out) { out.at = Date.now(); cache[q] = out; const ks = Object.keys(cache); if (ks.length > 200) delete cache[ks[0]]; LS.set("nori.geo.v1", cache); }
+  return out;
+}
+async function routeTime(o, d) {
+  if (kakaoKey()) {
+    try {
+      const j = await kakaoGet("https://apis-navi.kakaomobility.com/v1/directions?priority=RECOMMEND&origin=" + o.lng + "," + o.lat + "&destination=" + d.lng + "," + d.lat);
+      const r = j.routes && j.routes[0];
+      if (r && r.result_code === 0) { pubMark("kakaoNavi", true); return { sec: r.summary.duration, m: r.summary.distance, src: "카카오 길찾기(실시간 교통)" }; }
+      if (r && r.result_code) throw new Error(r.result_msg || "길찾기 결과 없음");
+    } catch (e) { pubMark("kakaoNavi", false, e.message); }
+  }
+  const r = await fetch("https://router.project-osrm.org/route/v1/driving/" + o.lng + "," + o.lat + ";" + d.lng + "," + d.lat + "?overview=false");
+  const j = r.ok ? await r.json() : null, x = j && j.routes && j.routes[0];
+  if (!x) throw new Error("경로를 찾지 못했습니다");
+  /* OSRM은 막힘을 모르니 도시 기준으로 넉넉히 1.3배 */
+  return { sec: x.duration * 1.3, m: x.distance, src: "OSRM(교통 정보 없음, 어림값)" };
+}
+function curPos(prompt) {
+  return new Promise(res => {
+    const fall = () => { const L = wxLoc(); res(L === WX_SEOUL ? null : L); };
+    if (!navigator.geolocation) return fall();
+    const go = () => navigator.geolocation.getCurrentPosition(x => { const p = { lat: x.coords.latitude, lng: x.coords.longitude, src: "현재 위치", at: Date.now() }; LS.set("nori.wxPos.v1", p); res(p); }, fall, { enableHighAccuracy: false, maximumAge: 5 * 60e3, timeout: 12000 });
+    if (prompt) return go();
+    if (!navigator.permissions) return fall();
+    navigator.permissions.query({ name: "geolocation" }).then(p => p.state === "granted" ? go() : fall(), fall);
+  });
+}
+async function travelTo(loc, prompt) {
+  const k = String(loc || "").trim(), c = trvCache.get(k);
+  if (c && Date.now() - c.at < 10 * 60e3) return c;
+  const o = await curPos(prompt); if (!o) throw new Error("현재 위치를 알 수 없습니다");
+  const d = await geocode(k, o); if (!d) throw new Error("'" + k + "' 위치를 찾지 못했습니다");
+  if (distM(o, d) < 300) { const v = { at: Date.now(), sec: 0, m: distM(o, d), src: "", near: true }; trvCache.set(k, v); return v; }
+  const r = await routeTime(o, d), v = Object.assign({ at: Date.now(), dest: d }, r); trvCache.set(k, v); return v;
+}
+const minText = s => { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? m + "분" : Math.floor(m / 60) + "시간" + (m % 60 ? " " + (m % 60) + "분" : ""); };
+const hmAdd = (d, s) => { const x = new Date(d.getTime() + s * 1000); return pad(x.getHours()) + ":" + pad(x.getMinutes()); };
+function trvText(v, date, start) {
+  if (v.near) return "📍 지금 그 근처에 있습니다.";
+  let t = "🚗 지금 출발하면 약 " + minText(v.sec) + " (" + kmText(v.m) + ") · " + hmAdd(new Date(), v.sec) + " 도착";
+  if (date === today() && start) {
+    const st = new Date(date + "T" + start + ":00"), leave = new Date(st.getTime() - v.sec * 1000 - 10 * 60e3);
+    t += leave > new Date() ? " · " + pad(leave.getHours()) + ":" + pad(leave.getMinutes()) + "에 출발하면 10분 일찍 도착" : " · 지금 출발해도 " + (st - Date.now() > v.sec * 1000 ? "늦지 않아요" : "늦어요");
+  }
+  return t;
+}
+/* 일정 창(편집 ev / 보기 gv)의 장소 아래 '이동 시간' */
+function paintTravel(pre, loc) {
+  const host = $(pre + "Map"); if (!host) return;
+  let w = $(pre + "Trv");
+  if (!w) { w = el("div", "trv"); w.id = pre + "Trv"; host.after(w); }
+  w.textContent = ""; loc = String(loc || "").trim(); w.hidden = !loc; if (!loc) return;
+  const b = el("button", "btn", "🚗 이동 시간 보기"); b.type = "button";
+  const out = el("span", "trvout");
+  b.addEventListener("click", async () => {
+    b.disabled = true; out.textContent = "찾는 중…";
+    try {
+      const v = await travelTo(loc, true);
+      const date = pre === "ev" ? $("evDate").value : (trvGv && trvGv.date) || "", start = pre === "ev" ? ($("evAllDay").checked ? "" : $("evStart").value) : (trvGv && trvGv.start) || "";
+      out.textContent = trvText(v, date, start); if (v.src) out.append(el("small", null, " · " + v.src));
+    } catch (e) { out.textContent = (e && e.message) || "이동 시간을 구하지 못했습니다."; }
+    b.disabled = false;
+  });
+  w.append(b, out);
+}
+var trvGv = null;
+{
+  const orig = paintMapLinks;
+  paintMapLinks = function (pre, loc) { orig(pre, loc); try { paintTravel(pre, loc); } catch (e) {} };
+  const og = openGView; openGView = function (ev) { trvGv = ev; return og.apply(this, arguments); };
+}
+/* 오늘 다음 일정(장소 있음, 6시간 안): 날짜 카드에 이동 시간 + 출발 알림 */
+var trvAlarm = { key: "", timer: 0 };
+function trvNext(box) {
+  const now = new Date(), hm = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  const ev = eventsOn(today()).find(e => !e.todo && !e.anniv && e.start && e.date === today() && e.start > hm && e.location && (new Date(today() + "T" + e.start + ":00") - now) < 6 * 3600e3);
+  if (!ev) return;
+  const r = el("div", "lp3"), s = el("span", null, "🚗 " + ev.start + " " + ev.title + " (" + ev.location + ") 가는 시간 계산 중…");
+  r.append(s); box.append(r);
+  travelTo(ev.location, false).then(v => {
+    s.textContent = "🚗 " + ev.start + " " + ev.title + " · " + trvText(v, ev.date, ev.start).replace(/^🚗 /, "");
+    if (v.near) return;
+    const leave = new Date(today() + "T" + ev.start + ":00").getTime() - v.sec * 1000 - 10 * 60e3, key = ev.id + "@" + ev.start;
+    if (trvAlarm.key !== key && leave > Date.now()) {
+      clearTimeout(trvAlarm.timer); trvAlarm.key = key;
+      trvAlarm.timer = setTimeout(() => {
+        const msg = "출발할 시간이에요: " + ev.start + " " + ev.title + " (" + ev.location + "까지 약 " + minText(v.sec) + ")";
+        toast(msg);
+        try { if ("Notification" in window && Notification.permission === "granted") navigator.serviceWorker.ready.then(sw => sw.showNotification("노비서 · 출발 알림", { body: msg, tag: "nori-leave" })).catch(() => new Notification("노비서 · 출발 알림", { body: msg })); } catch (e) {}
+      }, Math.min(leave - Date.now(), 2 ** 31 - 1));
+    }
+  }).catch(e => { s.textContent = "🚗 " + ev.start + " " + ev.title + " · " + ((e && e.message) || "이동 시간을 구하지 못했습니다"); });
+}
+
+/* ---------- 경제 > 시세: 한국수출입은행 고시 환율 ---------- */
+const FX_MAIN = ["USD", "JPY(100)", "EUR", "CNH", "GBP", "CHF", "CAD", "AUD", "HKD", "SGD"];
+var fxAll = false;
+function pubFx() {
+  const F = PUB.fx, body = $("ecBody"); if (!body || !F || !Array.isArray(F.rates) || !F.rates.length) return;
+  const sec = [...body.querySelectorAll(".ecgrp")].find(s => (s.querySelector("h2") || {}).textContent === "환율");
+  const box = el("div", "fxbox"), head = el("div", "fxh");
+  head.append(el("b", null, "한국수출입은행 고시 환율"), el("small", null, F.date + " · 매매기준율(원)"));
+  const tb = el("table", "fxt"), tr0 = el("tr");
+  for (const h of ["통화", "매매기준율", "전일 대비", "송금 보낼 때", "받을 때"]) tr0.append(el("th", null, h));
+  tb.append(tr0);
+  const list = fxAll ? F.rates.filter(r => r.cur !== "KRW") : FX_MAIN.map(c => F.rates.find(r => r.cur === c)).filter(Boolean);
+  for (const r of list) {
+    const tr = el("tr"), h = (F.hist && F.hist[r.cur]) || [], p = h.length > 1 ? h[h.length - 2][1] : null, dc = p ? r.base - p : null;
+    tr.append(el("td", null, r.cur.replace("(100)", " 100") + " "), el("td", "n", ecFmt(r.base, 2)));
+    tr.firstChild.append(el("small", null, r.name.replace(/ (달러|위안화|엔|유로)$/, " $1")));
+    const td = el("td", "n " + (dc == null ? "" : ecCls(dc)), dc == null ? "-" : ecArrow(dc) + " " + ecFmt(Math.abs(dc), 2)); tr.append(td);
+    tr.append(el("td", "n", ecFmt(r.tts, 2)), el("td", "n", ecFmt(r.ttb, 2)));
+    tb.append(tr);
+  }
+  const more = el("button", "btn fxmore", fxAll ? "주요 통화만" : "모든 통화 (" + (F.rates.length - 1) + ")"); more.type = "button";
+  more.addEventListener("click", e => { e.stopPropagation(); fxAll = !fxAll; renderEcon(); });
+  const sw = el("div", "fxsw"); sw.append(tb);
+  box.append(head, sw, more);
+  if (sec) sec.append(box); else body.prepend(box);
+}
+
+/* ---------- 설정 > 연동한 API 목록 ---------- */
+var pubLocal = LS.get("nori.pubLocal.v1", {});
+function pubMark(id, ok, msg) { pubLocal[id] = { ok: ok ? 1 : -1, msg: String(msg || "").slice(0, 160), at: new Date().toISOString() }; LS.set("nori.pubLocal.v1", pubLocal); }
+const SECRET_URL = "https://github.com/devdong95-bit/nori-app/settings/secrets/actions";
+function apiState(id, fallback) {
+  const s = (PUB.status || {})[id];
+  if (!s) return { c: "wait", t: PUB.ok ? "아직 자료 없음" : "준비 중", n: "자료 수집기가 아직 돌지 않았습니다." + (fallback ? " 지금은 " + fallback + "을(를) 씁니다." : "") };
+  const when = s.okAt ? " · " + ago(Date.parse(s.okAt)) : "";
+  if (s.ok === 1) return { c: "on", t: "연결됨", n: (s.msg || "") + when };
+  if (s.ok === 0) return { c: "key", t: "키 필요", n: "저장소 Secret에 키를 넣으면 켜집니다." + (fallback ? " 지금은 " + fallback + "을(를) 씁니다." : "") };
+  return { c: "err", t: "오류", n: (s.msg || "알 수 없는 오류") + (s.okAt ? " (마지막 성공" + when + ")" : "") + (fallback ? " · 대신 " + fallback : "") };
+}
+function apiRow(name, use, st) {
+  const r = el("div", "prow api"), d = el("div");
+  const b = el("b", null, name); b.append(el("i", "apist " + st.c, st.t));
+  d.append(b, el("small", "apiuse", use));
+  if (st.n) d.append(el("small", null, st.n));
+  r.append(d);
+  return r;
+}
+function renderApiList() {
+  const box = $("setApi"); if (!box) return;
+  box.textContent = "";
+  const econT = typeof econ !== "undefined" && econ && econ.updated ? ago(Date.parse(econ.updated)) : "";
+  const econSt = econT ? { c: "on", t: "연결됨", n: "경제 자료 갱신 " + econT } : { c: "wait", t: "준비 중", n: "경제 메뉴를 열면 받아 옵니다." };
+  const gOn = auth.connected(), miss = auth.missing();
+  const g = (need, use) => !gOn ? { c: "off", t: "꺼짐", n: "설정 > 계정에서 Google을 연결하면 켜집니다." } : miss.includes(need) ? { c: "key", t: "권한 필요", n: "'권한 다시 받기'로 모든 항목을 체크해 주세요." } : { c: "on", t: "연결됨", n: auth.email() + (use ? " · " + use : "") };
+  const H = (t) => box.append(el("h3", "apih", t));
+  H("새로 연동한 공공 API");
+  box.append(apiRow("공휴일 · 대체공휴일 — 한국천문연구원 특일 정보", "일정 달력에 빨간 날과 공휴일 이름을 표시합니다.", apiState("holiday", "앱이 규칙으로 계산한 공휴일")));
+  box.append(apiRow("날씨 — 기상청 단기예보 · 초단기실황", "첫 화면 오늘 날씨, 달력 날짜별 날씨, 날짜 카드의 기온·강수확률.", apiState("kma", "Open-Meteo 예보(키 없음)")));
+  box.append(apiRow("미세먼지 — 에어코리아 실시간 측정", "오늘 미세먼지·초미세먼지 등급(내 시·도 평균).", apiState("air", "Open-Meteo 대기질(키 없음)")));
+  box.append(apiRow("음양력 — 한국천문연구원 음양력 정보", "음력 기념일의 양력 날짜, 날짜 카드의 음력 표시, 설·추석 계산.", apiState("lunar", "브라우저 음력 계산")));
+  {
+    const k = kakaoKey(), L = pubLocal.kakaoNavi || pubLocal.kakao;
+    const st = !k ? { c: "key", t: "키 필요", n: "아래에 카카오 REST API 키를 넣으면 실시간 교통이 반영됩니다. 지금은 OpenStreetMap + OSRM(교통 정보 없음)으로 어림합니다." }
+      : L && L.ok < 0 ? { c: "err", t: "오류", n: L.msg + " · 대신 OSRM 어림값을 씁니다." } : { c: "on", t: "키 저장됨", n: "이 기기에만 저장 · …" + k.slice(-4) + (L ? " · 마지막 사용 " + ago(Date.parse(L.at)) : "") };
+    const r = apiRow("이동 시간 — 카카오 모빌리티 길찾기 · 카카오 로컬", "장소가 있는 일정에 '지금 출발하면 몇 분', 오늘 다음 일정 출발 알림.", st);
+    const d = r.querySelector("div");
+    if (k) {
+      const out = permBtnEl("키 지우기", () => { if (out.dataset.armed) { LS.del(KAKAO_KEY); delete pubLocal.kakao; delete pubLocal.kakaoNavi; LS.set("nori.pubLocal.v1", pubLocal); trvCache.clear(); renderSettings(); } else { out.dataset.armed = "1"; out.textContent = "한 번 더 누르면 지움"; } });
+      r.append(out);
+    } else {
+      const i = document.createElement("input"); i.type = "password"; i.placeholder = "카카오 REST API 키 (32자)"; i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("aria-label", "카카오 REST API 키");
+      const l = document.createElement("a"); l.href = "https://developers.kakao.com/console/app"; l.target = "_blank"; l.rel = "noopener"; l.textContent = "카카오 개발자 콘솔에서 키 만들기"; l.className = "setlink";
+      d.append(i, l);
+      r.append(permBtnEl("저장", () => { const v = i.value.trim(); if (!/^[0-9a-f]{32}$/i.test(v)) { toast("카카오 REST API 키는 영문·숫자 32자입니다."); return; } LS.set(KAKAO_KEY, v); trvCache.clear(); renderSettings(); toast("카카오 키를 저장했습니다(이 기기에만)."); }));
+    }
+    box.append(r);
+  }
+  box.append(apiRow("환율 — 한국수출입은행 현재환율", "경제 > 시세의 환율 아래 고시 환율(매매기준율, 송금 보낼 때·받을 때).", apiState("exim", "Yahoo 환율(시세 카드)")));
+  {
+    const r = permRow("키 넣는 곳", "공공데이터포털 키는 DATA_GO_KR_KEY, 수출입은행 키는 KOREAEXIM_API_KEY라는 이름으로 GitHub 저장소 Secret에 넣습니다. 키는 앱이나 채팅에 적지 마세요. 넣고 1시간 안에 자료가 들어옵니다.", null);
+    const a = document.createElement("a"); a.className = "btn"; a.href = SECRET_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Secret 열기"; r.append(a);
+    box.append(r);
+  }
+  H("이미 쓰고 있는 연동");
+  box.append(apiRow("Google 캘린더", "일정 읽기·쓰기, 할일 휴대폰 알림.", g("calendar")));
+  box.append(apiRow("Google 드라이브", "기기 간 동기화(앱 전용 폴더).", g("drive")));
+  box.append(apiRow("Google 시트", "휴대폰 할일 위젯에 남은 할일 보내기.", g("bridge")));
+  box.append(apiRow("Claude API", "앱 안 노리 대화(웹 검색·파일 포함).", ai.key() ? { c: "on", t: "키 저장됨", n: "이 기기에만 저장 · 모델 " + ai.model() } : { c: "key", t: "키 필요", n: "위 '노리 대화'에서 키를 넣어 주세요." }));
+  box.append(apiRow("DART 전자공시 (금융감독원)", "관심종목 공시·재무, 공시 요약.", econSt));
+  box.append(apiRow("Yahoo Finance", "환율·지수·금리·원자재 시세, 상장사 주가.", econSt));
+  box.append(apiRow("네이버 증권", "투자자별 순매수, 고객예탁금, 하루 분봉.", econSt));
+  box.append(apiRow("KRX 정보데이터시스템", "공매도 잔고.", econSt));
+  box.append(apiRow("Google 뉴스 RSS", "실적 컨센서스 뉴스 모음.", econSt));
+  box.append(apiRow("OpenStreetMap · Esri 지도", "위치 화면 지도.", { c: "on", t: "키 없이 사용", n: "" }));
+  box.append(apiRow("Open-Meteo · OSRM · Nominatim", "키가 없을 때 쓰는 대체 날씨·대기질·길찾기·주소 찾기.", { c: "on", t: "키 없이 사용", n: wxOM ? "날씨 갱신 " + ago(wxOM.at) : "" }));
+}
+
+/* 처음과 주기적으로 받아 오기 */
+setTimeout(() => { pubLoad(); wxOMLoad().then(() => pubRefresh()); wxPosRefresh(); }, 1200);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pubLoad(); wxOMLoad().then(() => pubRefresh()); wxPosRefresh(); } });
+setInterval(() => { pubLoad(); wxOMLoad().then(() => pubRefresh()); }, 30 * 60e3);
+window.noriPub = { holidayName, holCompute, wxBrief, solarToLunarText, lunarToSolar, wxModel, airModel };
+
 const hot = cl && cl.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ sel: state.sel, ym: state.ym, mode: state.mode, tab: state.tab, view: state.view, draft: input.value,
   chat: state.chat.slice(-40).map(m => ({ role: m.role, text: m.text, pending: !!m.pending, actions: m.actions || [] })) }));

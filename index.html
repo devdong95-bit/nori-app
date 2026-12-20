@@ -483,6 +483,22 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 .goal .p{font:800 17px/1 var(--display);color:var(--accent-ink);white-space:nowrap}
 .goal.full .t{color:var(--muted)}
 .goal .ctl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.goal .gtog{flex:none;padding:3px 9px;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.goal .gfix{margin-top:10px;height:12px}
+.gitems{margin:10px 0 2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--wash)}
+.gilist{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:2px 10px}
+.gi{display:flex;align-items:center;gap:4px;min-width:0}
+.gi label{flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:5px 0;font-size:14px;cursor:pointer}
+.gi label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gi input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--accent-ink)}
+.gi.done label span{color:var(--muted);text-decoration:line-through}
+.gix{flex:none;width:26px;height:26px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;border-radius:6px}
+.gix:hover{background:var(--line)}
+.giadd{display:flex;gap:6px;margin-top:6px}
+.giadd input{flex:1;min-width:0;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font-size:14px}
+.giadd input[type=number]{flex:0 0 76px}
+.giadd input[aria-label="회차 단위"]{flex:0 0 96px}
+.giadd .btn{flex:none;height:36px;padding:0 12px;font-size:13px}
 .goal .ctl .btn{width:34px;height:30px;padding:0;flex:none;font-weight:700}
 .goal .rng{flex:1;min-width:0;display:flex;align-items:center;padding:8px 0;margin:-8px 0;touch-action:pan-y;cursor:ew-resize}
 .goal .rng.drag input[type=range]::-webkit-slider-thumb{transform:scale(1.2)}
@@ -1928,6 +1944,8 @@ const bridge = (() => {
       if (!v || typeof v !== "object" || Array.isArray(v)) continue;
       delete v.id;
       v.updatedAt = Math.max(Number(v.updatedAt) || 0, t);
+      /* Claude 앱의 노리가 목표를 고칠 때 회차 항목(items)을 빼고 보내도 지워지지 않게 지금 항목을 지킨다. */
+      if (col === "goals" && !Array.isArray(v.items)) { const cur = (store.get().goals || {})[String(itemId)]; if (cur && Array.isArray(cur.items)) v.items = cur.items; }
       (patch[col] = patch[col] || {})[String(itemId)] = v; n++;
     }
     if (n) store.replace(store.merge(store.get(), patch));
@@ -3877,9 +3895,52 @@ function normGoal(id, d) {
   if (!d || typeof d.title !== "string" || !d.title.trim()) return null;
   const year = Math.round(Number(d.year)), progress = Math.round(Number(d.progress));
   if (!(year >= 2000 && year <= 2100)) return null;
-  return { id, year, title: d.title.slice(0, 200), progress: Math.min(100, Math.max(0, progress || 0)), memo: str(d.memo, 2000), order: Number(d.order) || 0, createdAt: Number(d.createdAt) || 0 };
+  const items = Array.isArray(d.items) ? d.items.filter(x => x && typeof x.t === "string" && x.t.trim()).slice(0, 300).map(x => ({ id: String(x.id || Math.random().toString(36).slice(2, 9)), t: x.t.slice(0, 100), done: !!x.done })) : [];
+  const g = { id, year, title: d.title.slice(0, 200), progress: Math.min(100, Math.max(0, progress || 0)), memo: str(d.memo, 2000), order: Number(d.order) || 0, createdAt: Number(d.createdAt) || 0, items };
+  if (items.length) g.progress = goalPctOf(items);
+  return g;
 }
-const goalBody = g => ({ year: g.year, title: g.title, progress: g.progress, memo: g.memo, order: g.order, createdAt: g.createdAt });
+/* 회차 항목이 있으면 진행률 = 완료한 항목 / 전체 항목 (예: 10권 중 2권 = 20%). 없으면 예전처럼 직접 정한 진행률. */
+const goalPctOf = items => items.length ? Math.round(items.filter(x => x.done).length / items.length * 100) : 0;
+const goalBody = g => ({ year: g.year, title: g.title, progress: g.items && g.items.length ? goalPctOf(g.items) : g.progress, memo: g.memo, order: g.order, createdAt: g.createdAt, items: g.items || [] });
+const goalOpen = new Set(LS.get("nori.goalOpen.v1", []));
+const setGoalOpen = (id, on) => { if (on) goalOpen.add(id); else goalOpen.delete(id); LS.set("nori.goalOpen.v1", [...goalOpen]); };
+const giId = () => "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function goalItems(g) {
+  const box = el("div", "gitems"), items = g.items || [];
+  const save = list => commitGoal(Object.assign({}, g, { items: list, progress: list.length ? goalPctOf(list) : g.progress }));
+  if (items.length) {
+    const ul = el("ul", "gilist");
+    for (const it of items) {
+      const li = el("li", "gi" + (it.done ? " done" : "")), lab = el("label"), c = el("input"), x = el("button", "gix", "×");
+      c.type = "checkbox"; c.checked = it.done;
+      c.addEventListener("change", () => save(items.map(y => y.id === it.id ? Object.assign({}, y, { done: c.checked }) : y)));
+      lab.append(c, el("span", null, it.t));
+      x.type = "button"; x.setAttribute("aria-label", it.t + " 항목 지우기");
+      x.addEventListener("click", () => save(items.filter(y => y.id !== it.id)));
+      li.append(lab, x); ul.append(li);
+    }
+    box.append(ul);
+  }
+  /* 항목 하나 추가, 또는 '회차 N개 만들기'(예: 10 → 1회 ~ 10회) */
+  const f = el("form", "giadd"), inp = el("input"), add = el("button", "btn", "추가");
+  inp.placeholder = "항목 이름"; inp.maxLength = 100; inp.setAttribute("aria-label", g.title + " 항목 추가"); add.type = "submit";
+  f.append(inp, add);
+  f.addEventListener("submit", e => { e.preventDefault(); const t = inp.value.trim(); if (!t) { inp.focus(); return; } save([...items, { id: giId(), t, done: false }]); });
+  const f2 = el("form", "giadd"), num = el("input"), unit = el("input"), mk = el("button", "btn", "회차 만들기");
+  num.type = "number"; num.min = 1; num.max = 300; num.inputMode = "numeric"; num.placeholder = "개수"; num.setAttribute("aria-label", "만들 회차 개수");
+  unit.placeholder = "단위(회, 권…)"; unit.maxLength = 6; unit.value = "회"; unit.setAttribute("aria-label", "회차 단위");
+  mk.type = "submit"; f2.append(num, unit, mk);
+  f2.addEventListener("submit", e => {
+    e.preventDefault();
+    const n = Math.round(Number(num.value)), u = unit.value.trim();
+    if (!(n >= 1 && n <= 300) || items.length + n > 300) { toast("회차는 1에서 300개까지 만들 수 있어요."); num.focus(); return; }
+    const start = items.length;
+    save([...items, ...Array.from({ length: n }, (_, i) => ({ id: giId() + i, t: (start + i + 1) + u, done: false }))]);
+  });
+  box.append(f, f2);
+  return box;
+}
 async function commitGoal(g) {
   const prev = goals.get(g.id);
   goals.set(g.id, g); renderGoals();
@@ -3905,7 +3966,18 @@ function goalRow(g) {
   const li = el("li", "goal" + (g.progress >= 100 ? " full" : "")), top = el("div", "top"), b = el("button", "t", (g.progress >= 100 ? "✓ " : "") + g.title), p = el("span", "p", g.progress + "%");
   b.type = "button"; b.addEventListener("click", () => openGoal(g));
   if (g.memo) b.append(el("span", "meta", g.memo));
-  top.append(b, p);
+  const items = g.items || [], open = goalOpen.has(g.id);
+  const tg = el("button", "btn gtog", items.length ? items.filter(x => x.done).length + "/" + items.length + (open ? " ▴" : " ▾") : (open ? "항목 ▴" : "항목 ▾"));
+  tg.type = "button"; tg.setAttribute("aria-expanded", String(open)); tg.setAttribute("aria-label", g.title + " 회차 항목 " + (open ? "접기" : "펼치기"));
+  tg.addEventListener("click", () => { setGoalOpen(g.id, !open); renderGoals(); });
+  top.append(b, tg, p);
+  if (items.length) {
+    /* 회차 항목이 있으면 진행률은 완료한 항목으로만 정해진다: 막대는 보기만 한다. */
+    const bar = el("div", "gbar gfix"), i = el("i"); i.style.width = g.progress + "%"; bar.append(i);
+    li.append(top, bar);
+    if (open) li.append(goalItems(g));
+    return li;
+  }
   const ctl = el("div", "ctl"), minus = el("button", "btn", "−"), plus = el("button", "btn", "+"), r = el("input");
   r.type = "range"; r.min = 0; r.max = 100; r.step = 5; r.value = g.progress; r.style.setProperty("--v", g.progress + "%");
   r.setAttribute("aria-label", g.title + " 진행률");
@@ -3936,6 +4008,7 @@ function goalRow(g) {
   minus.addEventListener("click", () => bump(-10)); plus.addEventListener("click", () => bump(10));
   ctl.append(minus, wrap, plus);
   li.append(top, ctl);
+  if (open) li.append(goalItems(g));
   return li;
 }
 function renderGoals() {
@@ -3960,7 +4033,9 @@ $("goalForm").addEventListener("submit", async e => {
   if (!title) { $("goalNew").focus(); return; }
   const list = goalsOf(goalYear);
   $("goalNew").value = "";
-  await commitGoal({ id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), year: goalYear, title, progress: 0, memo: "", order: list.length ? Math.max(...list.map(g => g.order)) + 1 : 1, createdAt: Date.now() });
+  const nid = "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  setGoalOpen(nid, true);
+  await commitGoal({ id: nid, year: goalYear, title, progress: 0, memo: "", order: list.length ? Math.max(...list.map(g => g.order)) + 1 : 1, createdAt: Date.now(), items: [] });
   $("goalNew").focus();
 });
 function setTodoMode(m) {
@@ -3975,6 +4050,8 @@ let goalEditing = null;
 function openGoal(g) {
   goalEditing = g;
   $("goalTitle").value = g.title; $("goalPct").value = g.progress; $("goalYr").value = g.year; $("goalMemo").value = g.memo; $("goalErr").hidden = true;
+  const auto = !!(g.items && g.items.length);
+  $("goalPct").disabled = auto; $("goalPct").title = auto ? "회차 항목의 완료율로 자동 계산됩니다." : "";
   if (gdlg.showModal) gdlg.showModal(); else gdlg.setAttribute("open", "");
 }
 const closeGoal = () => { if (gdlg.close) gdlg.close(); else gdlg.removeAttribute("open"); };
@@ -3985,7 +4062,7 @@ $("goalEdit").addEventListener("submit", async e => {
   const err = !title ? "목표를 적어 주세요." : !(pct >= 0 && pct <= 100) ? "진행률은 0에서 100 사이 숫자로 적어 주세요." : !(Number.isInteger(yr) && yr >= 2000 && yr <= 2100) ? "연도를 확인해 주세요." : "";
   if (err) { $("goalErr").textContent = err; $("goalErr").hidden = false; return; }
   closeGoal();
-  await commitGoal(Object.assign({}, goalEditing, { title, progress: Math.round(pct), year: yr, memo: $("goalMemo").value.trim().slice(0, 2000) }));
+  await commitGoal(Object.assign({}, goalEditing, { title, progress: goalEditing.items && goalEditing.items.length ? goalPctOf(goalEditing.items) : Math.round(pct), year: yr, memo: $("goalMemo").value.trim().slice(0, 2000) }));
 });
 $("goalDel").addEventListener("click", async () => {
   closeGoal();

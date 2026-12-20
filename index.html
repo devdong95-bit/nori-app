@@ -270,6 +270,7 @@ body[data-solo] .chead{cursor:default}
 .legend i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .legend i.g{background:var(--ext)}
 .legend i.t{border-radius:2px;background:var(--c-todo-ink)}
+#calLegend{flex:none;justify-content:flex-end;flex-wrap:wrap;margin:8px 0 0}
 .chip.g{border-left-color:var(--ext);background:color-mix(in srgb,var(--ext) 14%,transparent)}
 .chip.g.allday{background:var(--ext);color:var(--sheet)}
 /* Google 캘린더 상태·새로고침 기준: 일정 화면 맨 아래 따로 */
@@ -331,9 +332,10 @@ body[data-solo] .chead{cursor:default}
     <div class="dow" aria-hidden="true"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
     <div id="grid"></div>
     <div id="alt"></div>
+    <!-- 범례는 달력 안 아래쪽에 둔다(2026-12-20 사용자 요청): 일정 · 할일 · 캘린더 순서 -->
+    <div class="legend" id="calLegend" aria-hidden="true"><span><i></i>일정</span><span><i class="t"></i>할일</span><span><i class="g"></i>Google 캘린더</span></div>
   </section>
   <footer id="gfoot">
-    <div class="legend" aria-hidden="true"><span><i></i>일정</span><span><i class="g"></i>Google 캘린더</span><span><i class="t"></i>할일</span></div>
     <div id="gbar" data-s="loading" role="status"><span id="gText">Google 캘린더 확인 중</span><button type="button" class="link" id="gBtn" hidden></button></div>
   </footer>
 </div>

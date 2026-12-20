@@ -687,7 +687,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #ledger{--dr:#257de0;--cr:#f47230}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ledger{--dr:#338ced;--cr:#e76624}}
 :root[data-theme="dark"] #ledger{--dr:#338ced;--cr:#e76624}
-.lapre>div{display:flex;gap:6px}.lapre .btn{padding:0 12px}
+.lapre>div{display:flex;flex-wrap:wrap;gap:6px}.lapre .btn{padding:0 12px}
 #ledKpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 #ledKpi div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
 #ledKpi span{display:block;font-size:12.5px;color:var(--muted)}
@@ -720,7 +720,7 @@ body[data-nlock] #noteSearch,body[data-nlock] #noteAdd,body[data-nlock] #noteLoc
 #ledCats .br{display:flex;align-items:center;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink)}
 #ledCats .bar{height:10px;border-radius:0 4px 4px 0;min-width:2px}
 #ledCats .br.z .bar{display:none}#ledCats .br.z{color:var(--muted)}
-@media (max-width:759px){#ledSeg{align-self:stretch}#ledSeg button{flex:1}#ledKpi{grid-template-columns:repeat(2,minmax(0,1fr))}#ledCats .crow{grid-template-columns:84px minmax(0,1fr)}.lapre{grid-column:1/-1}.lapre>div .btn{flex:1}}
+@media (max-width:759px){#ledSeg{align-self:stretch}#ledSeg button{flex:1}#ledKpi{grid-template-columns:repeat(2,minmax(0,1fr))}#ledCats .crow{grid-template-columns:84px minmax(0,1fr)}.lapre{flex:1 1 100%}.lapre>.lq-blank{display:none}.lapre>div{flex-wrap:nowrap;width:100%}.lapre>div .btn{flex:1 1 auto;padding:0 6px;font-size:13.5px;white-space:nowrap}}
 #ledActs{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
 #ledErr{flex:1 1 240px}
 #ledActs .hint{flex:1 1 280px;font-size:12.5px;color:var(--muted)}
@@ -817,7 +817,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
       <div class="f"><label for="ledAFrom">분석기간</label><input id="ledAFrom" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate" aria-label="분석기간 시작"></div>
       <span class="tilde">~</span>
       <div class="f"><label for="ledATo" class="lq-blank">&nbsp;</label><input id="ledATo" inputmode="numeric" maxlength="10" autocomplete="off" class="ldate" aria-label="분석기간 끝"></div>
-      <div class="f lapre"><label class="lq-blank">&nbsp;</label><div><button type="button" class="btn" data-pre="m">이번 달</button><button type="button" class="btn" data-pre="y">올해</button><button type="button" class="btn" data-pre="12">최근 12개월</button></div></div>
+      <div class="f lapre"><label class="lq-blank">&nbsp;</label><div><button type="button" class="btn" data-pre="d">오늘</button><button type="button" class="btn" data-pre="m">이번달</button><button type="button" class="btn" data-pre="pm">저번달</button><button type="button" class="btn" data-pre="y">올해</button><button type="button" class="btn" data-pre="12">최근 12개월</button></div></div>
       <button class="btn primary">분석</button>
     </form>
     <div id="ledKpi"></div>
@@ -5011,7 +5011,9 @@ $("ledSeg").addEventListener("click", e => { const b = e.target.closest("button"
 let ledA = { from: today().slice(0, 4) + "-01-01", to: today().slice(0, 4) + "-12-31" };
 function ledAPreset(p) {
   const t = today(), y = t.slice(0, 4), ym = t.slice(0, 7);
-  if (p === "m") ledA = { from: ym + "-01", to: ledMonthEnd(ym) };
+  if (p === "d") ledA = { from: t, to: t };
+  else if (p === "m") ledA = { from: ym + "-01", to: ledMonthEnd(ym) };
+  else if (p === "pm") { const d = parse(t), pm = iso(new Date(d.getFullYear(), d.getMonth() - 1, 1)).slice(0, 7); ledA = { from: pm + "-01", to: ledMonthEnd(pm) }; }
   else if (p === "y") ledA = { from: y + "-01-01", to: y + "-12-31" };
   else { const d = parse(t); const s = new Date(d.getFullYear(), d.getMonth() - 11, 1); ledA = { from: iso(s), to: ledMonthEnd(ym) }; }
   $("ledAFrom").value = ledA.from; $("ledATo").value = ledA.to; renderLedStats();

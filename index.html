@@ -203,7 +203,7 @@ body[data-solo] .chead{cursor:default}
   #tabs{display:none!important}
   body:not([data-home]) #backBtn{display:flex;order:99} /* 뒤로 단추는 머리줄 오른쪽 끝 */
   body:not([data-home]) #backTitle{display:block}
-  body:not([data-home]) claude-header>#sync{order:0;width:22px!important;margin-right:-6px} /* 동기화 점은 화면 이름 왼쪽 */
+  claude-header>#sync{order:0!important;width:22px!important;margin-right:-6px!important} /* 동기화 점은 화면 이름·날짜 왼쪽 */
   #brandImg,.brand{display:none} /* 휴대폰 첫 화면 머리줄은 아이콘·앱 이름 대신 오늘 날짜 */
   body[data-home] #homeDate{display:block}
 }
@@ -7234,15 +7234,13 @@ ldlg.addEventListener("close", () => renderSettings());
 $("themeBtn").addEventListener("click", () => setTimeout(renderSettings));
 /* 휴대폰 화면에서는 동기화 표시를 머리줄 안으로 옮겨 내용과 겹치지 않게 한다. */
 const mqPhone = matchMedia("(max-width:759px)");
-/* 메뉴 화면 안에서는 동기화 점을 화면 이름 왼쪽에 둔다(뒤로 단추는 오른쪽 끝). 첫 화면에서는 오른쪽 단추들 옆. */
+/* 휴대폰: 동기화 점은 머리줄 왼쪽 끝(화면 이름·첫 화면 날짜 왼쪽). 뒤로 단추는 오른쪽 끝. */
 function placeSync() {
   const el = $("sync");
   if (!mqPhone.matches) { if (el.parentNode !== document.body) document.body.insertBefore(el, $("notice")); return; }
-  if (document.body.hasAttribute("data-home")) { if (el.parentNode !== $("hright")) $("hright").prepend(el); }
-  else if (el.nextElementSibling !== $("backTitle")) $("backTitle").before(el);
+  if (el.nextElementSibling !== $("backTitle")) $("backTitle").before(el);
 }
 mqPhone.addEventListener("change", placeSync); placeSync();
-new MutationObserver(placeSync).observe(document.body, { attributes: true, attributeFilter: ["data-home"] });
 
 /* 전체 화면: 이 화면이 허락될 때만 버튼을 보여 준다.
    휴대폰·태블릿은 자동 전체 화면을 쓰지 않는다(화면을 누를 때마다 한 번 깜박이며 바뀌어서 꺼 달라고 함).
@@ -7261,6 +7259,9 @@ new MutationObserver(placeSync).observe(document.body, { attributes: true, attri
   /* 휴대폰·태블릿: 버튼 없이 늘 전체 화면. PC 브라우저: 버튼으로 켜고 끈다. */
   b.hidden = touch;
   let want = false;
+  /* 휴대폰·태블릿: 예전 판이 켜 둔 전체 화면이 남아 있으면 바로 끈다. */
+  const off = () => { if (touch && isOn()) try { (d.exitFullscreen || d.webkitExitFullscreen).call(d); } catch (e) {} };
+  off(); d.addEventListener("fullscreenchange", off); d.addEventListener("webkitfullscreenchange", off);
   if (!touch) try { want = localStorage.getItem(KEY) === "1"; } catch (e) {}
   const save = v => { want = v; try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} };
   const enter = () => { try { return Promise.resolve(req.call(d.documentElement, { navigationUI: "hide" })); } catch (e) { return Promise.reject(e); } };

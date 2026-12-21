@@ -38,10 +38,10 @@ h2{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
 .link{background:none;border:0;padding:0;color:var(--accent-ink);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* 메뉴별 파스텔 색: 일정 하늘, 할일 민트, 메모 레몬, 노리 라일락 */
-:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-econ:#a6e3dc;--c-econ-ink:#1c756c;--c-econ-wash:#e5f6f3;--c-car:#bcc6f7;--c-car-ink:#3d4fb0;--c-car-wash:#eceffd;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--c-set:#cfd5df;--c-set-ink:#4a5568;--c-set-wash:#f0f2f6;--on-pastel:#1f2535;--accent-ink:var(--accent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-car-ink:#bcc6f7;--c-car-wash:#232a47;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440;--c-set-ink:#cfd5df;--c-set-wash:#262b33}}
+:root{--c-sch:#a8d5f7;--c-sch-ink:#21679e;--c-sch-wash:#e7f3fd;--c-todo:#b4e6c8;--c-todo-ink:#26784b;--c-todo-wash:#e8f7ee;--c-note:#ffe39b;--c-note-ink:#876200;--c-note-wash:#fff6dc;--c-place:#ffc4a8;--c-place-ink:#a84a1c;--c-place-wash:#fff0e8;--c-led:#f7bfd6;--c-led-ink:#a8336a;--c-led-wash:#fdeaf2;--c-econ:#a6e3dc;--c-econ-ink:#1c756c;--c-econ-wash:#e5f6f3;--c-car:#bcc6f7;--c-car-ink:#3d4fb0;--c-car-wash:#eceffd;--c-nori:#d8c7f7;--c-nori-ink:#6a47b6;--c-nori-wash:#f2ecfd;--c-learn:#d3e89c;--c-learn-ink:#4f6d0c;--c-learn-wash:#f2f8e1;--c-set:#cfd5df;--c-set-ink:#4a5568;--c-set-wash:#f0f2f6;--on-pastel:#1f2535;--accent-ink:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-car-ink:#bcc6f7;--c-car-wash:#232a47;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440;--c-set-ink:#cfd5df;--c-set-wash:#262b33;--c-learn-ink:#d3e89c;--c-learn-wash:#263018}}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-car-ink:#bcc6f7;--c-car-wash:#232a47;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440;--c-set-ink:#cfd5df;--c-set-wash:#262b33}
+:root[data-theme="dark"]{--c-sch-ink:#a8d5f7;--c-sch-wash:#1d2e3d;--c-todo-ink:#b4e6c8;--c-todo-wash:#1b3326;--c-note-ink:#ffe39b;--c-note-wash:#3a3220;--c-place-ink:#ffc4a8;--c-place-wash:#3d2a20;--c-led-ink:#f7bfd6;--c-led-wash:#3d2230;--c-econ-ink:#a6e3dc;--c-econ-wash:#183531;--c-car-ink:#bcc6f7;--c-car-wash:#232a47;--c-nori-ink:#d8c7f7;--c-nori-wash:#2c2440;--c-set-ink:#cfd5df;--c-set-wash:#262b33;--c-learn-ink:#d3e89c;--c-learn-wash:#263018}
 body[data-view="schedule"],#viewNav [data-tab="schedule"],#tabs [data-tab="schedule"]{--accent:var(--c-sch);--accent-ink:var(--c-sch-ink);--wash:var(--c-sch-wash);--on-accent:var(--on-pastel)}
 body[data-view="todos"],#viewNav [data-tab="todos"],#tabs [data-tab="todos"]{--accent:var(--c-todo);--accent-ink:var(--c-todo-ink);--wash:var(--c-todo-wash);--on-accent:var(--on-pastel)}
 body[data-view="notes"],#viewNav [data-tab="notes"],#tabs [data-tab="notes"]{--accent:var(--c-note);--accent-ink:var(--c-note-ink);--wash:var(--c-note-wash);--on-accent:var(--on-pastel)}
@@ -50,6 +50,7 @@ body[data-view="ledger"],#viewNav [data-tab="ledger"],#tabs [data-tab="ledger"]{
 body[data-view="econ"],#viewNav [data-tab="econ"],#tabs [data-tab="econ"]{--accent:var(--c-econ);--accent-ink:var(--c-econ-ink);--wash:var(--c-econ-wash);--on-accent:var(--on-pastel)}
 body[data-view="settings"],#viewNav [data-tab="settings"],#tabs [data-tab="settings"]{--accent:var(--c-set);--accent-ink:var(--c-set-ink);--wash:var(--c-set-wash);--on-accent:var(--on-pastel)}
 body[data-view="car"],#viewNav [data-tab="car"],#tabs [data-tab="car"]{--accent:var(--c-car);--accent-ink:var(--c-car-ink);--wash:var(--c-car-wash);--on-accent:var(--on-pastel)}
+body[data-view="learn"],#viewNav [data-tab="learn"],#tabs [data-tab="learn"]{--accent:var(--c-learn);--accent-ink:var(--c-learn-ink);--wash:var(--c-learn-wash);--on-accent:var(--on-pastel)}
 #chat,#talkBtn,#tabs [data-tab="chat"],#viewNav [data-tab="chat"],#brainDlg,body[data-embed]{--accent:var(--c-nori);--accent-ink:var(--c-nori-ink);--wash:var(--c-nori-wash);--on-accent:var(--on-pastel)}
 #viewNav button[aria-current="true"],#tabs button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
 #tabs button[aria-current="true"]{border-top-color:var(--accent-ink)}
@@ -83,7 +84,7 @@ claude-header{display:flex;align-items:center;gap:12px;padding:10px 16px;min-hei
 #viewNav{display:flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
 #viewNav button{padding:5px 14px;border:0;border-radius:7px;background:none;font-weight:600;font-size:13.5px;color:var(--muted);cursor:pointer}
 #viewNav button[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
-body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger,body:not([data-view="econ"]) #econ,body:not([data-view="car"]) #car,body:not([data-view="settings"]) #settings{display:none!important}
+body:not([data-view="schedule"]) #plan,body:not([data-view="notes"]) #notes,body:not([data-view="todos"]) #todos,body:not([data-view="places"]) #places,body:not([data-view="ledger"]) #ledger,body:not([data-view="econ"]) #econ,body:not([data-view="car"]) #car,body:not([data-view="learn"]) #learn,body:not([data-view="settings"]) #settings{display:none!important}
 body[data-solo] #plan,body[data-solo] #todos,body[data-solo] #notes,body[data-solo] #places,body[data-solo] #ledger,body[data-solo] #econ,body[data-solo] #car,body[data-solo] #settings,body[data-solo] #tabs,body[data-solo] #viewNav,body[data-solo] #permWrap{display:none!important}
 body[data-solo] #app{grid-template-columns:minmax(0,1fr)}
 .chead>span{flex-wrap:wrap;justify-content:flex-end}
@@ -137,7 +138,7 @@ body[data-solo] .chead{cursor:default}
   <button type="button" class="btn" id="themeBtn" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">🌙</button>
   <div id="permWrap"><button type="button" class="btn" id="permBtn" aria-expanded="false" aria-controls="permPop" aria-label="설정" title="설정">⚙<span class="lbl"> 설정</span></button>
     <div id="permPop" role="dialog" aria-label="설정" hidden><div id="permList"></div></div></div>
-  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="brief" aria-current="false">브리핑</button><button type="button" data-tab="schedule" aria-current="true">일정 · 기념일</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="econ" aria-current="false">경제</button><button type="button" data-tab="chat" aria-current="false">대화하기</button><button type="button" data-tab="settings" aria-current="false">설정</button></nav>
+  <nav id="viewNav" aria-label="보기 전환"><button type="button" data-tab="brief" aria-current="false">브리핑</button><button type="button" data-tab="schedule" aria-current="true">일정 · 기념일</button><button type="button" data-tab="todos" aria-current="false">할일</button><button type="button" data-tab="notes" aria-current="false">메모</button><button type="button" data-tab="places" aria-current="false">위치</button><button type="button" data-tab="ledger" aria-current="false">가계부</button><button type="button" data-tab="econ" aria-current="false">경제</button><button type="button" data-tab="learn" aria-current="false">학습</button><button type="button" data-tab="chat" aria-current="false">대화하기</button><button type="button" data-tab="settings" aria-current="false">설정</button></nav>
   <button type="button" class="btn primary" id="talkBtn" aria-expanded="false">노리랑 대화하기</button>
   </div>
 </claude-header>
@@ -1464,6 +1465,72 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   #homeDate .hwx{font-size:14px}
 }
 </style>
+<style>
+/* ---------- 학습 (Daily English) ---------- */
+#learn{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:16px;width:100%;max-width:760px;justify-self:center}
+#learn>*{flex:none}
+#learn .nhead{margin-bottom:8px}
+#learn[data-set="e"]{--accent:#bcc6f7;--accent-ink:#3d4fb0;--wash:#eceffd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #learn[data-set="e"]{--accent-ink:#bcc6f7;--wash:#232a47}}
+:root[data-theme="dark"] #learn[data-set="e"]{--accent-ink:#bcc6f7;--wash:#232a47}
+#enSeg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);width:max-content;margin-bottom:12px}
+#enSeg button{padding:7px 18px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--muted);cursor:pointer}
+#enSeg button[aria-selected="true"]{background:var(--c-learn);color:var(--on-pastel)}
+#enHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px}
+#enHead .ey{font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+#enHead h2{font:500 26px/1.1 "Newsreader",Georgia,"Times New Roman",serif;margin:4px 0 0}
+#enNav{display:flex;align-items:center;gap:6px}
+#enNav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);color:var(--ink);font-size:17px;cursor:pointer}
+#enNav button:disabled{opacity:.35;cursor:default}
+#enDayLbl{min-width:72px;text-align:center;line-height:1.15}
+#enDayLbl b{display:block;font-size:14px}
+#enDayLbl small{font-size:11.5px;color:var(--muted)}
+#enTheme{font-size:13.5px;color:var(--muted);margin:0 0 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#enToday{border:1px solid var(--line);background:var(--sheet);color:var(--accent-ink);border-radius:999px;font-size:12px;font-weight:700;padding:4px 10px;cursor:pointer;white-space:nowrap}
+#enSet{display:flex;background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:10px}
+#enSet button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px;border-radius:999px;font-weight:600;cursor:pointer}
+#enSet button[aria-selected="true"]{background:var(--accent);color:var(--on-pastel)}
+#enTools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 12px;font-size:13px;color:var(--muted)}
+#enTools button{border:0;background:none;color:var(--accent-ink);font-weight:600;cursor:pointer;padding:4px 0}
+#enTools #enRate{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:3px 10px;color:var(--ink);font-weight:500}
+.encard{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:border-color .2s,transform .1s}
+.encard:active{transform:scale(.995)}
+.encard.open{border-color:var(--accent-ink)}
+.encard .en-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.encard .en-num{font-size:12px;color:var(--muted);width:18px}
+.encard .en-chip{font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--wash);padding:3px 10px;border-radius:999px}
+.encard .en-speak{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer;font-size:17px;display:grid;place-items:center}
+.encard .en-speak.playing{background:var(--accent);border-color:var(--accent);color:var(--on-pastel);animation:enPulse 1s ease-in-out infinite}
+@keyframes enPulse{50%{transform:scale(1.08)}}
+.encard .en-en{font:400 20px/1.45 "Newsreader",Georgia,"Times New Roman",serif}
+.encard .en-en b{font-weight:600;color:var(--accent-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.encard .en-reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.encard.open .en-reveal{grid-template-rows:1fr}
+.encard .en-reveal>div{overflow:hidden}
+.encard .en-ko{font-size:15px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.encard .en-mean{font-size:13px;color:var(--muted);margin-top:6px}
+.encard .en-mean strong{color:var(--ink);font-weight:600}
+.encard .en-gram{font-size:13.5px;line-height:1.6;background:var(--wash);border-radius:10px;padding:8px 12px;margin-top:10px}
+.encard .en-gram span{display:inline-block;font-size:11px;font-weight:700;color:var(--accent-ink);margin-right:8px;letter-spacing:.04em}
+.encard .en-prev{font:italic 13px/1.4 "Newsreader",Georgia,serif;color:var(--muted);margin-top:8px}
+#enHint{font-size:12px;color:var(--muted);text-align:center;margin:16px 0 8px;line-height:1.6}
+#enMsg{padding:30px 10px;text-align:center;color:var(--muted)}
+@media (max-width:759px){#learn{padding:14px 12px}#enSeg{width:auto}#enSeg button{flex:1}#learn > .nhead{display:none}}
+</style>
+<section id="learn" class="sheet" aria-label="학습" data-set="m">
+  <div class="nhead"><h1>학습</h1></div>
+  <div id="enSeg" role="tablist" aria-label="학습 과목"><button type="button" role="tab" aria-selected="true">📚 Daily English</button></div>
+  <div id="enHead">
+    <div><div class="ey" id="enEy">Morning set</div><h2>Daily English</h2></div>
+    <div id="enNav"><button type="button" id="enPrev" aria-label="이전 날">‹</button><div id="enDayLbl"><b id="enDay">Day 1</b><small id="enDate"></small></div><button type="button" id="enNext" aria-label="다음 날">›</button></div>
+  </div>
+  <p id="enTheme"><span id="enThemeT"></span><button type="button" id="enToday">최신</button></p>
+  <div id="enSet" role="tablist" aria-label="오전 / 저녁"><button type="button" role="tab" data-set="m" aria-selected="true">☀️ 오전</button><button type="button" role="tab" data-set="e" aria-selected="false">🌙 저녁</button></div>
+  <div id="enTools"><span id="enProg">0 / 10 확인</span><button type="button" id="enRate">속도 보통</button><button type="button" id="enAll">모두 뜻 보기</button></div>
+  <div id="enList"></div>
+  <p id="enMsg" hidden></p>
+  <p id="enHint">문장을 누르면 뜻과 문법 설명이 보여요 · 🔊 를 누르면 원어민 발음으로 읽어 줘요<br>소리가 안 나면 무음 모드(벨소리 스위치)와 미디어 볼륨을 확인해 주세요</p>
+</section>
 <section id="car" class="sheet" aria-label="차량">
   <div class="nhead"><h1>차량</h1><span style="margin-left:auto"></span><button type="button" class="btn primary" id="carAdd">+ 기록</button></div>
   <div id="carBar"><div id="carChips" role="tablist" aria-label="차량 고르기"></div><button type="button" class="btn" id="carNew">+ 차량 등록</button></div>
@@ -1535,7 +1602,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 }
 @media (max-width:759px){
   #app{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}
-  body:not([data-tab="chat"]) #chat,body[data-tab="chat"] #plan,body[data-tab="chat"] #notes,body[data-tab="chat"] #todos,body[data-tab="chat"] #places,body[data-tab="chat"] #ledger,body[data-tab="chat"] #econ,body[data-tab="chat"] #settings,body[data-tab="chat"] #car{display:none!important}
+  body:not([data-tab="chat"]) #chat,body[data-tab="chat"] #plan,body[data-tab="chat"] #notes,body[data-tab="chat"] #todos,body[data-tab="chat"] #places,body[data-tab="chat"] #ledger,body[data-tab="chat"] #econ,body[data-tab="chat"] #settings,body[data-tab="chat"] #car,body[data-tab="chat"] #learn{display:none!important}
   #todos{gap:10px}
   #todoNew,#todoCat,#todoForm #todoDue{font-size:16px}
   #todoScroll{padding:14px 12px}
@@ -1569,6 +1636,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
   <button type="button" data-tab="places" aria-current="false">위치</button>
   <button type="button" data-tab="ledger" aria-current="false">가계부</button>
   <button type="button" data-tab="econ" aria-current="false">경제</button>
+  <button type="button" data-tab="learn" aria-current="false">학습</button>
   <button type="button" data-tab="chat" aria-current="false">대화하기</button>
   <button type="button" data-tab="settings" aria-current="false">설정</button>
 </nav>
@@ -3224,6 +3292,7 @@ function setTab(tab) {
   if (tab === "ledger") renderLedger();
   if (tab === "econ") econEnter();
   if (tab === "car") renderCar();
+  if (tab === "learn") learnEnter(); else if (typeof enStop === "function") enStop();
   if (tab === "settings") { try { if (phoneMq.matches && wasView !== "settings") setSec = ""; renderPerm(); renderSettings(); } catch (e) {} }
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.tab === "chat") { openChat(); return; } setTab(b.dataset.tab); });
@@ -4192,12 +4261,169 @@ dbP.then(db => {
 });
 setEconMode(econMode);
 
+/* ---------- 학습 · Daily English ---------- */
+/* claude.ai 'Daily English' 페이지를 그대로 옮겼다(2026-12-21). 데이터는 learn/english.js(window.EN_DAYS)에 있고,
+   메뉴에 처음 들어올 때 읽어 온다. 날마다 새 Day가 그 파일 끝(@@NEXT_DAY@@ 위)에 붙는다. */
+let enDays = null, enLoadedOn = "", enLoading = null, enDay = -1, enSetMode = null, enOpened = new Set();
+let enRate = Number(LS.get("nori.enRate.v1", 0.9)) || 0.9;
+function enSeoul(o) { try { return new Intl.DateTimeFormat(o ? "en-US" : "en-CA", o || { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); } catch (e) { return null; } }
+function enToday() { return enSeoul() || iso(new Date()); }
+function enHour() { const h = enSeoul({ timeZone: "Asia/Seoul", hour: "2-digit", hourCycle: "h23" }); return h == null ? new Date().getHours() : Number(h); }
+/* 오늘 것이 있으면 오늘, 없으면 오늘 이전 가장 최근 날 */
+function enDefault() { const t = enToday(); let k = 0; (enDays || []).forEach((D, i) => { if (D.date <= t) k = i; }); return k; }
+function enLoad(force) {
+  if (enDays && !force) return Promise.resolve(enDays);
+  if (enLoading) return enLoading;
+  enLoading = new Promise((res, rej) => {
+    const sc = document.createElement("script");
+    sc.src = "learn/english.js?t=" + enToday();
+    sc.onload = () => {
+      sc.remove();
+      if (!Array.isArray(window.EN_DAYS) || !window.EN_DAYS.length) { enLoading = null; rej(new Error("empty")); return; }
+      enMore(window.EN_DAYS).catch(() => {}).then(() => { enLoading = null; enDays = enMerge(window.EN_DAYS); enLoadedOn = enToday(); res(enDays); });
+    };
+    sc.onerror = () => { sc.remove(); enLoading = null; rej(new Error("load")); };
+    document.head.append(sc);
+  });
+  return enLoading;
+}
+/* 2026-12-22부터 새 Day는 매일 아침 예약 작업이 learn-data 가지의 days/YYYY-MM-DD.json 한 파일씩으로 올린다.
+   목록은 GitHub API로 한 번 보고, 아직 없는 날만 받아 이 기기에 모아 둔다(nori.enMore.v1). */
+const EN_DAYS_API = "https://api.github.com/repos/devdong95-bit/nori-app/contents/days?ref=learn-data";
+const EN_DAYS_RAW = "https://raw.githubusercontent.com/devdong95-bit/nori-app/learn-data/days/";
+const enOk = D => D && /^\d{4}-\d{2}-\d{2}$/.test(D.date) && Array.isArray(D.words) && D.words.length && D.words.every(w => Array.isArray(w) && w.length >= 6);
+function enMerge(base) {
+  const m = new Map(base.map(D => [D.date, D]));
+  for (const D of LS.get("nori.enMore.v1", [])) if (enOk(D) && !m.has(D.date)) m.set(D.date, D);
+  return [...m.values()].sort((a, b) => a.date < b.date ? -1 : 1);
+}
+async function enMore(base) {
+  const have = new Set(base.map(D => D.date).concat(LS.get("nori.enMore.v1", []).map(D => D.date)));
+  const r = await fetch(EN_DAYS_API, { cache: "no-cache" }); if (!r.ok) return;
+  const names = (await r.json()).map(f => f.name).filter(n => /^\d{4}-\d{2}-\d{2}\.json$/.test(n) && !have.has(n.slice(0, 10)));
+  if (!names.length) return;
+  const got = (await Promise.all(names.map(n => fetch(EN_DAYS_RAW + n, { cache: "no-cache" }).then(x => x.ok ? x.json() : null).catch(() => null)))).filter(enOk);
+  if (got.length) LS.set("nori.enMore.v1", LS.get("nori.enMore.v1", []).concat(got));
+}
+function learnSub() {
+  if (!enDays) return "Daily English";
+  const D = enDays[enDefault()];
+  return "Daily English · Day " + (enDefault() + 1) + (D && D.theme ? " " + D.theme.split(" · ")[0] : "");
+}
+function learnEnter() {
+  if (!enSetMode) enSetMode = enHour() < 15 ? "m" : "e";
+  if (enDays && enLoadedOn !== enToday()) { enDays = null; } /* 날이 바뀌면 새 Day를 다시 확인 */
+  if (enDays) { enRender(); return; }
+  $("enMsg").hidden = false; $("enMsg").textContent = "불러오는 중…"; $("enList").textContent = "";
+  enLoad().then(() => { enDay = enDefault(); enOpened = new Set(); $("enMsg").hidden = true; enRender(); if (document.body.hasAttribute("data-home")) renderHome(); })
+    .catch(() => { $("enMsg").textContent = "학습 자료를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 열어 주세요."; });
+}
+
+/* 발음: 브라우저 음성 합성(영어 목소리). iOS는 터치 때 짧은 무음을 틀어야 소리가 난다. */
+const enSynth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+let enVoices = [], enUnlocked = false, enCur = null, enCurBtn = null, enWatch = null;
+function enLoadVoices() { if (enSynth) { try { enVoices = enSynth.getVoices() || []; } catch (e) {} } }
+if (enSynth) { enLoadVoices(); try { enSynth.addEventListener ? enSynth.addEventListener("voiceschanged", enLoadVoices) : (enSynth.onvoiceschanged = enLoadVoices); } catch (e) {} }
+function enVoice() {
+  if (!enVoices.length) enLoadVoices();
+  const en = enVoices.filter(v => /^en[-_]/i.test(v.lang) || /^en$/i.test(v.lang));
+  for (const n of ["Samantha", "Google US English", "Microsoft Aria", "Microsoft Jenny", "Alex", "Ava", "Allison", "Karen", "Daniel"]) { const v = en.find(v => v.name.indexOf(n) !== -1); if (v) return v; }
+  return en.find(v => /en[-_]US/i.test(v.lang) && v.localService) || en.find(v => /en[-_]US/i.test(v.lang)) || en[0] || null;
+}
+function enUnlock() {
+  if (enUnlocked) return; enUnlocked = true;
+  try { const a = new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="); a.volume = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+}
+function enPlaying(btn, on) { if (btn) { btn.classList.toggle("playing", on); btn.textContent = on ? "■" : "🔊"; } }
+function enHelp(text, unsupported) {
+  const gt = "https://translate.google.com/?sl=en&tl=ko&op=translate&text=" + encodeURIComponent(text);
+  toast(unsupported ? "이 브라우저에서는 음성 읽기가 안 돼요." : "소리가 안 나요? 무음 모드를 끄고 미디어 볼륨을 올린 뒤 다시 눌러 보세요.", "구글 번역에서 듣기", () => window.open(gt, "_blank", "noopener"));
+}
+function enStop() {
+  try { enSynth && enSynth.cancel(); } catch (e) {}
+  clearTimeout(enWatch); enPlaying(enCurBtn, false); enCur = null; enCurBtn = null;
+}
+function enSpeak(text, btn) {
+  enUnlock();
+  if (!enSynth || typeof SpeechSynthesisUtterance === "undefined") { enHelp(text, true); return; }
+  if (enCurBtn === btn && (enSynth.speaking || enSynth.pending)) { enStop(); return; } /* 같은 단추를 다시 누르면 멈춤 */
+  const go = () => {
+    const u = new SpeechSynthesisUtterance(text), v = enVoice();
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : "en-US"; u.rate = enRate; u.pitch = 1; u.volume = 1;
+    let started = false;
+    u.onstart = () => { started = true; clearTimeout(enWatch); enPlaying(btn, true); };
+    u.onend = u.onerror = ev => {
+      clearTimeout(enWatch); enPlaying(btn, false);
+      if (enCur === u) { enCur = null; enCurBtn = null; }
+      if (ev && ev.type === "error" && ev.error && ev.error !== "interrupted" && ev.error !== "canceled") enHelp(text, false);
+    };
+    enCur = u; enCurBtn = btn; /* 참조를 잡아 두어야 중간에 끊기지 않는다 */
+    try { enSynth.resume(); } catch (e) {}
+    enSynth.speak(u);
+    clearTimeout(enWatch);
+    enWatch = setTimeout(() => { if (!started && !enSynth.speaking) { enPlaying(btn, false); enHelp(text, false); } }, 3000);
+  };
+  if (enSynth.speaking || enSynth.pending) { enStop(); setTimeout(go, 120); } /* Chrome은 cancel 직후 speak를 버린다 */
+  else go();
+}
+
+const enEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const enMark = s => enEsc(s).replace(/\[(.+?)\]/g, "<b>$1</b>");
+const enPlain = s => String(s).replace(/[\[\]]/g, "");
+function enRender() {
+  enStop();
+  if (!enDays) return;
+  if (enDay < 0 || enDay >= enDays.length) enDay = enDefault();
+  const D = enDays[enDay], m = enSetMode === "m", root = $("learn");
+  root.dataset.set = enSetMode;
+  $("enEy").textContent = m ? "Morning set" : "Evening set · same words, new use";
+  $("enDay").textContent = "Day " + (enDay + 1);
+  $("enDate").textContent = D.date;
+  $("enThemeT").textContent = "주제: " + D.theme + (m ? "" : " — 같은 단어, 다른 상황");
+  for (const b of $("enSet").children) b.setAttribute("aria-selected", String(b.dataset.set === enSetMode));
+  $("enPrev").disabled = enDay === 0;
+  $("enNext").disabled = enDay === enDays.length - 1;
+  $("enToday").style.visibility = enDay === enDefault() ? "hidden" : "visible";
+  const list = $("enList"); list.textContent = "";
+  D.words.forEach((w, i) => {
+    const [word, meaning, mEn, mKo, eEn, eKo, gM, gE] = w;
+    const en = m ? mEn : eEn, ko = m ? mKo : eKo, gr = m ? gM : gE;
+    const card = document.createElement("div");
+    card.className = "encard" + (enOpened.has(i) ? " open" : "");
+    card.innerHTML = '<div class="en-top"><span class="en-num">' + (i + 1) + '</span><span class="en-chip">' + enEsc(word) + '</span><button type="button" class="en-speak" aria-label="발음 듣기">🔊</button></div>' +
+      '<div class="en-en">' + enMark(en) + '</div><div class="en-reveal"><div><div class="en-ko">' + enEsc(ko) + '</div>' +
+      '<div class="en-mean"><strong>' + enEsc(word) + '</strong> — ' + enEsc(meaning) + '</div>' +
+      (gr ? '<div class="en-gram"><span>문법</span>' + enEsc(gr) + '</div>' : "") +
+      (m ? "" : '<div class="en-prev">오전: ' + enEsc(enPlain(mEn)) + '</div>') + '</div></div>';
+    card.addEventListener("click", () => { enOpened.has(i) ? enOpened.delete(i) : enOpened.add(i); card.classList.toggle("open"); enProgress(); });
+    const btn = card.querySelector(".en-speak");
+    btn.addEventListener("click", e => { e.stopPropagation(); enSpeak(enPlain(en), btn); });
+    list.append(card);
+  });
+  enProgress(); enRateLbl();
+}
+function enProgress() {
+  const n = enDays ? enDays[enDay].words.length : 10;
+  $("enProg").textContent = enOpened.size + " / " + n + " 확인";
+  $("enAll").textContent = enOpened.size === n ? "모두 숨기기" : "모두 뜻 보기";
+}
+function enRateLbl() { $("enRate").textContent = enRate < 0.8 ? "속도 느리게" : "속도 보통"; }
+function enGo(n) { enDay = n; enOpened = new Set(); enRender(); }
+$("enSet").addEventListener("click", e => { const b = e.target.closest("button[data-set]"); if (!b) return; enSetMode = b.dataset.set; enOpened = new Set(); enRender(); });
+$("enPrev").onclick = () => { if (enDay > 0) enGo(enDay - 1); };
+$("enNext").onclick = () => { if (enDays && enDay < enDays.length - 1) enGo(enDay + 1); };
+$("enToday").onclick = () => enGo(enDefault());
+$("enRate").onclick = () => { enRate = enRate < 0.8 ? 0.9 : 0.7; LS.set("nori.enRate.v1", enRate); enRateLbl(); };
+$("enAll").onclick = () => { if (!enDays) return; const n = enDays[enDay].words.length; enOpened = enOpened.size === n ? new Set() : new Set([...Array(n).keys()]); enRender(); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) enStop(); });
+
 /* ---------- 휴대폰 첫 화면(메뉴 카드) ---------- */
 const phoneMq = matchMedia("(max-width:759px)");
 /* 첫 화면에서 뺀 메뉴(2026-12-20 사용자 요청: 차량 카드 지움). PC 메뉴에는 남는다. */
 const HOME_HIDE = ["car"];
 const HOME_TOP = "brief"; /* 맨 위 한 줄 전체 카드 */
-const HOME_ICON = { brief: "☀️", schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗", settings: "⚙️" };
+const HOME_ICON = { brief: "☀️", schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗", learn: "📚", settings: "⚙️" };
 let homePushed = false;
 function homeSub(tab) {
   try {
@@ -4208,6 +4434,7 @@ function homeSub(tab) {
     if (tab === "places") { const t = today(), n = [...places.values()].filter(p => p.at && iso(new Date(p.at)) === t).length; return n ? "오늘 기록 " + n + "곳" : "오늘 기록 없음"; }
     if (tab === "econ") return econSub();
     if (tab === "car") return carSub();
+    if (tab === "learn") return learnSub();
     if (tab === "chat") return "웹 검색 · 사진 · 분석";
     if (tab === "settings") return "연결 · 알림 · 잠금 · API";
   } catch (e) {}

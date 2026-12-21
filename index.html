@@ -4264,7 +4264,7 @@ setEconMode(econMode);
 /* ---------- 학습 · Daily English ---------- */
 /* claude.ai 'Daily English' 페이지를 그대로 옮겼다(2026-12-21). 데이터는 learn/english.js(window.EN_DAYS)에 있고,
    메뉴에 처음 들어올 때 읽어 온다. 날마다 새 Day가 그 파일 끝(@@NEXT_DAY@@ 위)에 붙는다. */
-let enDays = null, enLoading = null, enDay = -1, enSetMode = null, enOpened = new Set();
+let enDays = null, enLoadedOn = "", enLoading = null, enDay = -1, enSetMode = null, enOpened = new Set();
 let enRate = Number(LS.get("nori.enRate.v1", 0.9)) || 0.9;
 function enSeoul(o) { try { return new Intl.DateTimeFormat(o ? "en-US" : "en-CA", o || { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); } catch (e) { return null; } }
 function enToday() { return enSeoul() || iso(new Date()); }
@@ -4277,11 +4277,33 @@ function enLoad(force) {
   enLoading = new Promise((res, rej) => {
     const sc = document.createElement("script");
     sc.src = "learn/english.js?t=" + enToday();
-    sc.onload = () => { sc.remove(); enLoading = null; if (Array.isArray(window.EN_DAYS) && window.EN_DAYS.length) { enDays = window.EN_DAYS; res(enDays); } else rej(new Error("empty")); };
+    sc.onload = () => {
+      sc.remove();
+      if (!Array.isArray(window.EN_DAYS) || !window.EN_DAYS.length) { enLoading = null; rej(new Error("empty")); return; }
+      enMore(window.EN_DAYS).catch(() => {}).then(() => { enLoading = null; enDays = enMerge(window.EN_DAYS); enLoadedOn = enToday(); res(enDays); });
+    };
     sc.onerror = () => { sc.remove(); enLoading = null; rej(new Error("load")); };
     document.head.append(sc);
   });
   return enLoading;
+}
+/* 2026-12-22부터 새 Day는 매일 아침 예약 작업이 learn-data 가지의 days/YYYY-MM-DD.json 한 파일씩으로 올린다.
+   목록은 GitHub API로 한 번 보고, 아직 없는 날만 받아 이 기기에 모아 둔다(nori.enMore.v1). */
+const EN_DAYS_API = "https://api.github.com/repos/devdong95-bit/nori-app/contents/days?ref=learn-data";
+const EN_DAYS_RAW = "https://raw.githubusercontent.com/devdong95-bit/nori-app/learn-data/days/";
+const enOk = D => D && /^\d{4}-\d{2}-\d{2}$/.test(D.date) && Array.isArray(D.words) && D.words.length && D.words.every(w => Array.isArray(w) && w.length >= 6);
+function enMerge(base) {
+  const m = new Map(base.map(D => [D.date, D]));
+  for (const D of LS.get("nori.enMore.v1", [])) if (enOk(D) && !m.has(D.date)) m.set(D.date, D);
+  return [...m.values()].sort((a, b) => a.date < b.date ? -1 : 1);
+}
+async function enMore(base) {
+  const have = new Set(base.map(D => D.date).concat(LS.get("nori.enMore.v1", []).map(D => D.date)));
+  const r = await fetch(EN_DAYS_API, { cache: "no-cache" }); if (!r.ok) return;
+  const names = (await r.json()).map(f => f.name).filter(n => /^\d{4}-\d{2}-\d{2}\.json$/.test(n) && !have.has(n.slice(0, 10)));
+  if (!names.length) return;
+  const got = (await Promise.all(names.map(n => fetch(EN_DAYS_RAW + n, { cache: "no-cache" }).then(x => x.ok ? x.json() : null).catch(() => null)))).filter(enOk);
+  if (got.length) LS.set("nori.enMore.v1", LS.get("nori.enMore.v1", []).concat(got));
 }
 function learnSub() {
   if (!enDays) return "Daily English";
@@ -4290,6 +4312,7 @@ function learnSub() {
 }
 function learnEnter() {
   if (!enSetMode) enSetMode = enHour() < 15 ? "m" : "e";
+  if (enDays && enLoadedOn !== enToday()) { enDays = null; } /* 날이 바뀌면 새 Day를 다시 확인 */
   if (enDays) { enRender(); return; }
   $("enMsg").hidden = false; $("enMsg").textContent = "불러오는 중…"; $("enList").textContent = "";
   enLoad().then(() => { enDay = enDefault(); enOpened = new Set(); $("enMsg").hidden = true; enRender(); if (document.body.hasAttribute("data-home")) renderHome(); })

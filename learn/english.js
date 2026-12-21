@@ -1,7 +1,7 @@
 /* 노비서 학습 · Daily English 데이터 (claude.ai 'Daily English' 페이지에서 옮김, 2026-12-21).
    하루 = {date:"YYYY-MM-DD", theme:"주제", words:[10개]}
    단어 = [단어, 뜻, 오전 영어, 오전 한국어, 저녁 영어, 저녁 한국어, 오전 문법, 저녁 문법]. [대괄호] = 강조할 단어.
-   새 날은 아래 @@NEXT_DAY@@ 줄 바로 위에 날짜 순으로 붙인다. Day 번호는 순서로 매긴다. */
+   2026-12-22부터 새 날은 learn-data 가지의 days/YYYY-MM-DD.json(같은 모양의 하루 한 개)으로 올라오고, 앱이 합쳐서 날짜 순으로 Day 번호를 매긴다. */
 window.EN_DAYS = [
  {date:"2026-11-15", theme:"길 찾기 · 교통", words:[
   ["fare","요금(교통)","How much is the [fare] to downtown?","시내까지 요금이 얼마예요?","The taxi [fare] was higher than I expected.","택시 요금이 예상보다 비쌌어요.","How much is ~? = ~는 얼마예요? 가격을 묻는 기본 패턴","비교급 higher + than I expected = 예상했던 것보다 더 ~한"],

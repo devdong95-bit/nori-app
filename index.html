@@ -1899,6 +1899,16 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
     </div>
   </form>
 </dialog>
+<dialog id="noteAskDlg" role="alertdialog" aria-labelledby="noteAskHead" aria-describedby="noteAskMsg" style="width:min(340px,calc(100vw - 48px))">
+  <div style="display:flex;flex-direction:column;gap:12px;padding:18px">
+    <h2 id="noteAskHead" style="font:700 17px/1.3 var(--display);color:var(--ink)">작성 중인 메모가 있어요</h2>
+    <p id="noteAskMsg" style="font-size:14.5px;line-height:1.5">저장하지 않고 나가면 적은 내용이 사라집니다. 나갈까요?</p>
+    <div class="actions">
+      <button type="button" class="btn" id="noteAskLeave" style="color:var(--sun)">나가기</button>
+      <button type="button" class="btn primary" id="noteAskStay" autofocus>계속 작성</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="lockDlg" aria-labelledby="lockHead">
   <form id="lockForm" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
     <h2 id="lockHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">메모 · 가계부 잠금</h2>
@@ -4555,7 +4565,15 @@ function goHome() {
   $("home").scrollTop = 0;
 }
 $("backBtn").addEventListener("click", () => { if (homePushed) history.back(); else goHome(); });
-addEventListener("popstate", () => { homePushed = false; if (phoneMq.matches) goHome(); });
+addEventListener("popstate", () => {
+  homePushed = false;
+  /* 메모 창이 열려 있으면 첫 화면으로 가지 않고 메모 창만 닫는다(작성 중이면 먼저 묻는다). */
+  if (ndlg.open) {
+    try { history.pushState({ noriPage: 1 }, ""); homePushed = true; } catch (e) {}
+    leaveNote(); return;
+  }
+  if (phoneMq.matches) goHome();
+});
 $("themeBtn").addEventListener("click", () => setTimeout(renderHome));
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => setTimeout(renderHome));
 
@@ -5372,11 +5390,31 @@ function openNote(n, pre) {
   $("noteHead").textContent = n ? "메모 수정" : "새 메모";
   $("noteTitle").value = n ? n.title : pre && pre.title || ""; $("noteBody").value = n ? n.body : ""; $("notePin").checked = n ? n.pinned : false; $("noteCat").value = n ? n.cat : noteFilter || "";
   $("noteErr").hidden = true; $("noteDel").hidden = !n; renderNoteLinks();
+  noteBase = noteSnap();
   if (ndlg.showModal) ndlg.showModal(); else ndlg.setAttribute("open", "");
   /* 수정으로 열 때는 어느 칸에도 커서를 두지 않는다(휴대폰 키보드가 바로 뜨지 않게). 창 제목에만 포커스를 둔다. */
   if (n) { $("noteHead").tabIndex = -1; $("noteHead").focus({ preventScroll: true }); } else $("noteTitle").focus();
 }
-const closeNote = () => { if (ndlg.close) ndlg.close(); else ndlg.removeAttribute("open"); };
+const closeNote = () => { noteBase = null; if (askDlg.open) askDlg.close(); if (ndlg.close) ndlg.close(); else ndlg.removeAttribute("open"); };
+/* 작성 중 뒤로 가기: 창을 열었을 때와 내용이 달라졌으면 닫기 전에 묻는다. */
+const askDlg = $("noteAskDlg");
+let noteBase = null;                          // 창을 열었을 때의 내용. 닫혀 있거나 닫기로 정했으면 null
+const noteSnap = () => JSON.stringify([$("noteTitle").value, $("noteBody").value, $("noteCat").value, $("notePin").checked, noteEvDraft.map(r => r.k)]);
+const noteDirty = () => noteBase !== null && noteSnap() !== noteBase;
+const askLeaveNote = () => { if (!askDlg.open) askDlg.showModal(); };
+function leaveNote() { if (noteDirty()) askLeaveNote(); else closeNote(); }
+/* 안드로이드 뒤로 가기와 Esc는 cancel로 온다. */
+ndlg.addEventListener("cancel", e => { if (e.target === ndlg && noteDirty()) { e.preventDefault(); askLeaveNote(); } });
+/* 뒤로 가기를 잇달아 누르면 브라우저가 cancel을 막지 못하게 하고 닫는다. 적던 내용은 칸에 남아 있으니 다시 열고 묻는다. */
+ndlg.addEventListener("close", () => {
+  if (ndlg.open || !noteDirty()) return;
+  if (askDlg.open) askDlg.close();            // 확인 창이 다시 연 메모 창 뒤에 깔리지 않게
+  ndlg.showModal(); $("noteHead").tabIndex = -1; $("noteHead").focus({ preventScroll: true }); askLeaveNote();
+});
+$("noteAskStay").addEventListener("click", () => askDlg.close());
+$("noteAskLeave").addEventListener("click", closeNote);
+/* PC 브라우저의 뒤로 가기·새로고침·탭 닫기는 브라우저의 확인 창으로 묻는다. */
+addEventListener("beforeunload", e => { if (ndlg.open && noteDirty()) { e.preventDefault(); e.returnValue = ""; } });
 $("noteAdd").addEventListener("click", () => openNote(null));
 $("noteCancel").addEventListener("click", closeNote);
 $("noteForm").addEventListener("submit", async e => {

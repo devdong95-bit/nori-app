@@ -2481,7 +2481,32 @@ const bridge = (() => {
 
 /* ---------- Google 캘린더: 예전 커넥터와 같은 모양으로 감싼다 ---------- */
 const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Seoul"; } catch (e) { return "Asia/Seoul"; } })();
-const CAL = "https://www.googleapis.com/calendar/v3/calendars/primary/events";
+const CALS = "https://www.googleapis.com/calendar/v3/calendars/";
+const CAL = CALS + "primary/events";
+/* 기본 캘린더 말고도 구글에서 '표시'로 켜 둔 내 캘린더(예: 네이버에서 가져온 캘린더)를 같이 읽는다.
+   새 일정은 기본 캘린더에만 만들고, 수정·삭제는 그 일정이 있는 캘린더로 보낸다. */
+const calOf = new Map();
+const calUrl = gid => (calOf.has(gid) ? CALS + encodeURIComponent(calOf.get(gid)) + "/events" : CAL) + "/" + encodeURIComponent(gid);
+let calListP = null, calListAt = 0;
+function extraCals() {
+  if (!calListP || Date.now() - calListAt > 600000) {
+    calListAt = Date.now();
+    calListP = gapi("https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=writer&maxResults=250")
+      .then(r => ((r && r.items) || []).filter(c => c && c.id && !c.primary && c.selected && !c.hidden && !c.deleted).map(c => c.id))
+      .catch(e => { calListP = null; console.warn("calendarList", e); return []; });
+  }
+  return calListP;
+}
+async function listCal(url, qs, cap) {
+  const items = []; let tok = "", r = null;
+  do {
+    if (tok) qs.set("pageToken", tok);
+    r = await gapi(url + "?" + qs);
+    for (const g of (r && r.items) || []) items.push(g);
+    tok = r && r.nextPageToken;
+  } while (tok && items.length < cap);
+  return { items, more: !!tok, defaultReminders: (r && r.defaultReminders) || [] };
+}
 function calBody(i, patch) {
   const b = {};
   if (i.summary !== undefined) b.summary = i.summary;
@@ -2503,13 +2528,23 @@ const gcal = (() => {
     i = i || {};
     if (name === "list_events") {
       const qs = new URLSearchParams({ timeMin: new Date(i.startTime).toISOString(), timeMax: new Date(i.endTime).toISOString(), singleEvents: "true", orderBy: "startTime", maxResults: String(i.pageSize || 250), timeZone: TZ });
-      const r = await gapi(CAL + "?" + qs);
-      return { payload: { events: (r && r.items) || [], nextPageToken: r && r.nextPageToken, defaultReminders: (r && r.defaultReminders) || [] } };
+      const cap = 2500, main = await listCal(CAL, new URLSearchParams(qs), cap);
+      const events = main.items.slice(); let more = main.more;
+      for (const id of await extraCals()) {
+        try {
+          const x = await listCal(CALS + encodeURIComponent(id) + "/events", new URLSearchParams(qs), cap);
+          for (const g of x.items) { calOf.set(g.id, id); events.push(g); }
+          more = more || x.more;
+        } catch (e) { console.warn("list_events " + id, e); }
+      }
+      const k = g => (g.start && (g.start.dateTime || g.start.date)) || "";
+      if (events.length > main.items.length) events.sort((a, b) => (Date.parse(k(a)) || 0) - (Date.parse(k(b)) || 0));
+      return { payload: { events, nextPageToken: more ? "more" : undefined, defaultReminders: main.defaultReminders } };
     }
     if (name === "create_event") { const r = await gapi(CAL + "?sendUpdates=none", { method: "POST", json: calBody(i, false) }); return { payload: r }; }
-    if (name === "update_event") { const r = await gapi(CAL + "/" + encodeURIComponent(i.eventId) + "?sendUpdates=none", { method: "PATCH", json: calBody(i, true) }); return { payload: r }; }
+    if (name === "update_event") { const r = await gapi(calUrl(i.eventId) + "?sendUpdates=none", { method: "PATCH", json: calBody(i, true) }); return { payload: r }; }
     if (name === "delete_event") {
-      try { await gapi(CAL + "/" + encodeURIComponent(i.eventId) + "?sendUpdates=none", { method: "DELETE" }); }
+      try { await gapi(calUrl(i.eventId) + "?sendUpdates=none", { method: "DELETE" }); }
       catch (e) { if (e.code === "not_found") throw Object.assign({}, e, { message: "404 not found" }); throw e; }
       return { payload: { ok: true } };
     }

@@ -4431,7 +4431,8 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) enSto
 /* ---------- 휴대폰 첫 화면(메뉴 카드) ---------- */
 const phoneMq = matchMedia("(max-width:759px)");
 /* 첫 화면에서 뺀 메뉴(2026-12-20 사용자 요청: 차량 카드 지움). PC 메뉴에는 남는다. */
-const HOME_HIDE = ["car"];
+/* 가계부 카드도 뺌(2026-12-23 사용자 요청). 기록은 그대로이고, 휴대폰에서는 설정 > 가계부로 들어간다. */
+const HOME_HIDE = ["car", "ledger"];
 const HOME_TOP = "brief"; /* 맨 위 한 줄 전체 카드 */
 const HOME_ICON = { brief: "☀️", schedule: "📅", todos: "✅", notes: "📝", places: "📍", chat: "😈", money: "💰", budget: "💰", ledger: "💰", account: "💰", econ: "📈", car: "🚗", learn: "📚", settings: "⚙️" };
 let homePushed = false;

@@ -4463,7 +4463,7 @@ function renderHome() {
   const ord = homeOrder(), btns = [...$("tabs").querySelectorAll("button[data-tab]")];
   const rank = b => { const i = ord.indexOf(b.dataset.tab); return i < 0 ? 1000 + btns.indexOf(b) : i; };
   const top = btns.filter(b => b.dataset.tab === HOME_TOP);
-  $("homeTalk").querySelector("img").src = $("brandImg").src || drawIcon();
+  noriImg($("homeTalk").querySelector("img"));
   for (const tb of top.concat(btns.filter(b => b.dataset.tab !== HOME_TOP).sort((a, b) => rank(a) - rank(b)))) {
     const tab = tb.dataset.tab, cs = getComputedStyle(tb), name = tb.dataset.homeName || tb.textContent.trim();
     if (HOME_HIDE.includes(tab) || tab === "chat") continue; /* 대화하기는 떠 있는 단추 #homeTalk */
@@ -4471,7 +4471,7 @@ function renderHome() {
     b.type = "button"; b.className = tab === HOME_TOP ? "hcard wide" : "hcard"; b.dataset.tab = tab;
     for (const v of ["--accent", "--accent-ink", "--wash", "--on-accent"]) { const x = cs.getPropertyValue(v).trim(); if (x) b.style.setProperty(v, x); }
     const ic = document.createElement("span"); ic.className = "hi"; ic.setAttribute("aria-hidden", "true");
-    if (tab === "chat") { const im = document.createElement("img"); im.alt = ""; im.src = $("brandImg").src || drawIcon(); ic.append(im); ic.style.background = "none"; }
+    if (tab === "chat") { const im = document.createElement("img"); im.alt = ""; noriImg(im); ic.append(im); ic.style.background = "none"; }
     else ic.textContent = HOME_ICON[tab] || (/가계/.test(name) ? "💰" : "•");
     const t = document.createElement("b"); t.textContent = name;
     b.append(ic, t);
@@ -6680,7 +6680,7 @@ function renderBrief(b, text, state) {
   const box = $("bfBody"); box.textContent = "";
   $("bfDate").textContent = kDate(b.d) + (b.hol ? " · " + b.hol : "");
   const say = el("div", "bfsay");
-  const im = el("img"); im.alt = ""; im.src = $("brandImg").src || ""; say.append(im);
+  const im = el("img"); im.alt = ""; noriImg(im); say.append(im);
   const tx = el("div", "bftext");
   if (state === "loading") tx.append(el("p", "bfempty", "노리가 오늘 일을 정리하고 있어요…"));
   else if (text) tx.innerHTML = md(text);
@@ -7435,8 +7435,8 @@ $("mailAdd").addEventListener("click", async () => {
 });
 
 /* ---------- PC 앱 (Claude 데스크톱 앱에서 설치) ---------- */
-function drawIcon() {
-  /* 노리 캐릭터: 사악하지만 귀여운 꼬마 악당 */
+function drawIcon(face = "grin") {
+  /* 노리 캐릭터: 사악하지만 귀여운 꼬마 악당. face = NORI_FACES의 표정 이름(또는 눈 감은 "blink") */
   const c = document.createElement("canvas"); c.width = c.height = 256;
   const g = c.getContext("2d");
   const bg = g.createLinearGradient(0, 0, 0, 256); bg.addColorStop(0, "#3b2160"); bg.addColorStop(1, "#1d1030");
@@ -7453,29 +7453,69 @@ function drawIcon() {
   const body = g.createRadialGradient(108, 120, 18, 128, 156, 112); body.addColorStop(0, "#b893f0"); body.addColorStop(1, "#7e55c9");
   g.fillStyle = body; g.beginPath(); g.ellipse(128, 158, 94, 84, 0, 0, 7); g.fill();
   g.fillStyle = "#6a44b3"; g.beginPath(); g.ellipse(94, 236, 20, 10, 0, 0, 7); g.ellipse(162, 236, 20, 10, 0, 0, 7); g.fill();
-  // 큰 눈 (붉은 눈동자 + 반짝임)
-  for (const x of [96, 160]) {
+  const INK = "#2a1340", line = (w, ...ps) => { g.strokeStyle = INK; g.lineWidth = w; g.beginPath(); for (const p of ps) { g.moveTo(p[0], p[1]); if (p.length > 4) g.quadraticCurveTo(p[2], p[3], p[4], p[5]); else g.lineTo(p[2], p[3]); } g.stroke(); };
+  // 큰 눈 (붉은 눈동자 + 반짝임). dx·dy = 눈길, k = 눈동자 크기
+  const eye = (x, dx = 0, dy = 0, k = 1) => {
     g.fillStyle = "#fff"; g.beginPath(); g.ellipse(x, 150, 21, 23, 0, 0, 7); g.fill();
-    g.fillStyle = "#e0263f"; g.beginPath(); g.ellipse(x + 2, 154, 13, 15, 0, 0, 7); g.fill();
-    g.fillStyle = "#2a0a12"; g.beginPath(); g.ellipse(x + 2, 156, 6, 9, 0, 0, 7); g.fill();
-    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + 7, 148, 4.5, 0, 7); g.arc(x - 2, 162, 2.2, 0, 7); g.fill();
-  }
+    g.fillStyle = "#e0263f"; g.beginPath(); g.ellipse(x + 2 + dx, 154 + dy, 13 * k, 15 * k, 0, 0, 7); g.fill();
+    g.fillStyle = "#2a0a12"; g.beginPath(); g.ellipse(x + 2 + dx, 156 + dy, 6 * k, 9 * k, 0, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + 7 + dx, 148 + dy, 4.5, 0, 7); g.fill(); g.beginPath(); g.arc(x - 2 + dx, 162 + dy, 2.2, 0, 7); g.fill();
+  };
+  const smileEye = x => line(8, [x - 19, 158, x, 128, x + 19, 158]);  // ^
+  const shutEye = x => line(8, [x - 19, 150, x, 168, x + 19, 150]);   // 감은 눈
+  const heartEye = x => { g.fillStyle = "#ff3f6e"; g.beginPath(); g.moveTo(x, 174); g.bezierCurveTo(x - 40, 148, x - 20, 118, x, 138); g.bezierCurveTo(x + 20, 118, x + 40, 148, x, 174); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(x - 9, 140, 4, 0, 7); g.fill(); };
   // 눈 위를 덮는 몸색 눈꺼풀 = 심술궂은 눈매
-  g.fillStyle = "#9c74e0";
-  g.beginPath(); g.moveTo(70, 118); g.lineTo(122, 140); g.lineTo(122, 120); g.lineTo(70, 112); g.closePath(); g.fill();
-  g.beginPath(); g.moveTo(186, 118); g.lineTo(134, 140); g.lineTo(134, 120); g.lineTo(186, 112); g.closePath(); g.fill();
-  // 눈썹
-  g.strokeStyle = "#2a1340"; g.lineWidth = 7;
-  g.beginPath(); g.moveTo(74, 120); g.lineTo(120, 138); g.stroke();
-  g.beginPath(); g.moveTo(182, 120); g.lineTo(136, 138); g.stroke();
+  const lids = () => {
+    g.fillStyle = "#9c74e0";
+    g.beginPath(); g.moveTo(70, 118); g.lineTo(122, 140); g.lineTo(122, 120); g.lineTo(70, 112); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(186, 118); g.lineTo(134, 140); g.lineTo(134, 120); g.lineTo(186, 112); g.closePath(); g.fill();
+  };
+  const evilBrows = () => line(7, [74, 120, 120, 138], [182, 120, 136, 138]);
+  const softBrows = (y = 116) => line(7, [78, y + 4, 94, y - 8, 112, y], [144, y, 162, y - 8, 178, y + 4]);
+  const sadBrows = () => line(7, [74, 128, 112, 112], [182, 128, 144, 112]);
+  const fang = (x, y) => { g.fillStyle = "#fff"; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 5, y + 11); g.lineTo(x + 9, y - 2); g.closePath(); g.fill(); };
+  const grin = () => { line(5, [108, 186, 132, 200, 152, 182]); fang(136, 192); };  // 씨익 웃는 입 + 작은 송곳니
+  const laugh = () => { g.fillStyle = INK; g.beginPath(); g.moveTo(102, 182); g.quadraticCurveTo(128, 190, 154, 182); g.quadraticCurveTo(150, 216, 128, 216); g.quadraticCurveTo(106, 216, 102, 182); g.fill(); g.fillStyle = "#ff6b8a"; g.beginPath(); g.ellipse(128, 208, 13, 7, 0, 0, 7); g.fill(); fang(138, 187); };
   // 볼
   g.fillStyle = "rgba(255,110,150,.5)";
-  g.beginPath(); g.ellipse(70, 184, 14, 9, 0, 0, 7); g.ellipse(186, 184, 14, 9, 0, 0, 7); g.fill();
-  // 씨익 웃는 입 + 작은 송곳니
-  g.strokeStyle = "#2a1340"; g.lineWidth = 5;
-  g.beginPath(); g.moveTo(108, 186); g.quadraticCurveTo(132, 200, 152, 182); g.stroke();
-  g.fillStyle = "#fff"; g.beginPath(); g.moveTo(136, 192); g.lineTo(141, 203); g.lineTo(145, 190); g.closePath(); g.fill();
+  g.beginPath(); g.ellipse(70, 184, 14, 9, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(186, 184, 14, 9, 0, 0, 7); g.fill();
+  const L = 96, R = 160;
+  ({
+    grin() { eye(L); eye(R); lids(); evilBrows(); grin(); },
+    blink() { shutEye(L); shutEye(R); grin(); },
+    laugh() { smileEye(L); smileEye(R); softBrows(110); laugh(); },
+    wink() { eye(L); shutEye(R); softBrows(); grin(); },
+    wow() { eye(L, -2, -4, .7); eye(R, -2, -4, .7); softBrows(106); g.fillStyle = INK; g.beginPath(); g.ellipse(128, 200, 11, 14, 0, 0, 7); g.fill(); },
+    side() { eye(L, 7, -1); eye(R, 7, -1); lids(); evilBrows(); line(5, [116, 194, 138, 198, 154, 184]); },
+    love() { heartEye(L); heartEye(R); laugh(); },
+    angry() { eye(L, 0, 0, .8); eye(R, 0, 0, .8); lids(); line(10, [70, 114, 120, 140], [186, 114, 136, 140]); line(5, [108, 202, 128, 182, 148, 202]); fang(112, 197); },
+    sad() { eye(L, 0, 3, 1.1); eye(R, 0, 3, 1.1); sadBrows(); line(5, [114, 202, 128, 188, 142, 202]); g.fillStyle = "#8fd3ff"; g.beginPath(); g.moveTo(186, 160); g.quadraticCurveTo(202, 184, 186, 186); g.quadraticCurveTo(170, 184, 186, 160); g.fill(); },
+    tongue() { smileEye(L); eye(R); softBrows(); line(5, [106, 184, 128, 200, 150, 184]); g.fillStyle = "#ff6b8a"; g.beginPath(); g.moveTo(120, 193); g.lineTo(142, 191); g.quadraticCurveTo(146, 216, 132, 216); g.quadraticCurveTo(120, 216, 120, 193); g.fill(); },
+    sleepy() { shutEye(L); shutEye(R); g.fillStyle = INK; g.beginPath(); g.ellipse(128, 194, 8, 6, 0, 0, 7); g.fill(); g.fillStyle = "#e9dcff"; g.font = "bold 40px sans-serif"; g.fillText("z", 196, 104); g.font = "bold 28px sans-serif"; g.fillText("z", 218, 74); },
+  })[face]();
   return c.toDataURL("image/png");
+}
+/* 노리 표정: 화면에 있는 노리 그림(img[data-nori])이 몇 초마다 눈을 깜빡이고 다른 표정으로 바뀐다. */
+const NORI_FACES = ["grin", "laugh", "wink", "wow", "side", "love", "angry", "sad", "tongue", "sleepy"];
+const noriPic = {};
+let noriFace = "grin";
+const noriSrc = f => noriPic[f] || (noriPic[f] = drawIcon(f));
+function noriShow(f) { for (const im of document.querySelectorAll("img[data-nori]")) im.src = noriSrc(f); }
+function noriImg(im) { im.dataset.nori = ""; im.src = noriSrc(noriFace); return im; }
+function noriLive() {
+  const calm = matchMedia("(prefers-reduced-motion:reduce)");
+  /* 바뀌는 순간 빈 그림이 보이지 않게 미리 풀어 둔다. */
+  const ready = f => { const im = new Image(); im.src = noriSrc(f); return im.decode().catch(() => {}); };
+  const next = async () => {
+    if (!document.hidden) {
+      const pool = NORI_FACES.filter(f => f !== noriFace), f = pool[Math.floor(Math.random() * pool.length)];
+      await Promise.all([ready("blink"), ready(f)]);
+      if (!calm.matches) { noriShow("blink"); await new Promise(r => setTimeout(r, 130)); }
+      noriFace = f; noriShow(f);
+    }
+    setTimeout(next, 2500 + Math.random() * 1500);
+  };
+  setTimeout(next, 2500);
 }
 /* ---------- 설정 창: Google 연결, 동기화, 알림, 앱 설치, 백업 ---------- */
 let desk = null, deskNotify = false;
@@ -7702,7 +7742,7 @@ mqPhone.addEventListener("change", placeSync); placeSync();
   /* 자동 전체 화면은 끈다(2026-12-20, 화면 전환 때 깜박임). PC는 ⛶ 버튼으로만 켠다. */
   void auto;
 })();
-$("brandImg").src = drawIcon();
+noriImg($("brandImg")); noriLive();
 deskSetup();
 
 /* ---------- 채팅만 보기: 달력을 접고 노리 창만 남긴다. PC 앱에서는 창도 작게 줄인다. ---------- */

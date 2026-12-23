@@ -501,7 +501,31 @@ body[data-nokey] #ask,body[data-nokey] #examples{display:none!important}
 #noteLinks{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--paper);font-size:13.5px}
 #noteLinks::before{content:"링크 (누르면 새 창)";font-size:12px;color:var(--muted)}
 #noteLinks .nlink{color:var(--sat)}
-#noteDlg textarea{min-height:240px}
+/* 메모 창: 내용(제목·본문)과 속성(카테고리·일정·고정)을 나눈다. PC는 좌우로, 휴대폰은 화면 전체에 탭으로. */
+#noteDlg{width:min(1000px,calc(100vw - 32px));height:min(780px,calc(100% - 32px))}
+#noteForm{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) 270px;gap:12px 18px;height:100%;padding:18px}
+#noteForm>.ntop,#noteForm>#noteErr,#noteForm>.actions{grid-column:1/-1}
+.ntop{display:flex;align-items:center;gap:12px}
+.ntop h2{flex:none;font:700 18px/1.2 var(--display);color:var(--ink)}
+#noteSeg{display:none}
+.npane{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.npane[data-pane="props"]{padding-left:18px;border-left:1px solid var(--line);overflow:auto}
+.npane .ntl{display:flex;align-items:center;gap:10px}
+.npane .ntl label{flex:none;margin:0}
+.npane .ntl input{flex:1;min-width:0;font-weight:600}
+.npane .nbd{flex:1;min-height:0;display:flex;flex-direction:column}
+#noteBody{flex:1;min-height:0;resize:none;line-height:1.6}
+#noteLinks{flex:none;max-height:76px;overflow:auto}
+@media (max-width:759px){
+  #noteDlg{top:var(--nvt,0px);bottom:auto;width:100vw;max-width:none;height:var(--nvh,100dvh);max-height:none;margin:0;border:0;border-radius:0}
+  #noteForm{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+  #noteSeg{flex:1;min-width:0;display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:11px}
+  #noteSeg button{flex:1 1 0;min-width:0;padding:7px 8px;border:0;border-radius:8px;background:none;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  #noteSeg button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+  #noteSeg small{font-size:12px;font-weight:500}
+  .npane[data-pane="props"]{padding-left:0;border-left:0}
+  #noteForm[data-pane="body"] .npane[data-pane="props"],#noteForm[data-pane="props"] .npane[data-pane="body"]{display:none}
+}
 #noteHead:focus{outline:none}
 /* 메모 잠금 화면: 휴대폰 잠금 화면처럼 점 6개 + 숫자 패드. PC에서는 키보드로 바로 쳐도 된다. */
 #noteLock{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 12px;overflow:auto}
@@ -1897,13 +1921,20 @@ fieldset legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:600;color
   </form>
 </dialog>
 <dialog id="noteDlg" aria-labelledby="noteHead">
-  <form id="noteForm" novalidate style="display:flex;flex-direction:column;gap:12px;padding:18px">
-    <h2 id="noteHead" style="font:700 18px/1.2 var(--display);color:var(--ink)">새 메모</h2>
-    <div class="f"><label for="noteTitle" class="req">제목</label><input id="noteTitle" required maxlength="200" autocomplete="off"></div>
-    <div class="f"><label for="noteCat">카테고리</label><input id="noteCat" maxlength="30" list="noteCatOpts" autocomplete="off"><datalist id="noteCatOpts"></datalist></div>
-    <div class="f"><label for="noteBody">내용</label><textarea id="noteBody" rows="10" maxlength="20000"></textarea><div id="noteLinks" aria-label="메모 속 링크" hidden></div></div>
-    <div class="f lkbox" id="noteEvBox"></div>
-    <label class="check" for="notePin"><input id="notePin" type="checkbox">위에 고정</label>
+  <form id="noteForm" novalidate data-pane="body">
+    <div class="ntop">
+      <h2 id="noteHead">새 메모</h2>
+      <div id="noteSeg" role="tablist" aria-label="내용 / 속성"><button type="button" role="tab" data-pane="body" aria-selected="true">내용</button><button type="button" role="tab" data-pane="props" aria-selected="false">속성<small id="notePropSum"></small></button></div>
+    </div>
+    <div class="npane" data-pane="body">
+      <div class="f ntl"><label for="noteTitle" class="req">제목</label><input id="noteTitle" required maxlength="200" autocomplete="off"></div>
+      <div class="f nbd"><textarea id="noteBody" maxlength="20000" aria-label="내용" placeholder="내용"></textarea><div id="noteLinks" aria-label="메모 속 링크" hidden></div></div>
+    </div>
+    <div class="npane" data-pane="props">
+      <div class="f"><label for="noteCat">카테고리</label><input id="noteCat" maxlength="30" list="noteCatOpts" autocomplete="off"><datalist id="noteCatOpts"></datalist></div>
+      <label class="check" for="notePin"><input id="notePin" type="checkbox">위에 고정</label>
+      <div class="f lkbox" id="noteEvBox"></div>
+    </div>
     <p id="noteErr" role="alert" hidden style="color:var(--sun);font-size:13.5px"></p>
     <div class="actions">
       <button type="button" class="btn" id="noteDel" style="margin-right:auto;color:var(--sun)">삭제</button>
@@ -5184,7 +5215,7 @@ function unlockNotes() {
   if (noteDraft) {
     const d = noteDraft; noteDraft = null;
     openNote(d.editing && notes.get(d.editing.id) || d.editing);
-    $("noteTitle").value = d.title; $("noteBody").value = d.body; $("notePin").checked = d.pin; $("noteCat").value = d.cat; renderNoteLinks();
+    $("noteTitle").value = d.title; $("noteBody").value = d.body; $("notePin").checked = d.pin; $("noteCat").value = d.cat; renderNoteLinks(); paintNoteProps();
   }
 }
 const lkErr = t => { $("lkErr").textContent = t; $("lkErr").hidden = !t; };
@@ -5398,6 +5429,26 @@ function renderNotes() {
 $("noteSearch").addEventListener("input", renderNotes);
 const ndlg = $("noteDlg");
 let noteEditing = null;
+/* 내용 | 속성 탭(휴대폰). 속성 탭에는 지금 값을 짧게 적어 열지 않아도 보이게 한다. */
+function setNotePane(p) {
+  $("noteForm").dataset.pane = p;
+  for (const b of $("noteSeg").children) b.setAttribute("aria-selected", String(b.dataset.pane === p));
+}
+function paintNoteProps() {
+  const a = [$("noteCat").value.trim(), $("notePin").checked ? "📌" : "", noteEvDraft.length ? "📅" + noteEvDraft.length : ""].filter(Boolean);
+  $("notePropSum").textContent = a.length ? " · " + a.join(" ") : "";
+}
+$("noteSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setNotePane(b.dataset.pane); });
+$("noteCat").addEventListener("input", paintNoteProps);
+$("notePin").addEventListener("change", paintNoteProps);
+/* 휴대폰 키보드가 올라오면 남은 화면에 맞춰 줄여, 본문과 저장 버튼이 키보드에 가리지 않게 한다. */
+if (window.visualViewport) {
+  const vv = window.visualViewport, fit = () => {
+    if (vv.scale > 1.01) return;               // 손가락으로 확대한 때는 그대로 둔다
+    ndlg.style.setProperty("--nvh", vv.height + "px"); ndlg.style.setProperty("--nvt", vv.offsetTop + "px");
+  };
+  vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
+}
 function openNote(n, pre) {
   if (noteLocked()) { setTab("notes"); return; }
   noteEditing = n || null;
@@ -5406,6 +5457,7 @@ function openNote(n, pre) {
   $("noteHead").textContent = n ? "메모 수정" : "새 메모";
   $("noteTitle").value = n ? n.title : pre && pre.title || ""; $("noteBody").value = n ? n.body : ""; $("notePin").checked = n ? n.pinned : false; $("noteCat").value = n ? n.cat : noteFilter || "";
   $("noteErr").hidden = true; $("noteDel").hidden = !n; renderNoteLinks();
+  setNotePane("body"); paintNoteProps();
   noteBase = noteSnap();
   if (ndlg.showModal) ndlg.showModal(); else ndlg.setAttribute("open", "");
   /* 수정으로 열 때는 어느 칸에도 커서를 두지 않는다(휴대폰 키보드가 바로 뜨지 않게). 창 제목에만 포커스를 둔다. */
@@ -5436,7 +5488,7 @@ $("noteCancel").addEventListener("click", closeNote);
 $("noteForm").addEventListener("submit", async e => {
   e.preventDefault();
   let n;
-  if (!$("noteTitle").value.trim()) { $("noteErr").textContent = "제목을 적어 주세요."; $("noteErr").hidden = false; $("noteTitle").focus(); return; }
+  if (!$("noteTitle").value.trim()) { $("noteErr").textContent = "제목을 적어 주세요."; $("noteErr").hidden = false; setNotePane("body"); $("noteTitle").focus(); return; }
   try { n = buildNote(noteEditing, { title: $("noteTitle").value, body: $("noteBody").value, pinned: $("notePin").checked, category: $("noteCat").value, ev: noteEvDraft }); }
   catch (x) { $("noteErr").textContent = x.message; $("noteErr").hidden = false; return; }
   closeNote(); await commitNote(n);
@@ -7309,7 +7361,7 @@ async function jumpToEvent(r) {
   if (e) openEvent(e); else toast("그 일정을 찾지 못했어요. 지워졌거나 날짜가 바뀌었을 수 있어요.");
 }
 function paintNoteEv() {
-  const box = $("noteEvBox"); box.textContent = "";
+  const box = $("noteEvBox"); box.textContent = ""; paintNoteProps();
   box.append(lkHead("연결된 일정", lkBtn(noteEvPick ? "닫기" : "+ 일정 연결", () => { noteEvPick = !noteEvPick; if (noteEvPick && !noteEvDay) noteEvDay = today(); paintNoteEv(); })));
   if (noteEvDraft.length) {
     const ul = el("ul", "lkl");

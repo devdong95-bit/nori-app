@@ -404,7 +404,7 @@ body[data-tab="chat"] #backBtn{--accent:var(--c-nori);--on-accent:var(--on-paste
 <style>
 #chat{display:flex;flex-direction:column;min-height:0}
 .chead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.chead h2{font:700 16px/1.2 var(--display);letter-spacing:0;color:var(--ink);white-space:nowrap}
+#chatNori{flex:none;width:56px;height:56px;border-radius:16px;pointer-events:none}
 #log{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:16px}
 .intro{color:var(--muted);font-size:14px}
 .msg{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -429,7 +429,16 @@ body[data-tab="chat"] #backBtn{--accent:var(--c-nori);--on-accent:var(--on-paste
 #aiKeyForm input{flex:1;min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font-size:14px}
 #aiKeyMsg:empty{display:none}
 body[data-nokey] #ask,body[data-nokey] #examples{display:none!important}
-#chat{position:relative}
+/* 목록 창(#convPanel)의 기준. PC에서는 떠 있는 창(position:fixed)이라 덮어쓰지 않는다. */
+@media (max-width:759px){#chat{position:relative}}
+#chatBtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px}
+/* 휴대폰: 목록·새 대화·배운 것은 맨 위 머리줄로 올리고, 대화 창 위에는 노리만 둔다. */
+@media (max-width:759px){
+  claude-header>#chatBtns{display:none;margin-left:auto;flex-wrap:nowrap;gap:10px;white-space:nowrap;font-size:14px;--accent-ink:var(--c-nori-ink)}
+  body[data-tab="chat"]:not([data-home]) claude-header>#chatBtns{display:flex}
+  .chead{justify-content:center;padding:10px 16px}
+  #chatNori{width:72px;height:72px;border-radius:20px}
+}
 .msg.bot{white-space:normal;max-width:94%;line-height:1.55}
 .msg.bot .md>*:first-child{margin-top:0}.msg.bot .md>*:last-child{margin-bottom:0}
 .md p{margin:0 0 8px}.md h3,.md h4,.md h5{margin:10px 0 6px;font-size:15px;line-height:1.35}
@@ -460,7 +469,7 @@ body[data-nokey] #ask,body[data-nokey] #examples{display:none!important}
 #attachRow .achip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #attachRow .achip button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px}
 #attachBtn{padding:8px 10px;flex:none}
-#convPanel{position:absolute;inset:52px 0 0 0;z-index:3;background:var(--sheet);display:flex;flex-direction:column;border-top:1px solid var(--line)}
+#convPanel{position:absolute;inset:0;z-index:3;background:var(--sheet);display:flex;flex-direction:column;border-top:1px solid var(--line)}
 #convPanel[hidden]{display:none}
 .cvhead{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}.cvhead b{flex:1}
 #convList{flex:1;overflow:auto;padding:6px 0}
@@ -1553,7 +1562,7 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 </section>
 
 <aside id="chat" class="sheet" aria-label="노리와 대화하기">
-  <div class="chead"><h2>노리와 대화하기</h2><span style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px"><button type="button" class="link" id="soloBtn">채팅만 보기</button><button type="button" class="link" id="convBtn">목록</button><button type="button" class="link" id="clearChat">+ 새 대화</button><button type="button" class="link" id="brainBtn">배운 것</button><button type="button" class="link" id="chatClose" aria-label="노리 창 닫기">닫기 ✕</button></span></div>
+  <div class="chead"><img id="chatNori" alt=""><span id="chatBtns"><button type="button" class="link" id="soloBtn">채팅만 보기</button><button type="button" class="link" id="convBtn">목록</button><button type="button" class="link" id="clearChat">+ 새 대화</button><button type="button" class="link" id="brainBtn">배운 것</button><button type="button" class="link" id="chatClose" aria-label="노리 창 닫기">닫기 ✕</button></span></div>
   <div id="convPanel" hidden><div class="cvhead"><b>대화 목록</b><button type="button" class="link" id="convNew">+ 새 대화</button><button type="button" class="link" id="convClose">닫기</button></div><div id="convList"></div></div>
   <div id="log" aria-live="polite"></div>
   <div id="examples">
@@ -7491,6 +7500,7 @@ function drawIcon(face = "grin") {
     angry() { eye(L, 0, 0, .8); eye(R, 0, 0, .8); lids(); line(10, [70, 114, 120, 140], [186, 114, 136, 140]); line(5, [108, 202, 128, 182, 148, 202]); fang(112, 197); },
     sad() { eye(L, 0, 3, 1.1); eye(R, 0, 3, 1.1); sadBrows(); line(5, [114, 202, 128, 188, 142, 202]); g.fillStyle = "#8fd3ff"; g.beginPath(); g.moveTo(186, 160); g.quadraticCurveTo(202, 184, 186, 186); g.quadraticCurveTo(170, 184, 186, 160); g.fill(); },
     tongue() { smileEye(L); eye(R); softBrows(); line(5, [106, 184, 128, 200, 150, 184]); g.fillStyle = "#ff6b8a"; g.beginPath(); g.moveTo(120, 193); g.lineTo(142, 191); g.quadraticCurveTo(146, 216, 132, 216); g.quadraticCurveTo(120, 216, 120, 193); g.fill(); },
+    think() { eye(L, 4, -7); eye(R, 4, -7); line(7, [76, 122, 94, 112, 114, 120], [142, 110, 160, 98, 180, 108]); line(5, [116, 196, 128, 190, 144, 196]); },
     sleepy() { shutEye(L); shutEye(R); g.fillStyle = INK; g.beginPath(); g.ellipse(128, 194, 8, 6, 0, 0, 7); g.fill(); g.fillStyle = "#e9dcff"; g.font = "bold 40px sans-serif"; g.fillText("z", 196, 104); g.font = "bold 28px sans-serif"; g.fillText("z", 218, 74); },
   })[face]();
   return c.toDataURL("image/png");
@@ -7502,20 +7512,47 @@ let noriFace = "grin";
 const noriSrc = f => noriPic[f] || (noriPic[f] = drawIcon(f));
 function noriShow(f) { for (const im of document.querySelectorAll("img[data-nori]")) im.src = noriSrc(f); }
 function noriImg(im) { im.dataset.nori = ""; im.src = noriSrc(noriFace); return im; }
+/* 바뀌는 순간 빈 그림이 보이지 않게 미리 풀어 두고, 눈을 한 번 깜빡인 뒤 새 표정을 보인다. */
+let noriTurn = 0;
+const noriReady = f => { const im = new Image(); im.src = noriSrc(f); return im.decode().catch(() => {}); };
+async function noriGo(f) {
+  const t = ++noriTurn; noriFace = f;
+  await Promise.all([noriReady("blink"), noriReady(f)]);
+  if (t !== noriTurn) return;
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) { noriShow("blink"); await new Promise(r => setTimeout(r, 130)); if (t !== noriTurn) return; }
+  noriShow(f);
+}
+/* 대화 중에는 noriSet이 정한 표정을 ms 동안 지키고(그동안은 눈만 깜빡임), 지나면 다시 저절로 바뀐다. */
+let noriHold = 0;
+function noriSet(f, ms) { noriHold = Date.now() + ms; if (f !== noriFace) noriGo(f); }
 function noriLive() {
-  const calm = matchMedia("(prefers-reduced-motion:reduce)");
-  /* 바뀌는 순간 빈 그림이 보이지 않게 미리 풀어 둔다. */
-  const ready = f => { const im = new Image(); im.src = noriSrc(f); return im.decode().catch(() => {}); };
-  const next = async () => {
+  const next = () => {
     if (!document.hidden) {
-      const pool = NORI_FACES.filter(f => f !== noriFace), f = pool[Math.floor(Math.random() * pool.length)];
-      await Promise.all([ready("blink"), ready(f)]);
-      if (!calm.matches) { noriShow("blink"); await new Promise(r => setTimeout(r, 130)); }
-      noriFace = f; noriShow(f);
+      const pool = NORI_FACES.filter(f => f !== noriFace);
+      noriGo(Date.now() < noriHold ? noriFace : pool[Math.floor(Math.random() * pool.length)]);
     }
     setTimeout(next, 2500 + Math.random() * 1500);
   };
   setTimeout(next, 2500);
+}
+/* 글의 분위기에 맞는 표정. 맞는 말이 없으면 "". 위에서부터 먼저 맞는 것을 쓴다. */
+const NORI_MOODS = [
+  ["sad", /슬프|슬퍼|우울|힘들|힘드|속상|눈물|외로|아프|아파(?!트)|망했|실패|걱정|[ㅠㅜ]{1,}|😢|😭/],
+  ["angry", /화나|화났|화가 나|짜증|열받|빡치|빡쳐|싫어|미워|바보|멍청|😡|😠/],
+  ["sleepy", /졸려|졸리|졸음|피곤|잠이|잠들|잠 못|자야|잘 자|잘자|굿나잇|😴/],
+  ["love", /사랑|좋아해|고마워|고맙|감사|예쁘|예뻐|귀엽|귀여|최고야|최고다|잘했|데이트|❤|😍/],
+  ["laugh", /[ㅋㅎ]{2,}|웃긴|웃겨|신나|신난|재밌|재미있|농담|축하|생일|기념일|여행|놀러|합격|😂|😄/],
+  ["wow", /대박|헐|깜짝|놀라|놀랐|세상에|충격|급등|급락|정말\?|진짜\?|!{2,}|😮|😱/],
+  ["tongue", /맛집|맛있|배고|먹고|먹을|메뉴|간식|치킨|피자|커피|디저트|😋/],
+  ["side", /비밀|몰래|가계부|주식|주가|코스피|코스닥|환율|얼마|분석|비교|추천|왜 /],
+  ["wink", /등록|추가|저장|적어|메모|예약|알림|알려|부탁|해줘|해 줘/],
+];
+const noriMood = t => { const m = NORI_MOODS.find(x => x[1].test(t || "")); return m ? m[0] : ""; };
+/* 노리가 답에 붙이는 [표정:laugh] 표시를 읽고, 보이는 글에서는 뺀다(받는 중이라 덜 온 표시도 숨긴다). */
+function noriTag(t) {
+  let face = "";
+  const text = String(t || "").replace(/\[표정:\s*([a-z]*)\s*\][ \t]*\n?/g, (_, f) => { if (NORI_FACES.includes(f)) face = f; return ""; }).replace(/\[(표(정(:[ a-z]*)?)?)?$/, "");
+  return { text: text.trimStart(), face };
 }
 /* ---------- 설정 창: Google 연결, 동기화, 알림, 앱 설치, 백업 ---------- */
 let desk = null, deskNotify = false;
@@ -7742,7 +7779,12 @@ mqPhone.addEventListener("change", placeSync); placeSync();
   /* 자동 전체 화면은 끈다(2026-12-20, 화면 전환 때 깜박임). PC는 ⛶ 버튼으로만 켠다. */
   void auto;
 })();
-noriImg($("brandImg")); noriLive();
+noriImg($("brandImg")); noriImg($("chatNori")); noriLive();
+/* 화면 너비에 따라 대화 단추를 머리줄(휴대폰) 또는 노리 창(PC)에 둔다. */
+{
+  const mq = matchMedia("(max-width:759px)"), put = () => mq.matches ? $("hright").before($("chatBtns")) : document.querySelector("#chat .chead").append($("chatBtns"));
+  put(); mq.addEventListener("change", put);
+}
 deskSetup();
 
 /* ---------- 채팅만 보기: 달력을 접고 노리 창만 남긴다. PC 앱에서는 창도 작게 줄인다. ---------- */
@@ -8609,6 +8651,7 @@ function buildSystem() {
     "- 사용자가 사진이나 PDF를 보내면 내용을 꼼꼼히 읽는다. 영수증·청구서면 가계부에, 일정표·초대장이면 일정에, 목록이면 메모나 할일에 넣을지 판단하고, 무엇을 넣을지 분명하면 바로 넣고 아니면 되묻는다.",
     "- 이 대화의 앞부분 맥락(앞에서 말한 사람, 날짜, '그거', '아까 그 일정')을 이어서 이해한다. 앞 답에 붙은 [처리: ...]는 그때 실제로 한 작업과 id다.",
     "말투: 너는 뿔 달린 꼬마 악당 캐릭터다. 사악한 척하지만 귀엽다. '크크크', '이 노리님께 맡기거라', '흥, 이번만 특별히 도와주지' 같은 허세 섞인 악당 말투를 쓰고, 말끝을 살짝 귀엽게 늘이거나(예: '접수했다구~', '잊지 말라구!') 가끔 이모티콘 하나(😈)를 붙인다. 장난스러운 연기일 뿐이라 사용자를 진짜로 깎아내리거나 욕하지 않고, 일정 내용과 날짜, 시각은 정확하고 분명하게 전한다. 말투 때문에 답이 길어지지 않게 한두 마디 덧붙이는 정도로만 쓴다.",
+    "표정: 대화창 위에 네 얼굴이 보인다. 답의 맨 앞에 사용자의 말과 네 답의 분위기에 맞는 표정을 [표정:이름] 형식으로 꼭 하나 붙인다. 긴 답에서 분위기가 바뀌면 그 문단 앞에 하나 더 붙여도 된다. 이름: grin(씨익, 보통), laugh(기쁨·축하·웃김), wink(처리 완료·자신만만), wow(놀라운 사실), side(꿍꿍이·돈·분석), love(고마움·애정), angry(화남·투덜), sad(슬픔·위로·실패), tongue(장난·먹을 것), sleepy(피곤·잠). 이 표시는 화면에서 표정으로 바뀌고 글로는 보이지 않으니 표시에 대해 말하지 않는다.",
     "규칙:",
     "- 일정, 할일, 메모를 등록, 수정, 삭제할 때는 반드시 도구를 호출한다. 도구가 성공을 돌려준 것만 완료했다고 말한다.",
     "- 날짜는 YYYY-MM-DD, 시각은 24시간제 HH:MM으로 넘긴다. '내일', '다음 주 금요일' 같은 표현은 아래 날짜표로 계산한다.",
@@ -8986,27 +9029,35 @@ async function send(text, opts) {
   while (hist.length && hist[hist.length - 1].role === "user") hist.pop();
   const messages = [...hist, { role: "user", content }];
   ctl = new AbortController();
+  /* 표정: 물음의 분위기 → 생각하는 얼굴 → 답의 분위기 */
+  let said = false;
+  noriSet(noriMood(u.text) || "wow", 6e5);
+  const thinkT = setTimeout(() => { if (!said) noriSet("think", 6e5); }, 1500);
+  const hear = t => { const x = noriTag(t); msg.text = x.text; if (x.text || x.face) { said = true; noriSet(x.face || noriMood(x.text) || "grin", 6e5); } };
   const step = x => { if (!msg.steps.includes(x)) msg.steps.push(x); };
   try {
     const res = await claudeRun({
       system: buildSystem(), messages, tools: makeTools(msg), signal: ctl.signal, web: true,
       onEvent: ev => {
-        if (ev.type === "text") { msg.text = ev.text; msg.status = "쓰는 중"; }
+        if (ev.type === "text") { hear(ev.text); msg.status = "쓰는 중"; }
         else if (ev.type === "thinking") { msg.think = ev.text; if (!msg.text) msg.status = "생각하는 중"; }
         else if (ev.type === "web") {
+          said = true; noriSet("side", 6e5);
           if (ev.name === "web_search") { const q = String(ev.input.query || "").slice(0, 40); msg.status = "웹 검색: " + q; step("🔎 " + q); }
           else { let h = ""; try { h = new URL(ev.input.url).hostname; } catch (e) {} msg.status = "웹 페이지 읽는 중 " + h; step("📄 " + (h || "웹 페이지")); }
         }
-        else if (ev.type === "tool") { const k = TOOL_KO[ev.name] || ev.name; msg.status = k + " 중"; step("🛠 " + k); }
+        else if (ev.type === "tool") { const k = TOOL_KO[ev.name] || ev.name; said = true; noriSet("think", 6e5); msg.status = k + " 중"; step("🛠 " + k); }
         else if (ev.type === "sources") msg.srcs = ev.sources;
         liveUpdate();
       }
     });
-    msg.text = ((res && res.text) || msg.text || "").trim() || (msg.actions.length ? "처리했습니다." : "답을 받지 못했습니다. 다시 요청해 주세요.");
+    if (res && res.text) hear(res.text);
+    msg.text = (msg.text || "").trim() || (msg.actions.length ? "처리했습니다." : "답을 받지 못했습니다. 다시 요청해 주세요.");
     if (res && res.stop === "max_tokens") msg.text += "\n\n(답이 너무 길어 여기서 끊겼습니다. '계속'이라고 보내면 이어서 씁니다.)";
     if (res && res.sources && res.sources.length) msg.srcs = res.sources;
   } catch (e) {
-    const c = e && e.code, part = ((e && e.text) || msg.text || "").trim();
+    const c = e && e.code, part = (noriTag(e && e.text).text || msg.text || "").trim();
+    noriSet(ctl.signal.aborted ? "wow" : "sad", 6e5);
     if (e && e.sources && e.sources.length) msg.srcs = e.sources;
     if (ctl.signal.aborted) msg.text = part || "중지했습니다.";
     else if (c === "no_key") { msg.text = "Claude API 키가 없습니다. 아래에 키를 넣어 주세요."; aiKeyState(); }
@@ -9019,6 +9070,7 @@ async function send(text, opts) {
     else if (c === "rate_limited") msg.text = "요청이 많아 잠시 처리할 수 없습니다. 조금 뒤에 다시 시도해 주세요.";
     else msg.text = (part ? part + "\n\n" : "") + "요청을 끝까지 처리하지 못했습니다. 다시 시도해 주세요." + (e && e.message ? " (" + String(e.message).slice(0, 160) + ")" : "");
   }
+  clearTimeout(thinkT); noriSet(noriFace, 3e4); /* 답을 마친 표정은 30초 동안 남긴다 */
   msg.pending = false; delete msg.status; busy = false; ctl = null; liveMsg = null;
   /* 사흘에 한 번, 대화가 끝난 뒤 조용히 기록을 살펴 새 패턴을 배운다. */
   try { const last = Number(localStorage.getItem("hub.learned.v1")) || 0; if (Date.now() - last > 3 * 864e5 && events.size + todos.size + notes.size >= 8) learnFromData(true); } catch (e) {}
@@ -9037,6 +9089,9 @@ function regenerate() {
 const input = $("askInput");
 const fit = () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight + 2, 160) + "px"; };
 input.addEventListener("input", fit);
+/* 쓰는 동안에도 글의 분위기에 따라 표정이 바뀐다. */
+let moodT = 0;
+input.addEventListener("input", () => { clearTimeout(moodT); moodT = setTimeout(() => { if (!busy && input.value.trim()) noriSet(noriMood(input.value) || "grin", 15000); }, 300); });
 input.addEventListener("keydown", e => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); $("ask").requestSubmit(); }
 });

@@ -4653,10 +4653,12 @@ function renderTodos() {
   $("todoCount").textContent = open.length ? "남은 일 " + open.length + "개" + (late ? " · 기한 지남 " + late + "개" : "") : "";
 }
 $("miniAll").addEventListener("click", () => setTab("todos"));
+/* 추가한 뒤에는 할일 칸에 포커스를 두지 않는다(2026-12-23 사용자 요청: 휴대폰 키보드가 다시 뜨지 않게). */
+const blurIn = form => { if (form.contains(document.activeElement)) document.activeElement.blur(); };
 $("miniAdd").addEventListener("submit", async e => {
   e.preventDefault();
   let t; try { t = buildTodo(null, { title: $("miniNew").value }); } catch (x) { return; }
-  $("miniNew").value = ""; await commitTodo(t);
+  $("miniNew").value = ""; blurIn(e.currentTarget); await commitTodo(t);
 });
 $("todoForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -4666,7 +4668,7 @@ $("todoForm").addEventListener("submit", async e => {
   if (!noDue && !isDate($("todoDue").value)) { $("todoDue").setAttribute("data-bad", ""); toast("마감일을 넣거나 '마감일 없음'에 체크해 주세요."); $("todoDue").focus(); return; }
   try { t = buildTodo(null, { title: $("todoNew").value, due: noDue ? "" : $("todoDue").value, category: $("todoCat").value || todoFilter || "" }); } catch (x) { $("todoNew").focus(); return; }
   $("todoNew").value = ""; $("todoDue").value = ""; $("todoCat").value = ""; setNoDue("todoDue", "todoNoDue", false);
-  await commitTodo(t); $("todoNew").focus();
+  blurIn(e.currentTarget); await commitTodo(t);
 });
 const tdlg = $("todoDlg");
 let todoEditing = null;

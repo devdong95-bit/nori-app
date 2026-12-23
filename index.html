@@ -403,12 +403,11 @@ body[data-tab="chat"] #backBtn{--accent:var(--c-nori);--on-accent:var(--on-paste
 
 <style>
 #chat{display:flex;flex-direction:column;min-height:0}
-.chead{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
-/* 노리는 줄 하나를 다 차지하지 않고 대화 글 왼쪽에 떠 있다. 글은 그 오른쪽에서 흐른다. */
-#logRow{flex:1;min-height:130px;display:flex}
-#examples{min-height:0;overflow:auto} /* 창이 낮으면 예시가 줄어들어 노리와 겹치지 않는다 */
-#chatNori{flex:none;align-self:flex-start;width:52px;height:52px;margin:14px 0 0 10px;border-radius:15px;pointer-events:none}
-#log{flex:1;min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:16px 14px 16px 10px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line)}
+/* 노리는 대화 글 자리를 쓰지 않는다: 단추가 있는 맨 윗줄 왼쪽에만 둔다(휴대폰은 머리줄의 화면 이름 자리). */
+#chatNori{flex:none;width:44px;height:44px;border-radius:13px;pointer-events:none}
+#examples{min-height:0;overflow:auto} /* 창이 낮으면 예시가 줄어들어 입력 칸을 밀어내지 않는다 */
+#log{flex:1;min-height:110px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:16px}
 .intro{color:var(--muted);font-size:14px}
 .msg{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.user{align-self:flex-end;border-bottom-right-radius:4px;background:var(--ink);color:var(--sheet)}
@@ -440,6 +439,9 @@ body[data-nokey] #ask,body[data-nokey] #examples{display:none!important}
   claude-header>#chatBtns{display:none;margin-left:auto;flex-wrap:nowrap;gap:10px;white-space:nowrap;font-size:14px;--accent-ink:var(--c-nori-ink)}
   body[data-tab="chat"]:not([data-home]) claude-header>#chatBtns{display:flex}
   .chead{display:none}
+  claude-header>#chatNori{display:none;width:40px;height:40px;border-radius:12px;margin-left:4px}
+  body[data-tab="chat"]:not([data-home]) claude-header>#chatNori{display:block}
+  body[data-tab="chat"]:not([data-home]) #backTitle{display:none}
 }
 .msg.bot{white-space:normal;max-width:94%;line-height:1.55}
 .msg.bot .md>*:first-child{margin-top:0}.msg.bot .md>*:last-child{margin-bottom:0}
@@ -1564,9 +1566,9 @@ label.req,#ledSheet th.req{color:var(--sun)!important}
 </section>
 
 <aside id="chat" class="sheet" aria-label="노리와 대화하기">
-  <div class="chead"><span id="chatBtns"><button type="button" class="link" id="soloBtn">채팅만 보기</button><button type="button" class="link" id="convBtn">목록</button><button type="button" class="link" id="clearChat">+ 새 대화</button><button type="button" class="link" id="brainBtn">배운 것</button><button type="button" class="link" id="chatClose" aria-label="노리 창 닫기">닫기 ✕</button></span></div>
+  <div class="chead"><img id="chatNori" alt=""><span id="chatBtns"><button type="button" class="link" id="soloBtn">채팅만 보기</button><button type="button" class="link" id="convBtn">목록</button><button type="button" class="link" id="clearChat">+ 새 대화</button><button type="button" class="link" id="brainBtn">배운 것</button><button type="button" class="link" id="chatClose" aria-label="노리 창 닫기">닫기 ✕</button></span></div>
   <div id="convPanel" hidden><div class="cvhead"><b>대화 목록</b><button type="button" class="link" id="convNew">+ 새 대화</button><button type="button" class="link" id="convClose">닫기</button></div><div id="convList"></div></div>
-  <div id="logRow"><img id="chatNori" alt=""><div id="log" aria-live="polite"></div></div>
+  <div id="log" aria-live="polite"></div>
   <div id="examples">
     <span>예시를 누르면 입력창에 들어갑니다</span>
     <button type="button">내일 오후 3시 치과 예약 등록해줘</button>
@@ -7784,7 +7786,7 @@ mqPhone.addEventListener("change", placeSync); placeSync();
 noriImg($("brandImg")); noriImg($("chatNori")); noriLive();
 /* 화면 너비에 따라 대화 단추를 머리줄(휴대폰) 또는 노리 창(PC)에 둔다. */
 {
-  const mq = matchMedia("(max-width:759px)"), put = () => mq.matches ? $("hright").before($("chatBtns")) : document.querySelector("#chat .chead").append($("chatBtns"));
+  const mq = matchMedia("(max-width:759px)"), put = () => mq.matches ? $("hright").before($("chatNori"), $("chatBtns")) : document.querySelector("#chat .chead").append($("chatNori"), $("chatBtns"));
   put(); mq.addEventListener("change", put);
 }
 deskSetup();

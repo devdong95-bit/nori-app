@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-25",
+ "theme": "눈 오는 날 · 겨울 놀이",
+ "words": [
+  [
+   "shovel",
+   "삽 / 삽으로 치우다",
+   "I need to [shovel] the driveway before work.",
+   "출근 전에 집 앞 진입로 눈을 치워야 해요.",
+   "Do you have a [shovel] I can use in the garden?",
+   "정원에서 쓸 삽 하나 있어요?",
+   "need to + 동사원형 = ~해야 하다 · driveway = 집 앞 차량 진입로",
+   "a shovel (that) I can use = 내가 쓸 수 있는 삽 · 목적격 관계대명사 생략"
+  ],
+  [
+   "plow",
+   "제설하다 / 제설차",
+   "Have they [plowed] our street yet?",
+   "우리 동네 길 제설했나요?",
+   "I still have to [plow] through a pile of emails.",
+   "아직 쌓인 이메일을 꾸역꾸역 처리해야 해요.",
+   "Have + 주어 + 과거분사 ~ yet? = 벌써 ~했나요? · they = 담당 기관을 막연히 가리킴",
+   "plow through ~ = 많은 양을 힘들게 해치우다 · a pile of = 잔뜩 쌓인"
+  ],
+  [
+   "sled",
+   "썰매 / 썰매를 타다",
+   "Is there a good hill for [sledding] around here?",
+   "이 근처에 썰매 타기 좋은 언덕 있어요?",
+   "The kids took turns on the [sled].",
+   "아이들이 돌아가면서 썰매를 탔어요.",
+   "Is there ~? = ~가 있나요? · go sledding = 썰매 타러 가다",
+   "take turns = 번갈아 하다 · took은 take의 과거형"
+  ],
+  [
+   "bundle up",
+   "따뜻하게 껴입다",
+   "[Bundle up], it's really cold out there.",
+   "따뜻하게 입어요, 밖에 정말 추워요.",
+   "We [bundled up] in blankets and watched a movie.",
+   "담요를 둘둘 두르고 영화를 봤어요.",
+   "명령문은 동사원형으로 시작 · out there = 바깥에",
+   "bundle up in ~ = ~로 몸을 따뜻하게 감싸다 · and로 과거 동작 연결"
+  ],
+  [
+   "icy",
+   "얼음이 언 / 얼음장 같은",
+   "Watch your step, the sidewalk is [icy].",
+   "발밑 조심하세요, 인도가 얼었어요.",
+   "My feet are [icy], can I borrow some socks?",
+   "발이 얼음장 같은데 양말 좀 빌릴 수 있을까요?",
+   "Watch your step = 발밑 조심하세요 · ice + y = icy",
+   "Can I borrow ~? = ~ 빌릴 수 있을까요? · 빌려주는 쪽은 lend"
+  ],
+  [
+   "snowed in",
+   "눈에 갇힌",
+   "We're [snowed in], so I can't make it today.",
+   "눈 때문에 갇혀서 오늘은 못 가요.",
+   "We got [snowed in] at the cabin for two days.",
+   "산장에서 이틀 동안 눈에 갇혔어요.",
+   "be snowed in = 눈 때문에 못 나가다 · make it = (약속에) 가다",
+   "get + 과거분사 = ~하게 되다 · for + 기간 = ~ 동안"
+  ],
+  [
+   "mittens",
+   "벙어리장갑",
+   "I lost one of my [mittens] at the park.",
+   "공원에서 벙어리장갑 한 짝을 잃어버렸어요.",
+   "Use oven [mittens], the pan is still hot.",
+   "오븐 장갑 쓰세요, 팬이 아직 뜨거워요.",
+   "one of + 복수명사 = ~ 중 하나 · 손가락이 나뉜 장갑은 gloves",
+   "oven mittens = 오븐 장갑 · oven mitts라고도 함"
+  ],
+  [
+   "cozy",
+   "아늑한 / 포근한",
+   "Your place is so warm and [cozy].",
+   "집이 정말 따뜻하고 아늑하네요.",
+   "I just want to put on a [cozy] sweater and stay in.",
+   "그냥 포근한 스웨터 입고 집에 있고 싶어요.",
+   "your place = 당신 집 · so + 형용사 = 정말 ~한",
+   "put on = 입다(동작) · stay in = 나가지 않고 집에 있다"
+  ],
+  [
+   "melt",
+   "녹다 / 녹이다",
+   "The snow should [melt] by tomorrow.",
+   "내일쯤이면 눈이 녹을 거예요.",
+   "[Melt] the butter in a small pan first.",
+   "먼저 작은 팬에 버터를 녹이세요.",
+   "should + 동사원형 = 아마 ~할 것이다 · by = ~까지는",
+   "melt + 목적어 = ~를 녹이다 · 자동사와 타동사 모두 가능"
+  ],
+  [
+   "snowball",
+   "눈덩이 / 눈덩이처럼 커지다",
+   "Who wants to have a [snowball] fight?",
+   "눈싸움할 사람?",
+   "Small problems can [snowball] if you ignore them.",
+   "작은 문제도 무시하면 눈덩이처럼 커질 수 있어요.",
+   "have a snowball fight = 눈싸움하다 · Who wants to ~? = ~할 사람?",
+   "동사 snowball = 점점 불어나다 · if + 현재형 = ~하면"
+  ]
+ ]
+}

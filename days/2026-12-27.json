@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-27",
+ "theme": "새해 결심 · 습관 만들기",
+ "words": [
+  [
+   "resolution",
+   "새해 결심 / 해상도",
+   "Did you make any New Year's [resolutions]?",
+   "새해 결심 세운 거 있어요?",
+   "The [resolution] is too low, so the photo looks fuzzy.",
+   "해상도가 너무 낮아서 사진이 흐릿해 보여요.",
+   "make a resolution = 결심을 세우다 · any는 의문문에서 씀",
+   "too + 형용사 = 너무 ~한 · 화면이나 사진의 선명도를 말할 때도 씀"
+  ],
+  [
+   "stick to",
+   "(계획을) 꾸준히 지키다 / 고수하다",
+   "I'm trying to [stick to] my plan this time.",
+   "이번에는 계획을 꾸준히 지키려고 해요.",
+   "I'll [stick to] water, I'm driving tonight.",
+   "저는 그냥 물 마실게요, 오늘 밤에 운전하거든요.",
+   "try to + 동사원형 = ~하려고 노력하다 · this time = 이번에는",
+   "stick to + 음식·음료 = 다른 것 말고 ~만 먹다, 마시다"
+  ],
+  [
+   "give up",
+   "포기하다 / 끊다",
+   "Don't [give up], you're almost there.",
+   "포기하지 마세요, 거의 다 왔어요.",
+   "I [gave up] soda about a month ago.",
+   "한 달 전쯤에 탄산음료를 끊었어요.",
+   "almost there = 거의 다 된 · 응원할 때 자주 씀",
+   "give up + 명사/~ing = ~을 끊다 · ago는 과거형과 함께"
+  ],
+  [
+   "habit",
+   "습관 / 버릇",
+   "I want to get into the [habit] of reading.",
+   "책 읽는 습관을 들이고 싶어요.",
+   "Checking my phone at dinner is a bad [habit].",
+   "저녁 먹을 때 휴대폰 보는 건 나쁜 버릇이에요.",
+   "get into the habit of + ~ing = ~하는 습관을 들이다",
+   "동명사 주어 Checking은 단수 취급 · at dinner = 저녁 식사 때"
+  ],
+  [
+   "goal",
+   "목표 / 골, 득점",
+   "My [goal] is to save a little every month.",
+   "제 목표는 매달 조금씩 저축하는 거예요.",
+   "Our team scored the winning [goal] in the last minute.",
+   "우리 팀이 마지막 순간에 결승 골을 넣었어요.",
+   "My goal is to + 동사원형 = 제 목표는 ~하는 것이다",
+   "score a goal = 골을 넣다 · winning goal = 결승 골"
+  ],
+  [
+   "motivated",
+   "의욕이 있는",
+   "How do you stay [motivated]?",
+   "어떻게 의욕을 꾸준히 유지하세요?",
+   "We're looking for a [motivated] person to join our team.",
+   "저희 팀에 합류할 의욕 있는 분을 찾고 있어요.",
+   "stay + 형용사 = 계속 ~한 상태를 유지하다",
+   "look for = ~을 찾다 · 구인 공고에 자주 나오는 표현"
+  ],
+  [
+   "procrastinate",
+   "(할 일을) 미루다",
+   "I always [procrastinate] when it comes to exercise.",
+   "운동에 관해서라면 저는 늘 미뤄요.",
+   "Stop [procrastinating] and just send the email.",
+   "그만 미루고 그냥 이메일 보내세요.",
+   "when it comes to + 명사/~ing = ~에 관해서라면",
+   "stop + ~ing = ~하는 것을 멈추다 · just = 그냥, 일단"
+  ],
+  [
+   "progress",
+   "진전 / 발전",
+   "I'm finally making some [progress].",
+   "드디어 조금씩 나아지고 있어요.",
+   "Please keep quiet, there's a test in [progress].",
+   "조용히 해 주세요, 시험이 진행 중이에요.",
+   "make progress = 진전을 보이다 · progress는 셀 수 없는 명사",
+   "in progress = 진행 중인 · keep + 형용사 = ~한 상태를 유지하다"
+  ],
+  [
+   "streak",
+   "연속 기록 / 줄무늬 자국",
+   "I'm on a ten-day [streak] with my English app.",
+   "영어 앱을 열흘 연속으로 하고 있어요.",
+   "This cleaner leaves [streaks] on the windows.",
+   "이 세제는 창문에 줄무늬 자국을 남겨요.",
+   "on a ~ streak = ~ 연속으로 이어 가는 중인 · ten-day는 하이픈, 단수형",
+   "leave + 자국 = ~을 남기다 · 닦고 난 뒤 생긴 얼룩 줄"
+  ],
+  [
+   "slack off",
+   "게을러지다 / 농땡이 치다",
+   "I [slacked off] a bit over the holidays.",
+   "연휴 동안 좀 게을러졌어요.",
+   "No [slacking off], we still have boxes to unpack.",
+   "농땡이 치기 없어요, 아직 풀 상자가 남았어요.",
+   "a bit = 조금 · over the holidays = 연휴 동안",
+   "No + ~ing = ~하기 없기, ~ 금지 · have + 명사 + to ~ = ~할 것이 있다"
+  ]
+ ]
+}

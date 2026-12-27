@@ -1,13 +1,9 @@
 # 경제 메뉴가 읽는 econ.json과 공시(dart/)를 econ-data 가지(branch)에 올린다.
-# 한국 낮 시간(평일 9~16시)에는 20분마다, 그 밖에는 2시간마다.
+# 2026-12-27 경제 메뉴를 없애면서 예약 실행을 멈췄다. 되살리려면 on: 아래에
+#   schedule: [{ cron: "*/20 0-7 * * 1-5" }, { cron: "5 */2 * * *" }] 를 넣고 index.html의 ECON_OFF를 false로 바꾼다.
 name: 경제 지표 모으기
 on:
-  schedule:
-    - cron: "*/20 0-7 * * 1-5"
-    - cron: "5 */2 * * *"
   workflow_dispatch:
-  push:
-    paths: ["tools/*.mjs", ".github/workflows/econ.yml"]
 permissions:
   contents: write
 concurrency:

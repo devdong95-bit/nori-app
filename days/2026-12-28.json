@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-28",
+ "theme": "식물 키우기 · 정원 가꾸기",
+ "words": [
+  ["water", "물을 주다 / 군침이 돌다", "How often should I [water] this plant?", "이 식물은 물을 얼마나 자주 줘야 해요?", "That smell is making my mouth [water].", "그 냄새 때문에 군침이 도네요.", "How often should I ~? = 얼마나 자주 ~해야 하나요? · water가 동사로 쓰임", "make + 목적어 + 동사원형 = ~하게 만들다 · mouth waters = 군침이 돌다"],
+  ["soil", "흙 / 토양", "Let the [soil] dry out before you water it again.", "흙이 마른 다음에 다시 물을 주세요.", "Tomatoes grow really well in this [soil].", "이 토양에서는 토마토가 정말 잘 자라요.", "let + 목적어 + 동사원형 = ~하게 두다 · dry out = 바싹 마르다", "grow well = 잘 자라다 · 일반적인 사실은 현재형"],
+  ["pot", "화분 / 냄비, 주전자", "I think it needs a bigger [pot].", "더 큰 화분이 필요할 것 같아요.", "I just made a fresh [pot] of coffee.", "방금 커피 한 주전자를 새로 내렸어요.", "I think + 문장 = ~인 것 같아요 · 의견을 부드럽게 말할 때", "a pot of + 음료 = ~ 한 주전자 · just + 과거형 = 방금 ~했다"],
+  ["wilt", "시들다", "My basil is starting to [wilt].", "제 바질이 시들기 시작했어요.", "The lettuce [wilted] because I left it out overnight.", "상추를 밤새 밖에 뒀더니 시들었어요.", "start to + 동사원형 = ~하기 시작하다", "leave ~ out = 냉장고에 넣지 않고 밖에 두다 · overnight = 밤새"],
+  ["sunlight", "햇빛", "Does this one need direct [sunlight]?", "이건 직사광선이 필요한가요?", "This room gets a lot of [sunlight] in the morning.", "이 방은 아침에 햇빛이 많이 들어요.", "direct sunlight = 직사광선 · this one = 이것(앞의 식물을 가리킴)", "get sunlight = 햇빛이 들다 · sunlight는 셀 수 없는 명사"],
+  ["seed", "씨앗 / 씨", "When should I plant these [seeds]?", "이 씨앗은 언제 심어야 해요?", "Watch out, these grapes have [seeds].", "조심하세요, 이 포도는 씨가 있어요.", "When should I + 동사원형? = 언제 ~해야 하나요? · plant = 심다", "watch out = 조심해요 · 씨 없는 포도는 seedless grapes"],
+  ["bloom", "꽃이 피다 / 활짝 핀 상태", "It usually [blooms] in early spring.", "보통 초봄에 꽃이 펴요.", "Let's go while the cherry blossoms are in full [bloom].", "벚꽃이 활짝 피었을 때 가요.", "usually + 현재형 = 보통 ~하다 · early spring = 초봄", "in full bloom = 활짝 핀 · while + 문장 = ~하는 동안에"],
+  ["weed", "잡초 / 잡초를 뽑다", "The yard is full of [weeds].", "마당에 잡초가 가득해요.", "I spent all morning [weeding] the garden.", "오전 내내 정원에서 잡초를 뽑았어요.", "be full of + 명사 = ~로 가득하다", "spend + 시간 + ~ing = ~하는 데 시간을 보내다 · weed가 동사로 쓰임"],
+  ["root", "뿌리 / 응원하다", "Too much water can rot the [roots].", "물을 너무 많이 주면 뿌리가 썩을 수 있어요.", "Good luck tomorrow, I'm [rooting] for you!", "내일 잘해요, 응원할게요!", "too much + 셀 수 없는 명사 = 너무 많은 ~ · rot = 썩게 하다", "root for + 사람/팀 = ~을 응원하다 · 시험이나 면접 전에 자주 씀"],
+  ["sprout", "싹이 나다 / 새싹", "The seeds I planted last week are [sprouting].", "지난주에 심은 씨앗에서 싹이 나고 있어요.", "Can I get extra bean [sprouts] in my noodles?", "국수에 숙주 좀 더 넣어 주실 수 있어요?", "The seeds (that) I planted = 내가 심은 씨앗 · that 생략", "Can I get extra ~? = ~ 더 주실 수 있어요? · bean sprouts = 숙주, 콩나물"]
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-29",
+ "theme": "분실물 · 도난 신고",
+ "words": [
+  ["misplace", "어디 뒀는지 잊다", "I think I [misplaced] my room key.", "방 열쇠를 어디 뒀는지 모르겠어요.", "Sorry, I [misplaced] your number. Can you text it to me?", "미안해요, 번호 적어 둔 걸 어디 뒀는지 모르겠어요. 문자로 보내 줄래요?", "I think I + 과거형 = ~한 것 같아요 · lose보다 잠깐 못 찾는 느낌", "text + 물건 + to + 사람 = ~에게 문자로 보내다"],
+  ["steal", "훔치다 / 아주 싸게 산 물건", "Someone [stole] my bike last night.", "어젯밤에 누가 제 자전거를 훔쳐 갔어요.", "Twenty bucks for these boots? That's a [steal]!", "이 부츠가 20달러라고요? 거저네요!", "steal - stole - stolen · 누군지 모를 때 주어는 someone", "That's a steal = 거저나 다름없다 · bucks = 달러(구어)"],
+  ["wallet", "지갑", "Did anyone find a black [wallet]?", "혹시 검은색 지갑 보신 분 계세요?", "I left my [wallet] at home. Can you get this one?", "지갑을 집에 두고 왔어요. 이번엔 대신 내 줄래요?", "Did anyone + 동사원형? = 혹시 ~한 사람 있나요?", "leave ~ at home = ~을 집에 두고 오다 · get this one = 이번 것을 계산하다"],
+  ["report", "신고하다 / 보고서", "I'd like to [report] a theft.", "도난 신고를 하고 싶어요.", "I have to finish this [report] by five.", "이 보고서를 5시까지 끝내야 해요.", "I'd like to + 동사원형 = ~하고 싶어요(정중) · theft = 도난", "by + 시각 = ~까지(마감) · report가 명사로 쓰임"],
+  ["describe", "묘사하다, 설명하다", "Can you [describe] your bag for me?", "가방이 어떻게 생겼는지 설명해 주시겠어요?", "It's hard to [describe], but it tastes kind of nutty.", "설명하기 어려운데, 약간 고소한 맛이 나요.", "describe + 명사 = ~을 설명하다 · describe about이라고 하지 않음", "It's hard to + 동사원형 = ~하기 어렵다 · kind of = 약간"],
+  ["turn in", "(주운 물건을) 맡기다 / 제출하다", "Has anyone [turned in] a set of keys?", "혹시 열쇠 꾸러미 맡긴 분 있나요?", "Don't forget to [turn in] your timesheet today.", "오늘 근무 시간표 제출하는 거 잊지 마세요.", "Has anyone + 과거분사? = 혹시 ~한 사람 있나요? · a set of keys = 열쇠 꾸러미", "Don't forget to + 동사원형 = ~하는 것 잊지 마세요"],
+  ["claim", "(내 것이라고) 찾아가다 / 주장하다", "Where can I [claim] a lost item?", "분실물은 어디서 찾을 수 있어요?", "They [claim] it's the best pizza in town.", "그 집은 자기네 피자가 동네 최고라고 해요.", "Where can I + 동사원형? = 어디서 ~할 수 있나요? · baggage claim = 수하물 찾는 곳", "claim (that) + 문장 = ~라고 주장하다 · 사실인지는 모른다는 느낌"],
+  ["suspicious", "수상한 / 의심스러운", "I saw someone [suspicious] near the parking lot.", "주차장 근처에서 수상한 사람을 봤어요.", "This email looks [suspicious], so don't click the link.", "이 이메일 수상해 보이니까 링크 누르지 마세요.", "someone + 형용사 = ~한 사람 · 형용사가 뒤에 옴", "look + 형용사 = ~해 보이다 · so = 그러니까"],
+  ["witness", "목격자 / 목격하다", "Were there any [witnesses]?", "목격자가 있었나요?", "We [witnessed] an amazing sunset at the beach.", "해변에서 정말 멋진 노을을 봤어요.", "Were there any + 복수명사? = ~이 있었나요?", "witness가 동사로 쓰임 · see보다 특별한 장면을 직접 본 느낌"],
+  ["valuable", "귀중한 / 귀중품(복수형)", "Don't leave any [valuables] in the car.", "차 안에 귀중품을 두지 마세요.", "Thanks, that was really [valuable] advice.", "고마워요, 정말 값진 조언이었어요.", "leave + 물건 + in ~ = ~에 두고 가다 · valuables = 귀중품", "valuable + 명사 = 값진 ~ · advice는 셀 수 없어서 an을 붙이지 않음"]
+ ]
+}

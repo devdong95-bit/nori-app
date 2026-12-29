@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-30",
+ "theme": "패스트푸드 · 배달 주문",
+ "words": [
+  ["combo", "세트 메뉴 / 조합", "Can I get the number two [combo]?", "2번 세트로 주세요.", "Peanut butter and banana is a great [combo].", "땅콩버터랑 바나나는 정말 잘 어울리는 조합이에요.", "Can I get + 메뉴? = ~ 주세요 · 세트 메뉴는 set이 아니라 combo", "A and B를 한 가지 조합으로 보면 단수 is"],
+  ["drive-thru", "드라이브스루", "Is the [drive-thru] still open?", "드라이브스루 아직 하나요?", "This bank has a [drive-thru] ATM.", "이 은행에는 차에 탄 채 쓰는 ATM이 있어요.", "Is ~ still open? = ~ 아직 영업하나요?", "drive-thru + 명사 = 차에 탄 채 이용하는 ~ · thru = through"],
+  ["topping", "토핑, 위에 얹는 재료", "How much is each extra [topping]?", "토핑 추가는 하나에 얼마예요?", "What [toppings] do you want on your ice cream?", "아이스크림에 토핑 뭐 올릴래요?", "How much is ~? = ~은 얼마예요? · each + 단수명사", "What + 명사 + do you want? = 어떤 ~을 원해요?"],
+  ["crispy", "바삭한", "Can you make the fries extra [crispy]?", "감자튀김을 더 바삭하게 해 주실 수 있나요?", "I like my bacon [crispy], not chewy.", "저는 베이컨이 쫄깃한 것보다 바삭한 게 좋아요.", "make + 음식 + 형용사 = ~을 ...하게 만들다 · extra = 더, 특별히", "I like my + 음식 + 형용사 = 저는 ~이 ...한 게 좋아요"],
+  ["napkin", "냅킨", "Could I get some extra [napkins], please?", "냅킨 좀 더 주시겠어요?", "I wrote the address on a [napkin].", "냅킨에 주소를 적어 뒀어요.", "Could I get some extra + 명사? = ~ 좀 더 주시겠어요?", "write ~ on + 종이류 = ~에 적다 · write - wrote - written"],
+  ["straw", "빨대 / 한계(표현)", "Where are the [straws]?", "빨대는 어디 있어요?", "The app crashed again? That's the last [straw].", "앱이 또 꺼졌다고요? 이제 더는 못 참아요.", "Where are the + 복수명사? = ~은 어디 있어요?", "the last straw = 더는 못 참게 하는 마지막 일"],
+  ["lid", "뚜껑", "Can I get a [lid] for this cup?", "이 컵 뚜껑 하나 주시겠어요?", "Put the [lid] on and let it simmer.", "뚜껑을 덮고 약한 불에 끓이세요.", "a lid for ~ = ~에 맞는 뚜껑", "put ~ on = ~을 덮다, 씌우다 · let it + 동사원형 = ~하게 두다"],
+  ["doorstep", "문 앞", "Please leave the food on my [doorstep].", "음식은 문 앞에 놓아 주세요.", "We have a great park right on our [doorstep].", "바로 집 앞에 좋은 공원이 있어요.", "leave + 물건 + on ~ = ~에 놓아 두다 · 배달 메모에 자주 씀", "on one's doorstep = 집에서 아주 가까운 곳에"],
+  ["missing", "빠진, 없는 / 실종된", "One item is [missing] from my order.", "주문한 것 중에 하나가 빠졌어요.", "There's a button [missing] on this shirt.", "이 셔츠에 단추가 하나 없어요.", "be missing from ~ = ~에서 빠져 있다", "There's + 명사 + missing = ~이 하나 없다"],
+  ["substitute", "대신 바꾸다 / 대체하는 것", "Can I [substitute] a salad for the fries?", "감자튀김 대신 샐러드로 바꿀 수 있나요?", "Honey is a good [substitute] for sugar.", "꿀은 설탕 대신 쓰기 좋아요.", "substitute A for B = B 대신 A로 바꾸다 · 새로 받을 것이 A", "a substitute for ~ = ~을 대신하는 것 · 명사로 쓰임"]
+ ]
+}

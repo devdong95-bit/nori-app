@@ -1,0 +1,106 @@
+{
+ "date": "2026-12-31",
+ "theme": "연말 카운트다운 · 새해 인사",
+ "words": [
+  [
+   "countdown",
+   "카운트다운, 초읽기",
+   "What time does the [countdown] start?",
+   "카운트다운은 몇 시에 시작해요?",
+   "The [countdown] to my vacation is on.",
+   "제 휴가까지 남은 날을 세기 시작했어요.",
+   "What time does A start? = A는 몇 시에 시작해요? · 정해진 일정은 현재형",
+   "the countdown to A = A까지 남은 시간 세기 · be on = 진행 중이다"
+  ],
+  [
+   "fireworks",
+   "불꽃놀이",
+   "Where's a good spot to watch the [fireworks]?",
+   "불꽃놀이 보기 좋은 자리가 어디예요?",
+   "My dog hides whenever it hears [fireworks].",
+   "우리 강아지는 폭죽 소리만 들리면 숨어요.",
+   "a good spot to + 동사 = ~하기 좋은 자리 · 불꽃놀이는 보통 복수형",
+   "whenever + 주어 + 동사 = ~할 때마다"
+  ],
+  [
+   "midnight",
+   "자정, 밤 12시",
+   "Are you staying awake until [midnight]?",
+   "자정까지 안 자고 있을 거예요?",
+   "The last train leaves just before [midnight].",
+   "막차는 자정 직전에 떠나요.",
+   "Are you -ing? = ~할 거예요? · 가까운 계획을 묻는 진행형",
+   "just before A = A 직전에 · 시간표는 현재형으로 말함"
+  ],
+  [
+   "ring in",
+   "(새해를) 맞이하다",
+   "How are you [ringing in] the new year?",
+   "새해를 어떻게 맞이할 거예요?",
+   "We [rang in] her promotion with a nice dinner.",
+   "우리는 근사한 저녁으로 그분의 승진을 축하했어요.",
+   "ring in the new year = 새해를 맞이하다 · 종을 울려 맞던 데서 온 말",
+   "ring-rang-rung · with A = A로, A를 하면서"
+  ],
+  [
+   "crowd",
+   "인파, 사람들",
+   "Let's go early to beat the [crowd].",
+   "사람들 몰리기 전에 일찍 가요.",
+   "It's too [crowded] in here. Let's step outside.",
+   "여기 너무 붐비네요. 밖으로 나가요.",
+   "beat the crowd = 붐비기 전에 움직이다 · to + 동사 = ~하려고",
+   "crowded = 붐비는 · 장소가 붐빌 때 It's crowded"
+  ],
+  [
+   "champagne",
+   "샴페인",
+   "Would you like a glass of [champagne]?",
+   "샴페인 한 잔 드릴까요?",
+   "I'd rather have sparkling water than [champagne].",
+   "샴페인보다는 탄산수를 마실래요.",
+   "a glass of A = A 한 잔 · 셀 수 없는 음료는 잔으로 셈",
+   "would rather A than B = B보다 차라리 A 하겠다"
+  ],
+  [
+   "sober",
+   "술에 취하지 않은",
+   "I'm staying [sober] tonight, so I can drive.",
+   "오늘 밤은 술을 안 마실 거라 제가 운전할 수 있어요.",
+   "He's been [sober] for two years now.",
+   "그분은 술을 끊은 지 이제 2년 됐어요.",
+   "stay + 형용사 = ~한 상태를 유지하다",
+   "have been A for + 기간 = ~째 A한 상태다 · 여기서 sober는 술을 끊은"
+  ],
+  [
+   "look back on",
+   "되돌아보다",
+   "I like to [look back on] the year with my family.",
+   "저는 가족과 함께 한 해를 되돌아보는 걸 좋아해요.",
+   "Someday we'll [look back on] this and laugh.",
+   "언젠가는 이 일을 떠올리며 웃을 거예요.",
+   "look back on A = A를 되돌아보다 · on 뒤에 대상",
+   "look back on this and laugh = 나중에 웃으며 떠올리다 · 힘든 일을 위로할 때"
+  ],
+  [
+   "wish",
+   "빌다, 바라다 / 소원",
+   "I [wish] you all the best in the new year.",
+   "새해에 좋은 일만 가득하길 바라요.",
+   "I [wish] I had more time to talk.",
+   "이야기할 시간이 더 있으면 좋을 텐데요.",
+   "wish + 사람 + 명사 = ~에게 ~을 빌어 주다 · 새해 인사에 자주 씀",
+   "I wish + 과거형 = ~라면 좋을 텐데 · 현재 사실의 반대"
+  ],
+  [
+   "fresh start",
+   "새로운 출발",
+   "The new year feels like a [fresh start].",
+   "새해는 새로운 출발처럼 느껴져요.",
+   "She moved to a new city for a [fresh start].",
+   "그분은 새 출발을 하려고 다른 도시로 이사했어요.",
+   "feel like + 명사 = ~처럼 느껴지다",
+   "for a fresh start = 새 출발을 위해 · for + 명사로 목적을 나타냄"
+  ]
+ ]
+}

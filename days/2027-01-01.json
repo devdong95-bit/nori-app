@@ -1,0 +1,106 @@
+{
+ "date": "2027-01-01",
+ "theme": "새해 첫날 · 브런치 식당",
+ "words": [
+  [
+   "brunch",
+   "브런치, 아침 겸 점심",
+   "Do you serve [brunch] on New Year's Day?",
+   "새해 첫날에도 브런치 하세요?",
+   "Let's do [brunch] sometime next week.",
+   "다음 주쯤 같이 브런치 먹어요.",
+   "Do you serve A? = A 파나요? · 식당에 메뉴나 시간대를 물을 때",
+   "do brunch = 브런치를 먹다 · 약속을 가볍게 제안할 때 do lunch처럼 씀"
+  ],
+  [
+   "waitlist",
+   "대기자 명단",
+   "Can you put us on the [waitlist]?",
+   "대기자 명단에 올려 주실래요?",
+   "I got [waitlisted] for the yoga class.",
+   "요가 수업 대기자로 올라갔어요.",
+   "put A on the waitlist = A를 대기 명단에 올리다",
+   "get waitlisted = 대기자 명단에 오르다 · waitlist는 동사로도 씀"
+  ],
+  [
+   "party",
+   "일행 / 파티",
+   "We're a [party] of four.",
+   "저희 일행은 네 명이에요.",
+   "I'm having a small [party] at my place tonight.",
+   "오늘 밤 우리 집에서 작은 파티를 해요.",
+   "a party of + 숫자 = 일행 ~명 · 식당 입구에서 인원을 말할 때",
+   "have a party = 파티를 열다 · at my place = 우리 집에서"
+  ],
+  [
+   "scrambled",
+   "(달걀을) 휘저어 익힌",
+   "I'll have my eggs [scrambled], please.",
+   "달걀은 스크램블로 해 주세요.",
+   "I [scrambled] to finish the report on time.",
+   "보고서를 제때 끝내려고 허둥지둥했어요.",
+   "have A + 과거분사 = A를 ~한 상태로 받다 · 조리법을 고를 때",
+   "scramble to + 동사 = 급히 서둘러 ~하다"
+  ],
+  [
+   "runny",
+   "(노른자가) 덜 익어 흐르는 / 콧물이 나는",
+   "Could you make sure the yolk isn't [runny]?",
+   "노른자가 흐르지 않게 해 주실 수 있어요?",
+   "I've had a [runny] nose since this morning.",
+   "오늘 아침부터 콧물이 나요.",
+   "make sure (that) + 문장 = 꼭 ~하도록 하다",
+   "have a runny nose = 콧물이 나다 · have had A since = ~부터 계속 A"
+  ],
+  [
+   "syrup",
+   "시럽",
+   "Can I get extra [syrup] for my pancakes?",
+   "팬케이크에 뿌릴 시럽 더 주실래요?",
+   "This cough [syrup] makes me sleepy.",
+   "이 기침 시럽을 먹으면 졸려요.",
+   "Can I get extra A? = A 더 주실래요? · 추가로 요청할 때",
+   "make + 사람 + 형용사 = ~를 ~하게 만들다"
+  ],
+  [
+   "side",
+   "곁들임 요리 / 쪽, 편",
+   "Does it come with a [side]?",
+   "곁들임 메뉴도 같이 나와요?",
+   "Which [side] of the bed do you sleep on?",
+   "침대 어느 쪽에서 자요?",
+   "come with A = A가 함께 나오다 · side는 side dish의 줄임말",
+   "Which side of A? = A의 어느 쪽? · 전치사 on은 문장 끝에 남음"
+  ],
+  [
+   "decaf",
+   "디카페인 (커피)",
+   "Is this [decaf] or regular?",
+   "이거 디카페인이에요, 일반이에요?",
+   "I switched to [decaf] because I couldn't sleep.",
+   "잠이 안 와서 디카페인으로 바꿨어요.",
+   "Is this A or B? = 이거 A예요, B예요? · regular = 카페인 있는 일반 커피",
+   "switch to A = A로 바꾸다"
+  ],
+  [
+   "patio",
+   "야외 자리, 테라스",
+   "Can we sit out on the [patio]?",
+   "야외 자리에 앉아도 돼요?",
+   "We need new chairs for the [patio].",
+   "집 테라스에 놓을 의자를 새로 사야 해요.",
+   "sit out on A = 바깥 A에 앉다 · 야외 자리는 on the patio",
+   "need A for B = B에 쓸 A가 필요하다"
+  ],
+  [
+   "hangover",
+   "숙취",
+   "Greasy food helps with my [hangover].",
+   "저는 기름진 음식을 먹으면 숙취가 좀 풀려요.",
+   "I skipped the wine to avoid a [hangover].",
+   "숙취가 생길까 봐 와인은 안 마셨어요.",
+   "help with A = A에 도움이 되다",
+   "to avoid A = A를 피하려고 · skip = 건너뛰다, 안 하다"
+  ]
+ ]
+}

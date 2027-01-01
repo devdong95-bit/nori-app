@@ -1,0 +1,16 @@
+{
+ "date": "2027-01-02",
+ "theme": "온라인 쇼핑 · 구독 관리",
+ "words": [
+  ["cart", "장바구니, 카트", "I can't remove this item from my [cart].", "장바구니에서 이 상품이 안 지워져요.", "Could you grab a [cart] while I find the list?", "제가 목록 찾는 동안 카트 하나 가져와 줄래요?", "remove A from B = B에서 A를 빼다 · can't로 안 되는 상황을 설명", "grab = (가볍게) 가져오다 · while + 문장 = ~하는 동안"],
+  ["checkout", "결제 (단계), 계산대 / 퇴실", "The page freezes at [checkout].", "결제 단계에서 화면이 멈춰요.", "Can we get a late [checkout] tomorrow?", "내일 늦게 퇴실해도 될까요?", "at checkout = 결제 단계에서 · freeze = 화면이 멈추다", "late checkout = 늦은 퇴실 · 호텔에 요청할 때 그대로 씀"],
+  ["promo code", "할인 코드", "My [promo code] isn't working.", "할인 코드가 적용이 안 돼요.", "Use my [promo code] and we both save ten dollars.", "제 할인 코드를 쓰면 우리 둘 다 10달러를 아껴요.", "isn't working = 작동이 안 되다 · 지금 겪는 문제를 말할 때", "명령문 + and + 문장 = ~하면 …해요"],
+  ["restock", "다시 채우다, 재입고하다", "When will you [restock] this in medium?", "이거 미디엄 사이즈는 언제 재입고돼요?", "We need to [restock] the fridge after the holidays.", "연휴가 끝났으니 냉장고를 다시 채워야 해요.", "When will you + 동사? = 언제 ~하세요? · in medium = 미디엄 사이즈로", "re(다시) + stock(채우다) · need to + 동사 = ~해야 하다"],
+  ["preorder", "예약 구매하다, 예약 주문", "Can I [preorder] the new model online?", "신모델을 온라인으로 예약 구매할 수 있어요?", "My [preorder] finally shipped this morning.", "예약 주문한 게 드디어 오늘 아침에 발송됐어요.", "Can I + 동사? = ~할 수 있어요? · pre(미리) + order(주문하다)", "명사로도 씀 · ship = 발송되다 (주어가 물건)"],
+  ["free trial", "무료 체험", "Does the [free trial] end automatically?", "무료 체험은 자동으로 끝나요?", "The gym is offering a one-week [free trial].", "그 헬스장에서 일주일 무료 체험을 해 줘요.", "Does A + 동사원형? = A가 ~하나요? · automatically = 자동으로", "one-week = 일주일짜리 · 명사 앞에서는 week에 s를 안 붙임"],
+  ["subscription", "구독", "I'd like to cancel my [subscription].", "구독을 해지하고 싶어요.", "I share a streaming [subscription] with my roommate.", "룸메이트와 스트리밍 구독을 같이 써요.", "I'd like to + 동사 = ~하고 싶어요 · want to보다 공손함", "share A with B = A를 B와 같이 쓰다"],
+  ["charge", "청구하다 / 충전하다", "I was [charged] twice for the same order.", "같은 주문인데 두 번 결제됐어요.", "I forgot to [charge] my phone last night.", "어젯밤에 휴대폰 충전하는 걸 깜빡했어요.", "be charged for A = A 값이 청구되다 · 수동태로 부드럽게 항의", "forget to + 동사 = ~할 것을 잊다"],
+  ["rating", "평점, 등급", "This seller has a really low [rating].", "이 판매자는 평점이 정말 낮아요.", "What's the age [rating] on this game?", "이 게임은 몇 세 이용가예요?", "have a low rating = 평점이 낮다 · 반대는 a high rating", "age rating = 연령 등급 · What's the A on B? = B의 A가 뭐예요?"],
+  ["knockoff", "모조품, 짝퉁", "I'm worried this might be a [knockoff].", "이거 짝퉁일까 봐 걱정돼요.", "It's a cheap [knockoff], but it works fine.", "싼 모조품이긴 한데 잘 돼요.", "might be = ~일지도 모르다 · I'm worried + 문장 = ~일까 봐 걱정되다", "work fine = 문제없이 잘 되다"]
+ ]
+}
